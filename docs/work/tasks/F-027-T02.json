@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-027-T02",
+  "parent": "F-027",
+  "title": "Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials",
+  "goal": "docs/ideas/solar-patrol-wing.md has a checked evaluation",
+  "status": "planned",
+  "acceptance": [
+    "Checks the brief’s numbers with standard formulas (wing area and loading, cruise power against the 18 half-cell array’s real yield, battery buffer, CG and static margin after the 180% span stretch, packed size) and flags what does not add up",
+    "Confirms the parts the owner already has (Blitz Mini F7 v1.2, Blitz GPS mini v2, SuperD) and prices the rest with sources; effort in owner hours; risks (solar cell fragility, LTE link and BVLOS rules in Italy and the EU, EASA open-category limits); where gauntlet:F-039 can measure a local model on the same calculations",
+    "Asks the owner for the brief’s missing sections if it was cut after section 5"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/**",
+    "docs/work/records/F-027.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Public product facts and the owner’s own notes only; no personal data in Git; the owner’s private parts inventory stays on the Mac.",
+  "validation": [
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.75 h agent",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "agentHours": 1.75,
+    "baselineAgentHours": 1.75,
+    "estimateAgentHours": 1.75
+  }
+}

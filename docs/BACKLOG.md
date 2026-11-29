@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 33.25 h agent + 2.5 h owner across 34 open steps of 13 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 36.25 h agent + 2.75 h owner across 37 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -680,6 +680,46 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-27 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+### <a id="f-027"></a>[✨ F-027](#top)
+
+**Project ideas: evaluate before they become work**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-11-29 in the 𖣂 nerv chat: "new section, sort of notes, projects i'd like to build", with two ideas and a request to evaluate feasibility, effort, price, buy or build, the best way and a bill of materials. The notes are in [docs/ideas](ideas/README.md); no repository owns these projects yet. |
+| **Reproduce** | Before this record no page held the owner's build ideas. |
+| **Check** | One written evaluation per idea in docs/ideas (feasibility, effort, cost range in EUR with sources, buy or build, recommended approach, bill of materials marking parts the owner already has, risks and legal limits), and the owner's decision per idea: drop, keep as an idea, or open work in a named repository. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) |
+| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 1.75 h | 0 h | 1.75 h | Planned | — | [F-027-T03](#f-027-t03) |
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [F-027-T01](#f-027-t01), [F-027-T02](#f-027-t02) | — |
+| 🟡 Medium | **Total** | 3 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 3 h agent + 0.25 h owner | 0 of 3 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-027.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: (this PR) |
+| Opened | 2026-11-29 |
+| Verification | Pending |
+| Reviewed | 2026-11-29 |
 
 </details>
 

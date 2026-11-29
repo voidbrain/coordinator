@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "F-027-T01",
+  "parent": "F-027",
+  "title": "Evaluate the DIY water drone: buy or build, approach and bill of materials",
+  "goal": "docs/ideas/water-drone.md has an evaluation the owner can decide on",
+  "status": "planned",
+  "acceptance": [
+    "Compares buying (for example Chasing Dory and the product the owner named, confirmed with the owner) with building: surface camera boat versus tethered underwater ROV, waterproofing, thrusters, tether or radio range in water, video link, cost range in EUR with sources, effort in owner hours, a bill of materials marking owned FPV parts that fit, risks and local rules"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/**",
+    "docs/work/records/F-027.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Public product facts and the owner’s own notes only; no personal data in Git; the owner’s private parts inventory stays on the Mac.",
+  "validation": [
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.25 h agent",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "agentHours": 1.25,
+    "baselineAgentHours": 1.25,
+    "estimateAgentHours": 1.25
+  }
+}
