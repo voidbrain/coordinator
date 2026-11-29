@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-027-T03",
+  "parent": "F-027",
+  "title": "Owner: decide each idea",
+  "goal": "Each idea is dropped, kept as an idea, or opened as work in a named repository",
+  "status": "planned",
+  "acceptance": [
+    "The owner reads the two evaluations and decides per idea; a build becomes records in the repository that will own it (a new repository only with the owner’s yes)"
+  ],
+  "dependsOn": [
+    "F-027-T01",
+    "F-027-T02"
+  ],
+  "resources": [
+    "docs/ideas/**",
+    "docs/work/records/F-027.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Public product facts and the owner’s own notes only; no personal data in Git; the owner’s private parts inventory stays on the Mac.",
+  "validation": [
+    "Owner decision recorded in F-027"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-11-29",
+    "ownerHours": 0.25
+  },
+  "prs": [
+    {
+      "pr": 146
+    }
+  ]
+}
