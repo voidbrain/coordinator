@@ -706,7 +706,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 2.25 h | 0 h | 2.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🟡 Medium | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | — |
+| 🟡 Medium | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #149](https://github.com/voidbrain/coordinator/pull/149) |
 | 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [F-027-T01](#f-027-t01), [F-027-T02](#f-027-t02), [F-027-T04](#f-027-t04) | — | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
 | 🔴 Large | **Total** | 4.75 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4.75 h agent + 0.25 h owner | 0 of 4 completed | | | |
 
@@ -717,7 +717,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146). Plan: [#146](https://github.com/voidbrain/coordinator/pull/146) |
+| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T04: [PR #149](https://github.com/voidbrain/coordinator/pull/149). [#149](https://github.com/voidbrain/coordinator/pull/149) (robots, simple wing); Plan: [#146](https://github.com/voidbrain/coordinator/pull/146) |
 | Opened | 2026-11-29 |
 | Verification | Pending |
 | Reviewed | 2026-11-29 |
