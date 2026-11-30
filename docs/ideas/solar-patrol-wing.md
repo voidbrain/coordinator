@@ -3,6 +3,8 @@
 **Added:** 2026-11-29, owner's brief pasted in the 𖣂 nerv chat (kept as written; it ended after section 5).
 Evaluation: F-027-T02. Related measurement: 🤖 gauntlet:F-039 (aero and solar design calculations).
 
+**Owner, 2026-11-30: start simple.** Probably first a standard Gremlin 640 mm (or another 3D-printed wing) as built, with no 4G, no AI on board and maybe no gimbal. Video: DJI O3 or O4 Pro (needs the goggles connected to the ground station all the time) or the RunCam WiFiLink 2. The full brief below is the later target.
+
 ## 1. Core Mission & Constraints
 - **Goal:** Backpack-portable, autonomous "eye-in-the-sky" patrol & reconnaissance flying wing capable of indefinite solar-sustaining cruise in daylight, manual RC control, PC ground-station control, and multi-layer failsafes.
 - **Portability Target:** 3-piece tool-less breakdown (center pod + two plug-in outer wings) fitting inside a standard ~20–25L daypack (~36 × 21 × 11 cm packed).
