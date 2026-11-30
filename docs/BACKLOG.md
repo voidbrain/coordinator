@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 36.75 h agent + 2.75 h owner across 37 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 38 h agent + 2.75 h owner across 38 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -690,7 +690,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 4.75 h agent + 0.25 h owner | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials (Planned).
 
@@ -706,8 +706,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
 | 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 2.25 h | 0 h | 2.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [F-027-T01](#f-027-t01), [F-027-T02](#f-027-t02) | — | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🟡 Medium | **Total** | 3.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 3.5 h agent + 0.25 h owner | 0 of 3 completed | | | |
+| 🟡 Medium | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | — |
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [F-027-T01](#f-027-t01), [F-027-T02](#f-027-t02), [F-027-T04](#f-027-t04) | — | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
+| 🔴 Large | **Total** | 4.75 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4.75 h agent + 0.25 h owner | 0 of 4 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

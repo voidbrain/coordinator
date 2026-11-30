@@ -10,7 +10,8 @@
   ],
   "dependsOn": [
     "F-027-T01",
-    "F-027-T02"
+    "F-027-T02",
+    "F-027-T04"
   ],
   "resources": [
     "docs/ideas/**",
