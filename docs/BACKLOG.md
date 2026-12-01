@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 30.5 h agent + 2.75 h owner across 38 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 26.5 h agent + 2.75 h owner across 37 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -592,9 +592,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h agent + 0.25 h owner | — | [F-026-T05](#f-026-t05) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-💻 **→** Next: F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order (Implemented; verification pending).
+🧑 **→** Next: 🧑‍🔧 F-025-T04 — Owner reorders in NERV's card and merges the PR (Planned).
 
 | | |
 |---|---|
@@ -604,18 +604,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-025-t03"></a>F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-025-T04](#f-025-t04), [F-026-T05](#f-026-t05) | 🤖 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #154](https://github.com/voidbrain/coordinator/pull/154) T03 |
-| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-025-T03](#f-025-t03) | — | ⏳ 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
-| 🟡 Medium | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 2.5 h agent + 0.25 h owner | 2 of 4 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
+| 🟢 Small | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-025-t01"></a>F-025-T01 — Decision note: NERV opens the reorder PR (write path and guard rails) | 0.25 h | 0.25 h (stated) | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #120](https://github.com/voidbrain/coordinator/pull/120) decision |
 | — | <a id="f-025-t02"></a>F-025-T02 — Owner decides the reorder write path | 0 h | 0 h | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #120](https://github.com/voidbrain/coordinator/pull/120) decision |
+| — | <a id="f-025-t03"></a>F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order | 2.5 h | 0 h | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #154](https://github.com/voidbrain/coordinator/pull/154) T03 |
 
 </details>
 
@@ -640,7 +640,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | [F-025-T03](#f-025-t03) | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-026-T01 — Decision note: what the graph, the critical path and the slack mean here (Implemented; verification pending).
 
@@ -658,8 +658,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟢 Small | <a id="f-026-t02"></a>F-026-T02 — Compute the graph, critical path and slack from the index, failing test first | 3 h | 0 h | 0 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03), [F-026-T04](#f-026-t04), [F-026-T05](#f-026-t05) | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
 | 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Expose the graph through a read MCP tool and the contract (additive) | 2.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
 | 🟢 Small | <a id="f-026-t04"></a>F-026-T04 — Show the critical path and slack on the index screen | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| 🟡 Medium | <a id="f-026-t05"></a>F-026-T05 — The reorder write path refuses a move that contradicts a dependency | 1.5 h | 0 h | 1.5 h | Planned | [F-025-T03](#f-025-t03), [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan |
-| 🟡 Medium | **Total** | 11 h | 0 h (0 of 6 steps recorded) | 1.5 h | 1 of 6 completed | | | |
+| 🟢 Small | <a id="f-026-t05"></a>F-026-T05 — The reorder write path refuses a move that contradicts a dependency | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan |
+| 🟢 Small | **Total** | 11 h | 0 h (0 of 6 steps recorded) | 0 h | 1 of 6 completed | | | |
 
 <details><summary>Done steps (1)</summary>
 
