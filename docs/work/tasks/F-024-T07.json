@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "closed",
   "id": "F-024-T07",
   "title": "S7: owner installs the index on the base holding NERV's coordinator role and places the token",
   "goal": "The index runs under its own launchd job on NERV-01 (today), with the read-only token in a file there",
@@ -28,12 +28,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Decision page S7 row: token creation and four copy-paste blocks. Estimated 2026-11-26 from the decision page's step table (docs/decisions/live-index.md, \"Steps, if approved\"), at agent speed, failing test first for code. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Decision page S7 row: token creation and four copy-paste blocks. Estimated 2026-11-26 from the decision page's step table (docs/decisions/live-index.md, \"Steps, if approved\"), at agent speed, failing test first for code. Not a measurement. Closed 2026-12-01: owner ran docs/live-index-install.md sections 4-6 on NERV-01 (install script; after a launchctl bootstrap race with an already-loaded job the agent re-ran bootstrap at the owner's request); launchd io.voidbrain.coordinator-index state running, MCP record_lookup answers contract version 1, the screen shows coordinator at ca9862b (the day's #155 merge).",
     "agentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0,
     "ownerKind": "procedure",
-    "reviewed": "2026-11-26",
+    "reviewed": "2026-12-01",
     "baselineAgentHours": 0,
     "estimateAgentHours": 0
   },
