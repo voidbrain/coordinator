@@ -264,7 +264,9 @@ test('F-026-T03: work_graph MCP tool is additive (version stays 1, existing tool
   const filtered = (await rpc('tools/call', { name: 'work_graph', arguments: { repo: 'beta' } })).result;
   assert.equal(filtered.isError, undefined);
   assert.ok(filtered.structuredContent.nodes.every((n) => n.repo === 'beta'));
-  assert.ok(filtered.structuredContent.nodes.some((n) => n.id === 'beta:F-003-T02' && n.source.url.includes(`/blob/${B}/`)));
+  assert.ok(
+    filtered.structuredContent.nodes.some((n) => n.id === 'beta:F-003-T02' && n.source.url.includes(`/blob/${B}/`)),
+  );
 });
 
 test('F-026-T04: live screen renders a text-only Critical path section with slack, links, problems and empty state', (t) => {

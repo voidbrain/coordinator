@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { loadHealth } from './health.mjs';
 import { answer, load } from './read-tools.mjs';
+import { buildWorkGraph } from './work-graph.mjs';
 
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const DASHBOARD = 'https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION-DASHBOARD.md';
@@ -126,6 +127,37 @@ export function screen(db, css) {
       ];
     }),
   );
+  const graph = buildWorkGraph(c);
+  const graphById = new Map(graph.nodes.map((n) => [n.id, n]));
+  const chainText = graph.criticalPath.length
+    ? `<p>Longest open chain (${esc(graph.totalHours)} h${graph.partial ? ', partial: some steps lack estimates or are blocked' : ''}): ` +
+      graph.criticalPath
+        .map((id) => {
+          const n = graphById.get(id);
+          return `${link(n?.source?.url, id)} (${esc(n?.remainingHours ?? '?')} h)`;
+        })
+        .join(' &rarr; ') +
+      '</p>'
+    : '<p>None.</p>';
+  const openGraphNodes = graph.nodes.filter((n) => n.state !== 'done');
+  const slackTable = table(
+    ['Node', 'Title', 'Lane', 'Remaining h', 'Slack h', 'State'],
+    openGraphNodes.map((n) => [
+      link(n.source?.url, n.id),
+      esc(n.title),
+      esc(n.lane),
+      n.estimateMissing ? '<span class="bad">missing</span>' : esc(n.remainingHours),
+      n.slack === null ? '—' : n.onCriticalPath ? `<strong>0 (critical)</strong>` : esc(n.slack),
+      esc(n.state),
+    ]),
+  );
+  const graphProblems = graph.problems.length
+    ? table(
+        ['Kind', 'Repository', 'Details'],
+        graph.problems.map((p) => [esc(p.kind), esc(p.repo ?? '—'), esc(p.message)]),
+      )
+    : '';
+  const criticalSection = `${chainText}${slackTable}${graphProblems ? `<h3>Graph problems</h3>${graphProblems}` : ''}`;
   const owner = table(
     ['Step', 'Title', 'Kind', 'Owner h'],
     waiting.steps.map((s) => [
@@ -163,6 +195,7 @@ export function screen(db, css) {
       `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the solution order, the agent runway and the audit status against each interval.</p>` +
       (css ? '' : '<p class="bad">bricks styles not found in the bricks checkout: unstyled.</p>') +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
+      `<section><h2>Critical path</h2>${criticalSection}</section>` +
       `<section><h2>Waiting for the owner</h2>${owner}</section><section><h2>Open work by repository</h2>${open}</section>` +
       `<section><h2>Source problems</h2>${problems}</section>`,
   );

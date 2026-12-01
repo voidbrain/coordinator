@@ -4,7 +4,7 @@
   "parent": "F-026",
   "title": "Expose the graph through a read MCP tool and the contract (additive)",
   "goal": "NERV and any MCP client can read the graph from the live index",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A `work_graph` read tool (`readOnlyHint`, loopback only like the others) returns the payload of T02 as `structuredContent`, with each node linked to its file at its commit and the snapshot time; an optional repository filter",
     "Additive: the three existing tools and the contract `version` stay as they are; docs/SOLUTION.md's live index contract has a new row, and a test fails if the existing three answers change",
@@ -39,10 +39,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2.5 h agent",
-    "basis": "One more read tool next to the three that exist, and one more contract row; no change to the existing tools. Estimated 2026-11-27. Not a measurement.",
-    "reviewed": "2026-11-27",
-    "agentHours": 2.5,
+    "estimate": "0 h remaining",
+    "basis": "One more read tool next to the three that exist, and one more contract row; no change to the existing tools. Estimated 2026-11-27. Not a measurement. 2026-12-01: implemented additive work_graph MCP tool in src/read-tools.mjs (version 1 unchanged; ~762 KB unfiltered on 9 real checkouts, clients read structuredContent); documented in docs/SOLUTION.md and docs/DOMAINS.md.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 2.5,
     "estimateAgentHours": 2.5
   },
