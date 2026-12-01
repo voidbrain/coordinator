@@ -4,9 +4,11 @@
 // rebuild can move a new cache over it between answers.
 import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { buildWorkGraph } from './work-graph.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
+const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const ref = {
@@ -14,6 +16,7 @@ const ref = {
   pattern: REF.source,
   description: 'repository id and record or step id, as in nerv:F-147 or coordinator:F-024-T04',
 };
+const label = (description) => ({ type: 'string', pattern: LABEL.source, maxLength: 40, description });
 
 export const TOOLS = [
   {
@@ -36,12 +39,47 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
     annotations: READ_ONLY,
   },
+  {
+    name: 'work_graph',
+    description:
+      'Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems. Optional filters: repo, lane, area, target.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        repo: label('optional repository id filter, as in nerv or coordinator'),
+        lane: label('optional runner/lane filter, as in owner, agent, night, codex or gemini'),
+        area: label('optional project area filter from step areas, as in frontend or mcp'),
+        target: ref,
+      },
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
 ];
 
 function parse(name, args) {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) throw Error(`unknown tool ${name}`);
   const keys = Object.keys(args ?? {});
+  if (name === 'work_graph') {
+    const allowed = new Set(['repo', 'lane', 'area', 'target']);
+    const extra = keys.find((k) => !allowed.has(k));
+    if (extra) throw Error(`unknown argument ${extra}`);
+    const out = {};
+    for (const k of ['repo', 'lane', 'area']) {
+      if (args?.[k] !== undefined) {
+        if (typeof args[k] !== 'string' || !LABEL.test(args[k]) || args[k].length > 40)
+          throw Error(`${k} must be a lowercase kebab label (up to 40 characters)`);
+        out[k] = args[k];
+      }
+    }
+    if (args?.target !== undefined) {
+      if (typeof args.target !== 'string' || !REF.test(args.target))
+        throw Error('target must be repo:ID, as in nerv:F-160-T02');
+      out.target = args.target;
+    }
+    return out;
+  }
   if (!tool.inputSchema.required) {
     if (keys.length) throw Error(`${name} takes no arguments`);
     return null;
@@ -151,6 +189,14 @@ export function answer(db, name, args) {
       (s) => s.owner_kind && !done(`${s.repo}:${s.id}`) && dependsOn(s).every((t) => done(key(s.repo, t))),
     );
     return { ...head, steps: turn.map(stepOut) };
+  }
+  if (name === 'work_graph') {
+    if (want.repo && !source.has(want.repo)) throw Error(`${want.repo} is not in the index`);
+    if (want.repo) {
+      const bad = unknown.find((u) => u.repo === want.repo);
+      if (bad) throw Error(`${want.repo} is unknown: ${bad.message}`);
+    }
+    return { ...head, ...buildWorkGraph(c, want) };
   }
   const x = `${want.repo}:${want.id}`;
   const items = [];

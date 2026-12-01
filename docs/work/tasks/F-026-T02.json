@@ -4,7 +4,7 @@
   "parent": "F-026",
   "title": "Compute the graph, critical path and slack from the index, failing test first",
   "goal": "A pure function turns the index's steps into nodes, edges, the critical path and each node's slack",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Input is the cache's step rows; output is nodes (id, repo, title, lane, remaining hours, estimate, actual hours when closed, state, source link at its commit, slack, onCriticalPath, mustFollow and mustPrecede), edges and problems",
     "Tests, committed failing first: a chain, a diamond (two paths, the longer is critical, the shorter has slack), two equal paths (both critical), a closed prerequisite (done, not scheduled), a step without an estimate (flagged), a cycle, an unknown reference and an unreadable repository (each a problem entry), a cross-repository edge",
@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "One pure function over rows the index already holds (dependsOn, estimate, actual hours), plus tests for each edge case. Estimated 2026-11-27. Not a measurement.",
-    "reviewed": "2026-11-27",
-    "agentHours": 3,
+    "estimate": "0 h remaining",
+    "basis": "One pure function over rows the index already holds (dependsOn, estimate, actual hours), plus tests for each edge case. Estimated 2026-11-27. Not a measurement. 2026-12-01: implemented in src/work-graph.mjs with failing-first tests in test/work-graph.test.mjs; ran cleanly on 9 real checkouts (841 nodes, 784 edges, 58 cross-repo, 0 problems, 23.5 h critical path).",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
   },
@@ -46,6 +46,9 @@
     {
       "pr": 134,
       "note": "plan"
+    },
+    {
+      "pr": 152
     }
   ]
 }

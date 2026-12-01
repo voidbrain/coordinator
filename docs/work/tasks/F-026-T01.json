@@ -4,7 +4,7 @@
   "parent": "F-026",
   "title": "Decision note: what the graph, the critical path and the slack mean here",
   "goal": "One short page fixes the definitions so the three repositories build the same thing",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "docs/decisions/work-graph.md states: a node is an open step (a record without steps is one node); an edge is a dependsOn entry, including `<repo>:<STEP-ID>` across repositories; a node's duration is its remaining estimate (owner hours for an owner step, agent hours otherwise); a closed step keeps its recorded actual time and is shown done, not scheduled",
     "It defines the critical path as the longest chain of open steps by remaining duration, and slack as how much a step may grow before the chain grows; no calendar dates anywhere (a step starts when an agent slot frees or the owner has time), and no three-point (PERT) estimates; a step without an estimate is flagged, never counted as zero",
@@ -32,10 +32,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "One decision page, stated rather than compared; the owner already chose the shape. Estimated 2026-11-27. Not a measurement. 2026-11-27: lane source named (harness `runner` field, 10.26.0); planning text only, no effort change.",
-    "reviewed": "2026-11-27",
-    "agentHours": 0.5,
+    "estimate": "0 h remaining",
+    "basis": "One decision page, stated rather than compared; the owner already chose the shape. Estimated 2026-11-27. Not a measurement. 2026-11-27: lane source named (harness `runner` field, 10.26.0); planning text only, no effort change. 2026-12-01: implemented in docs/decisions/work-graph.md (including harness 10.27.0 `areas` and Workshop queries).",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
@@ -47,6 +47,9 @@
     {
       "pr": 135,
       "note": "lane source"
+    },
+    {
+      "pr": 152
     }
   ]
 }
