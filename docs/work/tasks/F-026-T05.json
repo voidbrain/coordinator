@@ -4,10 +4,10 @@
   "parent": "F-026",
   "title": "The reorder write path refuses a move that contradicts a dependency",
   "goal": "A reorder that would put a step before its prerequisite is refused, with the reason, by the same path F-025 built",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "F-025-T03's tool rejects an ordered list in which an item crosses one it depends on or that depends on it, with the message \"X depends on Y\" the card can show; the existing rejections (unknown, duplicate, stale base) are unchanged",
-    "Tests on the fake GitHub client, committed failing first: a move across a dependency refused, a move between independent items accepted, the PR still opened only for the accepted one and never merged",
+    "Tests committed failing first: a move across a dependency refused, a move between independent items accepted, and the rewrite produced only for the accepted proposal while a refused one returns no rewrite (decision b: NERV opens the PR; this clause replaced the pre-decision wording about the tool opening the PR, 2026-12-01)",
     "docs/decisions/solution-order-reorder.md's guard rails list the new rejection"
   ],
   "dependsOn": [

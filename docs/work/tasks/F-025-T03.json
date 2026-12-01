@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "The chosen write path: a reorder proposal opens a PR to the solution order",
   "goal": "A reorder from the card arrives as an open PR that changes only the list",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Takes the ordered references and the base the card loaded; rejects an unknown or duplicated reference and a stale base with a message the card can show",
     "Rewrites only the numbered lines between the order markers, keeps each note, and the result passes node tools/solution.mjs check",
