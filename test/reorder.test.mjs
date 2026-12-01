@@ -176,3 +176,49 @@ test('the job shows the list and base, and refuses a stale propose with a messag
   assert.match(stale.message, /changed since|reload/i);
   assert.equal(readFileSync(join(dir, 'docs/solution-order.md'), 'utf8'), CONTENT);
 });
+
+// F-026-T05: a move across a dependency is refused; independent moves stay accepted.
+const DEPS = { 'coordinator:F-026': ['coordinator:F-024'] };
+const proposeD = (refs, dependsOn = DEPS) => proposeReorder({ content: CONTENT, refs, base: orderBase(CONTENT), repos: REPOS, dependsOn });
+
+test('a move that crosses a dependency is refused with "X depends on Y"', () => {
+  const r = proposeD(['coordinator:F-026', 'coordinator:F-025', 'coordinator:F-024']);
+  assert.equal(r.ok, false);
+  assert.equal(r.message, 'coordinator:F-026 depends on coordinator:F-024');
+});
+
+test('the refusal holds whichever side of the edge moves', () => {
+  const r = proposeD(['coordinator:F-024', 'coordinator:F-026', 'coordinator:F-025'], { 'coordinator:F-024': ['coordinator:F-026'] });
+  assert.equal(r.ok, false);
+  assert.equal(r.message, 'coordinator:F-024 depends on coordinator:F-026');
+});
+
+test('a move between independent items is accepted with the edges present', () => {
+  const r = proposeD(['coordinator:F-025', 'coordinator:F-024', 'coordinator:F-026']);
+  assert.equal(r.ok, true);
+  assert.match(r.title, /coordinator:F-025/);
+});
+
+test('without edges the same swap is accepted, and the old rejections still fire first', () => {
+  assert.equal(propose(['coordinator:F-026', 'coordinator:F-025', 'coordinator:F-024']).ok, true);
+  assert.equal(proposeD(['coordinator:F-026', 'coordinator:F-025', 'coordinator:F-024'], DEPS, '0'.repeat(64)).ok, false);
+});
+
+test('the job refuses a crossing move from a deps file and writes nothing', () => {
+  const dir = fixture();
+  const depsFile = join(dir, 'deps.json');
+  writeFileSync(depsFile, JSON.stringify(DEPS));
+  const job = (...a) => execFileSync(process.execPath, [join(root, 'tools/reorder.mjs'), ...a, '--checkout', dir], { stdio: 'pipe' });
+  let refused;
+  try {
+    job('propose', '--refs', 'coordinator:F-026,coordinator:F-025,coordinator:F-024', '--base', orderBase(CONTENT), '--deps-file', depsFile);
+    assert.fail('crossing move must exit non-zero');
+  } catch (e) {
+    refused = JSON.parse(e.stdout);
+  }
+  assert.equal(refused.ok, false);
+  assert.equal(refused.message, 'coordinator:F-026 depends on coordinator:F-024');
+  const accepted = JSON.parse(job('propose', '--refs', 'coordinator:F-025,coordinator:F-024,coordinator:F-026', '--base', orderBase(CONTENT), '--deps-file', depsFile));
+  assert.equal(accepted.ok, true);
+  assert.equal(readFileSync(join(dir, 'docs/solution-order.md'), 'utf8'), CONTENT);
+});
