@@ -592,9 +592,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | `nerv:F-150-T01` | — | — | — | — |
 
-🧑 **→** Next: 🧑‍🔧 F-025-T04 — Owner reorders in NERV's card and merges the PR (Planned).
+💻 **→** Next: F-025-T04 — Owner reorders in NERV's card and merges the PR (Planned).
 
 | | |
 |---|---|
@@ -604,10 +604,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
-| 🟢 Small | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
+|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | `nerv:F-150-T01` | — | ⏳ 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
+| 🟢 Small | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
 

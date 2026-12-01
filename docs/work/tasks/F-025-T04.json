@@ -10,7 +10,8 @@
     "A page with the exact steps is written by T03 and set as ownerLink"
   ],
   "dependsOn": [
-    "F-025-T03"
+    "F-025-T03",
+    "nerv:F-150-T01"
   ],
   "resources": [
     "docs/acceptance/**",
@@ -45,5 +46,6 @@
       "pr": 119,
       "note": "plan"
     }
-  ]
+  ],
+  "ownerLink": "docs/acceptance/solution-order-reorder.md"
 }
