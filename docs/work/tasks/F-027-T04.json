@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "Evaluate the small robots: camera robot, wheel-leg robot, robot duck",
   "goal": "docs/ideas/camera-robots.md has a buy-or-build evaluation per robot",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "For the Beni-style camera robot (with the Diablo and the Printables Arduino self-balancing robot as references) and the XGO / microduck robot: buy price against build cost in EUR with sources, effort in owner hours, printability on the owner’s printer, electronics and parts the owner already has, software (open source or not), risks; a recommendation per robot"
   ],
@@ -26,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.25 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-29",
-    "agentHours": 1.25,
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
     "baselineAgentHours": 1.25,
     "estimateAgentHours": 1.25
   },
