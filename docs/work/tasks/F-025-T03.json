@@ -4,11 +4,11 @@
   "parent": "F-025",
   "title": "The chosen write path: a reorder proposal opens a PR to the solution order",
   "goal": "A reorder from the card arrives as an open PR that changes only the list",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Takes the ordered references and the base the card loaded; rejects an unknown or duplicated reference and a stale base with a message the card can show",
     "Rewrites only the numbered lines between the order markers, keeps each note, and the result passes node tools/solution.mjs check",
-    "Opens a PR titled with the moved items, on a new branch, and never merges it; tests on a fake GitHub client for each rejection and for the PR body, committed failing first",
+    "Produces the rewrite and a PR title naming the moved items; NERV's PR tool opens the PR on a new branch and never merges it (decision b, 2026-11-27). This bullet replaced the pre-decision wording 'the tool opens the PR, tests on a fake GitHub client' on 2026-12-01, owner-confirmed; tests for each rejection and for the rewrite, committed failing first, and the rewrite passes node tools/solution.mjs check on a fixture checkout",
     "The new tool or job is listed in docs/DOMAINS.md and the live index decision page"
   ],
   "dependsOn": [
@@ -48,6 +48,10 @@
     {
       "pr": 119,
       "note": "plan"
+    },
+    {
+      "pr": 154,
+      "note": "T03"
     }
   ]
 }
