@@ -21,7 +21,8 @@ export function parseOrder(content) {
     if (!m) return { problem: `order: ${line}: write a numbered item, "1. <repo>:<ID> — optional note"` };
     const [, number, repo, id, note] = m;
     if (Number(number) !== items.length + 1) return { problem: `order: ${line}: number it ${items.length + 1}` };
-    if (!/^[BF]-\d{3}(?:-T\d{2})?$/.test(id)) return { problem: `order: ${line}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
+    if (!/^[BF]-\d{3}(?:-T\d{2})?$/.test(id))
+      return { problem: `order: ${line}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
     if (items.some((x) => x.ref === `${repo}:${id}`)) return { problem: `order: ${line}: listed twice` };
     items.push({ ref: `${repo}:${id}`, repo, id, note: note ?? '' });
   }
@@ -53,7 +54,8 @@ export function proposeReorder({ content, refs, base, repos }) {
     if (!current.has(ref)) return { ok: false, message: `unknown item ${ref} in the proposed order` };
   }
   for (const item of p.items)
-    if (!seen.has(item.ref)) return { ok: false, message: `the proposal drops ${item.ref}; a reorder keeps every item` };
+    if (!seen.has(item.ref))
+      return { ok: false, message: `the proposal drops ${item.ref}; a reorder keeps every item` };
   const lines = refs.map((ref, i) => `${i + 1}. ${ref}${current.get(ref).note ? ` — ${current.get(ref).note}` : ''}`);
   const text = content.replace(/\r\n/g, '\n');
   const start = text.indexOf(START) + START.length;

@@ -110,11 +110,22 @@ function fixture() {
   mkdirSync(join(dir, 'docs'));
   const rec = (id, title) =>
     `### ${id}\n**${title}**\n\n| Signal | Priority | Status | Effort |\n|:---:|---|---|---|\n| 🔴 | 🔹 P3 | Open | 🟠 Large |\n`;
-  writeFileSync(join(dir, 'docs/BACKLOG.md'), '# Backlog\n\n' + rec('F-024', 'Live index') + rec('F-025', 'Write path') + rec('F-026', 'Work graph'));
+  writeFileSync(
+    join(dir, 'docs/BACKLOG.md'),
+    '# Backlog\n\n' + rec('F-024', 'Live index') + rec('F-025', 'Write path') + rec('F-026', 'Work graph'),
+  );
   writeFileSync(join(dir, 'docs/solution-order.md'), CONTENT);
   writeFileSync(
     join(dir, '.solution.json'),
-    JSON.stringify({ schemaVersion: 1, name: 'fixture', id: 'coordinator', repository: 'voidbrain/coordinator', backlog: 'docs/BACKLOG.md', order: 'docs/solution-order.md', repositories: [] }),
+    JSON.stringify({
+      schemaVersion: 1,
+      name: 'fixture',
+      id: 'coordinator',
+      repository: 'voidbrain/coordinator',
+      backlog: 'docs/BACKLOG.md',
+      order: 'docs/solution-order.md',
+      repositories: [],
+    }),
   );
   writeFileSync(join(dir, '.harness.json'), '{}');
   const git = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: 'pipe' });
@@ -125,7 +136,10 @@ function fixture() {
   return dir;
 }
 const check = (dir) =>
-  execFileSync(process.execPath, [join(root, 'tools/solution.mjs'), 'check', '--manifest=.solution.json', '--json'], { cwd: dir, stdio: 'pipe' });
+  execFileSync(process.execPath, [join(root, 'tools/solution.mjs'), 'check', '--manifest=.solution.json', '--json'], {
+    cwd: dir,
+    stdio: 'pipe',
+  });
 
 test('the proposed rewrite passes node tools/solution.mjs check', () => {
   const dir = fixture();
@@ -138,11 +152,17 @@ test('the proposed rewrite passes node tools/solution.mjs check', () => {
 
 test('the job shows the list and base, and refuses a stale propose with a message', () => {
   const dir = fixture();
-  const job = (...a) => execFileSync(process.execPath, [join(root, 'tools/reorder.mjs'), ...a, '--checkout', dir], { stdio: 'pipe' });
+  const job = (...a) =>
+    execFileSync(process.execPath, [join(root, 'tools/reorder.mjs'), ...a, '--checkout', dir], { stdio: 'pipe' });
   const shown = JSON.parse(job('show'));
   assert.equal(shown.ok, true);
-  assert.deepEqual(shown.refs.map((x) => x.ref), REFS);
-  const ok = JSON.parse(job('propose', '--refs', 'coordinator:F-026,coordinator:F-024,coordinator:F-025', '--base', shown.base));
+  assert.deepEqual(
+    shown.refs.map((x) => x.ref),
+    REFS,
+  );
+  const ok = JSON.parse(
+    job('propose', '--refs', 'coordinator:F-026,coordinator:F-024,coordinator:F-025', '--base', shown.base),
+  );
   assert.equal(ok.ok, true);
   assert.match(ok.title, /coordinator:F-026/);
   let stale;

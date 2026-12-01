@@ -39,6 +39,8 @@ Owner question 2026-11-26: "only a record refresher or a knowledge source", over
 
 **The limit, for both layers:** only what is written down is indexed. A decision said only in chat stays invisible to the index, to NERV and to every other session; that is why each decision must become a record (the decisions-pending tool only reminds an agent to write it).
 
+**The one write path (F-025, decision b):** the index itself stays read-only. A reorder of `docs/solution-order.md` goes through `node tools/reorder.mjs` (`show` reads the list and its base hash; `propose` takes the ordered references and that base, refuses unknown, duplicated or dropped items and a stale base, and prints the rewrite a PR carries, notes kept, numbered from 1). NERV's card calls it behind the owner's approval card and opens the PR with NERV's own PR tool; neither side merges it. The job is listed in [DOMAINS.md](../DOMAINS.md#distributed-contracts); its guard rails are in [solution-order-reorder.md](solution-order-reorder.md).
+
 ## Options
 
 | | A. Status quo plus small fixes | B. Hybrid: Markdown stays the source, a live index on an always-on base | C. Records move into a database |

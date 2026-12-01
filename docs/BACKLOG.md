@@ -594,7 +594,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h agent + 0.25 h owner | — | [F-026-T05](#f-026-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order (Planned).
+💻 **→** Next: F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -606,7 +606,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
 |---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-025-t03"></a>F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order | 2.5 h | 0 h | 2.5 h | Planned | — | [F-025-T04](#f-025-t04), [F-026-T05](#f-026-t05) | 🤖 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
+| 🟡 Medium | <a id="f-025-t03"></a>F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | — | [F-025-T04](#f-025-t04), [F-026-T05](#f-026-t05) | 🤖 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
 | 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-025-T03](#f-025-t03) | — | ⏳ 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
 | 🟡 Medium | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 2.5 h agent + 0.25 h owner | 2 of 4 completed | | | | |
 
