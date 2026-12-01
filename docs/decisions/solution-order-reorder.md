@@ -12,6 +12,7 @@ Owner decision, 2026-11-27 ~00:10 CET, in chat ("ok" to the recommendation): **(
 
 - Reject an unknown or duplicated item, and a stale list (the list changed since the card loaded it), with a message the card can show.
 - Change only the numbered lines between the order markers; keep each note; the result passes `node tools/solution.mjs check`.
+- Reject a move across a dependency: with the work graph's `dependsOn` edges (the card supplies them, `--deps-file`), a proposal that flips the relative order of a dependent and its prerequisite is refused with "X depends on Y" (coordinator:F-026-T05). Without edges the job keeps the F-025-T03 behaviour.
 - Open a PR, never write `main`, never merge.
 
 Recorded in F-025-T01 (this note) and F-025-T02 (the decision). T03 builds the validated rewrite the PR carries; T04 is the owner's try.

@@ -36,7 +36,7 @@ export function orderBase(content) {
   return p.problem ? null : createHash('sha256').update(p.block).digest('hex');
 }
 
-export function proposeReorder({ content, refs, base, repos }) {
+export function proposeReorder({ content, refs, base, repos, dependsOn }) {
   const p = parseOrder(content);
   if (p.problem) return { ok: false, message: p.problem };
   if (typeof base !== 'string' || base !== orderBase(content))
@@ -56,6 +56,18 @@ export function proposeReorder({ content, refs, base, repos }) {
   for (const item of p.items)
     if (!seen.has(item.ref))
       return { ok: false, message: `the proposal drops ${item.ref}; a reorder keeps every item` };
+  // F-026-T05: a proposal may not flip the relative order of a dependent and its
+  // prerequisite. The card supplies the edges (work_graph dependsOn); without them
+  // the job keeps the F-025-T03 behaviour.
+  const pos = new Map(refs.map((ref, i) => [ref, i]));
+  const was = new Map(p.items.map((i, k) => [i.ref, k]));
+  for (const [a, bs] of Object.entries(dependsOn ?? {}))
+    for (const b of Array.isArray(bs) ? bs : []) {
+      if (!pos.has(a) || !pos.has(b) || !was.has(a) || !was.has(b)) continue;
+      const before = Math.sign(was.get(a) - was.get(b));
+      const after = Math.sign(pos.get(a) - pos.get(b));
+      if (before !== 0 && after !== 0 && before !== after) return { ok: false, message: `${a} depends on ${b}` };
+    }
   const lines = refs.map((ref, i) => `${i + 1}. ${ref}${current.get(ref).note ? ` — ${current.get(ref).note}` : ''}`);
   const text = content.replace(/\r\n/g, '\n');
   const start = text.indexOf(START) + START.length;

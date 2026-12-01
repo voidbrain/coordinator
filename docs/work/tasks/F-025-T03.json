@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "The chosen write path: a reorder proposal opens a PR to the solution order",
   "goal": "A reorder from the card arrives as an open PR that changes only the list",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Takes the ordered references and the base the card loaded; rejects an unknown or duplicated reference and a stale base with a message the card can show",
     "Rewrites only the numbered lines between the order markers, keeps each note, and the result passes node tools/solution.mjs check",
@@ -37,10 +37,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2.5 h agent",
-    "basis": "One validated rewrite of a list plus a PR call, on the F-024 service and tools. Estimated 2026-11-26. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 2.5,
+    "estimate": "0 remaining",
+    "basis": "One validated rewrite of a list plus a PR call, on the F-024 service and tools. Estimated 2026-11-26. Not a measurement. Implemented 2026-12-01: tools/reorder.mjs (show|propose) with the pure rewrite in src/reorder.mjs; test/reorder.test.mjs committed failing first, including the rewrite passing tools/solution.mjs check on a fixture checkout; listed in docs/DOMAINS.md and docs/decisions/live-index.md. Closed 2026-12-01: #154 merged on green CI.",
+    "reviewed": "2026-12-01",
+    "agentHours": 0,
     "baselineAgentHours": 2.5,
     "estimateAgentHours": 2.5
   },
