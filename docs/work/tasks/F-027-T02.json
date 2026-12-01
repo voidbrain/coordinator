@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials",
   "goal": "docs/ideas/solar-patrol-wing.md has a checked evaluation",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Checks the brief’s numbers with standard formulas (wing area and loading, cruise power against the 18 half-cell array’s real yield, battery buffer, CG and static margin after the 180% span stretch, packed size) and flags what does not add up",
     "Compares the airframes the owner named on 2026-11-29 (ZOHD Dart, Gremlin, Orca, WUDFLY Bandit, STRIX Nano Goblin and similar) for solar use: flat usable area for rigid cells, span and aspect ratio, packed size, weight; confirms or rejects the Gremlin plank with stretched wings, and evaluates a wider centre pod (for example as long as the outer panels, about 360 mm) for span and cell area at the same packed length",
@@ -30,16 +30,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2.25 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-11-29",
-    "agentHours": 2.25,
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
     "baselineAgentHours": 2.25,
     "estimateAgentHours": 2.25
   },
   "prs": [
     {
       "pr": 146
+    },
+    {
+      "pr": 157,
+      "note": "evaluated"
     }
   ]
 }

@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 26.5 h agent + 2.25 h owner across 36 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 21.75 h agent + 2.25 h owner across 33 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -690,9 +690,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 4.75 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
 
-💻 **→** Next: F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials (Planned).
+🧑 **→** Next: `F-027-T03` — owner reads the three evaluations in [docs/ideas](ideas/README.md) and decides per idea (drop, keep as idea, or open work in a named repository).
 
 | | |
 |---|---|
@@ -702,13 +702,20 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🟡 Medium | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 2.25 h | 0 h | 2.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🟡 Medium | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | 1.25 h | Planned | — | [F-027-T03](#f-027-t03) | [PR #149](https://github.com/voidbrain/coordinator/pull/149) |
-| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [F-027-T01](#f-027-t01), [F-027-T02](#f-027-t02), [F-027-T04](#f-027-t04) | — | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
-| 🔴 Large | **Total** | 4.75 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4.75 h agent + 0.25 h owner | 0 of 4 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | [🤔](ideas/README.md) | [PR #146](https://github.com/voidbrain/coordinator/pull/146) |
+| 🟢 Small | **Total** | 4.75 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | Completed | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated |
+| — | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 2.25 h | 0 h | Completed | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated |
+| — | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | Completed | [PR #149](https://github.com/voidbrain/coordinator/pull/149); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -717,10 +724,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T04: [PR #149](https://github.com/voidbrain/coordinator/pull/149). [#149](https://github.com/voidbrain/coordinator/pull/149) (robots, simple wing); Plan: [#146](https://github.com/voidbrain/coordinator/pull/146) |
+| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146) · F-027-T04: [PR #149](https://github.com/voidbrain/coordinator/pull/149); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated. [#157](https://github.com/voidbrain/coordinator/pull/157) (F-027-T01, T02, T04 evaluations); [#149](https://github.com/voidbrain/coordinator/pull/149) (robots, simple wing); Plan: [#146](https://github.com/voidbrain/coordinator/pull/146) |
 | Opened | 2026-11-29 |
 | Verification | Pending |
-| Reviewed | 2026-11-29 |
+| Reviewed | 2026-12-02 |
 
 </details>
 
