@@ -55,6 +55,20 @@ export const TOOLS = [
     },
     annotations: READ_ONLY,
   },
+  {
+    name: 'work_stats',
+    description:
+      'Compact counts for charts: every open record id by status, open steps per status, and merged PRs per day and per week (week = its Monday, UTC), per repository. Optional filters: repo, days (default 28, at most 92). merged.from is the oldest merge the index has seen.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        repo: label('optional repository id filter, as in nerv or coordinator'),
+        days: { type: 'integer', minimum: 1, maximum: 92, description: 'merged PRs of the last N days (default 28)' },
+      },
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
 ];
 
 function parse(name, args) {
@@ -80,6 +94,15 @@ function parse(name, args) {
     }
     return out;
   }
+  if (name === 'work_stats') {
+    const extra = keys.find((k) => k !== 'repo' && k !== 'days');
+    if (extra) throw Error(`unknown argument ${extra}`);
+    if (args?.repo !== undefined && (typeof args.repo !== 'string' || !LABEL.test(args.repo) || args.repo.length > 40))
+      throw Error('repo must be a lowercase kebab label (up to 40 characters)');
+    const days = args?.days ?? 28;
+    if (!Number.isInteger(days) || days < 1 || days > 92) throw Error('days must be an integer from 1 to 92');
+    return { repo: args?.repo, days };
+  }
   if (!tool.inputSchema.required) {
     if (keys.length) throw Error(`${name} takes no arguments`);
     return null;
@@ -104,13 +127,20 @@ export function load(db) {
       depends: all('SELECT * FROM depends_on ORDER BY repo, item, rowid'),
       prs: all('SELECT * FROM prs ORDER BY repo, item, number'),
       problems: all('SELECT * FROM problems ORDER BY repo, rowid'),
+      merged: (() => {
+        try {
+          return all('SELECT * FROM merged_prs ORDER BY repo, merged_at');
+        } catch {
+          return []; // a cache from before F-029 has no table yet
+        }
+      })(),
     };
   } finally {
     d.close();
   }
 }
 
-export function answer(db, name, args) {
+export function answer(db, name, args, now = new Date()) {
   const want = parse(name, args);
   const c = load(db);
   const source = new Map(c.sources.map((s) => [s.repo, s]));
@@ -198,6 +228,7 @@ export function answer(db, name, args) {
     }
     return { ...head, ...buildWorkGraph(c, want) };
   }
+  if (name === 'work_stats') return { ...head, ...workStats(c, want, now, unknown) };
   const x = `${want.repo}:${want.id}`;
   const items = [];
   for (const d of c.depends) {
@@ -207,4 +238,37 @@ export function answer(db, name, args) {
     else if (records.has(k)) items.push(recordOut(records.get(k)));
   }
   return { ...head, ref: x, items };
+}
+
+// F-029-T01: the numbers behind NERV's live index charts, small enough to send whole.
+function workStats(c, { repo, days }, now, unknown) {
+  if (repo && !c.sources.some((s) => s.repo === repo)) throw Error(`${repo} is not in the index`);
+  const bad = unknown.find((u) => u.repo === repo);
+  if (bad) throw Error(`${repo} is unknown: ${bad.message}`);
+  const mine = (row) => !repo || row.repo === repo;
+  const records = {};
+  for (const r of c.records.filter((r) => mine(r) && r.archived !== 1 && r.status !== 'Closed')) {
+    const by = (records[r.repo] ??= {});
+    (by[r.status] ??= []).push(r.id);
+  }
+  const steps = {};
+  for (const s of c.steps.filter((s) => mine(s) && !DONE_STEPS.has(String(s.status).toLowerCase()))) {
+    const by = (steps[s.repo] ??= {});
+    by[s.status] = (by[s.status] ?? 0) + 1;
+  }
+  const since = new Date(now.getTime() - days * 86400000).toISOString();
+  const monday = (day) => {
+    const d = new Date(`${day}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d.toISOString().slice(0, 10);
+  };
+  const merged = {};
+  for (const p of c.merged.filter(mine)) {
+    const m = (merged[p.repo] ??= { from: p.merged_at.slice(0, 10), daily: {}, weekly: {} });
+    if (p.merged_at < since) continue;
+    const day = p.merged_at.slice(0, 10);
+    m.daily[day] = (m.daily[day] ?? 0) + 1;
+    m.weekly[monday(day)] = (m.weekly[monday(day)] ?? 0) + 1;
+  }
+  return { days, since: since.slice(0, 10), records, steps, merged };
 }

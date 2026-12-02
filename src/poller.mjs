@@ -2,6 +2,7 @@
 // conditional requests (If-None-Match): a 304 costs no rebuild and no rate limit, and only a repository with an
 // answer that changed is rebuilt. Read-only: GET requests with a read-only token.
 import { readFileSync } from 'node:fs';
+import { mergedOf } from './merged-prs.mjs';
 
 const paths = (s) => [
   `repos/${s.ownerName}/commits/${encodeURIComponent(s.ref)}`,
@@ -39,6 +40,7 @@ export function poller({
     for (const s of list)
       try {
         const fresh = new Map();
+        let merged = []; // F-029-T01: merged PRs of a changed pulls answer, handed to the rebuild
         for (const path of paths(s)) {
           const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` };
           if (etags.has(path)) headers['If-None-Match'] = etags.get(path);
@@ -48,14 +50,15 @@ export function poller({
           });
           if (response.status === 304) continue;
           if (!response.ok) throw Error(`GitHub returned HTTP ${response.status} for ${path}`);
-          await response.arrayBuffer();
+          if (path.includes('/pulls?')) merged = mergedOf(JSON.parse(await response.text()));
+          else await response.arrayBuffer();
           fresh.set(path, response.headers.get('etag'));
         }
         if (!fresh.size) continue;
         let timer;
         try {
           await Promise.race([
-            rebuildOne(s),
+            rebuildOne(s, merged),
             new Promise((_, reject) => {
               timer = setTimeout(() => reject(Error(`rebuild timed out after ${rebuildMs} ms`)), rebuildMs);
             }),
