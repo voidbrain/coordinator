@@ -752,13 +752,13 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Design: local clones, fetch cadence and what still needs the API | 0.5 h | 0 h | 0.5 h | Planned | — | [F-030-T02](#f-030-t02) |
-| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Build from local clones updated by git fetch | 2.5 h | 0 h | 2.5 h | Planned | [F-030-T01](#f-030-t01) | [F-030-T03](#f-030-t03) |
-| 🟢 Small | <a id="f-030-t03"></a>F-030-T03 — Measure and fix the snapshot time | 1 h | 0 h | 1 h | Planned | [F-030-T02](#f-030-t02) | [F-030-T04](#f-030-t04) |
-| 🟢 Small | <a id="f-030-t04"></a>F-030-T04 — Owner: pull and restart the live index | — | 0 h | 0.25 h owner | Planned | [F-030-T03](#f-030-t03) | — |
-| 🟡 Medium | **Total** | 4 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h agent + 0.25 h owner | 0 of 4 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Design: local clones, fetch cadence and what still needs the API | 0.5 h | 0 h | 0.5 h | Planned | — | [F-030-T02](#f-030-t02) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Build from local clones updated by git fetch | 2.5 h | 0 h | 2.5 h | Planned | [F-030-T01](#f-030-t01) | [F-030-T03](#f-030-t03) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟢 Small | <a id="f-030-t03"></a>F-030-T03 — Measure and fix the snapshot time | 1 h | 0 h | 1 h | Planned | [F-030-T02](#f-030-t02) | [F-030-T04](#f-030-t04) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟢 Small | <a id="f-030-t04"></a>F-030-T04 — Owner: pull and restart the live index | — | 0 h | 0.25 h owner | Planned | [F-030-T03](#f-030-t03) | — | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟡 Medium | **Total** | 4 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h agent + 0.25 h owner | 0 of 4 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -767,7 +767,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: (pending) |
+| PR / evidence | Steps: F-030-T01: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T02: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T03: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T04: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan. Plan: [#170](https://github.com/voidbrain/coordinator/pull/170) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
