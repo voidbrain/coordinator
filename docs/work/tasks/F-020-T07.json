@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "implemented",
   "id": "F-020-T07",
   "title": "Make the coordinator's accepted proposals C2, C3, C6, C8 and C9",
   "goal": "The coordinator's AGENTS.md and cross-project audit carry the template wording, with only its additions as project lines",
@@ -48,6 +48,10 @@
     {
       "pr": 164,
       "note": "plan"
+    },
+    {
+      "pr": 165,
+      "note": "C2, C3, C6, C8, C9"
     }
   ]
 }

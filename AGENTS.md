@@ -14,8 +14,7 @@ The project is **Coordinator**, the solution coordinator for the voidbrain proje
 ### Solution order
 
 - [docs/solution-order.md](docs/solution-order.md) is the owner's order across all repositories: references `repo:ID`, top = next. <!-- project -->
-- Agents take the first item that is ready and unblocked (State Ready, marked ▶ in the dashboard), after reading its record: Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early. Work not listed follows each repository's own priority. <!-- project -->
-- Reordering is an owner instruction, landed as a small PR that changes only the order. The order never skips prerequisites or owner decisions, and holds references only, no status. <!-- project -->
+- Taking the first ready item and changing the order only on the owner's instruction are rules of the [solution profile](docs/agents/solution-profile.md), "Solution order". Here a ready item is marked ▶ in the dashboard; read its record first: Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early. A reorder lands as a small PR that changes only the order, and the order holds references only, no status. <!-- project -->
 
 ### Adding things
 
@@ -49,7 +48,8 @@ npm run check:tooling     # a formatter check and a linter exist and run in CI (
 ```
 
 - `check:solution` (and so `check:fast`) runs through `tools/with-gh-token.mjs`: it uses `GH_TOKEN`, else `GITHUB_TOKEN`, else `gh auth token`; with none it still runs and a failure says to run `gh auth login` or export `GH_TOKEN` (unauthenticated GitHub allows 60 requests an hour). <!-- project -->
-- Format and lint in CI too (`check:tooling`); the project's own tools and tests are formatted and linted, copied harness tools are not. <!-- project -->
+- Format and lint in CI too (`check:tooling`; a project with no source code records `tooling.exempt` with its reason).
+- Here the project's own tools and tests are formatted and linted, copied harness tools are not. <!-- project -->
 - A project tool that reads a backlog adds a test with invented data; an unknown layout shows as a problem, never as no work. <!-- project -->
 - A failing test is evidence until shown otherwise: change its expectation only when the requirement deliberately changed, and say which; otherwise fix the code.
 - A bug fix starts with a committed test that fails without the fix; the fix never edits that test to pass (BACKLOG-RULES, "A bug fix starts with a failing test").
@@ -74,14 +74,18 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 | start a session | [session start](docs/agents/session-start.md) |
 | open, update or merge a PR | [pull requests](docs/agents/pull-requests.md) |
 | update or close a backlog record | [backlog rules](docs/BACKLOG-RULES.md) (it names the one file a change needs) |
-| add, estimate or close a step (task file) | [parallel work](docs/agents/parallel-work.md), upfront feature plans |
 | write or change documentation | [documentation](docs/backlog/documentation.md) |
 | change something an output is derived from (generated pages and data, recordings, translations, guides, a value used in two places) | [change impact](docs/agents/change-impact.md); do each row `check:freshness` lists, or record why not |
+| change tests or coverage | [coverage guide](docs/agents/coverage-guide.md) |
 | switch tasks or hand off context | [task context](docs/agents/task-context.md) |
+| work in parallel: claimed tasks, branches, model assignments | [parallel work](docs/agents/parallel-work.md) (claims inside) |
+| add, estimate or close a step (task file) | [parallel work](docs/agents/parallel-work.md), upfront feature plans <!-- project --> |
+| start, change the phase of or finish a job, when `workUsage.enabled` | [job usage](docs/agents/work-usage.md) (sources, launch, effectiveness inside) |
 | reassess architecture or decisions | [architecture review](docs/agents/architecture-review.md) |
 | set up the project or change its stack or workflow (capability assessment) | [MCP guidance](docs/agents/mcp.md), "In short" |
 | add, configure or rely on an MCP connection, or edit MCP selections | [MCP guidance](docs/agents/mcp.md) (commands inside) |
-| work across repositories of a solution, refresh the views or change the order | [solution profile](docs/agents/solution-profile.md), [solution refresh](docs/agents/solution-refresh.md) and [solution order](docs/solution-order.md) |
+| work across repositories of a solution | [solution profile](docs/agents/solution-profile.md) (the refresh is the coordinator's: its `docs/SOLUTION.md`) |
+| refresh the views or change the order | [solution refresh](docs/agents/solution-refresh.md) and [solution order](docs/solution-order.md) <!-- project --> |
 | run a gap review or propose missing steps to a component | [gap review](docs/agents/gap-review.md) |
 | run a cross-project audit (with the gap review) or propose fixes where repositories disagree | [cross-project audit](docs/agents/cross-project-audit.md) |
 | add or use a shared skill | [skills](docs/agents/skills.md) |
@@ -92,7 +96,8 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 
 ### Testing the joins
 
-- A change that touches how two parts meet gets a test across both, not one per side. Here that is integration acceptance between components, recorded in `docs/SOLUTION.md` and checked in the environment that can run it. <!-- project -->
+- A change that touches how two parts meet gets a test across both, not one per side. Unit tests on each part did not catch the bugs that reached users.
+- Here that is also integration acceptance between components, recorded in `docs/SOLUTION.md` and checked in the environment that can run it. <!-- project -->
 
 ### Known pitfalls
 
@@ -110,13 +115,15 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 
 ## Privacy
 
-- Never commit secrets, tokens or personal data. `GH_TOKEN` is passed in the environment for a refresh, never written to a file. Generated views carry only what the components' public backlogs already say. <!-- project -->
+- Never commit secrets, tokens or personal data. Test data is neutral and invented.
+- `GH_TOKEN` is passed in the environment for a refresh, never written to a file. Generated views carry only what the components' public backlogs already say. <!-- project -->
 
 ## Work tracking
 
 **At the start of every session, before other work, run `npm run check:freshness`** and do what it lists, as [session start](docs/agents/session-start.md) says.
 
-- This backlog owns only this repository's work: reject foreign next actions and closure conditions; a master never waits on what derives from it (BACKLOG-RULES, "One repository, one backlog"). A component's work is referenced, never recorded here. <!-- project -->
+- This backlog owns only this repository's work: reject foreign next actions and closure conditions; a master never waits on what derives from it (BACKLOG-RULES, "One repository, one backlog").
+- A component's work is referenced, never recorded here. <!-- project -->
 - Keep a confirmed bug, a candidate fix, an unimplemented feature and a completed check distinct: a merge is not verification, a unit test is not a visual, pointer or device check, a green CI run proves only the checks it ran. Archives and audits are dated evidence, not current status.
 - A plan or promise given to the user (steps, a table to build, a later fix) becomes backlog records in the same change, and the reply names them. Nothing promised lives only in the conversation.
 - When a request reads two ways that change the result, name both and ask before working; when the choice is cheap to undo, state the assumption in the record and the PR and go on. Never pick silently.
