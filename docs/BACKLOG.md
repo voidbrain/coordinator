@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 22 h agent + 3.25 h owner across 33 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 23 h agent + 3.25 h owner across 34 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -740,7 +740,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week (Implemented; verification pending).
 
@@ -748,15 +748,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|
 | **Issue** | Hand-off from nerv:F-149 (2026-12-02): NERV's live index card charts records per status, open steps per repository and PR throughput. The live index served no merged-PR counts, and work_graph gives a status only for step-less records. |
 | **Reproduce** | Ask the live index MCP tools for merged PRs per day: no tool answers; work_graph lists no status for a record that has steps. |
-| **Check** | A compact read tool `work_stats` (filters `repo`, `days`) answers every open record's status, open steps per status and merged PRs per day and week per repository, from merged PRs the poller already fetches (no extra GitHub request) (F-029-T01); the owner pulls the primary checkout, restarts the live index and sees the tool answer (F-029-T02). |
+| **Check** | A compact read tool `work_stats` (filters `repo`, `days`) answers every open record's status, open steps per status and merged PRs per day and week per repository, from merged PRs the poller already fetches (no extra GitHub request) (F-029-T01); the owner pulls the primary checkout, restarts the live index and sees the tool answer (F-029-T02); a one-time backfill fills the merged-PR history of the last 92 days from GitHub (F-029-T03, owner approval 2026-12-02). |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
 |---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
+| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
 | 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟡 Medium | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h agent + 0.25 h owner | 0 of 2 completed | | | | |
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | [F-029-T01](#f-029-t01) | — | ⏳ 🤖 | — |
+| 🟡 Medium | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h agent + 0.25 h owner | 0 of 3 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
