@@ -46,14 +46,14 @@ Use the [shared-asset checks](gap-review.md#shared-asset-checks) in the gap revi
 
 ### 5. Audit cadence
 
-For each component, read `docs/audits/*.audit.json` on `main` and its `.harness.json` `audit` settings (`days`, default 7; `enforce`). List per repository:
+The cadence rule (interval, default and `enforce`) is owned by [audit](audit.md); the values live in each repository's `.harness.json` `audit` settings. Read the dashboard's audit gaps once project-harness F-104-T03 reports them; until then, apply `audit.md`: for each component, read `docs/audits/*.audit.json` on `main` and its `audit` settings, and list per repository:
 
 - the date of its last full audit (manifest `kind: full`), and of its last audit of any kind;
 - **overdue**: its last full audit is older than its `days`;
 - **never fully audited**: only scoped, baseline, reconcile or narrative-only reports. A report counts by its manifest's `kind`, never by its file name; a report without a manifest is unclassified, not full;
 - whether `audit.enforce` is on.
 
-Include this repository (`npm run check:audits`). The proposal is a full audit in that repository, or turning `audit.enforce` on once a full baseline exists; the owning repository schedules it.
+Include this repository (`npm run check:audits`). `enforce` off with no full baseline yet is reported as expected, not as a finding. The proposal is a full audit in that repository, or turning `audit.enforce` on once a full baseline exists; the owning repository schedules it.
 
 ### 6. Dormant checks
 

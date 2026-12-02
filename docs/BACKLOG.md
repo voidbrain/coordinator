@@ -425,7 +425,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
 |---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-020-t06"></a>F-020-T06 — Lift the freeze on new procedures here and record the outcome | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #164](https://github.com/voidbrain/coordinator/pull/164) owner decision, freeze lifted |
-| 🟢 Small | <a id="f-020-t07"></a>F-020-T07 — Make the coordinator's accepted proposals C2, C3, C6, C8 and C9 | 1 h | 0 h | 1 h | Planned | 🤖 | [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan |
+| 🟢 Small | <a id="f-020-t07"></a>F-020-T07 — Make the coordinator's accepted proposals C2, C3, C6, C8 and C9 | 1 h | 0 h | 1 h | Implemented; verification pending | 🤖 | [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan |
 | 🟡 Medium | **Total** | 13.25 h | 0 h (0 of 7 steps recorded) | 1.25 h | 5 of 7 completed | | |
 
 <details><summary>Done steps (5)</summary>
