@@ -4,7 +4,7 @@ Owner page for coordinator:F-024-T07, on the base that holds NERV's coordinator 
 
 ## 1. Create the read-only GitHub token
 
-The service (`node src/cli.mjs serve`) reads GitHub every 5 minutes with this token and nothing else. It only reads.
+The service (`node src/cli.mjs serve`) reads GitHub every 5 minutes with this token and nothing else: git fetch into its own clones in `~/.coordinator-index/clones` (F-030), and the API for PRs and CI. It only reads.
 
 1. Open <https://github.com/settings/personal-access-tokens/new> (Settings → Developer settings → Fine-grained tokens → Generate new token).
 2. Token name: `coordinator live index (read-only)`. Expiration: 90 days (the service stops with a clear error in its log when it expires; repeat this section). Resource owner: `voidbrain`.
@@ -54,7 +54,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.voidbrain.coordinator
 sleep 120; tail -n 3 ~/.coordinator-index/logs/index.log
 ```
 
-Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks from GitHub`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
+Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks from local clones`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
 
 ## 5. Check the MCP read tools
 
@@ -73,5 +73,5 @@ Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minute
 
 ## Update, stop, remove
 
-- After a merge that changes `src/` here: `git -C ~/Projects/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from GitHub` once the first poll ends (a full rebuild takes about 20 minutes); a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.
+- After a merge that changes `src/` here: `git -C ~/Projects/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from local clones` once the first poll ends; a repository git cannot fetch logs `<repo>: git fetch failed: <reason>` and keeps its last good rows; a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.
 - Stop it: `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index`. Remove it: stop it, then `rm ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist`. The cache in `~/.coordinator-index` is disposable; keep `github-token` if you reinstall.

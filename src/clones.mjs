@@ -1,0 +1,143 @@
+// F-030-T02: the live index reads each repository from a local clone of its own, kept in the index data folder and
+// updated with `git fetch` (not counted against the GitHub API rate limit). The REST API is asked only for PR state and
+// CI (prs rows), and only for a PR whose earlier answer was not final. The token reaches git through an askpass helper
+// that reads it from the child's environment: never on a command line, never printed, never stored by git.
+import { execFile } from 'node:child_process';
+import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { promisify } from 'node:util';
+import { DatabaseSync } from 'node:sqlite';
+import { buildLocal } from '../tools/backlog-index.mjs';
+import { addHealth, localReader } from './health.mjs';
+
+const run = promisify(execFile);
+const ASKPASS =
+  '#!/bin/sh\ncase "$1" in Username*) echo x-access-token ;; *) printf \'%s\\n\' "$COORDINATOR_GIT_TOKEN" ;; esac\n';
+
+export const clonePath = (data, s) => join(data, 'clones', `${s.repo}.git`);
+
+// The helper git calls for a username and password; it holds no secret itself.
+export function askpass(data) {
+  const file = join(data, 'git-askpass.sh');
+  mkdirSync(data, { recursive: true });
+  writeFileSync(file, ASKPASS);
+  chmodSync(file, 0o700);
+  return file;
+}
+
+// Creates the bare clone once, then fetches the tip of `s.ref` (depth 1, no tags) and answers its commit. A failure
+// throws a short reason and leaves the clone as it was. (Fixtures point github.com elsewhere with git's insteadOf.)
+export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) {
+  const dir = clonePath(data, s);
+  const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+  if (token) Object.assign(env, { GIT_ASKPASS: askpass(data), COORDINATOR_GIT_TOKEN: token });
+  const git = async (...args) =>
+    (await run('git', ['-C', dir, ...args], { env, timeout, maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
+  if (!existsSync(join(dir, 'HEAD'))) {
+    mkdirSync(dir, { recursive: true });
+    await git('init', '-q', '--bare');
+    await git('remote', 'add', 'origin', `https://github.com/${s.ownerName}.git`);
+  }
+  const branch = `refs/heads/${s.ref}`;
+  await git('symbolic-ref', 'HEAD', branch);
+  try {
+    await git('-c', 'credential.helper=', 'fetch', '-q', '--depth=1', '--no-tags', 'origin', `+${branch}:${branch}`);
+  } catch (e) {
+    const why = e.killed
+      ? `timed out after ${timeout} ms`
+      : String(e.stderr ?? '')
+          .trim()
+          .split('\n')
+          .pop() || e.message;
+    throw Error(`git fetch failed: ${why.slice(0, 200)}`);
+  }
+  return git('rev-parse', '--verify', `${branch}^{commit}`);
+}
+
+const FAILED = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure']);
+const ciOf = (runs) =>
+  !runs.length
+    ? null
+    : runs.some((r) => r.status !== 'completed')
+      ? 'pending'
+      : runs.some((r) => FAILED.has(r.conclusion))
+        ? 'failure'
+        : 'success';
+const final = (p) => (p.state === 'merged' || p.state === 'closed') && p.ci !== 'pending';
+
+// Each PR's state, merge time and CI, as the builder's remote reads them: the last answer in the cache is kept, and
+// GitHub is asked only for a PR with no final answer (open, unknown, or CI pending). A rate limit (403 or 429) stops
+// the asking at once; the PRs not asked keep their earlier answer.
+async function addPrStates(file, repo, ownerName, previous, { token, fetch }) {
+  const d = new DatabaseSync(file);
+  try {
+    const set = d.prepare('UPDATE prs SET state = ?, merged_at = ?, ci = ? WHERE repo = ? AND number = ?');
+    const numbers = [
+      ...new Set(
+        d
+          .prepare('SELECT number FROM prs WHERE repo = ?')
+          .all(repo)
+          .map((r) => r.number),
+      ),
+    ];
+    numbers.sort((a, b) => a - b);
+    for (const n of numbers) if (previous.has(n)) set.run(...Object.values(previous.get(n)), repo, n);
+    const github = async (path) => {
+      const response = await fetch(`https://api.github.com/repos/${ownerName}/${path}`, {
+        headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        signal: AbortSignal.timeout(60000),
+      });
+      if (!response.ok)
+        throw Object.assign(Error(`GitHub returned HTTP ${response.status}`), { status: response.status });
+      return response.json();
+    };
+    for (const number of numbers.filter((n) => !previous.has(n) || !final(previous.get(n))))
+      try {
+        const pr = await github(`pulls/${number}`);
+        const head = pr.head?.sha;
+        const runs = [];
+        for (let page = 1; /^[a-f0-9]{40}$/.test(head ?? ''); page++) {
+          const body = await github(`commits/${head}/check-runs?per_page=100${page > 1 ? `&page=${page}` : ''}`);
+          runs.push(...(body.check_runs ?? []));
+          if (!body.check_runs?.length || runs.length >= (body.total_count ?? 0)) break;
+        }
+        set.run(pr.merged_at ? 'merged' : (pr.state ?? null), pr.merged_at ?? null, ciOf(runs), repo, number);
+      } catch (e) {
+        d.prepare('INSERT INTO problems (repo, file, message) VALUES (?, ?, ?)').run(
+          repo,
+          null,
+          `#${number}: ${e.message}`,
+        );
+        if (e.status === 403 || e.status === 429) break;
+      }
+  } finally {
+    d.close();
+  }
+}
+
+// One repository's rows from its clone, into `file` (a copy of the cache): the builder reads the clone's committed
+// tree, the health row comes from the same commit, and PR state carries over from the rows `file` held before.
+export async function buildFromClone(file, s, dir, { token = '', fetch = globalThis.fetch } = {}) {
+  const previous = new Map();
+  try {
+    const d = new DatabaseSync(file, { readOnly: true });
+    try {
+      for (const p of d.prepare('SELECT number, state, merged_at, ci FROM prs WHERE repo = ?').all(s.repo))
+        if (p.state !== null) previous.set(p.number, { state: p.state, merged_at: p.merged_at, ci: p.ci });
+    } finally {
+      d.close();
+    }
+  } catch {
+    // no cache yet, or one without the prs table: every PR is asked
+  }
+  await buildLocal(file, s.repo, dir);
+  // The manifest's owner/name, as the remote read records it (not parsed back from the clone's URL).
+  const d = new DatabaseSync(file);
+  try {
+    d.prepare('UPDATE sources SET owner_name = ? WHERE repo = ?').run(s.ownerName, s.repo);
+  } finally {
+    d.close();
+  }
+  await addHealth(file, s.repo, (sha) => localReader(dir, sha));
+  await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
+}
