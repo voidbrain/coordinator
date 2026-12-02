@@ -4,7 +4,7 @@
   "parent": "F-021",
   "title": "Table of durable data and backups",
   "goal": "One table of who holds durable data and how it is restored",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Rows for nerv, grover hub, fpvbuddy, hobo server and any other component that stores owner data, each with holder, what is kept, backup schedule, off-host copy and last restore drill (date and link, or \"never\")",
     "Every cell cites a repository file at a resolved commit or says \"unknown\"; rows with no drill name the record that plans it (nerv:F-062-T07, a Grover record)",
@@ -32,7 +32,7 @@
     "estimate": "1.5 h agent",
     "basis": "The report's 1.5 h; nine repositories are read for storage only. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -40,6 +40,10 @@
     {
       "pr": 92,
       "note": "plan"
+    },
+    {
+      "pr": 159,
+      "note": "docs/BACKUPS.md durable data and backups inventory"
     }
   ]
 }
