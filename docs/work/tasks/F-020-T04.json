@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "implemented",
+  "status": "closed",
   "id": "F-020-T04",
   "title": "Consolidation proposals per repository, as proposals to each owning repository",
   "goal": "Numbered proposals that merge wording and keep every requirement",
@@ -36,7 +36,7 @@
     "estimate": "3 h agent",
     "basis": "about 12 proposals at 0.25 h each, from the T01 to T03 pages. Estimated 2026-11-26 at agent speed for coordinator-only work. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 3,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3

@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 20.25 h agent + 2.75 h owner across 35 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 18.25 h agent + 2.75 h owner across 35 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -409,9 +409,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository (Implemented; verification pending).
+💻 **→** Next: F-020-T06 — Lift the freeze on new procedures here and record the outcome (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -424,17 +424,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
 |---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-020-t04"></a>F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository | 3 h | 0 h | 3 h | Implemented; verification pending | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals |
-| 🟢 Small | <a id="f-020-t06"></a>F-020-T06 — Lift the freeze on new procedures here and record the outcome | 0.25 h | 0 h | 0.25 h | Planned | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan |
-| 🟡 Medium | **Total** | 12.25 h | 0 h (0 of 6 steps recorded) | 3.25 h | 4 of 6 completed | | |
+| 🟢 Small | <a id="f-020-t06"></a>F-020-T06 — Lift the freeze on new procedures here and record the outcome | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #164](https://github.com/voidbrain/coordinator/pull/164) owner decision, freeze lifted |
+| 🟢 Small | <a id="f-020-t07"></a>F-020-T07 — Make the coordinator's accepted proposals C2, C3, C6, C8 and C9 | 1 h | 0 h | 1 h | Planned | 🤖 | [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan |
+| 🟡 Medium | **Total** | 13.25 h | 0 h (0 of 7 steps recorded) | 1.25 h | 5 of 7 completed | | |
 
-<details><summary>Done steps (4)</summary>
+<details><summary>Done steps (5)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-020-t01"></a>F-020-T01 — Per-repo coherence read by a fresh-context agent, one checklist item per repository (9) | 4 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #95](https://github.com/voidbrain/coordinator/pull/95) coherence read, nine pages; [PR #96](https://github.com/voidbrain/coordinator/pull/96) close |
 | — | <a id="f-020-t02"></a>F-020-T02 — Cross-repo pass: rules that differ without a project marker, one owner per topic | 2 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #105](https://github.com/voidbrain/coordinator/pull/105) cross-repository pass; [PR #106](https://github.com/voidbrain/coordinator/pull/106) close |
 | — | <a id="f-020-t03"></a>F-020-T03 — Measure friction: behaviour checks in 2 or 3 representative repositories plus the friction logs | 3 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #117](https://github.com/voidbrain/coordinator/pull/117) friction measurement |
+| — | <a id="f-020-t04"></a>F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository | 3 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals |
 | — | <a id="f-020-t05"></a>F-020-T05 — Owner: accept or reject each proposal; decide the freeze lines for the other repositories | 0 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan |
 
 </details>
@@ -446,7 +447,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-020-T01: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #95](https://github.com/voidbrain/coordinator/pull/95) coherence read, nine pages; [PR #96](https://github.com/voidbrain/coordinator/pull/96) close · F-020-T02: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #105](https://github.com/voidbrain/coordinator/pull/105) cross-repository pass; [PR #106](https://github.com/voidbrain/coordinator/pull/106) close · F-020-T03: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #117](https://github.com/voidbrain/coordinator/pull/117) friction measurement · F-020-T04: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals · F-020-T05: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan · F-020-T06: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan. [#126](https://github.com/voidbrain/coordinator/pull/126) (project-harness:B-127 leaves Components); [#121](https://github.com/voidbrain/coordinator/pull/121) (nerv:F-125 leaves Components; F-020-T03 closed); [#117](https://github.com/voidbrain/coordinator/pull/117) (F-020-T03 friction measurement); [#110](https://github.com/voidbrain/coordinator/pull/110) (live index decision proposal); [#105](https://github.com/voidbrain/coordinator/pull/105) (F-020-T02 cross-repository pass); [#102](https://github.com/voidbrain/coordinator/pull/102) (hidden-code sweep, proposal P-HC1); [#101](https://github.com/voidbrain/coordinator/pull/101) (item image attach row, owner instructions 2026-11-26); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [#89](https://github.com/voidbrain/coordinator/pull/89) (plan); [#91](https://github.com/voidbrain/coordinator/pull/91) (order position, owner instruction 2026-11-26); owner approval 2026-11-26 (chat "ok"); [#94](https://github.com/voidbrain/coordinator/pull/94); [#95](https://github.com/voidbrain/coordinator/pull/95) (F-020-T01 coherence read); [#108](https://github.com/voidbrain/coordinator/pull/108); [#109](https://github.com/voidbrain/coordinator/pull/109); [#113](https://github.com/voidbrain/coordinator/pull/113); [#118](https://github.com/voidbrain/coordinator/pull/118) |
+| PR / evidence | Steps: F-020-T01: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #95](https://github.com/voidbrain/coordinator/pull/95) coherence read, nine pages; [PR #96](https://github.com/voidbrain/coordinator/pull/96) close · F-020-T02: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #105](https://github.com/voidbrain/coordinator/pull/105) cross-repository pass; [PR #106](https://github.com/voidbrain/coordinator/pull/106) close · F-020-T03: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #117](https://github.com/voidbrain/coordinator/pull/117) friction measurement · F-020-T04: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals · F-020-T05: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan · F-020-T06: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #164](https://github.com/voidbrain/coordinator/pull/164) owner decision, freeze lifted · F-020-T07: [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan. [#126](https://github.com/voidbrain/coordinator/pull/126) (project-harness:B-127 leaves Components); [#121](https://github.com/voidbrain/coordinator/pull/121) (nerv:F-125 leaves Components; F-020-T03 closed); [#117](https://github.com/voidbrain/coordinator/pull/117) (F-020-T03 friction measurement); [#110](https://github.com/voidbrain/coordinator/pull/110) (live index decision proposal); [#105](https://github.com/voidbrain/coordinator/pull/105) (F-020-T02 cross-repository pass); [#102](https://github.com/voidbrain/coordinator/pull/102) (hidden-code sweep, proposal P-HC1); [#101](https://github.com/voidbrain/coordinator/pull/101) (item image attach row, owner instructions 2026-11-26); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [#89](https://github.com/voidbrain/coordinator/pull/89) (plan); [#91](https://github.com/voidbrain/coordinator/pull/91) (order position, owner instruction 2026-11-26); owner approval 2026-11-26 (chat "ok"); [#94](https://github.com/voidbrain/coordinator/pull/94); [#95](https://github.com/voidbrain/coordinator/pull/95) (F-020-T01 coherence read); [#108](https://github.com/voidbrain/coordinator/pull/108); [#109](https://github.com/voidbrain/coordinator/pull/109); [#113](https://github.com/voidbrain/coordinator/pull/113); [#118](https://github.com/voidbrain/coordinator/pull/118) |
 | Components | project-harness:F-096, project-harness:F-104, project-harness:F-105, project-harness:F-111, project-harness:F-112, nerv:F-132, nerv:B-174 |
 | Opened | 2026-11-26 |
 | Verification | Pending |
