@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "implemented",
+  "status": "closed",
   "id": "F-020-T07",
   "title": "Make the coordinator's accepted proposals C2, C3, C6, C8 and C9",
   "goal": "The coordinator's AGENTS.md and cross-project audit carry the template wording, with only its additions as project lines",
@@ -39,7 +39,7 @@
     "estimate": "1 h agent",
     "basis": "five wording fixes in two files, estimated 2026-12-02. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1

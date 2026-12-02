@@ -4,7 +4,7 @@
   "parent": "F-026",
   "title": "Compute the graph, critical path and slack from the index, failing test first",
   "goal": "A pure function turns the index's steps into nodes, edges, the critical path and each node's slack",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Input is the cache's step rows; output is nodes (id, repo, title, lane, remaining hours, estimate, actual hours when closed, state, source link at its commit, slack, onCriticalPath, mustFollow and mustPrecede), edges and problems",
     "Tests, committed failing first: a chain, a diamond (two paths, the longer is critical, the shorter has slack), two equal paths (both critical), a closed prerequisite (done, not scheduled), a step without an estimate (flagged), a cycle, an unknown reference and an unreadable repository (each a problem entry), a cross-repository edge",
@@ -40,7 +40,8 @@
     "reviewed": "2026-12-01",
     "agentHours": 0,
     "baselineAgentHours": 3,
-    "estimateAgentHours": 3
+    "estimateAgentHours": 3,
+    "ownerHours": 0
   },
   "prs": [
     {

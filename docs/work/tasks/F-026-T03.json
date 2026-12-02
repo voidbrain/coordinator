@@ -4,7 +4,7 @@
   "parent": "F-026",
   "title": "Expose the graph through a read MCP tool and the contract (additive)",
   "goal": "NERV and any MCP client can read the graph from the live index",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A `work_graph` read tool (`readOnlyHint`, loopback only like the others) returns the payload of T02 as `structuredContent`, with each node linked to its file at its commit and the snapshot time; an optional repository filter",
     "Additive: the three existing tools and the contract `version` stay as they are; docs/SOLUTION.md's live index contract has a new row, and a test fails if the existing three answers change",
@@ -44,7 +44,8 @@
     "reviewed": "2026-12-01",
     "agentHours": 0,
     "baselineAgentHours": 2.5,
-    "estimateAgentHours": 2.5
+    "estimateAgentHours": 2.5,
+    "ownerHours": 0
   },
   "prs": [
     {

@@ -1,10 +1,10 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 merged with green CI: F-024-T05 live screen and install steps (closed in #129, with a dashboard refresh). F-024-T07 is the owner's next, after nerv:F-147-T01.
+Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 later; freeze lifted; #164, #165), B-006 closed (#166), F-026-T01 to T05 closed (#152, #155). B-004 and B-009 wait on their checks.
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 17.75 h agent + 2.75 h owner across 34 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 16.5 h agent + 2.75 h owner across 27 open steps of 13 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -365,59 +365,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
-### <a id="f-020"></a>[✨ F-020](#top)
-
-**Coherence review: docs and procedures consistent, clear and fluent, per repo and across repos**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-020-T06 — Lift the freeze on new procedures here and record the outcome (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | On 2026-11-26 about 15 records and 3 procedures were added across project-harness, the coordinator and the projects in one day. Evidence that the rule set grew faster than it was kept coherent: size warnings (project-harness `rule-review.md` about 2,300 of 2,000 tokens; records over budget: project-harness F-096, nerv F-125, coordinator F-016); the same topic in several places (audit cadence: project-harness F-104-T03 and F-105, [cross-project audit](agents/cross-project-audit.md) check 5, per-project audit settings); agent slips the same day (a silently forked copied harness file, a reversed battery-core wording, a skipped failing-first test, an edit in NERV's primary checkout); the owner needed plain-language re-explanations of decision questions (project-harness F-102-T01, coordinator B-007, nerv F-132-T04 options). |
-| **Reproduce** | `npm run check:backlog` and `npm run check:rules` in project-harness, nerv and the coordinator at 2026-11-26 report the size warnings above; grep the audit cadence in the three places named; the slips and the re-explanations are in the 2026-11-26 sessions' PR threads and chat. |
-| **Check** | One page per repository and one cross-repository page under `docs/reviews/2026-11-coherence/` list contradictions, duplicate rules, dead links, terms used two ways, procedures unreachable from AGENTS.md, pages and records over budget and decision questions the owner cannot answer as written (F-020-T01, T02); the friction evidence names the behaviour runs used (F-020-T03); numbered consolidation proposals keep every requirement (F-020-T04); the owner decided each (F-020-T05); the freeze in the Next action is lifted (F-020-T06). |
-| **Note** | 2026-11-26, owner approval in chat ("ok"): a decision proposal, [live index for backlogs and dashboard](decisions/live-index.md), options A (small fixes), B (live index in NERV, git stays the source; recommended, read-only phase 1 first) and C (records in a database); the owner's choice is recorded there and here: "2" and "coordinator" (2026-11-26), planned as [F-024](work/records/F-024.md). 2026-11-26, owner instruction (the freeze does not block a review row): the Tiiny AI Pocket Lab is a watch lead in the [architecture review](work/records/reviews/architecture/2026-11-26.md), [PR #107](https://github.com/voidbrain/coordinator/pull/107). Revisit triggers are listed there. 2026-11-26, F-020-T05 (friction proposals), owner answered in chat "F-020-T05 suggestions ok": 1 yes, [nerv B-174](https://github.com/voidbrain/nerv/pull/848) (`name-the-pr` 0 of 3, first step reruns it 10 times); 2 yes, `ambiguous-request` joins that rerun, own record only if it keeps missing; 3 yes, project-harness already holds the fix as B-127 (no duplicate; [project-harness#322](https://github.com/voidbrain/project-harness/pull/322)); 4 to 6 yes after the freeze, planned as project-harness F-111 (three scenarios, blocked by coordinator:F-020-T06); 7 yes, drop the friction logs as evidence, removal planned as project-harness F-112-T01 after the freeze; 8 yes, the behaviour-run rule (only for real rule changes, the PR says which) is a governing-rule change planned as F-112-T02 to land with the F-020 consolidation, not now. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-020-t06"></a>F-020-T06 — Lift the freeze on new procedures here and record the outcome | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #164](https://github.com/voidbrain/coordinator/pull/164) owner decision, freeze lifted |
-| 🟢 Small | <a id="f-020-t07"></a>F-020-T07 — Make the coordinator's accepted proposals C2, C3, C6, C8 and C9 | 1 h | 0 h | 1 h | Implemented; verification pending | 🤖 | [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan; [PR #165](https://github.com/voidbrain/coordinator/pull/165) C2, C3, C6, C8, C9 |
-| 🟡 Medium | **Total** | 13.25 h | 0 h (0 of 7 steps recorded) | 1.25 h | 5 of 7 completed | | |
-
-<details><summary>Done steps (5)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-020-t01"></a>F-020-T01 — Per-repo coherence read by a fresh-context agent, one checklist item per repository (9) | 4 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #95](https://github.com/voidbrain/coordinator/pull/95) coherence read, nine pages; [PR #96](https://github.com/voidbrain/coordinator/pull/96) close |
-| — | <a id="f-020-t02"></a>F-020-T02 — Cross-repo pass: rules that differ without a project marker, one owner per topic | 2 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #105](https://github.com/voidbrain/coordinator/pull/105) cross-repository pass; [PR #106](https://github.com/voidbrain/coordinator/pull/106) close |
-| — | <a id="f-020-t03"></a>F-020-T03 — Measure friction: behaviour checks in 2 or 3 representative repositories plus the friction logs | 3 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #117](https://github.com/voidbrain/coordinator/pull/117) friction measurement |
-| — | <a id="f-020-t04"></a>F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository | 3 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals |
-| — | <a id="f-020-t05"></a>F-020-T05 — Owner: accept or reject each proposal; decide the freeze lines for the other repositories | 0 h | 0 h | Completed | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan |
-
-</details>
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-[Full notes & evidence](work/records/F-020.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-020-T01: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #95](https://github.com/voidbrain/coordinator/pull/95) coherence read, nine pages; [PR #96](https://github.com/voidbrain/coordinator/pull/96) close · F-020-T02: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #105](https://github.com/voidbrain/coordinator/pull/105) cross-repository pass; [PR #106](https://github.com/voidbrain/coordinator/pull/106) close · F-020-T03: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #117](https://github.com/voidbrain/coordinator/pull/117) friction measurement · F-020-T04: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133); [PR #162](https://github.com/voidbrain/coordinator/pull/162) consolidation proposals · F-020-T05: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan · F-020-T06: [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #164](https://github.com/voidbrain/coordinator/pull/164) owner decision, freeze lifted · F-020-T07: [PR #164](https://github.com/voidbrain/coordinator/pull/164) plan; [PR #165](https://github.com/voidbrain/coordinator/pull/165) C2, C3, C6, C8, C9. [#126](https://github.com/voidbrain/coordinator/pull/126) (project-harness:B-127 leaves Components); [#121](https://github.com/voidbrain/coordinator/pull/121) (nerv:F-125 leaves Components; F-020-T03 closed); [#117](https://github.com/voidbrain/coordinator/pull/117) (F-020-T03 friction measurement); [#110](https://github.com/voidbrain/coordinator/pull/110) (live index decision proposal); [#105](https://github.com/voidbrain/coordinator/pull/105) (F-020-T02 cross-repository pass); [#102](https://github.com/voidbrain/coordinator/pull/102) (hidden-code sweep, proposal P-HC1); [#101](https://github.com/voidbrain/coordinator/pull/101) (item image attach row, owner instructions 2026-11-26); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [#89](https://github.com/voidbrain/coordinator/pull/89) (plan); [#91](https://github.com/voidbrain/coordinator/pull/91) (order position, owner instruction 2026-11-26); owner approval 2026-11-26 (chat "ok"); [#94](https://github.com/voidbrain/coordinator/pull/94); [#95](https://github.com/voidbrain/coordinator/pull/95) (F-020-T01 coherence read); [#108](https://github.com/voidbrain/coordinator/pull/108); [#109](https://github.com/voidbrain/coordinator/pull/109); [#113](https://github.com/voidbrain/coordinator/pull/113); [#118](https://github.com/voidbrain/coordinator/pull/118) |
-| Components | project-harness:F-096, project-harness:F-104, project-harness:F-105, project-harness:F-111, project-harness:F-112, nerv:F-132, nerv:B-174 |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
-
-</details>
-
----
 ### <a id="f-021"></a>[✨ F-021](#top)
 
 **Solution-wide inventories of durable data and of credentials**
@@ -649,9 +596,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-026-T01 — Decision note: what the graph, the critical path and the slack mean here (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -661,19 +608,19 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Decision note: what the graph, the critical path and the slack mean here | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | [F-026-T02](#f-026-t02) | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #135](https://github.com/voidbrain/coordinator/pull/135) lane source; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| 🟢 Small | <a id="f-026-t02"></a>F-026-T02 — Compute the graph, critical path and slack from the index, failing test first | 3 h | 0 h | 0 h | Implemented; verification pending | [F-026-T01](#f-026-t01) | [F-026-T03](#f-026-t03), [F-026-T04](#f-026-t04), [F-026-T05](#f-026-t05) | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| 🟢 Small | <a id="f-026-t03"></a>F-026-T03 — Expose the graph through a read MCP tool and the contract (additive) | 2.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| 🟢 Small | <a id="f-026-t04"></a>F-026-T04 — Show the critical path and slack on the index screen | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| 🟢 Small | <a id="f-026-t05"></a>F-026-T05 — The reorder write path refuses a move that contradicts a dependency | 1.5 h | 0 h | 0 h | Implemented; verification pending | [F-026-T02](#f-026-t02) | — | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #155](https://github.com/voidbrain/coordinator/pull/155) T05 |
-| 🟢 Small | **Total** | 11 h | 0 h (0 of 6 steps recorded) | 0 h | 1 of 6 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 11 h | 0 h (0 of 6 steps recorded) | 0 h | 6 of 6 completed | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (6)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="f-026-t01"></a>F-026-T01 — Decision note: what the graph, the critical path and the slack mean here | 0.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #135](https://github.com/voidbrain/coordinator/pull/135) lane source; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
+| — | <a id="f-026-t02"></a>F-026-T02 — Compute the graph, critical path and slack from the index, failing test first | 3 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
+| — | <a id="f-026-t03"></a>F-026-T03 — Expose the graph through a read MCP tool and the contract (additive) | 2.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
+| — | <a id="f-026-t04"></a>F-026-T04 — Show the critical path and slack on the index screen | 1.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
+| — | <a id="f-026-t05"></a>F-026-T05 — The reorder write path refuses a move that contradicts a dependency | 1.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #155](https://github.com/voidbrain/coordinator/pull/155) T05 |
 | — | <a id="f-026-t06"></a>F-026-T06 — A Coordinator panel in the owner's herdr app | 2 h | 0 h | Completed | [PR #137](https://github.com/voidbrain/coordinator/pull/137); [PR #139](https://github.com/voidbrain/coordinator/pull/139) |
 
 </details>
