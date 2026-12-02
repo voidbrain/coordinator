@@ -105,11 +105,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
-|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | [🧑‍🔧](live-index-install.md#update-stop-remove) |
-| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — The snapshot label explains partial polls | 0.25 h | 0 h | 0 h | Implemented; verification pending | [B-009-T01](#b-009-t01) | — | 🤖 |
-| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.25 h owner | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
+|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | [🧑‍🔧](live-index-install.md#update-stop-remove) | [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T01 |
+| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — The snapshot label explains partial polls | 0.25 h | 0 h | 0 h | Implemented; verification pending | [B-009-T01](#b-009-t01) | — | 🤖 | [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T02 |
+| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.25 h owner | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and PR history</summary>
@@ -118,7 +118,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — (no PR per owner instruction: branch `fix/b-poller-hang`, worktree only). Test: test/poller.test.mjs "a rebuild that never resolves is timed out and logged…"; test/serve-loop.test.mjs "serve keeps polling after a rebuild that never settles…" |
+| PR / evidence | Steps: B-009-T01: [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T01 · B-009-T02: [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T02. — (no PR per owner instruction: branch `fix/b-poller-hang`, worktree only). Test: test/poller.test.mjs "a rebuild that never resolves is timed out and logged…"; test/serve-loop.test.mjs "serve keeps polling after a rebuild that never settles…" |
 | Opened | 2026-12-02 |
 | Verification | Unit/integration 2026-12-02: pass (`npm test` 86/86, both B-009 tests unedited; `check:fast`). Human Pending: the live index after the owner's update/kickstart. |
 | Reviewed | 2026-12-02 |
