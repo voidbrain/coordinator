@@ -2,6 +2,80 @@
 
 This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The [dashboard](SOLUTION-DASHBOARD.md) is generated evidence, not an editable second ledger.
 
+## The triple loop
+
+The voidbrain solution is organised as **three interlocking loops** supported by **two shared enablers** and **four domain modules**:
+
+```text
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 🦺 Harness (rules for all)                                          │
+  │   Safety boundaries, backlog & task schemas, CI gates, audits       │
+  │   Reconciled out to every repo by tag (vX.Y.Z); depends on none     │
+  └───────────────────────────────┬─────────────────────────────────────┘
+                                  ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 🚦 Coordinator (the work of all)                                    │
+  │   Cross-repo contracts, solution order, dependency work graph       │
+  │   Read-only live index over MCP; reads backlogs, never writes them  │
+  └───────────────────────────────┬─────────────────────────────────────┘
+                                  ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 𖣂 NERV (doing)                                                      │
+  │   Local agents, models, pilots, bases/nodes, PWA/Telegram/voice     │
+  │   Reaches every domain module & coordinator over MCP (deny-default) │
+  └───────┬───────────────────────┬──────────────────────────┬──────────┘
+          │                       │                          │
+          ▼                       ▼                          ▼
+   🧱 Bricks               🤖 Gauntlet                 Domain modules (MCP)
+   Shared UI library       Model evidence              🪴 Grover · 🚁 FPVBuddy
+   Tokens, themes,         Packs, graders, ledger      🗺️ Hobo · 🏚️ OpenBando
+   components & genUI      Night-run planner           Own their screens & data
+```
+
+| Layer | Repository | Role in the loop | Boundary |
+|---|---|---|---|
+| **Loop 1 — Rules** | 🦺 `project-harness` | Rules, safety boundaries, backlog/step tools and CI checks for every repository | Reconciled by release tag (`vX.Y.Z`); never depends on any consumer |
+| **Loop 2 — Work** | 🚦 `coordinator` | Cross-repo contracts, owner solution order, dependency work graph (`work_graph`), live index MCP service and gap/coherence reviews | Reads component backlogs one way; holds `repo:ID` references only, never copies component status |
+| **Loop 3 — Doing** | 𖣂 `nerv` | Runs agents, models, pilots, scheduled jobs, alerts, voice and dashboard across home bases; integrates modules over MCP | Never duplicates another module's full screens; renders surface cards (🧱 bricks) and links/MCP Apps |
+| **Shared UI** | 🧱 `bricks` | `@voidbrain/bricks`: tokens, themes (`base`, `plain`, `eva`), Angular 22 components, charts, work graph and genUI surfaces | UI only — no domain logic, maps or routing; components added on real demand |
+| **Model evidence** | 🤖 `gauntlet-protocol` | Capability-scoped evaluation packs, deterministic/vision graders, bounded runners, evidence ledger and night-run planner | Evidence only — no automatic promotion; NERV picks per-role/pilot models from reviewed ledger results |
+| **Domain modules** | 🪴 `grover`, 🚁 `fpvbuddy`, 🗺️ `hobo`, 🏚️ `openbando` | Domain-specific apps, hardware controllers and local services | Own their storage, screens and MCP tool contracts; no cross-module code imports until two repos share code (🧊 `blocks` criterion) |
+
+## Project goals (draft for owner approval)
+
+> Drafted 2026-12-02 from each repository's active backlog records (`coordinator:F-028-T01`) for owner review and approval (`coordinator:F-028-T02`). Edit, trim or reprioritise before treating as standing targets.
+
+- **🦺 `project-harness`**
+  - Keep one clear, coherent rule and verification baseline across every repository, with behaviour checks verifying rules actually hold (`F-111`, `F-112`, `B-126`).
+  - Eliminate generated-backlog merge noise and add stronger template defaults (PR self-naming, dependency vulnerability audit, SBOM, Angular Axe accessibility checks, step `areas` metadata; `F-096`, `F-106`–`F-109`, `F-114`).
+  - Keep solution gap reviews and cadence/evidence dashboards grounded in verifiable repository signals (`F-103`–`F-105`).
+- **🚦 `coordinator`**
+  - Keep the solution coherent: cross-repo contracts (`alerts/1`, live index `work_graph`, reorder), solution-wide data/credential inventories and GitHub security baselines (`F-018`, `F-020`–`F-023`).
+  - Run the read-only live index (`F-024`, `F-026`) and validated PR-backed solution reordering (`F-025`) so the owner steers across all nine repositories from one Workshop view.
+  - Evaluate new build ideas with real EUR budgets and physics/legal checks before opening work (`F-027`).
+- **𖣂 `nerv`**
+  - Operate a reliable local-first multi-base agent runtime (Misato, EVA sandboxes, multi-base failover, macOS companion, scheduled updates and off-host backups; `F-005`, `F-006`, `F-011`, `F-016`, `F-049`, `F-062`, `F-102`).
+  - Integrate domain modules cleanly over deny-by-default MCP (`grover`, `fpvbuddy`, `hobo`, `coordinator`) with unified alert delivery, Workshop work graph, recipes, lists, voice and Fuyutsuki's chronicle (`F-004`, `F-007`, `F-082`, `F-083`, `F-122`, `F-151`, `F-160`).
+  - Select local models per role and pilot strictly from Gauntlet evidence, keeping Italian quality, privacy and cloud budget guard rails enforced (`F-126`, `F-153`–`F-156`, `F-161`, `F-162`).
+- **🧱 `bricks`**
+  - Maintain `@voidbrain/bricks` on npm with semantic versioning, trusted publishing, licence allow-listing and three themes (`base`, `plain`, `eva`; `F-002`, `F-004`, `F-005`, `F-012`).
+  - Deliver demand-driven shared UI components and genUI surfaces (`bx-combobox`, `bx-line-chart`, `bx-work-graph`, sortable list, `image-choice`) adopted by `nerv`, `grover`, `fpvbuddy` and `hobo` (`F-006`–`F-009`, `F-013`, `F-015`–`F-018`).
+- **🤖 `gauntlet-protocol`**
+  - Measure local models honestly across real owner domains: general/Italian quality, structured output, coding, embedded, drone CAD (`cad-3d` v1.1), fixed-wing/solar aero design (`aero-design-v1`), image generation and local 3D mesh generation (`F-021`, `F-037`–`F-039`).
+  - Automate unattended overnight local-model campaigns (`night-plan` / `night-run` / `night-summary`) with strict memory/budget isolation and reviewed ledger updates (`F-036`).
+- **🪴 `grover`**
+  - Run a dependable Raspberry Pi grow-tent controller (hub on Calvary, Pi agent in the tent, calibrated pH/EC probes, automated lighting/feeding/dosing schedules and timed overrides; `F-003`–`F-007`, `F-011`, `F-018`, `F-028`).
+  - Track full plant lifecycles (nursery through harvest or ended-without-harvest), surface readable `bricks` charts and mobile PWA controls, and deliver alerts and MCP tools to NERV with tested backups (`F-008`, `F-013`, `F-014`, `F-019`, `F-020`, `F-026`, `F-027`, `F-029`–`F-031`).
+- **🚁 `fpvbuddy`**
+  - Become the single source of truth for FPV fleet, batteries, spares, crashes, Blackbox analysis and build notes on Angular 22 + `bricks`, retiring NERV's old FPV views (`F-007`, `F-008`, `F-010`, `F-014`, `F-015`, `F-017`, `F-023`, `F-025`).
+  - Expose read-only and approval-gated MCP tools (`fpv_preflight`, batteries, fleet, spares, battery storage alerts) to NERV, backed by automated data backups and a bilingual Gauntlet pack (`F-009`, `F-011`–`F-013`, `F-016`, `F-022`, `F-024`).
+- **🗺️ `hobo`**
+  - Organise places, multi-day trips, leg/day/trip routing totals, what-if stop ordering and A/B trip variants with shareable exports (`F-002`–`F-008`).
+  - Adopt `bricks` UI, expose read and approval-gated write MCP tools (trip queries, adding places, attaching images) to NERV, and optionally support self-hosted routing/geocoding (`F-010`, `F-011`, `F-013`, `F-018`).
+- **🏚️ `openbando`**
+  - Improve 3D bando site modelling, Blackbox/DVR flight replay alignment, point-cloud reconstruction from flight video, and real-device FPV racing/simulator fidelity (`F-001`, `F-009`, `F-021`, `F-024`, `F-040`–`F-043`, `F-053`).
+  - Keep its dedicated racing design system (`F-054` skip of `bricks`), harden quality/security checks (threat map, browser coverage) and qualify its in-browser site-edit AI assistant with a bilingual Gauntlet pack (`F-039`, `F-055`–`F-057`).
+
 ## Components and contracts
 
 | ID | Repository | Owns | Meets other components through |
