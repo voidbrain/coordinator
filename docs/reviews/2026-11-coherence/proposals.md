@@ -39,3 +39,38 @@ Answer in chat with the numbers, for example "C1-C11 yes, C12 yes, C13 no, C14 y
 ## Effect on the freeze
 
 F-020-T06 lifts the freeze once the owner has decided these proposals and each accepted one is filed as a record in its owning repository.
+
+## Owner decision, 2026-12-02
+
+The owner answered in chat, "F-020 ok", to the recommendation "C1–C11 yes, C12 yes, C13 yes, C14 yes, C15 later".
+
+| # | Outcome | Where it is made |
+|---|---|---|
+| C1 | Accepted | project-harness |
+| C2 | Accepted | coordinator (F-020-T07); fpvbuddy, hobo, bricks, openbando |
+| C3 | Accepted | coordinator (F-020-T07); fpvbuddy |
+| C4 | Accepted | fpvbuddy |
+| C5 | Accepted | grover, hobo, bricks, openbando |
+| C6 | Accepted | coordinator (F-020-T07); gauntlet-protocol, openbando |
+| C7 | Accepted | project-harness, then nerv |
+| C8 | Accepted | coordinator (F-020-T07) |
+| C9 | Accepted | coordinator (F-020-T07) |
+| C10 | Accepted | project-harness |
+| C11 | Accepted | project-harness |
+| C12 | Accepted (policy change) | project-harness, with its before-and-after behaviour run |
+| C13 | Accepted (policy change) | project-harness, with its before-and-after behaviour run |
+| C14 | Accepted (policy change) | project-harness, covered by the same before-and-after run |
+| C15 | Deferred ("later") | none now; asked again when the owner raises it |
+
+## Hand-offs per repository
+
+Each repository's own agent reads its hand-off at the start of its next session, re-checks the evidence at its own `origin/main` (the baseline above), files a record or step in its own backlog, makes the change under its own rules and cites `coordinator:F-020` and the proposal number. If a finding is already fixed, it records "already resolved". Nothing is edited from this repository. Owner acceptance for every hand-off: 2026-12-02, chat, "F-020 ok".
+
+- **project-harness**: C1 (restore the core "Work tracking" evidence sentence in the root `AGENTS.md`; keep the tag clause as a project line), C7 (cite "pull requests, 'Independent review'"; root rows reworded to core or marked), C10 (move text to its owning page until `check:rule-load` is under budget; list every requirement before and after), C11 ("reconcile the harness" and "reconcile the backlog" in full), C12 (behaviour runs required for a rule change, the PR says which kind; project-harness F-112-T02), C13 (reconcile a release only once the template backlog is empty; a safety or privacy fix at once), C14 (search the backlogs before proposing a record and cite the existing ID). C12, C13 and C14 are policy changes: one before-and-after behaviour run with a held-out set (rule review, "Before and after a rule change") is its own step, done before the release; the friction scenarios of project-harness F-111 and the F-112-T01 removal of friction logs, blocked on the freeze, may now go ahead. Generic changes are released here first; the projects adopt them at their next harness reconcile.
+- **nerv**: C7, after the project-harness release: keep only the `git diff` addition in `docs/agents/pull-requests.md`.
+- **fpvbuddy**: C2 (add the template job-usage row), C3 (the change-impact row back to template wording, the addition marked), C4 (BACKLOG-RULES line 5 and AGENTS.md style-guide and plan-or-promise lines back to template wording; tokens and fonts as a project line; fix the `docs/docs/` link).
+- **hobo**: C2 (job-usage row), C5 (testing the joins and privacy: template line plus a marked project line).
+- **bricks**: C2 (job-usage row), C5 (as hobo).
+- **openbando**: C2 (job-usage row and the `work-usage` pages), C5 (drop the repeated core line; mark the addition), C6 (a project line pointing to `docs/agents/areas/ui-chrome.md`).
+- **grover**: C5 (testing the joins and privacy lines: template line plus a marked project line).
+- **gauntlet-protocol**: C6 (delete the style-guide rule, or say it covers CLI output).
