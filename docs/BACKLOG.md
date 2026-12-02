@@ -750,16 +750,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who |
-|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-028-t02"></a>F-028-T02 — Owner: review and approve per-project goal lists in docs/SOLUTION.md | — | 0 h | 0.25 h owner | Planned | [🤔](SOLUTION.md) |
-| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-028-t02"></a>F-028-T02 — Owner: review and approve per-project goal lists in docs/SOLUTION.md | — | 0 h | 0.25 h owner | Planned | [🤔](SOLUTION.md) | — |
+| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
 
-| Effort | Step | Estimate | Actual | Status |
-|---|---|---|---|---|
-| — | <a id="f-028-t01"></a>F-028-T01 — Draft the triple-loop architecture and per-project goal lists in docs/SOLUTION.md | 0.5 h | 0 h | Completed |
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-028-t01"></a>F-028-T01 — Draft the triple-loop architecture and per-project goal lists in docs/SOLUTION.md | 0.5 h | 0 h | Completed | [PR #158](https://github.com/voidbrain/coordinator/pull/158) triple loop and drafted project goals in docs/SOLUTION.md |
 
 </details>
 
@@ -770,7 +770,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Pending PR |
+| PR / evidence | Steps: F-028-T01: [PR #158](https://github.com/voidbrain/coordinator/pull/158) triple loop and drafted project goals in docs/SOLUTION.md. [#158](https://github.com/voidbrain/coordinator/pull/158) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
