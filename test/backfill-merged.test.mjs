@@ -40,7 +40,10 @@ function tempDb(t) {
 const rows = (db) => {
   const d = new DatabaseSync(db);
   try {
-    return d.prepare('SELECT number FROM merged_prs ORDER BY number').all().map((r) => r.number);
+    return d
+      .prepare('SELECT number FROM merged_prs ORDER BY number')
+      .all()
+      .map((r) => r.number);
   } finally {
     d.close();
   }

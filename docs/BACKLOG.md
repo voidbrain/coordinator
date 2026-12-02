@@ -756,7 +756,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
 | 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | [F-029-T01](#f-029-t01) | — | ⏳ 🤖 | — |
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | [F-029-T01](#f-029-t01) | — | ⏳ 🤖 | [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command |
 | 🟡 Medium | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h agent + 0.25 h owner | 0 of 3 completed | | | | |
 
 <details>
@@ -766,7 +766,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table. [#169](https://github.com/voidbrain/coordinator/pull/169) |
+| PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table · F-029-T03: [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command. [#169](https://github.com/voidbrain/coordinator/pull/169), [#171](https://github.com/voidbrain/coordinator/pull/171) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |

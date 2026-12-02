@@ -37,5 +37,10 @@
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
-  "prs": []
+  "prs": [
+    {
+      "pr": 171,
+      "note": "one-time merged-PR backfill command"
+    }
+  ]
 }
