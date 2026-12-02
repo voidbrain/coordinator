@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-029-T01",
+  "parent": "F-029",
+  "title": "work_stats read tool: open record statuses, open steps per status, merged PRs per day and week",
+  "goal": "NERV's live index card can chart records per status, open steps per repository and PR throughput from one compact MCP read tool",
+  "status": "implemented",
+  "acceptance": [
+    "A committed test fails before the tool exists",
+    "work_stats answers records {repo: {status: [ids]}} for every open record, steps {repo: {status: count}} for open steps and merged {repo: {from, daily, weekly}} within `days` (default 28, at most 92)",
+    "Merged PRs come from the pulls answer the poller already fetches: no extra GitHub request, kept in a merged_prs cache table across polls"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/read-tools.mjs",
+    "src/poller.mjs",
+    "src/merged-prs.mjs",
+    "test/work-stats.test.mjs"
+  ],
+  "capabilities": [
+    "backend"
+  ],
+  "privacy": "PR numbers and merge dates only; the token is never read or printed by the change.",
+  "validation": [
+    "npm test",
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "Material scope growth goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 169,
+      "note": "work_stats read tool and merged_prs cache table"
+    }
+  ]
+}
