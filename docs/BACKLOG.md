@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 20.25 h agent + 2.75 h owner across 34 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 20.25 h agent + 2.75 h owner across 35 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -93,7 +93,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
+| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | 🤖 | 🧑‍🔧 | — |
 
 🧑 **→** Once this branch is merged, update the served checkout and kickstart the service ([install steps](live-index-install.md#update-stop-remove)); expect `rebuilt … from GitHub` lines to resume in index.log.
 
@@ -105,10 +105,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who |
-|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | [🧑‍🔧](live-index-install.md#update-stop-remove) |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
+|---|---|---|---|---|---|---|---|:---:|
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | [🧑‍🔧](live-index-install.md#update-stop-remove) |
+| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — The snapshot label explains partial polls | 0.25 h | 0 h | 0 h | Implemented; verification pending | [B-009-T01](#b-009-t01) | — | 🤖 |
+| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.25 h owner | 0 of 2 completed | | | |
 
 <details>
 <summary>Next action, estimates and PR history</summary>
