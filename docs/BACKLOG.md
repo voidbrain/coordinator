@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 16.5 h agent + 2.75 h owner across 27 open steps of 13 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 20.5 h agent + 3 h owner across 31 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -727,6 +727,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-028-T01: [PR #158](https://github.com/voidbrain/coordinator/pull/158) triple loop and drafted project goals in docs/SOLUTION.md. [#158](https://github.com/voidbrain/coordinator/pull/158) |
+| Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---
+### <a id="f-030"></a>[✨ F-030](#top)
+
+**Live index reads local git clones (git fetch) instead of GitHub's REST API**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-030-T01 — Design: local clones, fetch cadence and what still needs the API (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-02 in chat ("ok"), after the GitHub API rate limit (5,000 calls per hour shared by the owner's account) ran out three times in one day and the live index took 61 minutes for one full poll (B-009): the index reads records through the REST API. git fetch is not counted against the API rate limit, is faster for many files and works offline. |
+| **Reproduce** | src/poller.mjs fetches record paths through https://api.github.com; each poll costs API calls per repository and path. |
+| **Check** | The live index keeps a local bare clone (or mirror) per repository in its data folder, updates it with git fetch on each poll, and builds from those clones; the REST API is used only for what git cannot give (PR and check state, for work_stats); a measured poll time and API call count before and after are recorded; the snapshot time reflects the newest per-repository update. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Design: local clones, fetch cadence and what still needs the API | 0.5 h | 0 h | 0.5 h | Planned | — | [F-030-T02](#f-030-t02) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Build from local clones updated by git fetch | 2.5 h | 0 h | 2.5 h | Planned | [F-030-T01](#f-030-t01) | [F-030-T03](#f-030-t03) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟢 Small | <a id="f-030-t03"></a>F-030-T03 — Measure and fix the snapshot time | 1 h | 0 h | 1 h | Planned | [F-030-T02](#f-030-t02) | [F-030-T04](#f-030-t04) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟢 Small | <a id="f-030-t04"></a>F-030-T04 — Owner: pull and restart the live index | — | 0 h | 0.25 h owner | Planned | [F-030-T03](#f-030-t03) | — | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
+| 🟡 Medium | **Total** | 4 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h agent + 0.25 h owner | 0 of 4 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-030.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-030-T01: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T02: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T03: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan · F-030-T04: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan. Plan: [#170](https://github.com/voidbrain/coordinator/pull/170) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
