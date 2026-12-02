@@ -1,6 +1,6 @@
 # voidbrain solution
 
-This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The [dashboard](SOLUTION-DASHBOARD.md) is generated evidence, not an editable second ledger.
+This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The [dashboard](SOLUTION-DASHBOARD.md) is generated evidence, not an editable second ledger. The generated dashboard files are interim: GitHub runs their scheduled refresh about once or twice a day, and the target is the live index alone (owner, 2026-12-02, coordinator:B-006: "final solution will only have live index").
 
 ## The triple loop
 
