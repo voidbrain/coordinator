@@ -4,7 +4,7 @@
   "parent": "B-006",
   "title": "Count scheduled runs over 48 hours and report",
   "goal": "Know whether the hourly schedule fires as configured",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Scheduled runs of refresh-views.yml and maintenance.yml counted over 48 h, and those of one sibling repository's scheduled workflow, with the commands used",
     "The record says whether the schedule fires as configured; if not, the options (accept, another minute, another trigger) go to the owner"
