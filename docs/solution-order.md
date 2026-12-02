@@ -18,8 +18,8 @@ The owner's order of work across all repositories: one reference per line, top =
 Set by the owner on 2026-11-24 (F-002): the proposed order kept as 1–17, `grover:F-005` removed for now, and the day's new work appended. Reordered on the owner's instruction of 2026-11-25: items whose next open work is agent work first, then items whose next step is the owner's, each group in its previous relative order. Items whose note starts with "pending" are ordered but their record has not merged yet; they show as Pending until it does, and the note is removed then. 2026-11-26: coordinator:F-016 added at 7 on the owner's instruction. 2026-11-26: coordinator:F-017 added at 8 on the owner's instruction. 2026-11-26: coordinator:F-020 added after coordinator:F-017 on the owner's instruction. 2026-11-26: coordinator:F-024 added at 7 on the owner's instruction.
 
 <!-- order:start -->
-1. nerv:F-016 — relocate the coordinator without split brain (after B-124)
-2. nerv:F-005 — remote workers (after B-091)
+1. nerv:F-005 — remote workers (after B-091)
+2. nerv:F-016 — relocate the coordinator without split brain (after B-124)
 3. grover:F-008 — alerts NERV can deliver (cross-repository)
 4. nerv:F-120 — Gauntlet coverage of NERV capabilities (cross-repository)
 5. coordinator:F-024 — live index phase 1 (status); its measurements feed coordinator:F-020's phase-2 decision
