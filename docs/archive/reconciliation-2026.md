@@ -143,3 +143,7 @@ PR #128 merged with green CI: F-024-T05 live screen and install steps (closed in
 ## 2026-11-27 — harness v10.26.0
 
 Reconciled from 10.25.3: `tools/work-items.mjs`, `tools/backlog-index.mjs`, `docs/agents/parallel-work.md` byte-identical from the tag, `docs/backlog/steps.md` takes the Runner line, maintenance review re-recorded. The coordinator now reads task files with the optional `runner`; the live index `steps` table gains a `runner` column (null everywhere today). Components may set `runner` from now on.
+
+## 2026-12-02 — main `114da53`
+
+PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 later; freeze lifted; #164, #165), B-006 closed (#166), F-026-T01 to T05 closed (#152, #155). B-004 and B-009 wait on their checks.
