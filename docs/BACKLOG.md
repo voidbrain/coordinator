@@ -742,7 +742,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week (Planned).
+💻 **→** Next: F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -752,11 +752,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
-|---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Planned | — | [F-029-T02](#f-029-t02) | 🤖 |
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 |
-| 🟡 Medium | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h agent + 0.25 h owner | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
+|---|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
+| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 | — |
+| 🟡 Medium | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h agent + 0.25 h owner | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -765,7 +765,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table. [#169](https://github.com/voidbrain/coordinator/pull/169) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
