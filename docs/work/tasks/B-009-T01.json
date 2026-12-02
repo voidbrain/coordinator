@@ -4,7 +4,7 @@
   "parent": "B-009",
   "title": "Bound one repository's rebuild and always reschedule the next poll",
   "goal": "A rebuild that never settles can no longer stop the live index's poll chain",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "test/poller.test.mjs and test/serve-loop.test.mjs carry B-009 tests that fail without the fix and pass after, unedited",
     "The poller bounds one repository's rebuild (default 15 minutes, injectable for tests), logs a timeout, keeps the old ETags and retries at the next poll",
@@ -26,13 +26,15 @@
   "effort": {
     "size": "small",
     "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-02: two reproduction tests, one bounded await, one reschedule guarantee. Not a measurement.",
+    "basis": "Estimated 2026-12-02: two reproduction tests, one bounded await, one reschedule guarantee; implemented same day, remaining is the owner's live update and check. Not a measurement.",
     "reviewed": "2026-12-02",
-    "agentHours": 1,
-    "ownerHours": 0,
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure",
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
+  "ownerLink": "docs/live-index-install.md#update-stop-remove",
   "capabilities": [
     "bounded-edit",
     "structured-tools"

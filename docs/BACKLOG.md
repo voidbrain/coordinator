@@ -4,7 +4,7 @@ Current work ledger, reviewed 27 November 2026 against main `9e9752a`. PR #128 m
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 21.25 h agent + 2.5 h owner across 34 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 20.25 h agent + 2.75 h owner across 34 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -93,22 +93,22 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟠 Investigate | 🔺 P1 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-💻 **→** Next: from tasks; bound one repository's rebuild and always reschedule the next poll.
+🧑 **→** Once this branch is merged, update the served checkout and kickstart the service ([install steps](live-index-install.md#update-stop-remove)); expect `rebuilt … from GitHub` lines to resume in index.log.
 
 | | |
 |---|---|
 | **Issue** | Owner report 2026-12-02 (qwen-queue item 0a). The live index stopped updating: index.log's last rebuild is 2026-12-02T02:08:37Z while nerv PRs merged later (#908 at 06:21Z); the process stayed alive. `serve` reschedules the next poll only after `poll()` settles (src/cli.mjs), and `poll()` awaits `rebuildOne` with no timeout (src/poller.mjs). A rebuild makes sequential GitHub fetches for every PR its backlog references, each with a 60 s abort, and per-PR failures become problem rows, not log lines; on a degraded network one poll blocks for an hour or more, logging nothing, and no further poll runs. Evidence: the 06:38:19Z kickstart's first full poll ended 07:39:38Z (61 min; healthy full rebuilds took 18–22 min: 11-27 12:29→12:51, 11-28 10:13→10:31) on about 21 s of CPU; the killed process left an orphan `index.sqlite.79915aeb-….next` (mtime 06:36:35Z). A throw in the failure log itself also skips the `.catch(…).then(setTimeout)` reschedule. |
-| **Reproduce** | `node --test test/poller.test.mjs test/serve-loop.test.mjs`: without the fix the two B-009 tests fail — an injected `rebuildOne` that never resolves leaves `poll()` pending forever, and a `cli serve` child whose tarball fetch hangs logs nothing after its start line and never runs a second poll. |
-| **Check** | Both B-009 tests pass unedited; `npm run check:fast` green; a hung rebuild is logged (`<repo>: rebuild timed out after … ms`), its ETags are kept and the next poll retries it. The live service picks the fix up only through the owner's update/kickstart ([install steps](live-index-install.md), "After a merge that changes `src/`"); on this machine the served checkout is `~/Projects/NERV/coordinator`, not the doc's `~/Projects/coordinator`. |
+| **Reproduce** | `node --test test/poller.test.mjs test/serve-loop.test.mjs`: without the fix the two B-009 tests fail — an injected `rebuildOne` that never resolves leaves `poll()` pending forever, and a `cli serve` child whose tarball fetch hangs logs nothing after its start line and never runs a second poll. Live pickup after the merge: [install steps](live-index-install.md#update-stop-remove). |
+| **Check** | Both B-009 tests pass unedited; `npm run check:fast` green; a hung rebuild is logged (`<repo>: rebuild timed out after … ms`), its ETags are kept and the next poll retries it. The live service picks the fix up only through the owner's update/kickstart ([install steps](live-index-install.md#update-stop-remove)); on this machine the served checkout is `~/Projects/NERV/coordinator`, not the doc's `~/Projects/coordinator`. |
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 1 h | Ready |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who |
+|---|---|---|---|---|---|:---:|
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | [🧑‍🔧](live-index-install.md#update-stop-remove) |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and PR history</summary>
@@ -119,7 +119,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|
 | PR / evidence | — (no PR per owner instruction: branch `fix/b-poller-hang`, worktree only). Test: test/poller.test.mjs "a rebuild that never resolves is timed out and logged…"; test/serve-loop.test.mjs "serve keeps polling after a rebuild that never settles…" |
 | Opened | 2026-12-02 |
-| Verification | Pending |
+| Verification | Unit/integration 2026-12-02: pass (`npm test` 86/86, both B-009 tests unedited; `check:fast`). Human Pending: the live index after the owner's update/kickstart. |
 | Reviewed | 2026-12-02 |
 
 </details>

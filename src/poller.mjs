@@ -23,8 +23,16 @@ export function readToken(file) {
 
 // poll() asks every repository in turn and resolves to the ids it rebuilt. A repository's new ETags are kept only once
 // its rebuild succeeded, so a GitHub error or a failed rebuild is logged and tried again at the next poll, with the
-// last good cache kept meanwhile.
-export function poller({ list, token, rebuildOne, fetch = globalThis.fetch, log = () => {} }) {
+// last good cache kept meanwhile. B-009: a rebuild that never settles is bounded by rebuildMs — logged as a timeout,
+// its ETags kept — so one stuck repository cannot stop the poll chain.
+export function poller({
+  list,
+  token,
+  rebuildOne,
+  fetch = globalThis.fetch,
+  log = () => {},
+  rebuildMs = 15 * 60 * 1000,
+}) {
   const etags = new Map();
   return async function poll() {
     const rebuilt = [];
@@ -44,7 +52,17 @@ export function poller({ list, token, rebuildOne, fetch = globalThis.fetch, log 
           fresh.set(path, response.headers.get('etag'));
         }
         if (!fresh.size) continue;
-        await rebuildOne(s);
+        let timer;
+        try {
+          await Promise.race([
+            rebuildOne(s),
+            new Promise((_, reject) => {
+              timer = setTimeout(() => reject(Error(`rebuild timed out after ${rebuildMs} ms`)), rebuildMs);
+            }),
+          ]);
+        } finally {
+          clearTimeout(timer);
+        }
         for (const [path, tag] of fresh) if (tag) etags.set(path, tag);
         rebuilt.push(s.repo);
       } catch (e) {

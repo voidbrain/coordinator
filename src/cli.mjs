@@ -92,11 +92,21 @@ if (o.command === 'rebuild') {
     log,
   });
   // The first poll rebuilds every repository; a failed one keeps the last good cache and is logged. The next poll
-  // starts 5 minutes after one ends, never while one is running.
-  const run = () =>
-    poll()
-      .then((rebuilt) => rebuilt.length && log(`rebuilt ${rebuilt.join(', ')} from GitHub`))
-      .catch((e) => log(`poll failed: ${e.message}`))
-      .then(() => setTimeout(run, EVERY_MS));
+  // starts 5 minutes after one ends, never while one is running, and is scheduled even when a poll or its log
+  // throws (B-009): the chain must never end silently.
+  const run = async () => {
+    try {
+      const rebuilt = await poll();
+      if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from GitHub`);
+    } catch (e) {
+      try {
+        log(`poll failed: ${e.message}`);
+      } catch {
+        // the log cannot be written; the next poll still runs
+      }
+    } finally {
+      setTimeout(run, EVERY_MS);
+    }
+  };
   await run();
 }
