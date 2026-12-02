@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "implemented",
   "id": "F-020-T04",
   "title": "Consolidation proposals per repository, as proposals to each owning repository",
   "goal": "Numbered proposals that merge wording and keep every requirement",

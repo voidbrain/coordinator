@@ -411,7 +411,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository (Planned).
+💻 **→** Next: F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -424,7 +424,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
 |---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-020-t04"></a>F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository | 3 h | 0 h | 3 h | Planned | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133) |
+| 🟡 Medium | <a id="f-020-t04"></a>F-020-T04 — Consolidation proposals per repository, as proposals to each owning repository | 3 h | 0 h | 3 h | Implemented; verification pending | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan; [PR #133](https://github.com/voidbrain/coordinator/pull/133) |
 | 🟢 Small | <a id="f-020-t06"></a>F-020-T06 — Lift the freeze on new procedures here and record the outcome | 0.25 h | 0 h | 0.25 h | Planned | 🤖 | [PR #89](https://github.com/voidbrain/coordinator/pull/89) plan |
 | 🟡 Medium | **Total** | 12.25 h | 0 h (0 of 6 steps recorded) | 3.25 h | 4 of 6 completed | | |
 
