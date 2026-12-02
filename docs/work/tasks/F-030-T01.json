@@ -4,7 +4,7 @@
   "parent": "F-030",
   "title": "Design: local clones, fetch cadence and what still needs the API",
   "goal": "A short design the build follows",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner request 2026-12-02 (git as source of truth, read locally)",
     "A section in docs/SOLUTION.md or docs/decisions: where the clones live (the index data folder, never a checkout the owner uses), authentication for private repositories through the existing token handling (never printed), fetch depth, what still uses the REST API (PRs, checks), failure handling (keep the last good cache)"
@@ -40,6 +40,10 @@
     {
       "pr": 170,
       "note": "plan"
+    },
+    {
+      "pr": 172,
+      "note": "F-030-T01"
     }
   ]
 }
