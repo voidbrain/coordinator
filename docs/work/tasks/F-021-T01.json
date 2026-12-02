@@ -40,6 +40,10 @@
     {
       "pr": 92,
       "note": "plan"
+    },
+    {
+      "pr": 159,
+      "note": "docs/BACKUPS.md durable data and backups inventory"
     }
   ]
 }
