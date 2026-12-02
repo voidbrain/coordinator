@@ -105,6 +105,31 @@ test('a failed rebuild or GitHub error keeps the old ETags, so the next poll tri
   assert.deepEqual(await poll(), ['hub', 'alpha']);
 });
 
+// B-009: a rebuild that never settles must not stop the poll chain: it is logged as a timeout, its ETags are kept,
+// and the next poll tries that repository again. Without the bound, `await poll()` below never resolves.
+test(
+  'a rebuild that never resolves is timed out and logged; the next poll still runs and recovers',
+  { timeout: 10000 },
+  async () => {
+    const gh = fakeGitHub();
+    const logged = [];
+    let hang = true;
+    const poll = poller({
+      list,
+      token: 't',
+      fetch: gh.fetch,
+      rebuildMs: 50,
+      rebuildOne: (s) => (hang && s.repo === 'hub' ? new Promise(() => {}) : Promise.resolve()),
+      log: (line) => logged.push(line),
+    });
+    assert.deepEqual(await poll(), ['alpha']);
+    assert.deepEqual(logged, ['hub: rebuild timed out after 50 ms']);
+    hang = false;
+    assert.deepEqual(await poll(), ['hub']);
+    assert.deepEqual(logged, ['hub: rebuild timed out after 50 ms']);
+  },
+);
+
 test('rebuildOne replaces one repository in the cache and keeps the others', async (t) => {
   const root = temp(t);
   const repo = (name, title) => {

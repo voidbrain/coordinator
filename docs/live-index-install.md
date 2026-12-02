@@ -73,5 +73,5 @@ Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minute
 
 ## Update, stop, remove
 
-- After a merge that changes `src/` here: `git -C ~/Projects/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`.
+- After a merge that changes `src/` here: `git -C ~/Projects/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from GitHub` once the first poll ends (a full rebuild takes about 20 minutes); a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.
 - Stop it: `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index`. Remove it: stop it, then `rm ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist`. The cache in `~/.coordinator-index` is disposable; keep `github-token` if you reinstall.

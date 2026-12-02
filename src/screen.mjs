@@ -191,7 +191,7 @@ export function screen(db, css) {
   );
   return page(
     css ?? '',
-    `<p>Snapshot ${time(waiting.snapshot)} (the oldest repository read). Read from GitHub every 5 minutes; this page reloads every 5 minutes. ` +
+    `<p>Snapshot ${time(waiting.snapshot)} (the oldest repository read; a partial poll refreshes only changed repositories). Read from GitHub every 5 minutes; this page reloads every 5 minutes. ` +
       `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the solution order, the agent runway and the audit status against each interval.</p>` +
       (css ? '' : '<p class="bad">bricks styles not found in the bricks checkout: unstyled.</p>') +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
