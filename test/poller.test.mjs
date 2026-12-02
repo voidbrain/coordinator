@@ -94,8 +94,10 @@ test('a failed git fetch skips that repository with no API call and its reason l
   const gh = fakeGitHub();
   const logged = [];
   let down = true;
+  const notes = [];
   const poll = poller({
     list,
+    note: (repo, error) => notes.push([repo, error]),
     sync: async (s) => {
       if (down && s.repo === 'hub') throw Error('git fetch failed: could not read Username');
       return 'a'.repeat(40);
@@ -108,6 +110,10 @@ test('a failed git fetch skips that repository with no API call and its reason l
   assert.deepEqual(await poll(), ['alpha']);
   assert.deepEqual(logged, ['hub: git fetch failed: could not read Username']);
   assert.ok(gh.requests.every((r) => !r.path.includes('/hub/')));
+  assert.deepEqual(notes, [
+    ['hub', 'git fetch failed: could not read Username'],
+    ['alpha', null],
+  ]);
   down = false;
   assert.deepEqual(await poll(), ['hub']);
 });

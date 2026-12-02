@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addMerged, backfillMerged } from './merged-prs.mjs';
 import { rebuild, rebuildOne, sources } from './live-index.mjs';
-import { buildFromClone, clonePath, syncClone } from './clones.mjs';
+import { buildFromClone, clonePath, noteFetch, syncClone } from './clones.mjs';
 import { mcpServer } from './mcp.mjs';
 import { bricksCss, screen } from './screen.mjs';
 import { poller, readToken } from './poller.mjs';
@@ -111,6 +111,7 @@ if (o.command === 'rebuild') {
     list: sources(o.checkout),
     token,
     sync: (s) => syncClone(o.data, s, { token }),
+    note: (repo, error) => noteFetch(db, repo, error),
     rebuildOne: (s, merged) =>
       rebuildOne(db, async (file) => {
         await buildFromClone(file, s, clonePath(o.data, s), { token });

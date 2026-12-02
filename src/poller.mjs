@@ -30,6 +30,7 @@ export function poller({
   list,
   token,
   sync,
+  note = () => {},
   rebuildOne,
   fetch = globalThis.fetch,
   log = () => {},
@@ -41,7 +42,14 @@ export function poller({
     const rebuilt = [];
     for (const s of list)
       try {
-        const sha = await sync(s);
+        let sha;
+        try {
+          sha = await sync(s);
+        } catch (e) {
+          note(s.repo, e.message);
+          throw e;
+        }
+        note(s.repo, null);
         const fresh = new Map();
         let merged = []; // F-029-T01: merged PRs of a changed pulls answer, handed to the rebuild
         for (const path of paths(s)) {

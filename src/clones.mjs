@@ -141,3 +141,21 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addHealth(file, s.repo, (sha) => localReader(dir, sha));
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }
+
+// F-030-T03: each repository's last successful fetch and the reason of a failed one, in a `fetches` table of the
+// cache. A success sets the time and clears the reason; a failure keeps the time of the last good fetch.
+export function noteFetch(db, repo, error, at = new Date().toISOString()) {
+  const d = new DatabaseSync(db);
+  try {
+    d.exec('CREATE TABLE IF NOT EXISTS fetches (repo PRIMARY KEY, fetched_at, error)');
+    if (error)
+      d.prepare('INSERT INTO fetches (repo, error) VALUES (?, ?) ON CONFLICT (repo) DO UPDATE SET error = ?').run(
+        repo,
+        error,
+        error,
+      );
+    else d.prepare('INSERT OR REPLACE INTO fetches (repo, fetched_at, error) VALUES (?, ?, NULL)').run(repo, at);
+  } finally {
+    d.close();
+  }
+}

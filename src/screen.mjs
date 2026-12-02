@@ -90,8 +90,8 @@ export function screen(db, css) {
   const source = new Map(c.sources.map((s) => [s.repo, s]));
 
   const sources = table(
-    ['Repository', 'Commit', 'Read at', 'State'],
-    c.sources.map((s) => [
+    ['Repository', 'Commit', 'Updated', 'State'],
+    c.sources.map((s, i) => [
       esc(s.repo),
       s.commit_sha
         ? link(
@@ -99,7 +99,8 @@ export function screen(db, css) {
             s.commit_sha.slice(0, 12),
           )
         : '—',
-      time(s.read_at),
+      time(waiting.updated[i].at) +
+        (waiting.updated[i].error ? ` <span class="bad">fetch failed: ${esc(waiting.updated[i].error)}</span>` : ''),
       unknown.has(s.repo) ? `<span class="bad">unknown: ${esc(unknown.get(s.repo))}</span>` : esc(s.layout),
     ]),
   );
@@ -191,7 +192,7 @@ export function screen(db, css) {
   );
   return page(
     css ?? '',
-    `<p>Snapshot ${time(waiting.snapshot)} (the oldest repository read; a partial poll refreshes only changed repositories). Read from GitHub every 5 minutes; this page reloads every 5 minutes. ` +
+    `<p>Snapshot ${time(waiting.snapshot)} (the newest repository update; each repository's time is under Sources). Fetched with git every 5 minutes; this page reloads every 5 minutes. ` +
       `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the solution order, the agent runway and the audit status against each interval.</p>` +
       (css ? '' : '<p class="bad">bricks styles not found in the bricks checkout: unstyled.</p>') +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
