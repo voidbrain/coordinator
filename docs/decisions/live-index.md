@@ -65,6 +65,15 @@ Generated-file conflicts are a separate, cheaper fix in any option: project-harn
 | Offline | Agents work on git as today; reservations and derived state catch up on reconnect |
 | Rules | Phase 1 changes no rule. Phase 2 changes rules ("name the PR by hand", "close after green CI", ID choice) and goes through F-020-T04 and T05 under the freeze |
 
+## Local clones (F-030)
+
+Design for coordinator:F-030-T01, built in F-030-T02, after the GitHub API rate limit (5,000 calls per hour, shared with the owner's account) ran out three times on 2026-12-02. Measured before the change from the live cache: one full poll asked about 2,700 API calls (3 conditional calls and 4 build calls per repository, plus a PR answer and at least one check-runs page for each of the 1,297 PRs the records name; nerv alone 667), and took 22 min 49 s (2026-12-02 21:00:35 to 21:23:24 UTC; 61 min in B-009).
+
+- **Where the clones live.** One bare clone per repository in `<data>/clones/<repo>.git` (default `~/.coordinator-index/clones`, or the `--data` folder), never a checkout the owner or an agent uses. `serve` creates it on the first poll and updates it with `git fetch --depth=1 --no-tags` of the manifest ref only; the builder reads the fetched commit with `git archive`, as it reads a local checkout. A clone is disposable: deleting the folder costs one fresh fetch.
+- **Authentication.** The existing read-only token file (`<data>/github-token`, read once by `serve`) reaches git through an askpass helper, `<data>/git-askpass.sh`, which holds no secret and prints the token from the git child's environment. The token is never on a command line, never printed, never stored by git (`credential.helper` is empty for the fetch). The token's **Contents: read** permission covers git fetch.
+- **What still uses the REST API.** The two conditional calls per repository per poll (recently updated PRs, for `merged_prs` and `work_stats`; CI runs, to notice new CI results), and PR state and CI for the PRs records name. A PR whose last answer is final (merged or closed, CI not pending) keeps that answer from the cache and is not asked again; a rate-limit answer (403 or 429) stops the asking at once and the PRs not asked keep their earlier answer. `rebuild --remote` and `backfill-merged` are unchanged.
+- **Failure handling.** A failed or timed-out fetch (2 minutes) skips that repository for the poll with no API call, keeps its last good rows, and logs `<repo>: git fetch failed: <reason>`; the next poll tries again. A repository is rebuilt only when its fetched commit or one of its two conditional answers changed.
+
 ## Who owns it, where it runs
 
 Owner questions 2026-11-26: "NERV or another dedicated project?" and "until a node is up NERV is up, so it can do/continue everything (if models can), correct?". Owning the code and hosting the process are separate choices.

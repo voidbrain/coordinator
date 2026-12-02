@@ -1,11 +1,11 @@
-// F-024-T03: the GitHub poller. Each repository's main, its recently updated PRs and its CI runs are asked with
-// conditional requests (If-None-Match): a 304 costs no rebuild and no rate limit, and only a repository with an
-// answer that changed is rebuilt. Read-only: GET requests with a read-only token.
+// F-024-T03: the GitHub poller. Each repository's recently updated PRs and its CI runs are asked with conditional
+// requests (If-None-Match): a 304 costs no rebuild and no rate limit, and only a repository with an answer that
+// changed is rebuilt. Read-only: GET requests with a read-only token. F-030-T02: main is read by `sync` (git fetch into
+// the repository's local clone, answering its commit) instead of the API; a new commit also rebuilds.
 import { readFileSync } from 'node:fs';
 import { mergedOf } from './merged-prs.mjs';
 
 const paths = (s) => [
-  `repos/${s.ownerName}/commits/${encodeURIComponent(s.ref)}`,
   `repos/${s.ownerName}/pulls?state=all&sort=updated&direction=desc&per_page=30`,
   `repos/${s.ownerName}/actions/runs?per_page=30`,
 ];
@@ -22,23 +22,26 @@ export function readToken(file) {
   return token;
 }
 
-// poll() asks every repository in turn and resolves to the ids it rebuilt. A repository's new ETags are kept only once
-// its rebuild succeeded, so a GitHub error or a failed rebuild is logged and tried again at the next poll, with the
+// poll() asks every repository in turn and resolves to the ids it rebuilt. A repository's new ETags and commit are kept
+// only once its rebuild succeeded; a failed fetch skips the repository (no API call) and keeps its last good rows, so a GitHub error or a failed rebuild is logged and tried again at the next poll, with the
 // last good cache kept meanwhile. B-009: a rebuild that never settles is bounded by rebuildMs — logged as a timeout,
 // its ETags kept — so one stuck repository cannot stop the poll chain.
 export function poller({
   list,
   token,
+  sync,
   rebuildOne,
   fetch = globalThis.fetch,
   log = () => {},
   rebuildMs = 15 * 60 * 1000,
 }) {
   const etags = new Map();
+  const built = new Map();
   return async function poll() {
     const rebuilt = [];
     for (const s of list)
       try {
+        const sha = await sync(s);
         const fresh = new Map();
         let merged = []; // F-029-T01: merged PRs of a changed pulls answer, handed to the rebuild
         for (const path of paths(s)) {
@@ -54,7 +57,7 @@ export function poller({
           else await response.arrayBuffer();
           fresh.set(path, response.headers.get('etag'));
         }
-        if (!fresh.size) continue;
+        if (!fresh.size && built.get(s.repo) === sha) continue;
         let timer;
         try {
           await Promise.race([
@@ -67,6 +70,7 @@ export function poller({
           clearTimeout(timer);
         }
         for (const [path, tag] of fresh) if (tag) etags.set(path, tag);
+        built.set(s.repo, sha);
         rebuilt.push(s.repo);
       } catch (e) {
         log(`${s.repo}: ${e.message}`);

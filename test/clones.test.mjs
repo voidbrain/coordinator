@@ -1,0 +1,162 @@
+// F-030-T02: the live index builds from local clones updated by git fetch. Local bare fixture repositories stand in
+// for GitHub (git's insteadOf points github.com at them; no network); the REST API is an invented fetch, asked only
+// for PR state and CI. The read tools answer the same as from the builder's remote read of the same commit.
+/* global Response */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { rebuild, rebuildOne } from '../src/live-index.mjs';
+import { askpass, buildFromClone, clonePath, syncClone } from '../src/clones.mjs';
+import { answer } from '../src/read-tools.mjs';
+
+const root = mkdtempSync(join(tmpdir(), 'clones '));
+test.after(() => rmSync(root, { recursive: true, force: true }));
+const remotes = join(root, 'remotes');
+writeFileSync(join(root, 'gitconfig'), `[url "file://${remotes}/"]\n\tinsteadOf = https://github.com/\n`);
+Object.assign(process.env, {
+  GIT_CONFIG_GLOBAL: join(root, 'gitconfig'),
+  GIT_CONFIG_NOSYSTEM: '1',
+  GIT_AUTHOR_NAME: 'Fixture',
+  GIT_AUTHOR_EMAIL: 'fixture@example.invalid',
+  GIT_COMMITTER_NAME: 'Fixture',
+  GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
+  GH_TOKEN: '',
+  GITHUB_TOKEN: '',
+});
+const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).trim();
+const backlog = (title) =>
+  '# Invented backlog\n\n## Work items\n\n' +
+  `### F-002\n\n**${title}**\n\n| Signal | Priority | Status | Effort |\n|---|---|---|---|\n| 🔴 | 🔺 P1 | Open | 🟢 Small |\n\n` +
+  '💻 **→ Human action required: Yes**<br />Next: an invented step.\n\n| Field | Value |\n|---|---|\n| PR / evidence | #7, #8 |\n\n---\n';
+
+// A working copy pushed to a bare repository at remotes/example/<name>.git, as GitHub would hold it.
+function repository(name) {
+  const work = join(root, 'work', name);
+  mkdirSync(join(work, 'docs'), { recursive: true });
+  writeFileSync(join(work, 'docs/BACKLOG.md'), backlog('Invented feature'));
+  git(work, 'init', '-q', '-b', 'main');
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'fixture');
+  const bare = join(remotes, 'example', `${name}.git`);
+  execFileSync('git', ['clone', '-q', '--bare', work, bare]);
+  git(work, 'remote', 'add', 'origin', bare);
+  return {
+    s: { repo: name, ownerName: `example/${name}`, ref: 'main', checkout: work },
+    bare,
+    commit: (title) => {
+      writeFileSync(join(work, 'docs/BACKLOG.md'), backlog(title));
+      git(work, 'commit', '-qam', title);
+      git(work, 'push', '-q', 'origin', 'main');
+    },
+  };
+}
+
+// An invented GitHub REST API over the bare repository: commit, tarball, PRs #7 (merged) and #8 (open), check runs.
+function fakeGitHub(bare) {
+  const asked = [];
+  const fetch = async (url) => {
+    const path = String(url).replace(/^https:\/\/api\.github\.com\/repos\/example\/[^/]+\//, '');
+    asked.push(path);
+    const json = (body) => new Response(JSON.stringify(body), { status: 200 });
+    if (path === 'commits/main') return json({ sha: git(bare, 'rev-parse', 'main') });
+    if (path.startsWith('tarball/'))
+      return new Response(
+        execFileSync('git', ['-C', bare, 'archive', '--format=tar.gz', '--prefix=top/', path.slice(8)]),
+        { status: 200 },
+      );
+    if (path === 'pulls/7')
+      return json({ state: 'closed', merged_at: '2026-11-01T10:00:00Z', head: { sha: 'c'.repeat(40) } });
+    if (path === 'pulls/8') return json({ state: 'open', merged_at: null, head: { sha: 'd'.repeat(40) } });
+    if (path.includes('/check-runs'))
+      return json({ total_count: 1, check_runs: [{ status: 'completed', conclusion: 'success' }] });
+    return new Response('{}', { status: 404 });
+  };
+  return { fetch, asked };
+}
+
+const TOOLS = [
+  ['record_lookup', { ref: 'hub:F-002' }],
+  ['waiting_on_me', {}],
+  ['blocked_by', { ref: 'hub:F-002' }],
+  ['work_graph', {}],
+];
+const answers = (db) =>
+  TOOLS.map(([name, args]) => {
+    const { snapshot, ...rest } = answer(db, name, args, new Date('2026-12-03T00:00:00Z'));
+    assert.ok(snapshot);
+    return rest;
+  });
+
+test('a build from the local clone answers every read tool as the remote read of the same commit does', async () => {
+  const { s, bare } = repository('hub');
+  const gh = fakeGitHub(bare);
+  const real = globalThis.fetch;
+  globalThis.fetch = gh.fetch;
+  const remoteDb = join(root, 'remote.sqlite');
+  try {
+    await rebuild(remoteDb, [s], { remote: true });
+  } finally {
+    globalThis.fetch = real;
+  }
+  const data = join(root, 'data-same');
+  const sha = await syncClone(data, s);
+  assert.equal(sha, git(bare, 'rev-parse', 'main'));
+  gh.asked.length = 0;
+  const db = join(data, 'index.sqlite');
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  assert.ok(
+    gh.asked.every((p) => p.startsWith('pulls/') || p.includes('/check-runs')),
+    gh.asked.join(', '),
+  );
+  assert.deepEqual(answers(db), answers(remoteDb));
+});
+
+test('a new commit is fetched; a merged PR keeps its answer and only the open one is asked again', async () => {
+  const { s, bare, commit } = repository('alpha');
+  const gh = fakeGitHub(bare);
+  const data = join(root, 'data-new');
+  const db = join(data, 'index.sqlite');
+  const build = () => rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  await syncClone(data, s);
+  await build();
+  commit('Invented feature, renamed');
+  assert.equal(await syncClone(data, s), git(bare, 'rev-parse', 'main'));
+  gh.asked.length = 0;
+  await build();
+  assert.deepEqual(gh.asked, ['pulls/8', `commits/${'d'.repeat(40)}/check-runs?per_page=100`]);
+  const { item } = answer(db, 'record_lookup', { ref: 'alpha:F-002' });
+  assert.equal(item.title, 'Invented feature, renamed');
+  assert.deepEqual(
+    item.prs.map((p) => [p.number, p.state, p.ci]),
+    [
+      [7, 'merged', 'success'],
+      [8, 'open', 'success'],
+    ],
+  );
+});
+
+test('a failed fetch throws a short reason and leaves the clone at its last good commit', async () => {
+  const { s, bare } = repository('beta');
+  const data = join(root, 'data-fail');
+  const good = await syncClone(data, s);
+  rmSync(bare, { recursive: true, force: true });
+  await assert.rejects(syncClone(data, s), /^Error: git fetch failed: .+/);
+  assert.equal(git(clonePath(data, s), 'rev-parse', 'refs/heads/main'), good);
+});
+
+test('the askpass helper answers the token from its environment and holds none itself', () => {
+  const file = askpass(join(root, 'data-askpass'));
+  const env = { ...process.env, COORDINATOR_GIT_TOKEN: 'invented-token' };
+  assert.equal(
+    execFileSync(file, ['Username for https://github.com: '], { env, encoding: 'utf8' }),
+    'x-access-token\n',
+  );
+  assert.equal(
+    execFileSync(file, ['Password for https://github.com: '], { env, encoding: 'utf8' }),
+    'invented-token\n',
+  );
+  assert.doesNotMatch(readFileSync(resolve(file), 'utf8'), /invented-token/);
+});

@@ -26,6 +26,9 @@ const temp = (t) => {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
+// F-030-T02: main is read by git fetch (sync answers each repository's commit), no longer by the API.
+const heads = new Map();
+const sync = async (s) => heads.get(s.repo) ?? 'a'.repeat(40);
 const list = [
   { repo: 'hub', ownerName: 'example/hub', ref: 'main' },
   { repo: 'alpha', ownerName: 'example/alpha', ref: 'main' },
@@ -45,18 +48,22 @@ function fakeGitHub() {
   return { fetch, requests, etags };
 }
 
-test('the first poll reads main, PRs and CI of every repository and rebuilds each; an unchanged second poll rebuilds none', async () => {
+test('the first poll reads PRs and CI of every repository and rebuilds each; an unchanged second poll rebuilds none', async () => {
   const gh = fakeGitHub();
   const rebuilt = [];
-  const poll = poller({ list, token: 'fixture-token', fetch: gh.fetch, rebuildOne: async (s) => rebuilt.push(s.repo) });
+  const poll = poller({
+    list,
+    sync,
+    token: 'fixture-token',
+    fetch: gh.fetch,
+    rebuildOne: async (s) => rebuilt.push(s.repo),
+  });
   assert.deepEqual(await poll(), ['hub', 'alpha']);
   assert.deepEqual(
     gh.requests.map((r) => r.path),
     [
-      'repos/example/hub/commits/main',
       'repos/example/hub/pulls?state=all&sort=updated&direction=desc&per_page=30',
       'repos/example/hub/actions/runs?per_page=30',
-      'repos/example/alpha/commits/main',
       'repos/example/alpha/pulls?state=all&sort=updated&direction=desc&per_page=30',
       'repos/example/alpha/actions/runs?per_page=30',
     ],
@@ -72,14 +79,37 @@ test('the first poll reads main, PRs and CI of every repository and rebuilds eac
 test('a new commit on one main, or a new CI result, rebuilds only that repository', async () => {
   const gh = fakeGitHub();
   const rebuilt = [];
-  const poll = poller({ list, token: 't', fetch: gh.fetch, rebuildOne: async (s) => rebuilt.push(s.repo) });
+  const poll = poller({ list, sync, token: 't', fetch: gh.fetch, rebuildOne: async (s) => rebuilt.push(s.repo) });
   await poll();
   rebuilt.length = 0;
-  gh.etags.set('repos/example/alpha/commits/main', '"v2"');
+  heads.set('alpha', 'b'.repeat(40));
   assert.deepEqual(await poll(), ['alpha']);
   gh.etags.set('repos/example/hub/actions/runs?per_page=30', '"v2"');
   assert.deepEqual(await poll(), ['hub']);
   assert.deepEqual(rebuilt, ['alpha', 'hub']);
+  heads.clear();
+});
+
+test('a failed git fetch skips that repository with no API call and its reason logged; the next poll retries it', async () => {
+  const gh = fakeGitHub();
+  const logged = [];
+  let down = true;
+  const poll = poller({
+    list,
+    sync: async (s) => {
+      if (down && s.repo === 'hub') throw Error('git fetch failed: could not read Username');
+      return 'a'.repeat(40);
+    },
+    token: 't',
+    fetch: gh.fetch,
+    rebuildOne: async () => {},
+    log: (line) => logged.push(line),
+  });
+  assert.deepEqual(await poll(), ['alpha']);
+  assert.deepEqual(logged, ['hub: git fetch failed: could not read Username']);
+  assert.ok(gh.requests.every((r) => !r.path.includes('/hub/')));
+  down = false;
+  assert.deepEqual(await poll(), ['hub']);
 });
 
 test('a failed rebuild or GitHub error keeps the old ETags, so the next poll tries that repository again', async () => {
@@ -88,6 +118,7 @@ test('a failed rebuild or GitHub error keeps the old ETags, so the next poll tri
   let fail = true;
   const poll = poller({
     list,
+    sync,
     token: 't',
     fetch: async (url, o) =>
       fail && url.includes('/hub/pulls') ? new Response('', { status: 502 }) : gh.fetch(url, o),
@@ -116,6 +147,7 @@ test(
     let hang = true;
     const poll = poller({
       list,
+      sync,
       token: 't',
       fetch: gh.fetch,
       rebuildMs: 50,

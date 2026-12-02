@@ -55,9 +55,10 @@ test('the poller hands the merged PRs of a changed pulls answer to rebuildOne, w
     list: [{ repo: 'hub', ownerName: 'example/hub', ref: 'main' }],
     token: 't',
     fetch,
+    sync: async () => 'a'.repeat(40),
     rebuildOne: async (s, merged) => got.push([s.repo, merged.map((p) => p.number)]),
   });
   await poll();
-  assert.equal(requests.length, 3);
+  assert.equal(requests.length, 2);
   assert.deepEqual(got, [['hub', [9, 8, 7]]]);
 });

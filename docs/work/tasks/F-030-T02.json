@@ -4,7 +4,7 @@
   "parent": "F-030",
   "title": "Build from local clones updated by git fetch",
   "goal": "Polls cost almost no API calls and finish quickly",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A committed failing test first with local bare fixture repositories (no network); the poller fetches and rebuilds only changed repositories; the existing MCP answers are unchanged (a test compares them)"
   ],
@@ -41,6 +41,10 @@
     {
       "pr": 170,
       "note": "plan"
+    },
+    {
+      "pr": 172,
+      "note": "F-030-T02"
     }
   ]
 }

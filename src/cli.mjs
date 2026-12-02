@@ -2,13 +2,15 @@
 // `serve` is the supervised process (launchd, Task Scheduler, systemd --user files in service/). F-024-T03: serve polls
 // GitHub every 5 minutes with conditional requests and rebuilds only a repository that changed, with the read-only
 // token from a file on the base. F-024-T04: serve also answers the MCP read tools on 127.0.0.1 (src/mcp.mjs);
-// F-024-T05: and the live screen (src/screen.mjs).
+// F-024-T05: and the live screen (src/screen.mjs). F-030-T02: serve reads each repository from its own clone in
+// <data>/clones, updated with git fetch; GitHub's API is asked only for PRs, CI runs and PR state.
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addMerged, backfillMerged } from './merged-prs.mjs';
-import { buildOne, rebuild, rebuildOne, sources } from './live-index.mjs';
+import { rebuild, rebuildOne, sources } from './live-index.mjs';
+import { buildFromClone, clonePath, syncClone } from './clones.mjs';
 import { mcpServer } from './mcp.mjs';
 import { bricksCss, screen } from './screen.mjs';
 import { poller, readToken } from './poller.mjs';
@@ -95,7 +97,6 @@ if (o.command === 'rebuild') {
     console.error(e.message);
     process.exit(1);
   }
-  process.env.GH_TOKEN = token; // the builder's GitHub reads (buildRemote) use it
   const db = join(o.data, 'index.sqlite');
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
   const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)));
@@ -109,9 +110,10 @@ if (o.command === 'rebuild') {
   const poll = poller({
     list: sources(o.checkout),
     token,
+    sync: (s) => syncClone(o.data, s, { token }),
     rebuildOne: (s, merged) =>
       rebuildOne(db, async (file) => {
-        await buildOne(file, s, true);
+        await buildFromClone(file, s, clonePath(o.data, s), { token });
         addMerged(file, s.repo, merged);
       }),
     log,
@@ -122,7 +124,7 @@ if (o.command === 'rebuild') {
   const run = async () => {
     try {
       const rebuilt = await poll();
-      if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from GitHub`);
+      if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from local clones`);
     } catch (e) {
       try {
         log(`poll failed: ${e.message}`);
