@@ -22,7 +22,11 @@ const step = (id, status, areas) => ({
   path: `docs/work/tasks/${id}.json`,
   content: pretty({ version: 1, id, status, areas, title: 'Invented step' }),
 });
-const STEPS = [step('F-001-T01', 'planned', ['alpha']), step('F-001-T02', 'closed', ['alpha']), step('F-002-T01', 'ready', ['beta'])];
+const STEPS = [
+  step('F-001-T01', 'planned', ['alpha']),
+  step('F-001-T02', 'closed', ['alpha']),
+  step('F-002-T01', 'ready', ['beta']),
+];
 const input = (op, over = {}) => ({
   repo: 'demo',
   solution: 'coord',
@@ -37,11 +41,18 @@ const file = (r, repo, path) => r.changes.find((c) => c.repo === repo && c.path 
 test('rename changes the id and title, retags every step and the solution order; notes and scope stay', () => {
   const r = proposeAreaEdit(input({ kind: 'rename', area: 'alpha', to: 'alpha-two', title: 'Alpha, renamed' }));
   assert.equal(r.ok, true, r.message);
-  assert.deepEqual(JSON.parse(file(r, 'demo', 'docs/areas.json')).areas[0], { id: 'alpha-two', title: 'Alpha, renamed' });
+  assert.deepEqual(JSON.parse(file(r, 'demo', 'docs/areas.json')).areas[0], {
+    id: 'alpha-two',
+    title: 'Alpha, renamed',
+  });
   assert.equal(JSON.parse(file(r, 'demo', 'docs/areas.json')).areas[1].scope, 'kept');
   for (const p of ['docs/work/tasks/F-001-T01.json', 'docs/work/tasks/F-001-T02.json'])
     assert.deepEqual(JSON.parse(file(r, 'demo', p)).areas, ['alpha-two']);
-  assert.equal(file(r, 'demo', 'docs/work/tasks/F-002-T01.json'), undefined, 'an untouched step is not in the change set');
+  assert.equal(
+    file(r, 'demo', 'docs/work/tasks/F-002-T01.json'),
+    undefined,
+    'an untouched step is not in the change set',
+  );
   assert.deepEqual(JSON.parse(file(r, 'coord', 'docs/solution-areas.json')).items, [
     { ref: 'demo:beta', note: 'first' },
     { ref: 'other:gamma' },
@@ -60,7 +71,9 @@ test('a title-only rename touches only the area list', () => {
 });
 
 test('add places the area in the project list and the solution order', () => {
-  const r = proposeAreaEdit(input({ kind: 'add', area: 'delta', title: 'Delta work', after: 'alpha', solutionAfter: 'demo:beta' }));
+  const r = proposeAreaEdit(
+    input({ kind: 'add', area: 'delta', title: 'Delta work', after: 'alpha', solutionAfter: 'demo:beta' }),
+  );
   assert.equal(r.ok, true, r.message);
   assert.deepEqual(
     JSON.parse(file(r, 'demo', 'docs/areas.json')).areas.map((a) => a.id),
@@ -111,8 +124,13 @@ test('move-step retags one step and leaves the lists alone', () => {
 });
 
 test('a retag keeps the rest of a step file byte for byte, even when it is not canonical JSON', () => {
-  const odd = { path: 'docs/work/tasks/F-003-T01.json', content: '{"id": "F-003-T01", "status": "planned", "areas": ["alpha"], "x": [1,2]}\n' };
-  const r = proposeAreaEdit(input({ kind: 'move-step', step: 'F-003-T01', from: 'alpha', to: 'beta' }, { steps: [odd] }));
+  const odd = {
+    path: 'docs/work/tasks/F-003-T01.json',
+    content: '{"id": "F-003-T01", "status": "planned", "areas": ["alpha"], "x": [1,2]}\n',
+  };
+  const r = proposeAreaEdit(
+    input({ kind: 'move-step', step: 'F-003-T01', from: 'alpha', to: 'beta' }, { steps: [odd] }),
+  );
   assert.equal(r.ok, true, r.message);
   assert.equal(r.changes[0].content, '{"id": "F-003-T01", "status": "planned", "areas": ["beta"], "x": [1,2]}\n');
 });
@@ -139,7 +157,10 @@ test('invalid edits are refused with a reason', () => {
     assert.equal(r.ok, false, JSON.stringify(op));
     assert.match(r.message, why, JSON.stringify(op));
   }
-  assert.match(proposeAreaEdit(input({ kind: 'add', area: 'd', title: 'D' }, { areas: '{' })).message, /area list is not valid JSON/);
+  assert.match(
+    proposeAreaEdit(input({ kind: 'add', area: 'd', title: 'D' }, { areas: '{' })).message,
+    /area list is not valid JSON/,
+  );
 });
 
 test('the CLI reads the checkouts from .solution.json and prints the change set', () => {
@@ -148,7 +169,10 @@ test('the CLI reads the checkouts from .solution.json and prints the change set'
   const demo = join(dir, 'demo');
   mkdirSync(join(coord, 'docs'), { recursive: true });
   mkdirSync(join(demo, 'docs/work/tasks'), { recursive: true });
-  writeFileSync(join(coord, '.solution.json'), pretty({ id: 'coord', repositories: [{ id: 'demo', path: '../demo' }] }));
+  writeFileSync(
+    join(coord, '.solution.json'),
+    pretty({ id: 'coord', repositories: [{ id: 'demo', path: '../demo' }] }),
+  );
   writeFileSync(join(coord, 'docs/solution-areas.json'), ORDER);
   writeFileSync(join(demo, 'docs/areas.json'), AREAS);
   for (const s of STEPS) writeFileSync(join(demo, s.path), s.content);
@@ -156,10 +180,7 @@ test('the CLI reads the checkouts from .solution.json and prints the change set'
     execFileSync('node', [join(root, 'tools/area-edit.mjs'), ...args, '--checkout', coord], { encoding: 'utf8' });
   const r = JSON.parse(run('remove', '--repo', 'demo', '--area', 'alpha', '--move-to', 'beta'));
   assert.equal(r.ok, true, r.message);
-  assert.deepEqual(
-    [...new Set(r.changes.map((c) => c.repo))],
-    ['demo', 'coord'],
-  );
+  assert.deepEqual([...new Set(r.changes.map((c) => c.repo))], ['demo', 'coord']);
   let refusal;
   try {
     run('remove', '--repo', 'demo', '--area', 'alpha');

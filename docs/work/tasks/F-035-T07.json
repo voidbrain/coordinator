@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Area-edit job: rename, add, remove an area; move a step to another area",
   "goal": "Areas change through reviewed PRs, never by hand",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A job, run by NERV behind its Orange card like the reorder job, edits the owning project's docs/areas.json, retags its steps and updates docs/solution-areas.json here; refuses removing an area that still holds open steps unless they move; one PR per repository touched",
     "Owner 2026-12-03 (\"ok\"): option B with a Now lane (nerv:F-164-T26): positions are kept inside each area and travel with it; Now pins keep their home area",
@@ -49,5 +49,6 @@
       "pr": 186,
       "note": "Planned"
     }
-  ]
+  ],
+  "evidence": "2026-12-04: src/area-edit.mjs and tools/area-edit.mjs (rename, add, remove with --move-to, move-step; one change set per repository, read-only like tools/reorder.mjs); test/area-edit.test.mjs committed failing first, 9 tests pass. NERV wiring behind the Orange card is 𖣂 NERV work."
 }
