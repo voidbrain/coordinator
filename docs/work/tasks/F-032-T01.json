@@ -37,7 +37,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 h remaining",
-    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-03: a node takes its own rank, else its record's (a step inherits its ranked record), else null.",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-03: a node takes its own rank, else its record's (a step inherits its ranked record), else null. Verified live 2026-12-03 after the owner's kickstart: solution_order answered 15 items at d32bdc61; 62 of nerv's 523 work_graph nodes ranked.",
     "reviewed": "2026-12-03",
     "agentHours": 0,
     "baselineAgentHours": 2,

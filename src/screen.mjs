@@ -70,11 +70,12 @@ function healthRows(db) {
 }
 
 export function screen(db, css) {
-  let c, waiting, health;
+  let c, waiting, health, order;
   try {
     c = load(db);
     health = healthRows(db);
     waiting = answer(db, 'waiting_on_me', {});
+    order = answer(db, 'solution_order', {});
   } catch (e) {
     return page(css ?? '', `<p class="bad">${esc(e.message)}.</p>`);
   }
@@ -186,6 +187,24 @@ export function screen(db, css) {
         ),
     )
     .join('');
+  // F-032-T02: the owner's solution order, read from the order file at the cached commit, with each item's live status.
+  const orderSection =
+    (order.problem ? `<p class="bad">${esc(order.problem)}</p>` : '') +
+    (order.items.length
+      ? `<p>Read from ${link(order.source?.url, order.source?.file ?? 'the order file')} at the cached commit; take the first ready item.</p>` +
+        table(
+          ['#', 'Item', 'Title', 'Status', 'Note'],
+          order.items.map((i) => [
+            String(i.rank),
+            i.known ? link(i.source?.url, i.ref) : esc(i.ref),
+            i.known ? esc(i.title) : '—',
+            i.known ? esc(i.status) : '<span class="bad">not in any backlog</span>',
+            esc(i.note),
+          ]),
+        )
+      : order.problem
+        ? ''
+        : '<p>No solution order in the index.</p>');
   const problems = table(
     ['Repository', 'File', 'Problem'],
     c.problems.map((p) => [esc(p.repo), esc(p.file ?? '—'), esc(p.message)]),
@@ -193,8 +212,9 @@ export function screen(db, css) {
   return page(
     css ?? '',
     `<p>Snapshot ${time(waiting.snapshot)} (the newest repository update; each repository's time is under Sources). Fetched with git every 5 minutes; this page reloads every 5 minutes. ` +
-      `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the solution order, the agent runway and the audit status against each interval.</p>` +
+      `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the agent runway and the audit status against each interval.</p>` +
       (css ? '' : '<p class="bad">bricks styles not found in the bricks checkout: unstyled.</p>') +
+      `<section><h2>Solution order</h2>${orderSection}</section>` +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
       `<section><h2>Critical path</h2>${criticalSection}</section>` +
       `<section><h2>Waiting for the owner</h2>${owner}</section><section><h2>Open work by repository</h2>${open}</section>` +

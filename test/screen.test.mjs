@@ -9,6 +9,7 @@ import { write } from '../tools/backlog-index.mjs';
 import { A, cache } from './fixture-cache.mjs';
 import { bricksCss, screen } from '../src/screen.mjs';
 import { mcpServer } from '../src/mcp.mjs';
+import { addOrder } from '../src/order.mjs';
 
 const row = (html, text) => html.split('<tr').find((r) => r.includes(text)) ?? '';
 
@@ -93,4 +94,47 @@ test('the server answers the screen at / beside the MCP tools', async (t) => {
   assert.equal(r.status, 200);
   assert.match(r.headers.get('content-type'), /^text\/html; charset=utf-8/);
   assert.equal(await r.text(), '<!doctype html><p>screen</p>');
+});
+
+// F-032-T02: the solution order on the screen, from the cache: rank, the item linked to its file, live status, note.
+const ordered = async (t, files) => {
+  const db = cache(t);
+  await addOrder(db, 'alpha', () => ({ read: async (path) => files[path] ?? null }));
+  return db;
+};
+const ORDER_FILES = {
+  '.solution.json': JSON.stringify({ order: 'docs/solution-order.json' }),
+  'docs/solution-order.json': JSON.stringify({
+    items: [{ ref: 'alpha:F-001-T02', note: 'owner <first>' }, { ref: 'beta:F-003' }, { ref: 'alpha:F-009' }],
+  }),
+};
+
+test('the screen lists the solution order with rank, linked item, live status and note', async (t) => {
+  const html = screen(await ordered(t, ORDER_FILES), '');
+  const order = html.slice(html.indexOf('<h2>Solution order'), html.indexOf('<h2>Sources'));
+  assert.ok(
+    html.indexOf('<h2>Solution order') >= 0 && html.indexOf('<h2>Solution order') < html.indexOf('<h2>Sources'),
+  );
+  assert.match(
+    row(order, 'alpha:F-001-T02'),
+    new RegExp(
+      `<td>1</td><td><a href="https://github.com/example/alpha/blob/${A}/docs/work/tasks/F-001-T02.json">alpha:F-001-T02</a></td><td>Invented F-001-T02</td><td>planned</td><td>owner &lt;first&gt;</td>`,
+    ),
+  );
+  assert.match(row(order, 'beta:F-003'), /<td>2<\/td>.*<td>Open<\/td>/);
+  assert.match(
+    row(order, 'alpha:F-009'),
+    /<td>3<\/td><td>alpha:F-009<\/td><td>—<\/td><td><span class="bad">not in any backlog<\/span><\/td>/,
+  );
+  assert.match(order, /docs\/solution-order\.json/);
+});
+
+test('a malformed order shows its problem; no order says so', async (t) => {
+  const bad = screen(await ordered(t, { ...ORDER_FILES, 'docs/solution-order.json': '1. alpha:F-001' }), '');
+  assert.match(bad.slice(bad.indexOf('<h2>Solution order')), /<p class="bad">[^<]*not valid JSON/);
+  const none = screen(cache(t), '');
+  assert.match(
+    none.slice(none.indexOf('<h2>Solution order')),
+    /^<h2>Solution order<\/h2><p>No solution order in the index\.<\/p>/,
+  );
 });

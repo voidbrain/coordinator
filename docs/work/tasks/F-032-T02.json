@@ -4,7 +4,7 @@
   "parent": "F-032",
   "title": "The live screen shows the solution order",
   "goal": "The full page shows the order with live state per item",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The live index screen lists the order (rank, reference linked to its record, note, live status) from the cache",
     "Test on the rendered page; no backlog IDs as user prose beyond the references themselves"
@@ -33,11 +33,16 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h",
-    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-03: a Solution order section first on the live screen (rank, linked item, live status, note; unknown items and a malformed order flagged).",
     "reviewed": "2026-12-03",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
-  }
+  },
+  "prs": [
+    {
+      "pr": 181
+    }
+  ]
 }
