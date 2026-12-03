@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 50.25 h agent + 4 h owner across 45 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 56.25 h agent + 4 h owner across 47 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -778,7 +778,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 13 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 19 h agent + 0.5 h owner | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-035-T01 — Reconcile the six projects below harness 10.27.0 (one-time owner exception) (Implemented; verification pending).
 
@@ -795,9 +795,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟡 Medium | <a id="f-035-t01"></a>F-035-T01 — Reconcile the six projects below harness 10.27.0 (one-time owner exception) | 3.5 h | 0 h | 3.5 h | Implemented; verification pending | — | [F-035-T03](#f-035-t03) | live-index-migration | 🤖 | — |
 | 🟡 Medium | <a id="f-035-t02"></a>F-035-T02 — Read each project's areas.json and the solution area order; checks, progress, live screen | 3.5 h | 0 h | 3.5 h | Implemented; verification pending | — | [F-035-T03](#f-035-t03) | live-index-migration | 🤖 | [PR #184](https://github.com/voidbrain/coordinator/pull/184) Areas in the live index |
 | 🟡 Medium | <a id="f-035-t03"></a>F-035-T03 — Write each project's areas.json and tag its open steps | 4 h | 0 h | 4 h | Implemented; verification pending | [F-035-T01](#f-035-t01), [F-035-T02](#f-035-t02) | [F-035-T04](#f-035-t04), [F-035-T05](#f-035-t05) | live-index-migration | 🤖 | [PR #185](https://github.com/voidbrain/coordinator/pull/185) Solution area order and this repository area list |
+| 🟡 Medium | <a id="f-035-t06"></a>F-035-T06 — Order file v2: Now pins and positions inside each area; the reorder job writes them | 3 h | 0 h | 3 h | Planned | — | — | live-index-migration | 🤖 | — |
+| 🟡 Medium | <a id="f-035-t07"></a>F-035-T07 — Area-edit job: rename, add, remove an area; move a step to another area | 3 h | 0 h | 3 h | Planned | — | — | live-index-migration | 🤖 | — |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Owner: confirm the area lists and their order | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-035-T03](#f-035-t03) | — | live-index-migration | ⏳ 🤔 | — |
 | 🟡 Medium | <a id="f-035-t05"></a>F-035-T05 — Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet | 2 h | 0 h | 2 h | Planned | [F-035-T03](#f-035-t03) | — | live-index-migration | ⏳ 🤖 | — |
-| 🟣 Very large | **Total** | 13 h | 0 h (0 of 5 steps recorded) | 13 h agent + 0.5 h owner | 0 of 5 completed | | | | | |
+| 🟣 Very large | **Total** | 19 h | 0 h (0 of 7 steps recorded) | 19 h agent + 0.5 h owner | 0 of 7 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
