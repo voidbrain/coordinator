@@ -5,24 +5,49 @@
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 
-const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit'];
+const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit', 'template', 'reviews'];
 const SHA = /^[a-f0-9]{40}$/;
 
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
 // future. `read(path)` answers a file's text or null; `list(dir)` its entry names ([] when absent).
 export async function healthOf({ read, list, today = new Date().toISOString().slice(0, 10) }) {
-  let version = null;
+  let harness = null;
   try {
-    const v = JSON.parse((await read('.harness.json')) ?? 'null')?.version;
-    if (typeof v === 'string' && v) version = v;
+    harness = JSON.parse((await read('.harness.json')) ?? 'null');
   } catch {
     // not valid JSON: unknown
   }
-  const dates = (await list('docs/audits'))
-    .map((f) => /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1])
-    .filter((d) => d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today)
-    .sort();
-  return { harness_version: version, last_audit: dates.at(-1) ?? null };
+  const text = (v) => (typeof v === 'string' && v ? v : null);
+  const newest = async (dir) =>
+    (await list(dir))
+      .map((f) => /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1])
+      .filter((d) => d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today)
+      .sort()
+      .at(-1) ?? null;
+  const lastAudit = await newest('docs/audits');
+  // F-033-T09: each periodic review with its newest dated evidence and its interval from .harness.json.
+  const days = (v) => (Number.isInteger(v) && v > 0 ? v : null);
+  const reviews = [];
+  if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', last: lastAudit, days: harness.audit.days });
+  if (days(harness?.maintenance?.reviewDays)) {
+    let last = null;
+    try {
+      const r = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null')?.reviewed;
+      if (typeof r === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r) && r.slice(0, 10) <= today) last = r.slice(0, 10);
+    } catch {
+      // not valid JSON: unknown
+    }
+    reviews.push({ kind: 'maintenance', last, days: harness.maintenance.reviewDays });
+  }
+  for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
+    if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
+      reviews.push({ kind, last: await newest(`docs/reviews/${kind}`), days: r.days });
+  return {
+    harness_version: text(harness?.version),
+    last_audit: lastAudit,
+    template: text(harness?.template),
+    reviews: JSON.stringify(reviews),
+  };
 }
 
 const git = (cwd, ...args) =>
@@ -70,20 +95,30 @@ export async function addHealth(db, repo, readerFor) {
   const d = new DatabaseSync(db);
   try {
     d.exec(`CREATE TABLE IF NOT EXISTS health (${COLUMNS.join(', ')})`);
+    // A cache from before F-033-T09 lacks the newer columns.
+    const have = new Set(
+      d
+        .prepare('PRAGMA table_info(health)')
+        .all()
+        .map((c) => c.name),
+    );
+    for (const c of COLUMNS) if (!have.has(c)) d.exec(`ALTER TABLE health ADD COLUMN ${c}`);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     const sha = SHA.test(s?.commit_sha ?? '') ? s.commit_sha : null;
-    let found = { harness_version: null, last_audit: null };
+    let found = { harness_version: null, last_audit: null, template: null, reviews: null };
     try {
       if (sha) found = await healthOf(readerFor(sha, s.owner_name));
     } catch {
       // unknown
     }
     d.prepare('DELETE FROM health WHERE repo = ?').run(repo);
-    d.prepare(`INSERT INTO health (${COLUMNS.join(', ')}) VALUES (?, ?, ?, ?)`).run(
+    d.prepare(`INSERT INTO health (${COLUMNS.join(', ')}) VALUES (?, ?, ?, ?, ?, ?)`).run(
       repo,
       sha,
       found.harness_version,
       found.last_audit,
+      found.template,
+      found.reviews,
     );
   } finally {
     d.close();

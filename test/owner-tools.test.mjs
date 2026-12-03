@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { A, cache } from './fixture-cache.mjs';
+import { A, B, cache } from './fixture-cache.mjs';
 import { answer } from '../src/read-tools.mjs';
 
 test('work_graph nodes carry their state and block, and the answer carries the source problems', (t) => {
@@ -44,4 +44,34 @@ test("project_health gives each repository's harness version and last audit at t
   // beta's row is from another commit than the cached backlog: unknown, never stale.
   assert.deepEqual(repo('beta'), { repo: 'beta', harnessVersion: null, lastAudit: null });
   assert.deepEqual(repo('gamma'), { repo: 'gamma', harnessVersion: null, lastAudit: null });
+});
+
+test('project_health gives each review its next due date and whether it is overdue, and the latest template release', (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.exec('CREATE TABLE health (repo, commit_sha, harness_version, last_audit, template, reviews)');
+  const reviews = JSON.stringify([
+    { kind: 'audit', last: '2026-11-25', days: 7 },
+    { kind: 'token', last: '2026-11-30', days: 30 },
+    { kind: 'skills', last: null, days: 30 },
+  ]);
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?)').run(
+    'alpha',
+    A,
+    '10.27.0',
+    '2026-11-25',
+    'example/beta',
+    reviews,
+  );
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?)').run('beta', B, '11.0.0', null, null, '[]');
+  d.close();
+  const alpha = answer(db, 'project_health', {}, new Date('2026-12-04T12:00:00Z')).projects.find(
+    (x) => x.repo === 'alpha',
+  );
+  assert.equal(alpha.latestRelease, '11.0.0');
+  assert.deepEqual(alpha.reviews, [
+    { kind: 'audit', last: '2026-11-25', days: 7, due: '2026-12-02', overdue: true },
+    { kind: 'token', last: '2026-11-30', days: 30, due: '2026-12-30', overdue: false },
+    { kind: 'skills', last: null, days: 30, due: null, overdue: true },
+  ]);
 });
