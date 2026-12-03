@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { loadHealth } from './health.mjs';
 import { answer, load } from './read-tools.mjs';
 import { buildWorkGraph } from './work-graph.mjs';
+import { ownerView } from './owner-view.mjs';
 
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const DASHBOARD = 'https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION-DASHBOARD.md';
@@ -106,6 +107,23 @@ export function screen(db, css) {
       unknown.has(s.repo) ? `<span class="bad">unknown: ${esc(unknown.get(s.repo))}</span>` : esc(s.layout),
     ]),
   );
+  const graph = buildWorkGraph(c);
+  // F-033-T02: step states and the agent runway, as the dashboard's owner view defines them.
+  const view = ownerView(graph);
+  const doable = (repo) => {
+    const w = view.runway.get(repo);
+    return w ? `${w.unestimated.length ? 'at least ' : ''}${w.agent}` : '0';
+  };
+  // A record's state is its first open step's, in work order; a step's is its own (F-033-T02).
+  const itemState = (ref) => {
+    const own = view.states.get(ref);
+    if (own) return own.state;
+    const [repo, id] = ref.split(':');
+    const first = graph.nodes
+      .filter((n) => n.repo === repo && n.parent === id && n.state !== 'done')
+      .sort((a, b) => a.stepId.localeCompare(b.stepId))[0];
+    return first ? view.states.get(first.id).state : null;
+  };
   const summary = table(
     [
       'Repository',
@@ -115,9 +133,10 @@ export function screen(db, css) {
       'Problems',
       'Harness',
       'Last audit',
+      'Doable agent h',
     ],
     repos.map((repo) => {
-      if (unknown.has(repo)) return [esc(repo), 'unknown', 'unknown', 'unknown', '1', 'unknown', 'unknown'];
+      if (unknown.has(repo)) return [esc(repo), 'unknown', 'unknown', 'unknown', '1', 'unknown', 'unknown', 'unknown'];
       const steps = openSteps.filter((s) => s.repo === repo);
       return [
         esc(repo),
@@ -127,10 +146,10 @@ export function screen(db, css) {
         String(c.problems.filter((p) => p.repo === repo).length),
         esc(health.get(repo)?.harness_version ?? 'unknown'),
         esc(health.get(repo)?.last_audit ?? 'unknown'),
+        esc(doable(repo)),
       ];
     }),
   );
-  const graph = buildWorkGraph(c);
   const graphById = new Map(graph.nodes.map((n) => [n.id, n]));
   const chainText = graph.criticalPath.length
     ? `<p>Longest open chain (${esc(graph.totalHours)} h${graph.partial ? ', partial: some steps lack estimates or are blocked' : ''}): ` +
@@ -161,6 +180,33 @@ export function screen(db, css) {
       )
     : '';
   const criticalSection = `${chainText}${slackTable}${graphProblems ? `<h3>Graph problems</h3>${graphProblems}` : ''}`;
+  const blockText = (b) =>
+    b
+      ? `${{ owner: 'owner step', unknown: 'unknown prerequisite', unavailable: 'unavailable prerequisite', cycle: 'cycle', 'record-blocked': 'record marked Blocked' }[b.kind]} ${esc(b.id)}`
+      : '';
+  const runwaySection = table(
+    ['Repository', 'Doable agent h', 'Not estimated', 'Blocks', 'Owner h that unblock'],
+    [...view.runway].map(([repo, w]) => [
+      esc(repo),
+      esc(doable(repo)),
+      esc(w.unestimated.join(', ') || '—'),
+      w.blocks.map(blockText).join('; ') || '—',
+      esc(w.unblockOwnerHours),
+    ]),
+  );
+  const blockedSteps = graph.nodes.filter((n) => view.states.get(n.id)?.state === 'Blocked');
+  const blockedSection = blockedSteps.length
+    ? table(
+        ['Step', 'Title', 'Block'],
+        blockedSteps.map((n) => [link(n.source?.url, n.id), esc(n.title), blockText(view.states.get(n.id).block)]),
+      )
+    : '<p>None.</p>';
+  const idleSection = view.nothingToDo.length
+    ? table(
+        ['Repository', 'Why'],
+        view.nothingToDo.map((x) => [esc(x.repo), esc(x.why)]),
+      )
+    : '<p>None.</p>';
   const owner = table(
     ['Step', 'Title', 'Kind', 'Owner h'],
     waiting.steps.map((s) => [
@@ -176,7 +222,7 @@ export function screen(db, css) {
       (repo) =>
         `<h3>${esc(repo)}</h3>` +
         table(
-          ['Record', 'Title', 'Status', 'Next'],
+          ['Record', 'Title', 'Status', 'Next', 'State'],
           openRecords
             .filter((r) => r.repo === repo)
             .map((r) => [
@@ -184,23 +230,34 @@ export function screen(db, css) {
               esc(r.title),
               esc(r.status),
               esc(r.next),
+              esc(itemState(`${repo}:${r.id}`) ?? '—'),
             ]),
         ),
     )
     .join('');
   // F-032-T02: the owner's solution order, read from the order file at the cached commit, with each item's live status.
+  let picked = false;
+  const orderState = (i) => {
+    const s = i.known ? itemState(i.ref) : null;
+    if (s === 'Ready' && !picked) {
+      picked = true;
+      return '▶ Ready';
+    }
+    return s ?? '—';
+  };
   const orderSection =
     (order.problem ? `<p class="bad">${esc(order.problem)}</p>` : '') +
     (order.items.length
       ? `<p>Read from ${link(order.source?.url, order.source?.file ?? 'the order file')} at the cached commit; take the first ready item.</p>` +
         table(
-          ['#', 'Item', 'Title', 'Status', 'Note'],
+          ['#', 'Item', 'Title', 'Status', 'Note', 'State'],
           order.items.map((i) => [
             String(i.rank),
             i.known ? link(i.source?.url, i.ref) : esc(i.ref),
             i.known ? esc(i.title) : '—',
             i.known ? esc(i.status) : '<span class="bad">not in any backlog</span>',
             esc(i.note),
+            esc(orderState(i)),
           ]),
         )
       : order.problem
@@ -236,6 +293,8 @@ export function screen(db, css) {
       `<section><h2>Areas</h2>${areaSection}</section>` +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
       `<section><h2>Critical path</h2>${criticalSection}</section>` +
+      `<section><h2>Agent runway</h2><p>Agent hours that can run before work reaches a block, per repository.</p>${runwaySection}</section>` +
+      `<section><h2>Blocked</h2>${blockedSection}</section><section><h2>Nothing to do</h2>${idleSection}</section>` +
       `<section><h2>Waiting for the owner</h2>${owner}</section><section><h2>Open work by repository</h2>${open}</section>` +
       `<section><h2>Source problems</h2>${problems}</section>`,
   );

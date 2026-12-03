@@ -8,7 +8,8 @@
   "acceptance": [
     "Found by F-033-T01's section map: the record's Check needs every dashboard section; T02 to T04 left these two out",
     "This repository's outcome records (status, human action, effort, component links) and component items (status, human action, effort, reviewed) on the live page from the cache, as the dashboard shows them",
-    "Tests committed failing first"
+    "Tests committed failing first",
+    "From F-033-T02 (not covered there): Waiting for the owner adds each record's own owner hours beside its steps; Open work lists records in each backlog's own order; an implemented step that only awaits verification is Ready but never the ▶ pick, and a record whose steps are all done reads \"Ready (to close)\""
   ],
   "dependsOn": [
     "F-033-T01"
@@ -34,12 +35,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Re-estimated 2026-12-03: +0.5 h, details moved from F-033-T02.",
     "reviewed": "2026-12-03",
-    "agentHours": 1.5,
+    "agentHours": 2,
     "baselineAgentHours": 1.5,
-    "estimateAgentHours": 1.5
+    "estimateAgentHours": 2
   },
   "areas": [
     "live-index-migration"
@@ -48,6 +49,10 @@
     {
       "pr": 193,
       "note": "planned"
+    },
+    {
+      "pr": 194,
+      "note": "scope from T02"
     }
   ]
 }

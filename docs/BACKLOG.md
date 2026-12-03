@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 60.25 h agent + 4 h owner across 50 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 60.75 h agent + 4 h owner across 50 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -695,7 +695,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 9.5 h agent + 0.25 h owner | [F-032-T02](#f-032-t02) | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 10 h agent + 0.25 h owner | [F-032-T02](#f-032-t02) | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -730,13 +730,13 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Map each dashboard section to the live index: served, or missing | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02), [F-033-T03](#f-033-t03), [F-033-T04](#f-033-t04), [F-033-T07](#f-033-t07) | live-index-migration | 🤖 | [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented |
-| 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | 🤖 | [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented |
 | 🟡 Medium | <a id="f-033-t03"></a>F-033-T03 — Full page: remaining effort and audits, reviews and harness versions | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-033-t04"></a>F-033-T04 — Full page: gap review proposals | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | — |
-| 🟡 Medium | <a id="f-033-t07"></a>F-033-T07 — Full page: integration outcomes and component work | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned |
+| 🟡 Medium | <a id="f-033-t07"></a>F-033-T07 — Full page: integration outcomes and component work | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02 |
 | 🟢 Small | <a id="f-033-t05"></a>F-033-T05 — Owner: the full page replaces the dashboard | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-033-T02](#f-033-t02), [F-033-T03](#f-033-t03), [F-033-T04](#f-033-t04), [F-032-T02](#f-032-t02), [F-033-T07](#f-033-t07) | [F-033-T06](#f-033-t06) | live-index-migration | ⏳ 🧑‍🔧 | — |
 | 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05) | — | live-index-migration | ⏳ 🤖 | — |
-| 🟣 Very large | **Total** | 9.5 h | 0 h (0 of 7 steps recorded) | 9.5 h agent + 0.25 h owner | 0 of 7 completed | | | | | |
+| 🟣 Very large | **Total** | 10 h | 0 h (0 of 7 steps recorded) | 10 h agent + 0.25 h owner | 0 of 7 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -745,7 +745,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
