@@ -160,3 +160,28 @@ test('the askpass helper answers the token from its environment and holds none i
   );
   assert.doesNotMatch(readFileSync(resolve(file), 'utf8'), /invented-token/);
 });
+
+// F-032-T01: the clone build reads the solution order at the fetched commit (the join of clone, reader and tool).
+test('a build from the local clone caches the solution order the manifest names', async () => {
+  const { s } = repository('orders');
+  const work = s.checkout;
+  writeFileSync(join(work, '.solution.json'), JSON.stringify({ id: 'orders', order: 'docs/solution-order.json' }));
+  writeFileSync(
+    join(work, 'docs/solution-order.json'),
+    JSON.stringify({ items: [{ ref: 'orders:F-002', note: 'invented' }] }, null, 2) + '\n',
+  );
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'order');
+  git(work, 'push', '-q', 'origin', 'main');
+  const data = join(root, 'data-order');
+  const sha = await syncClone(data, s);
+  const db = join(data, 'index.sqlite');
+  const gh = fakeGitHub(join(remotes, 'example', 'orders.git'));
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  const a = answer(db, 'solution_order', {}, new Date('2026-12-03T00:00:00Z'));
+  assert.deepEqual(
+    a.items.map((i) => [i.rank, i.ref, i.note, i.known]),
+    [[1, 'orders:F-002', 'invented', true]],
+  );
+  assert.equal(a.source.commit, sha);
+});
