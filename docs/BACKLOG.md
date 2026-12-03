@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23 h agent + 3.25 h owner across 34 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 24 h agent + 3.25 h owner across 35 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -548,9 +548,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | `nerv:F-150-T01` | — | — | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h agent + 0.25 h owner | `nerv:F-150-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-025-T04 — Owner reorders in NERV's card and merges the PR (Planned).
+💻 **→** Next: F-025-T05 — The reorder job accepts new records added to the end of the draft (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -562,8 +562,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
 |---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-025-t05"></a>F-025-T05 — The reorder job accepts new records added to the end of the draft | 1 h | 0 h | 1 h | Implemented; verification pending | — | — | 🤖 | — |
 | 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | `nerv:F-150-T01` | — | ⏳ 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
-| 🟢 Small | **Total** | 2.75 h | 0.25 h (1 of 4 steps recorded) | 0.25 h owner | 3 of 4 completed | | | | |
+| 🟢 Small | **Total** | 3.75 h | 0.25 h (1 of 5 steps recorded) | 1 h agent + 0.25 h owner | 3 of 5 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
 
