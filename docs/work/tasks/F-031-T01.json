@@ -4,7 +4,7 @@
   "parent": "F-031",
   "title": "record_document: a record's Markdown or a step's JSON from the local clone",
   "goal": "NERV's task panel can show any repository's record and step (nerv:F-164 hand-off)",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "A new MCP read tool record_document {ref: repo:ID} answers kind, format (markdown or json), text, truncated and source (file, commit, link), read with git from <data>/clones/<repo>.git at the commit the cache holds",
     "A record in a ledger or archive file answers only its own section; text is capped at 24,000 characters (truncated: true), one document per call",
@@ -35,7 +35,7 @@
   "effort": {
     "size": "small",
     "estimate": "1.5 h",
-    "basis": "Estimated 2026-12-03 at agent speed from nerv:F-164's hand-off. Not a measurement.",
+    "basis": "Estimated 2026-12-03 at agent speed from nerv:F-164's hand-off. Not a measurement. Implemented 2026-12-03: record_document in src/read-tools.mjs; test/record-document.test.mjs committed failing first; the MCP tools/list test gains the name (deliberate); contract row in docs/SOLUTION.md.",
     "reviewed": "2026-12-03",
     "agentHours": 1.5,
     "baselineAgentHours": 1.5,

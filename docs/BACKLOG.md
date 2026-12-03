@@ -823,7 +823,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone (Ready).
+💻 **→** Next: F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -835,7 +835,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status |
 |---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Ready |
+| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Implemented; verification pending |
 | 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
 
 <details>
