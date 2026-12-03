@@ -56,6 +56,10 @@
     {
       "pr": 350,
       "note": "project-harness#350: F-107-T03 closed; F-107-T05 for the copied docs"
+    },
+    {
+      "pr": 188,
+      "note": "Step implemented"
     }
   ]
 }
