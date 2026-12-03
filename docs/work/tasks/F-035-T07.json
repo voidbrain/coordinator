@@ -43,5 +43,11 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 186,
+      "note": "Planned"
+    }
   ]
 }
