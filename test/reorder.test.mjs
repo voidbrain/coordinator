@@ -9,12 +9,13 @@ import test from 'node:test';
 import { orderBase, parseOrder, proposeReorder } from '../src/reorder.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const CONTENT =
-  '# Solution order\n\nProse before stays.\n\n<!-- order:start -->\n' +
-  '1. coordinator:F-024 — live index\n' +
-  '2. coordinator:F-025 — write path\n' +
-  '3. coordinator:F-026 — work graph\n' +
-  '<!-- order:end -->\n\nProse after stays.\n';
+// F-032-T04: the order is JSON (harness 11.0.0, project-harness:F-124), written as JSON.stringify with two spaces.
+const order = (items) => JSON.stringify({ items }, null, 2) + '\n';
+const CONTENT = order([
+  { ref: 'coordinator:F-024', note: 'live index' },
+  { ref: 'coordinator:F-025', note: 'write path' },
+  { ref: 'coordinator:F-026', note: 'work graph' },
+]);
 const REFS = ['coordinator:F-024', 'coordinator:F-025', 'coordinator:F-026'];
 const REPOS = ['coordinator'];
 const propose = (refs, base = orderBase(CONTENT), content = CONTENT) =>
@@ -34,16 +35,16 @@ test('parse reads refs, notes and the base of the list block', () => {
   assert.match(orderBase(CONTENT), /^[a-f0-9]{64}$/);
 });
 
-test('an accepted swap renumbers, keeps notes and touches only the list block', () => {
+test('an accepted swap reorders the items and keeps their notes', () => {
   const r = propose(['coordinator:F-026', 'coordinator:F-024', 'coordinator:F-025']);
   assert.equal(r.ok, true);
   assert.equal(
     r.content,
-    '# Solution order\n\nProse before stays.\n\n<!-- order:start -->\n' +
-      '1. coordinator:F-026 — work graph\n' +
-      '2. coordinator:F-024 — live index\n' +
-      '3. coordinator:F-025 — write path\n' +
-      '<!-- order:end -->\n\nProse after stays.\n',
+    order([
+      { ref: 'coordinator:F-026', note: 'work graph' },
+      { ref: 'coordinator:F-024', note: 'live index' },
+      { ref: 'coordinator:F-025', note: 'write path' },
+    ]),
   );
   assert.deepEqual(
     r.moves.map((m) => [m.ref, m.from, m.to]),
@@ -97,10 +98,16 @@ test('a malformed reference and an unknown repository are refused', () => {
 });
 
 test('a malformed current list is refused, not rewritten', () => {
-  const bad = CONTENT.replace('2. coordinator:F-025', '7. coordinator:F-025');
-  const r = propose(REFS, orderBase(bad), bad);
-  assert.equal(r.ok, false);
-  assert.match(r.message, /number it 2/);
+  for (const [bad, message] of [
+    [CONTENT.replace('coordinator:F-025', 'coordinator:F-024'), /coordinator:F-024: listed twice/],
+    [CONTENT.replace('"ref": "coordinator:F-025"', '"ref": "coordinator:F-25"'), /write <repo>:<B-\/F-ID>/],
+    [order(['coordinator:F-024']), /item 1: write \{"ref"/],
+    ['# Solution order\n\n<!-- order:start -->\n1. coordinator:F-024\n<!-- order:end -->\n', /not valid JSON/],
+  ]) {
+    const r = propose(REFS, orderBase(bad), bad);
+    assert.equal(r.ok, false);
+    assert.match(r.message, message);
+  }
 });
 
 // The rewrite must pass the committed checker: a fixture checkout with an authored
@@ -114,7 +121,7 @@ function fixture() {
     join(dir, 'docs/BACKLOG.md'),
     '# Backlog\n\n' + rec('F-024', 'Live index') + rec('F-025', 'Write path') + rec('F-026', 'Work graph'),
   );
-  writeFileSync(join(dir, 'docs/solution-order.md'), CONTENT);
+  writeFileSync(join(dir, 'docs/solution-order.json'), CONTENT);
   writeFileSync(
     join(dir, '.solution.json'),
     JSON.stringify({
@@ -123,7 +130,7 @@ function fixture() {
       id: 'coordinator',
       repository: 'voidbrain/coordinator',
       backlog: 'docs/BACKLOG.md',
-      order: 'docs/solution-order.md',
+      order: 'docs/solution-order.json',
       repositories: [],
     }),
   );
@@ -146,7 +153,7 @@ test('the proposed rewrite passes node tools/solution.mjs check', () => {
   check(dir);
   const r = propose(['coordinator:F-026', 'coordinator:F-025', 'coordinator:F-024']);
   assert.equal(r.ok, true);
-  writeFileSync(join(dir, 'docs/solution-order.md'), r.content);
+  writeFileSync(join(dir, 'docs/solution-order.json'), r.content);
   check(dir);
 });
 
@@ -174,7 +181,7 @@ test('the job shows the list and base, and refuses a stale propose with a messag
   }
   assert.equal(stale.ok, false);
   assert.match(stale.message, /changed since|reload/i);
-  assert.equal(readFileSync(join(dir, 'docs/solution-order.md'), 'utf8'), CONTENT);
+  assert.equal(readFileSync(join(dir, 'docs/solution-order.json'), 'utf8'), CONTENT);
 });
 
 // F-026-T05: a move across a dependency is refused; independent moves stay accepted.
@@ -245,7 +252,7 @@ test('the job refuses a crossing move from a deps file and writes nothing', () =
     ),
   );
   assert.equal(accepted.ok, true);
-  assert.equal(readFileSync(join(dir, 'docs/solution-order.md'), 'utf8'), CONTENT);
+  assert.equal(readFileSync(join(dir, 'docs/solution-order.json'), 'utf8'), CONTENT);
 });
 
 // F-025-T05: new records added to the end of NERV's draft (nerv:B-197 hand-off).
@@ -259,7 +266,7 @@ test('a new reference named as added is placed and numbered, without a note', ()
     added: ['coordinator:F-031'],
   });
   assert.equal(r.ok, true);
-  assert.match(r.content, /\n4\. coordinator:F-031\n<!-- order:end -->/);
+  assert.deepEqual(JSON.parse(r.content).items.at(-1), { ref: 'coordinator:F-031' });
   assert.deepEqual(r.moves, [{ ref: 'coordinator:F-031', from: null, to: 4 }]);
   assert.match(r.title, /add coordinator:F-031 at 4/i);
 });
@@ -274,7 +281,10 @@ test('an added reference may be placed anywhere and the others shift', () => {
     added: ['coordinator:F-031'],
   });
   assert.equal(r.ok, true);
-  assert.match(r.content, /1\. coordinator:F-031\n2\. coordinator:F-024 — live index\n/);
+  assert.deepEqual(JSON.parse(r.content).items.slice(0, 2), [
+    { ref: 'coordinator:F-031' },
+    { ref: 'coordinator:F-024', note: 'live index' },
+  ]);
 });
 
 test('an added reference must be new, of a known repository and placed', () => {
@@ -308,6 +318,6 @@ test('the job takes --added, and the rewrite with a new record passes node tools
     job('propose', '--refs', [...REFS, 'coordinator:F-031'].join(','), '--added', 'coordinator:F-031', '--base', base),
   );
   assert.equal(r.ok, true);
-  writeFileSync(join(dir, 'docs/solution-order.md'), r.content);
+  writeFileSync(join(dir, 'docs/solution-order.json'), r.content);
   check(dir);
 });
