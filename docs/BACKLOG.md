@@ -833,10 +833,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Implemented; verification pending |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [PR #175](https://github.com/voidbrain/coordinator/pull/175) T01 |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -845,7 +845,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-031-T01: [PR #175](https://github.com/voidbrain/coordinator/pull/175) T01. T01: [#175](https://github.com/voidbrain/coordinator/pull/175) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
