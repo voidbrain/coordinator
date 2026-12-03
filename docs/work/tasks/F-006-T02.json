@@ -37,5 +37,8 @@
     "ownerKind": "procedure"
   },
   "prs": [],
-  "ownerLink": "docs/SOLUTION.md#integration-acceptance"
+  "ownerLink": "docs/SOLUTION.md#integration-acceptance",
+  "areas": [
+    "grover-alerts"
+  ]
 }

@@ -44,5 +44,8 @@
       "pr": 92,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "security-baseline"
   ]
 }

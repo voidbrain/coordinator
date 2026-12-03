@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Write each project's areas.json and tag its open steps",
   "goal": "Every open step has an area",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Nine PRs, one per project, from the PROJ:area proposal of 2026-12-03: the ordered list and the areas tag on every open step; docs/solution-areas.json orders them here",
     "Steps whose area is unclear are listed for the owner (F-035-T04) instead of guessed"
@@ -30,11 +30,14 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h",
+    "estimate": "0 h remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
     "agentHours": 4,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
-  }
+  },
+  "areas": [
+    "live-index-migration"
+  ]
 }

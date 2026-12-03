@@ -42,5 +42,8 @@
       "pr": 38,
       "note": "dependsOn grover:F-008-T03, nerv:F-122-T02"
     }
+  ],
+  "areas": [
+    "grover-alerts"
   ]
 }

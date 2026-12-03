@@ -54,5 +54,8 @@
       "pr": 184,
       "note": "Areas in the live index"
     }
+  ],
+  "areas": [
+    "live-index-migration"
   ]
 }
