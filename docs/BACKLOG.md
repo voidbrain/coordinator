@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23 h agent + 3.25 h owner across 34 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 24.5 h agent + 3.25 h owner across 35 open steps of 16 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -811,6 +811,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
+
+</details>
+
+---
+### <a id="f-031"></a>[✨ F-031](#top)
+
+**Live index serves any repository's record and step documents through one compact MCP read tool**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone (Ready).
+
+| | |
+|---|---|
+| **Issue** | 𖣂 nerv:F-164 hand-off (2026-12-03): NERV's task panel reads a record's Markdown and a step's JSON only from repositories in its own `codingRepos` config and shows "not available here" for the others. The live index already holds a clone of every repository (F-030) but its tools answer only parsed fields. |
+| **Reproduce** | `record_lookup` on `nerv:F-164` answers title, status and source link, not the record's text; no tool answers a step's JSON. |
+| **Check** | A read tool `record_document` takes one `repo:ID` and answers the record's Markdown (its own file, or its section of a ledger or archive) or the step's JSON, read from the index's local clone at the cached commit, with the file, commit and link; small (one document per call, capped well under NERV's 32 KB limit, `truncated` when cut); errors for an unknown or unreadable repository; existing tool answers unchanged; tests on local fixture repositories, no network. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Ready |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-031.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
 
 </details>
 
