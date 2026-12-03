@@ -2,13 +2,16 @@
 // owner steps whose prerequisites are all done) and "blocked by X" (open items whose prerequisites name X). Each row
 // names the file and commit it came from. The cache is opened read-only for one answer and closed at once, so a
 // rebuild can move a new cache over it between answers.
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildWorkGraph } from './work-graph.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
 const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const MAX_TEXT = 24000; // NERV's tools process drops structured answers above about 32 KB
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const ref = {
@@ -23,6 +26,13 @@ export const TOOLS = [
     name: 'record_lookup',
     description:
       'A record or step by repo:ID: title, status, prerequisites, PRs (a record also lists its steps), with the file and commit it was read from.',
+    inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: 'record_document',
+    description:
+      "One record's Markdown (its own section of a ledger or archive) or one step's JSON by repo:ID, from the index's local clone at the commit it was read from; text is cut at 24,000 characters (truncated).",
     inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -234,6 +244,50 @@ export function answer(db, name, args, now = new Date()) {
     const children =
       item?.kind === 'record' ? c.steps.filter((x) => x.repo === want.repo && x.parent === want.id).map(stepOut) : [];
     return { ...head, ref: k, item, steps: children };
+  }
+  // F-031-T01: the document itself, read from <data>/clones/<repo>.git (F-030) at the cached commit.
+  if (name === 'record_document') {
+    if (!source.has(want.repo)) throw Error(`${want.repo} is not in the index`);
+    const bad = unknown.find((u) => u.repo === want.repo);
+    if (bad) throw Error(`${want.repo} is unknown: ${bad.message}`);
+    const k = `${want.repo}:${want.id}`;
+    const row = steps.get(k) ?? records.get(k);
+    if (!row) return { ...head, ref: k, document: null };
+    const clone = join(dirname(db), 'clones', `${want.repo}.git`);
+    if (!existsSync(clone)) throw Error(`no local clone of ${want.repo} in the index data folder`);
+    let text = execFileSync(
+      'git',
+      ['-C', clone, 'cat-file', 'blob', `${source.get(want.repo).commit_sha}:${row.file}`],
+      {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      },
+    );
+    const own = row.file.endsWith(`/${want.id}.md`) || row.file.endsWith(`/${want.id}.json`);
+    if (!own) {
+      const lines = text.split('\n');
+      const at = lines.indexOf(`### ${want.id}`);
+      const end = lines.findIndex((l, i) => i > at && l.startsWith('### '));
+      text =
+        at < 0
+          ? ''
+          : `${lines
+              .slice(at, end < 0 ? undefined : end)
+              .join('\n')
+              .trimEnd()}\n`;
+    }
+    const truncated = text.length > MAX_TEXT;
+    return {
+      ...head,
+      ref: k,
+      document: {
+        kind: steps.has(k) ? 'step' : 'record',
+        format: row.file.endsWith('.json') ? 'json' : 'markdown',
+        text: truncated ? text.slice(0, MAX_TEXT) : text,
+        truncated,
+        source: from(row),
+      },
+    };
   }
   if (name === 'waiting_on_me') {
     const turn = c.steps.filter(
