@@ -6,7 +6,8 @@
   "goal": "The areas are the owner's",
   "status": "planned",
   "acceptance": [
-    "The owner reads the areas on the live screen (or 𖣂 NERV's Workshop) and confirms or edits the lists, the solution order and the unclear steps"
+    "The owner reads the areas on the live screen (or 𖣂 NERV's Workshop) and confirms or edits the lists, the solution order and the unclear steps",
+    "Owner 2026-12-03, first changes (\"nerv:workshop-and-planning before nerv:old-dashboard-migration\"; \"rule change, go with all\"): workshop before the dashboard migration; project-harness:agent-speed added third (project-harness#349)"
   ],
   "dependsOn": [
     "F-035-T03"
