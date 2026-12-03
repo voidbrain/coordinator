@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-035-T06",
+  "parent": "F-035",
+  "title": "Order file v2: Now pins and positions inside each area; the reorder job writes them",
+  "goal": "Area order, in-area positions and Now pins survive each other",
+  "status": "planned",
+  "acceptance": [
+    "docs/solution-order.json gains the Now pins and per-area positions (the reorder job validates and rewrites it with docs/solution-areas.json); the live index ranks nodes: Now in order, then area by area, each area in its own order, then unpositioned work by ID",
+    "Owner 2026-12-03 (\"ok\"): option B with a Now lane (nerv:F-164-T26): positions are kept inside each area and travel with it; Now pins keep their home area",
+    "The harness order reader accepts the new shape first (a project-harness release, or a coordinator-owned file if the harness keeps the order file closed); tests committed failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/reorder.mjs",
+    "src/read-tools.mjs",
+    "tools/reorder.mjs",
+    "test/**",
+    "docs/solution-order.json",
+    "docs/solution-areas.json",
+    "docs/work/records/F-035.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "distributed-contracts",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "3 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 3,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 3
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 186,
+      "note": "Planned"
+    }
+  ]
+}
