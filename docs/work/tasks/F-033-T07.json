@@ -4,12 +4,13 @@
   "parent": "F-033",
   "title": "Full page: integration outcomes and component work",
   "goal": "The two dashboard sections no other step covers are on the live page",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Found by F-033-T01's section map: the record's Check needs every dashboard section; T02 to T04 left these two out",
     "This repository's outcome records (status, human action, effort, component links) and component items (status, human action, effort, reviewed) on the live page from the cache, as the dashboard shows them",
     "Tests committed failing first",
-    "From F-033-T02 (not covered there): Waiting for the owner adds each record's own owner hours beside its steps; Open work lists records in each backlog's own order; an implemented step that only awaits verification is Ready but never the ▶ pick, and a record whose steps are all done reads \"Ready (to close)\""
+    "From F-033-T02 (not covered there): Waiting for the owner adds each record's own owner hours beside its steps; Open work lists records in each backlog's own order; an implemented step that only awaits verification is Ready but never the ▶ pick, and a record whose steps are all done reads \"Ready (to close)\"",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): dropped, not built: the live index serves data only (JSON read tools) and 𖣂 nerv renders it; this section is planned in nerv (Summary and procedures nerv:F-166-T02, proposals nerv:F-164-T11, open work in the Workshop, the runway panel nerv:F-164-T31) or served by F-033-T08"
   ],
   "dependsOn": [
     "F-033-T01"
@@ -35,10 +36,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Re-estimated 2026-12-03: +0.5 h, details moved from F-033-T02.",
     "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 2
   },
@@ -53,6 +54,10 @@
     {
       "pr": 194,
       "note": "scope from T02"
+    },
+    {
+      "pr": 195,
+      "note": "re-scope"
     }
   ]
 }

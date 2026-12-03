@@ -6,14 +6,13 @@
   "goal": "The owner confirms nothing is missing",
   "status": "planned",
   "acceptance": [
-    "Open the live screen and SOLUTION-DASHBOARD.md side by side. Expected: every section of the file is on the page with fresher data. Reply ok, or name what is missing"
+    "Open the live screen and SOLUTION-DASHBOARD.md side by side. Expected: every section of the file is on the page with fresher data. Reply ok, or name what is missing",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the check is that 𖣂 nerv's dashboard shows every dashboard section from the live index tools, not this repository's page"
   ],
   "dependsOn": [
     "F-033-T02",
-    "F-033-T03",
-    "F-033-T04",
     "F-032-T02",
-    "F-033-T07"
+    "F-033-T08"
   ],
   "resources": [
     "docs/work/records/F-033.md",
@@ -43,5 +42,11 @@
   "ownerLink": "docs/work/records/F-033.md",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    }
   ]
 }

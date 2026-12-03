@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "Deleted: docs/SOLUTION-DASHBOARD.md, the scheduled refresh workflow, the solution:refresh script; coordinator copies of solution-dashboard.md, solution-dashboard-views.md, solution-gaps.md and the dashboard part of solution-refresh.md, as project-harness:F-122 releases them",
-    "Every link (README, SOLUTION.md, BACKLOG layout, solution-order rules) points to the live page; coordinator:B-006 closed as superseded; check:fast and CI green"
+    "Every link (README, SOLUTION.md, BACKLOG layout, solution-order rules) points to the live page; coordinator:B-006 closed as superseded; check:fast and CI green",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the screen HTML added for F-033-T02 goes with the dashboard file; the page is not extended further"
   ],
   "dependsOn": [
     "F-033-T05"
@@ -43,5 +44,11 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    }
   ]
 }
