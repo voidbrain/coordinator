@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet",
   "goal": "One roadmap source: the area lists",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Each milestone's title, scope and acceptance move into the project's areas.json; prose sections move to decisions or the README; ROADMAP.md and links to it removed; NERV's roadmap status table retired",
     "🦺 Harness:F-107-T03, 🚁 FPVBuddy:F-021 and 🤖 Gauntlet:F-030 closed as superseded in their own backlogs"
@@ -39,5 +39,27 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 974,
+      "note": "nerv#974: roadmap archived, milestones into docs/areas.json"
+    },
+    {
+      "pr": 63,
+      "note": "FPVBuddy#63: roadmap archived; F-021 closed"
+    },
+    {
+      "pr": 156,
+      "note": "gauntlet-protocol#156: roadmap archived; F-030 closed"
+    },
+    {
+      "pr": 350,
+      "note": "project-harness#350: F-107-T03 closed; F-107-T05 for the copied docs"
+    },
+    {
+      "pr": 188,
+      "note": "Step implemented"
+    }
   ]
 }
