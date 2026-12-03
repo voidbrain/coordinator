@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 47 h agent + 4.25 h owner across 50 open steps of 19 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 41.5 h agent + 3.75 h owner across 44 open steps of 18 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -741,9 +741,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week (Implemented; verification pending).
+💻 **→** Next: F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history (Ready).
 
 | | |
 |---|---|
@@ -753,12 +753,19 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | [F-029-T01](#f-029-t01) | — | ⏳ 🤖 | [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command |
-| 🟡 Medium | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h agent + 0.25 h owner | 0 of 3 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | 🤖 | [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command |
+| 🟢 Small | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 1 h | 2 of 3 completed | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | Completed | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
+| — | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | Completed | — |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -768,47 +775,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table · F-029-T03: [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command. [#169](https://github.com/voidbrain/coordinator/pull/169), [#171](https://github.com/voidbrain/coordinator/pull/171) |
-| Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
-
-</details>
-
----
-### <a id="f-030"></a>[✨ F-030](#top)
-
-**Live index reads local git clones (git fetch) instead of GitHub's REST API**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.25 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-030-T01 — Design: local clones, fetch cadence and what still needs the API (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-02 in chat ("ok"), after the GitHub API rate limit (5,000 calls per hour shared by the owner's account) ran out three times in one day and the live index took 61 minutes for one full poll (B-009): the index reads records through the REST API. git fetch is not counted against the API rate limit, is faster for many files and works offline. |
-| **Reproduce** | src/poller.mjs fetches record paths through https://api.github.com; each poll costs API calls per repository and path. |
-| **Check** | The live index keeps a local bare clone (or mirror) per repository in its data folder, updates it with git fetch on each poll, and builds from those clones; the REST API is used only for what git cannot give (PR and check state, for work_stats); a measured poll time and API call count before and after are recorded; the snapshot time reflects the newest per-repository update. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Design: local clones, fetch cadence and what still needs the API | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-030-T02](#f-030-t02) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T01 |
-| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Build from local clones updated by git fetch | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | [F-030-T01](#f-030-t01) | [F-030-T03](#f-030-t03) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T02 |
-| 🟢 Small | <a id="f-030-t03"></a>F-030-T03 — Measure and fix the snapshot time | 1 h | 0 h | 1 h | Implemented; verification pending | [F-030-T02](#f-030-t02) | [F-030-T04](#f-030-t04) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #173](https://github.com/voidbrain/coordinator/pull/173) F-030-T03 |
-| 🟢 Small | <a id="f-030-t04"></a>F-030-T04 — Owner: pull and restart the live index | — | 0 h | 0.25 h owner | Planned | [F-030-T03](#f-030-t03) | — | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
-| 🟡 Medium | **Total** | 4 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h agent + 0.25 h owner | 0 of 4 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-030.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-030-T01: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T01 · F-030-T02: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T02 · F-030-T03: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #173](https://github.com/voidbrain/coordinator/pull/173) F-030-T03 · F-030-T04: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan. Plan: [#170](https://github.com/voidbrain/coordinator/pull/170); T01+T02: [#172](https://github.com/voidbrain/coordinator/pull/172); T03: [#173](https://github.com/voidbrain/coordinator/pull/173) |
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |

@@ -4,7 +4,7 @@
   "parent": "F-029",
   "title": "work_stats read tool: open record statuses, open steps per status, merged PRs per day and week",
   "goal": "NERV's live index card can chart records per status, open steps per repository and PR throughput from one compact MCP read tool",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A committed test fails before the tool exists",
     "work_stats answers records {repo: {status: [ids]}} for every open record, steps {repo: {status: count}} for open steps and merged {repo: {from, daily, weekly}} within `days` (default 28, at most 92)",
@@ -30,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-02",
-    "agentHours": 1.5,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. Closed 2026-12-03: #169 merged on green CI and is live in the restarted service.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
