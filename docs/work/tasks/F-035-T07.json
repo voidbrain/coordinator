@@ -53,6 +53,5 @@
       "pr": 201,
       "note": "Area-edit job"
     }
-  ],
-  "evidence": "2026-12-04: src/area-edit.mjs and tools/area-edit.mjs (rename, add, remove with --move-to, move-step; one change set per repository, read-only like tools/reorder.mjs); test/area-edit.test.mjs committed failing first, 9 tests pass. NERV wiring behind the Orange card is 𖣂 NERV work."
+  ]
 }
