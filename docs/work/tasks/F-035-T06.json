@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Area positions and Now pins in a coordinator-owned file; the reorder job writes them",
   "goal": "Area order, in-area positions and Now pins survive each other",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "docs/solution-order.json gains the Now pins and per-area positions (the reorder job validates and rewrites it with docs/solution-areas.json); the live index ranks nodes: Now in order, then area by area, each area in its own order, then unpositioned work by ID",
     "Owner 2026-12-03 (\"ok\"): option B with a Now lane (nerv:F-164-T26): positions are kept inside each area and travel with it; Now pins keep their home area",

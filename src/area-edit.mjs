@@ -2,6 +2,7 @@
 // project's areas and returns the rewritten files, one change set per repository touched; NERV opens one PR for each.
 // It never writes git. Areas change through reviewed PRs, never by hand.
 import { AREAS_FILE, SOLUTION_AREAS_FILE, parseAreaList, parseSolutionAreas } from './areas.mjs';
+import { POSITIONS_FILE, parsePositions } from './positions.mjs';
 
 const ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const OPEN = (status) => !['closed', 'verified'].includes(status);
@@ -60,7 +61,7 @@ function readSteps(steps) {
  *     {kind: 'remove', area, moveTo?} | {kind: 'move-step', step, from, to}
  * Returns {ok: true, title, changes: [{repo, path, content}]} or {ok: false, message}.
  */
-export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, op }) {
+export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, positions, op }) {
   const no = (message) => ({ ok: false, message });
   if (!op || !KINDS.includes(op.kind)) return no(`unknown edit ${op?.kind}; use ${KINDS.join(', ')}`);
   const list = parseAreaList(areas);
@@ -68,6 +69,9 @@ export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, o
   const order = parseSolutionAreas(solutionAreas);
   if (order.problem) return no(`${SOLUTION_AREAS_FILE}: ${order.problem}`);
   const read = readSteps(steps);
+  // F-035-T06: positions are kept inside each area and travel with it; Now pins keep their home area.
+  const placed = positions === undefined ? null : parsePositions(positions);
+  if (placed?.problem) return no(`${POSITIONS_FILE}: ${placed.problem}`);
   if (read.problem) return no(read.problem);
   const ids = list.areas.map((a) => a.id);
   const known = (id) => (ids.includes(id) ? null : `${id} is not in ${AREAS_FILE}`);
@@ -90,6 +94,21 @@ export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, o
     }
   };
   const ref = (id) => `${repo}:${id}`;
+  const writePositions = (rekey) => {
+    if (!placed) return;
+    const next = {};
+    // An area's own positions stay first; a removed area's positions follow those of the area they move to.
+    const moved = (k) => (rekey(k) === k ? 0 : 1);
+    for (const [key, list] of Object.entries(placed.areas).sort(([a], [b]) => moved(a) - moved(b))) {
+      const to = rekey(key);
+      if (to) next[to] = [...new Set([...(next[to] ?? []), ...list])];
+    }
+    changes.push({
+      repo: solution,
+      path: POSITIONS_FILE,
+      content: JSON.stringify({ now: placed.now, areas: next }, null, 2) + '\n',
+    });
+  };
   let title;
 
   if (op.kind === 'rename') {
@@ -102,6 +121,7 @@ export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, o
     if (to !== op.area) {
       retagAll((t) => [t === op.area ? to : t]);
       writeOrder(order.items.map((i) => (i.ref === ref(op.area) ? { ...i, ref: ref(to) } : i)));
+      writePositions((k) => (k === ref(op.area) ? ref(to) : k));
     }
     title = to !== op.area ? `Rename area ${ref(op.area)} → ${ref(to)}` : `Retitle area ${ref(op.area)}`;
   } else if (op.kind === 'add') {
@@ -136,6 +156,7 @@ export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, o
     writeAreas(list.areas.filter((a) => a.id !== op.area));
     retagAll((t) => (t === op.area ? (op.moveTo ? [op.moveTo] : []) : [t]));
     writeOrder(order.items.filter((i) => i.ref !== ref(op.area)));
+    writePositions((k) => (k === ref(op.area) ? (op.moveTo ? ref(op.moveTo) : null) : k));
     title = `Remove area ${ref(op.area)}${op.moveTo ? `; its steps move to ${op.moveTo}` : ''}`;
   } else {
     const s = read.steps.find((x) => x.id === op.step);
