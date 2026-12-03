@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-032-T05",
+  "parent": "F-032",
+  "title": "solution_order serves the reorder base",
+  "goal": "NERV proposes a reorder from the order the live index served",
+  "status": "implemented",
+  "acceptance": [
+    "solution_order answers base: the hash tools/reorder.mjs checks a proposal against (null for a malformed order); one function computes it for both",
+    "A test asserts the served base equals the job's orderBase of the same file (the join with the reorder job)",
+    "For nerv:F-164-T15 (owner 2026-12-03: \"start NERV:F-164-T15\")"
+  ],
+  "dependsOn": [
+    "F-032-T01"
+  ],
+  "resources": [
+    "src/live-index.mjs",
+    "src/read-tools.mjs",
+    "src/work-graph.mjs",
+    "test/**",
+    "docs/work/records/F-032.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "areas": [
+    "live-index-migration"
+  ]
+}

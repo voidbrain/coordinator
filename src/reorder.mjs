@@ -33,9 +33,14 @@ export function parseOrder(content) {
 const serialize = (items) =>
   JSON.stringify({ items: items.map(({ ref, note }) => (note ? { ref, note } : { ref })) }, null, 2) + '\n';
 
+/** The base of an order's items ({ref, note}); the live index serves it with solution_order (F-032-T05). */
+export function itemsBase(items) {
+  return createHash('sha256').update(serialize(items)).digest('hex');
+}
+
 export function orderBase(content) {
   const p = parseOrder(content);
-  return p.problem ? null : createHash('sha256').update(serialize(p.items)).digest('hex');
+  return p.problem ? null : itemsBase(p.items);
 }
 
 // F-025-T05: `added` names references the order does not list yet (NERV's "Add to the end"); any other
