@@ -339,6 +339,7 @@ export function answer(db, name, args, now = new Date()) {
         kind,
         title: r?.title ?? null,
         status: r?.status ?? null,
+        source: r ? from(r) : null,
       };
     };
     return {
