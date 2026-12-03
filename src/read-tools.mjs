@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildWorkGraph } from './work-graph.mjs';
+import { itemsBase } from './reorder.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -82,7 +83,7 @@ export const TOOLS = [
   {
     name: 'solution_order',
     description:
-      "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from; problem names a malformed order.",
+      "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from, and base (the hash a reorder proposal is checked against); problem names a malformed order.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -369,6 +370,8 @@ export function answer(db, name, args, now = new Date()) {
     return {
       ...head,
       items: listed.map(item),
+      // F-032-T05: the base the reorder job checks, so NERV can propose a reorder from what the index served.
+      base: bad || !row ? null : itemsBase(listed.map((o) => ({ ref: o.ref, note: o.note ?? '' }))),
       problem: bad?.note ?? null,
       source: row && s ? from({ repo: row.repo, file: row.file }) : null,
     };
