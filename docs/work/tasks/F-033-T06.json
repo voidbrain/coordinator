@@ -44,5 +44,11 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    }
   ]
 }

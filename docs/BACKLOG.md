@@ -731,18 +731,18 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Map each dashboard section to the live index: served, or missing | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02) | live-index-migration | 🤖 | [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented |
 | 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05), [F-033-T08](#f-033-t08) | live-index-migration | 🤖 | [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented |
-| 🟡 Medium | <a id="f-033-t08"></a>F-033-T08 — Serve the owner view as data: states and blocks on work&#95;graph nodes, runway and project&#95;health tools | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T02](#f-033-t02) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-033-t05"></a>F-033-T05 — Owner: the full page replaces the dashboard | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-033-T02](#f-033-t02), [F-032-T02](#f-032-t02), [F-033-T08](#f-033-t08) | [F-033-T06](#f-033-t06) | live-index-migration | ⏳ 🧑‍🔧 | — |
-| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05) | — | live-index-migration | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-033-t08"></a>F-033-T08 — Serve the owner view as data: states and blocks on work&#95;graph nodes, runway and project&#95;health tools | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T02](#f-033-t02) | [F-033-T05](#f-033-t05) | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| 🟢 Small | <a id="f-033-t05"></a>F-033-T05 — Owner: the full page replaces the dashboard | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-033-T02](#f-033-t02), [F-032-T02](#f-032-t02), [F-033-T08](#f-033-t08) | [F-033-T06](#f-033-t06) | live-index-migration | ⏳ 🧑‍🔧 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05) | — | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | 🔴 Large | **Total** | 11.5 h | 0 h (0 of 8 steps recorded) | 5.5 h agent + 0.25 h owner | 3 of 8 completed | | | | | |
 
 <details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| — | <a id="f-033-t03"></a>F-033-T03 — Full page: remaining effort and audits, reviews and harness versions | 2 h | 0 h | Completed | — |
-| — | <a id="f-033-t04"></a>F-033-T04 — Full page: gap review proposals | 2 h | 0 h | Completed | — |
-| — | <a id="f-033-t07"></a>F-033-T07 — Full page: integration outcomes and component work | 2 h | 0 h | Completed | [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02 |
+| — | <a id="f-033-t03"></a>F-033-T03 — Full page: remaining effort and audits, reviews and harness versions | 2 h | 0 h | Completed | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| — | <a id="f-033-t04"></a>F-033-T04 — Full page: gap review proposals | 2 h | 0 h | Completed | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| — | <a id="f-033-t07"></a>F-033-T07 — Full page: integration outcomes and component work | 2 h | 0 h | Completed | [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 
 </details>
 
@@ -753,7 +753,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T03: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T04: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T05: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T06: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T08: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |

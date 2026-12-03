@@ -42,5 +42,11 @@
   "ownerLink": "docs/work/records/F-033.md",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    }
   ]
 }
