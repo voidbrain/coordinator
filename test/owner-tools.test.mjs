@@ -1,0 +1,47 @@
+// F-033-T08: the owner view served as data, so 𖣂 nerv renders it: each work_graph node's state and block, the source
+// problems in the work_graph answer, a `runway` tool and a `project_health` tool, on the invented fixture cache.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { A, cache } from './fixture-cache.mjs';
+import { answer } from '../src/read-tools.mjs';
+
+test('work_graph nodes carry their state and block, and the answer carries the source problems', (t) => {
+  const g = answer(cache(t), 'work_graph', {});
+  const node = (id) => g.nodes.find((n) => n.id === id);
+  assert.equal(node('alpha:F-001-T02').ownerState, 'Owner');
+  assert.equal(node('beta:F-003-T02').ownerState, 'Ready');
+  assert.equal(node('beta:F-003-T02').block, null);
+  assert.ok(g.sourceProblems.some((p) => p.repo === 'gamma' && /unreadable/.test(p.message)));
+});
+
+test('runway gives each readable repository its doable agent hours, blocks and nothing to do', (t) => {
+  const r = answer(cache(t), 'runway', {});
+  const repo = (name) => r.runway.find((x) => x.repo === name);
+  assert.deepEqual(repo('beta'), {
+    repo: 'beta',
+    agentHours: 1,
+    atLeast: false,
+    unestimated: [],
+    blocks: [],
+    unblockOwnerHours: 0,
+  });
+  assert.deepEqual(repo('alpha').agentHours, 0);
+  assert.deepEqual(r.nothingToDo, [{ repo: 'alpha', why: 'no open agent work' }]);
+  assert.throws(() => answer(cache(t), 'runway', { repo: 'alpha' }), /runway takes no arguments/);
+});
+
+test("project_health gives each repository's harness version and last audit at the cached commit, else unknown", (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.exec('CREATE TABLE health (repo, commit_sha, harness_version, last_audit)');
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?)').run('alpha', A, '10.27.0', '2026-12-01');
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?)').run('beta', 'f'.repeat(40), '10.20.0', '2026-11-01');
+  d.close();
+  const h = answer(db, 'project_health', {});
+  const repo = (name) => h.projects.find((x) => x.repo === name);
+  assert.deepEqual(repo('alpha'), { repo: 'alpha', harnessVersion: '10.27.0', lastAudit: '2026-12-01' });
+  // beta's row is from another commit than the cached backlog: unknown, never stale.
+  assert.deepEqual(repo('beta'), { repo: 'beta', harnessVersion: null, lastAudit: null });
+  assert.deepEqual(repo('gamma'), { repo: 'gamma', harnessVersion: null, lastAudit: null });
+});
