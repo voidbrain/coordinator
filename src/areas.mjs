@@ -3,6 +3,7 @@
 // cached commit with the same reader as the order; a malformed file and a step tagged with an area its project does not
 // list become problem rows. This never throws.
 import { DatabaseSync } from 'node:sqlite';
+import { POSITIONS_FILE, parsePositions } from './positions.mjs';
 
 export const AREAS_FILE = 'docs/areas.json';
 export const SOLUTION_AREAS_FILE = 'docs/solution-areas.json';
@@ -81,7 +82,8 @@ export async function addAreas(db, repo, readerFor) {
     d.exec('CREATE TABLE IF NOT EXISTS areas (repo, rank, id, title, scope, acceptance)');
     d.exec('CREATE TABLE IF NOT EXISTS solution_areas (repo, file, rank, ref, note)');
     d.exec('CREATE TABLE IF NOT EXISTS area_problems (repo, file, message)');
-    for (const t of ['areas', 'solution_areas', 'area_problems'])
+    d.exec('CREATE TABLE IF NOT EXISTS solution_positions (repo, file, content)');
+    for (const t of ['areas', 'solution_areas', 'area_problems', 'solution_positions'])
       d.prepare(`DELETE FROM ${t} WHERE repo = ?`).run(repo);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     if (!SHA.test(s?.commit_sha ?? '')) return;
@@ -139,6 +141,23 @@ export async function addAreas(db, repo, readerFor) {
         const add = d.prepare('INSERT INTO solution_areas (repo, file, rank, ref, note) VALUES (?, ?, ?, ?, ?)');
         parsed.items.forEach((item, i) => add.run(repo, SOLUTION_AREAS_FILE, i + 1, item.ref, item.note));
       }
+    }
+
+    // F-035-T06: Now pins and per-area positions, beside the area order in the coordinator. A missing file places by area.
+    const positions = await text(POSITIONS_FILE);
+    if (positions.error)
+      problem(POSITIONS_FILE, `${POSITIONS_FILE}: ${positions.error}`, `${POSITIONS_FILE}: ${positions.error}`);
+    else if (typeof positions.text === 'string') {
+      const parsed = parsePositions(positions.text);
+      if (parsed.problem) {
+        const message = `${POSITIONS_FILE}: ${parsed.problem}`;
+        problem(POSITIONS_FILE, message, message);
+      } else
+        d.prepare('INSERT INTO solution_positions (repo, file, content) VALUES (?, ?, ?)').run(
+          repo,
+          POSITIONS_FILE,
+          JSON.stringify(parsed),
+        );
     }
   } finally {
     d.close();

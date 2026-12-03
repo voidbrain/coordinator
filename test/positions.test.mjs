@@ -61,7 +61,10 @@ test('the reorder job validates a proposal against the base, the areas and the r
     areaRefs: AREAS,
   });
   assert.equal(ok.ok, true, ok.message);
-  assert.deepEqual(JSON.parse(ok.content), { now: [], areas: { 'alpha:core': ['alpha:F-001-T03', 'alpha:F-001-T02'] } });
+  assert.deepEqual(JSON.parse(ok.content), {
+    now: [],
+    areas: { 'alpha:core': ['alpha:F-001-T03', 'alpha:F-001-T02'] },
+  });
   assert.equal(ok.base, positionsBase(ok.content));
   assert.match(ok.title, /positions/i);
   const refuse = (over, why) => {

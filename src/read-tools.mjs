@@ -10,6 +10,7 @@ import { buildWorkGraph } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
+import { placeNodes } from './positions.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -188,9 +189,16 @@ export function load(db) {
             areas: all('SELECT * FROM areas ORDER BY repo, rank'),
             solutionAreas: all('SELECT * FROM solution_areas ORDER BY repo, rank'),
             areaProblems: all('SELECT * FROM area_problems ORDER BY repo, rowid'),
+            positions: (() => {
+              try {
+                return JSON.parse(all('SELECT content FROM solution_positions LIMIT 1')[0]?.content ?? 'null');
+              } catch {
+                return null; // a cache from before F-035-T06 has no table yet
+              }
+            })(),
           };
         } catch {
-          return { areas: [], solutionAreas: [], areaProblems: [] }; // a cache from before F-035
+          return { areas: [], solutionAreas: [], areaProblems: [], positions: null }; // a cache from before F-035
         }
       })(),
       health: loadHealth(d),
@@ -362,6 +370,12 @@ export function answer(db, name, args, now = new Date()) {
       n.area = n.areas?.[0] ?? 'misc';
       n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
     }
+    // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest by ID.
+    placeNodes(
+      graph.nodes ?? [],
+      c.positions,
+      c.solutionAreas.filter((o) => o.rank !== null).map((o) => o.ref),
+    );
     // F-033-T08: each node's state and block, from the whole graph so a filter never hides a block's cause.
     const view = ownerView(buildWorkGraph(c));
     for (const n of graph.nodes ?? []) {
