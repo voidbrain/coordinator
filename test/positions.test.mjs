@@ -1,0 +1,144 @@
+// F-035-T06 (option B, owner 2026-12-04): Now pins and per-area positions live in the coordinator-owned
+// docs/solution-positions.json. The reorder job validates and rewrites it; the live index ranks work-graph nodes:
+// Now in order, then area by area (each area's positions, then its unpositioned work by ID), then the rest by ID.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
+import { cache } from './fixture-cache.mjs';
+import { localReader } from '../src/health.mjs';
+import { addAreas } from '../src/areas.mjs';
+import { parsePositions, positionsBase, proposePositions } from '../src/positions.mjs';
+import { answer } from '../src/read-tools.mjs';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const NOW = new Date('2026-12-04T00:00:00Z');
+const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).trim();
+function checkout(t, files) {
+  const dir = mkdtempSync(join(tmpdir(), 'positions '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(dir, path, '..'), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  git(dir, 'init', '-q', '-b', 'main');
+  git(dir, 'add', '.');
+  git(dir, '-c', 'user.name=f', '-c', 'user.email=f@example.invalid', 'commit', '-qm', 'fixture');
+  return { dir, sha: git(dir, 'rev-parse', 'HEAD') };
+}
+const json = (v) => JSON.stringify(v, null, 2) + '\n';
+const AREAS = ['beta:core', 'alpha:core'];
+const POSITIONS = {
+  now: ['alpha:F-001-T03'],
+  areas: { 'alpha:core': ['alpha:F-001-T02', 'alpha:F-001-T03'], 'beta:core': [] },
+};
+
+test('the positions file is checked', () => {
+  assert.equal(parsePositions(json(POSITIONS)).problem, undefined);
+  const bad = [
+    ['{', /not valid JSON/],
+    [json({ now: [] }), /write \{"now"/],
+    [json({ now: ['nope'], areas: {} }), /nope: write <repo>:<B-\/F-ID>/],
+    [json({ now: ['a:F-001', 'a:F-001'], areas: {} }), /a:F-001 is pinned twice/],
+    [json({ now: [], areas: { 'Bad Key': [] } }), /Bad Key: write <repo>:<area>/],
+    [json({ now: [], areas: { 'a:x': ['a:F-001'], 'a:y': ['a:F-001'] } }), /a:F-001 is placed in a:x and a:y/],
+  ];
+  for (const [text, why] of bad) assert.match(parsePositions(text).problem, why, text);
+});
+
+test('the reorder job validates a proposal against the base, the areas and the repositories', () => {
+  const content = json(POSITIONS);
+  const base = positionsBase(content);
+  const ok = proposePositions({
+    content,
+    base,
+    proposal: { now: [], areas: { 'alpha:core': ['alpha:F-001-T03', 'alpha:F-001-T02'] } },
+    repos: ['alpha', 'beta'],
+    areaRefs: AREAS,
+  });
+  assert.equal(ok.ok, true, ok.message);
+  assert.deepEqual(JSON.parse(ok.content), { now: [], areas: { 'alpha:core': ['alpha:F-001-T03', 'alpha:F-001-T02'] } });
+  assert.equal(ok.base, positionsBase(ok.content));
+  assert.match(ok.title, /positions/i);
+  const refuse = (over, why) => {
+    const r = proposePositions({ content, base, repos: ['alpha', 'beta'], areaRefs: AREAS, ...over });
+    assert.equal(r.ok, false, JSON.stringify(over));
+    assert.match(r.message, why);
+  };
+  refuse({ base: 'stale', proposal: POSITIONS }, /changed since the card loaded it/);
+  refuse({ proposal: { now: [], areas: { 'alpha:ghost': [] } } }, /alpha:ghost is not in docs\/solution-areas.json/);
+  refuse({ proposal: { now: ['zeta:F-001'], areas: {} } }, /unknown repository zeta/);
+  refuse({ proposal: { now: ['alpha:F-001', 'alpha:F-001'], areas: {} } }, /pinned twice/);
+});
+
+test('work_graph nodes carry a placement: Now, then area by area, then the rest by ID', async (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  const tag = (repo, id, areas) =>
+    d.prepare('UPDATE steps SET areas = ? WHERE repo = ? AND id = ?').run(JSON.stringify(areas), repo, id);
+  tag('alpha', 'F-001-T01', ['core']);
+  tag('alpha', 'F-001-T02', ['core']);
+  tag('alpha', 'F-001-T03', ['core']);
+  tag('beta', 'F-003-T02', ['core']);
+  d.close();
+  const a = checkout(t, {
+    '.solution.json': json({ id: 'alpha' }),
+    'docs/areas.json': json({ areas: [{ id: 'core', title: 'Invented core' }] }),
+    'docs/solution-areas.json': json({ items: AREAS.map((ref) => ({ ref })) }),
+    'docs/solution-positions.json': json(POSITIONS),
+  });
+  const b = checkout(t, { 'docs/areas.json': json({ areas: [{ id: 'core', title: 'Beta core' }] }) });
+  await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
+  await addAreas(db, 'beta', () => localReader(b.dir, b.sha));
+  const g = answer(db, 'work_graph', {}, NOW);
+  const placed = g.nodes
+    .filter((n) => n.placement !== null)
+    .sort((x, y) => x.placement - y.placement)
+    .map((n) => n.id);
+  // Now first (its home area keeps it in the positions list); beta:core comes first among the areas; within alpha:core
+  // the positioned F-001-T02, then the unpositioned F-001-T01 by ID; then every other node by ID.
+  assert.deepEqual(placed.slice(0, 4), ['alpha:F-001-T03', 'beta:F-003-T02', 'alpha:F-001-T02', 'alpha:F-001-T01']);
+  assert.equal(placed.length, g.nodes.length, 'every node has a placement');
+  const rest = placed.slice(4);
+  assert.deepEqual(rest, [...rest].sort());
+  assert.equal(g.nodes.find((n) => n.id === 'alpha:F-001-T03').pinned, true);
+});
+
+test('a malformed positions file is a problem and placements fall back to areas', async (t) => {
+  const db = cache(t);
+  const a = checkout(t, {
+    '.solution.json': json({ id: 'alpha' }),
+    'docs/areas.json': json({ areas: [{ id: 'core', title: 'Invented core' }] }),
+    'docs/solution-areas.json': json({ items: [{ ref: 'alpha:core' }] }),
+    'docs/solution-positions.json': '{',
+  });
+  await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
+  assert.ok(
+    answer(db, 'solution_areas', {}, NOW).problems.includes(
+      'docs/solution-positions.json: the positions file is not valid JSON',
+    ),
+  );
+  const g = answer(db, 'work_graph', {}, NOW);
+  assert.ok(g.nodes.every((n) => typeof n.placement === 'number' && n.pinned === false));
+});
+
+test('the reorder CLI shows and proposes positions', (t) => {
+  const c = checkout(t, {
+    '.solution.json': json({ id: 'alpha', repositories: [{ id: 'beta' }], order: 'docs/solution-order.json' }),
+    'docs/solution-order.json': json({ items: [] }),
+    'docs/solution-areas.json': json({ items: AREAS.map((ref) => ({ ref })) }),
+    'docs/solution-positions.json': json(POSITIONS),
+  });
+  const run = (...args) =>
+    execFileSync('node', [join(root, 'tools/reorder.mjs'), ...args, '--checkout', c.dir], { encoding: 'utf8' });
+  const shown = JSON.parse(run('show-positions'));
+  assert.deepEqual([shown.ok, shown.now, shown.areas], [true, POSITIONS.now, POSITIONS.areas]);
+  const file = join(c.dir, 'proposal.json');
+  writeFileSync(file, JSON.stringify({ now: [], areas: {} }));
+  const r = JSON.parse(run('propose-positions', '--positions-file', file, '--base', shown.base));
+  assert.deepEqual([r.ok, JSON.parse(r.content)], [true, { now: [], areas: {} }]);
+});
