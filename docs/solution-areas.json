@@ -2,9 +2,10 @@
   "items": [
     { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: first, the Coordinator migration" },
     { "ref": "project-harness:live-index-migration" },
+    { "ref": "project-harness:agent-speed", "note": "owner 2026-12-03: token and speed gains first; releases reconciled at once" },
     { "ref": "nerv:backlog-integration", "note": "owner: then the backlog integrations in NERV" },
-    { "ref": "nerv:old-dashboard-migration", "note": "owner: then the old dashboard migration" },
     { "ref": "nerv:workshop-and-planning" },
+    { "ref": "nerv:old-dashboard-migration", "note": "owner: then the old dashboard migration" },
     { "ref": "project-harness:templates-and-rules" },
     { "ref": "nerv:security" },
     { "ref": "coordinator:security-baseline" },
