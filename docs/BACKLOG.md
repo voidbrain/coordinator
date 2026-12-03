@@ -4,86 +4,47 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 42 h agent + 3.75 h owner across 44 open steps of 17 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 40.25 h agent + 3.5 h owner across 40 open steps of 16 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
 
-### <a id="b-004"></a>[🐞 B-004](#top)
+### <a id="b-010"></a>[🐞 B-010](#top)
 
-**An hourly refresh would open a PR every hour: the coordinator's own revision row was not ignored**
+**The live screen answers any Host: a rebinding page could read it**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: from tasks; closes on green CI and a day of scheduled runs that open no PR without a component change.
+💻 **→** Next: B-010-T01 — The live screen answers only a loopback Host (Planned).
 
 | | |
 |---|---|
-| **Issue** | Owner decision 2026-11-25: refresh the solution views hourly instead of daily (F-005's daily schedule of 2026-11-24). The workflow's "did anything change" check ignored the snapshot and the coordinator's rows by the label `solution`; since the 10.21.2 reconcile (F-011) the source row reads `coordinator`, so each merged refresh PR moved that row and made the next run open another PR: hourly, a PR every hour. |
-| **Reproduce** | `git diff -I '^Snapshot' -I '^\| solution \|' -I '^\| \[solution:' -I '^\| 🧭' -I '^\| [0-9]+ \| 🧭' --stat 615c443^ 615c443` (refresh PR #41) still shows one changed line, the `\| coordinator \|` source row. |
-| **Check** | `test/views-changed.test.mjs` passes; the workflow runs `tools/views-changed.mjs` on cron `17 * * * *`; `gh pr list -R voidbrain/coordinator --state all --search 'refresh solution views'` shows no refresh PR whose only change is the snapshot and the coordinator's revision. |
+| **Issue** | Full audit 2026-12-03, finding 2. `src/mcp.mjs` serves the live screen at `GET /` without checking `Host` or `Origin`; only `/mcp` checks `Origin`. The service listens on 127.0.0.1 only, but a page the owner opens could rebind its own name to 127.0.0.1 and read the screen same-origin (a GET sends no `Origin`), which lists record titles of private repositories. |
+| **Reproduce** | With the service running: `curl -s -H "Host: evil.example" http://127.0.0.1:7380/` answers the screen HTML. |
+| **Check** | B-010-T01: a non-loopback `Host` is refused on `/` and `/mcp`; tests fail first. |
 
 **Steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status |
 |---|---|---|---|---|---|
-| 🟢 Small | <a id="b-004-t01"></a>B-004-T01 — Refresh hourly; a run with only the snapshot and the coordinator's revision opens no PR | 0.5 h | 0 h | 0 h | Implemented; verification pending |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed |
+| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Planned |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed |
 
 <details>
-<summary>Next action, estimates and PR history</summary>
+<summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-004.md)
+[Full notes & evidence](work/records/B-010.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#43](https://github.com/voidbrain/coordinator/pull/43) |
-| Opened | 2026-11-25 |
-| Verification | Pending |
-| Reviewed | 2026-11-25 |
-
-</details>
-
----
-### <a id="b-009"></a>[🐞 B-009](#top)
-
-**The live index stops updating silently: one unbounded rebuild blocks the whole poll chain**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | 🤖 | 🧑‍🔧 | — |
-
-🧑 **→** Once this branch is merged, update the served checkout and kickstart the service ([install steps](live-index-install.md#update-stop-remove)); expect `rebuilt … from GitHub` lines to resume in index.log.
-
-| | |
-|---|---|
-| **Issue** | Owner report 2026-12-02 (qwen-queue item 0a). The live index stopped updating: index.log's last rebuild is 2026-12-02T02:08:37Z while nerv PRs merged later (#908 at 06:21Z); the process stayed alive. `serve` reschedules the next poll only after `poll()` settles (src/cli.mjs), and `poll()` awaits `rebuildOne` with no timeout (src/poller.mjs). A rebuild makes sequential GitHub fetches for every PR its backlog references, each with a 60 s abort, and per-PR failures become problem rows, not log lines; on a degraded network one poll blocks for an hour or more, logging nothing, and no further poll runs. Evidence: the 06:38:19Z kickstart's first full poll ended 07:39:38Z (61 min; healthy full rebuilds took 18–22 min: 11-27 12:29→12:51, 11-28 10:13→10:31) on about 21 s of CPU; the killed process left an orphan `index.sqlite.79915aeb-….next` (mtime 06:36:35Z). A throw in the failure log itself also skips the `.catch(…).then(setTimeout)` reschedule. |
-| **Reproduce** | `node --test test/poller.test.mjs test/serve-loop.test.mjs`: without the fix the two B-009 tests fail — an injected `rebuildOne` that never resolves leaves `poll()` pending forever, and a `cli serve` child whose tarball fetch hangs logs nothing after its start line and never runs a second poll. Live pickup after the merge: [install steps](live-index-install.md#update-stop-remove). |
-| **Check** | Both B-009 tests pass unedited; `npm run check:fast` green; a hung rebuild is logged (`<repo>: rebuild timed out after … ms`), its ETags are kept and the next poll retries it. The live service picks the fix up only through the owner's update/kickstart ([install steps](live-index-install.md#update-stop-remove)); on this machine the served checkout is `~/Projects/NERV/coordinator`, not the doc's `~/Projects/coordinator`. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Bound one repository's rebuild and always reschedule the next poll | 1 h | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | [🧑‍🔧](live-index-install.md#update-stop-remove) | [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T01 |
-| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — The snapshot label explains partial polls | 0.25 h | 0 h | 0 h | Implemented; verification pending | [B-009-T01](#b-009-t01) | — | 🤖 | [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T02 |
-| 🟢 Small | **Total** | 1.25 h | 0 h (0 of 2 steps recorded) | 0.25 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-[Full notes & evidence](work/records/B-009.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-009-T01: [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T01 · B-009-T02: [PR #160](https://github.com/voidbrain/coordinator/pull/160) B-009-T02. — (no PR per owner instruction: branch `fix/b-poller-hang`, worktree only). Test: test/poller.test.mjs "a rebuild that never resolves is timed out and logged…"; test/serve-loop.test.mjs "serve keeps polling after a rebuild that never settles…" |
-| Opened | 2026-12-02 |
-| Verification | Unit/integration 2026-12-02: pass (`npm test` 86/86, both B-009 tests unedited; `check:fast`). Human Pending: the live index after the owner's update/kickstart. |
-| Reviewed | 2026-12-02 |
+| PR / evidence | — |
+| Opened | 2026-12-03 |
+| Verification | Reproduced 2026-12-03 against the running service (curl above). |
+| Reviewed | 2026-12-03 |
 
 </details>
 
@@ -548,9 +509,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h agent + 0.25 h owner | `nerv:F-150-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | `nerv:F-150-T01` | — | — | — | — |
 
-💻 **→** Next: F-025-T05 — The reorder job accepts new records added to the end of the draft (Implemented; verification pending).
+💻 **→** Next: F-025-T04 — Owner reorders in NERV's card and merges the PR (Planned).
 
 | | |
 |---|---|
@@ -562,17 +523,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
 |---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-025-t05"></a>F-025-T05 — The reorder job accepts new records added to the end of the draft | 1 h | 0 h | 1 h | Implemented; verification pending | — | — | 🤖 | [PR #174](https://github.com/voidbrain/coordinator/pull/174) T05 |
 | 🟢 Small | <a id="f-025-t04"></a>F-025-T04 — Owner reorders in NERV's card and merges the PR | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | `nerv:F-150-T01` | — | ⏳ 🧑‍🔧 | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan |
-| 🟢 Small | **Total** | 3.75 h | 0.25 h (1 of 5 steps recorded) | 1 h agent + 0.25 h owner | 3 of 5 completed | | | | |
+| 🟢 Small | **Total** | 3.75 h | 0.25 h (1 of 5 steps recorded) | 0.25 h owner | 4 of 5 completed | | | | |
 
-<details><summary>Done steps (3)</summary>
+<details><summary>Done steps (4)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-025-t01"></a>F-025-T01 — Decision note: NERV opens the reorder PR (write path and guard rails) | 0.25 h | 0.25 h (stated) | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #120](https://github.com/voidbrain/coordinator/pull/120) decision |
 | — | <a id="f-025-t02"></a>F-025-T02 — Owner decides the reorder write path | 0 h | 0 h | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #120](https://github.com/voidbrain/coordinator/pull/120) decision |
 | — | <a id="f-025-t03"></a>F-025-T03 — The chosen write path: a reorder proposal opens a PR to the solution order | 2.5 h | 0 h | Completed | [PR #119](https://github.com/voidbrain/coordinator/pull/119) plan; [PR #154](https://github.com/voidbrain/coordinator/pull/154) T03 |
+| — | <a id="f-025-t05"></a>F-025-T05 — The reorder job accepts new records added to the end of the draft | 1 h | 0 h | Completed | [PR #174](https://github.com/voidbrain/coordinator/pull/174) T05 |
 
 </details>
 
@@ -587,56 +548,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
-
-</details>
-
----
-### <a id="f-026"></a>[✨ F-026](#top)
-
-**Work graph: critical path and slack from the live index**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Owner request 2026-11-27 (chat, "ok" to record it across three repositories): one view of the solution's work as a dependency graph, the critical path highlighted and each step's slack shown, laid out in swimlanes by who acts, with two looks (plain, and an Eva "skill tree" skin where finishing a step "unlocks" what depends on it). Explicitly not a Gantt (no calendar dates: work starts when an agent slot frees or the owner has time) and not PERT (no three-point estimates: one estimate per step, plus the recorded actual time). No equivalent record existed in the three repositories (searched `critical path`, `dependency graph`, `swimlane`, `skill tree` in docs on origin/main). Three records: 🚦 coordinator:F-026 (the computation and its read contract), 🧱 bricks:F-017 (the graph component), 𖣂 nerv:F-160 (the view on the "Work across projects" card, nerv:F-147, and the skin). This record is the computation: the critical path and the slack from the live index (depends_on, step estimates, recorded actuals), exposed through the read MCP tools additively and on the index screen. Depends on F-024 (done through T09) and, for the drag rule, F-025. Related: [F-024](work/records/F-026.md#f-024), [F-025](work/records/F-026.md#f-025), bricks:F-017, nerv:F-160. |
-| **Reproduce** | The live index holds every step's dependsOn, estimate and actual hours, and its screen lists open work by repository, but nothing computes a critical path or slack, and no tool returns the dependencies as a graph. |
-| **Check** | A pure function computes nodes, edges, the critical path and slack from the index's rows, with tests for each edge case (F-026-T02); a `work_graph` read tool returns it additively (T03); the screen lists it as text (T04); the reorder path refuses a move across a dependency (T05); the definitions are fixed first (T01). No dates, no PERT. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 11 h | 0 h (0 of 6 steps recorded) | 0 h | 6 of 6 completed | |
-
-<details><summary>Done steps (6)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-026-t01"></a>F-026-T01 — Decision note: what the graph, the critical path and the slack mean here | 0.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #135](https://github.com/voidbrain/coordinator/pull/135) lane source; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| — | <a id="f-026-t02"></a>F-026-T02 — Compute the graph, critical path and slack from the index, failing test first | 3 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| — | <a id="f-026-t03"></a>F-026-T03 — Expose the graph through a read MCP tool and the contract (additive) | 2.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| — | <a id="f-026-t04"></a>F-026-T04 — Show the critical path and slack on the index screen | 1.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) |
-| — | <a id="f-026-t05"></a>F-026-T05 — The reorder write path refuses a move that contradicts a dependency | 1.5 h | 0 h | Completed | [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #155](https://github.com/voidbrain/coordinator/pull/155) T05 |
-| — | <a id="f-026-t06"></a>F-026-T06 — A Coordinator panel in the owner's herdr app | 2 h | 0 h | Completed | [PR #137](https://github.com/voidbrain/coordinator/pull/137); [PR #139](https://github.com/voidbrain/coordinator/pull/139) |
-
-</details>
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-[Full notes & evidence](work/records/F-026.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-026-T01: [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #135](https://github.com/voidbrain/coordinator/pull/135) lane source; [PR #152](https://github.com/voidbrain/coordinator/pull/152) · F-026-T02: [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) · F-026-T03: [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) · F-026-T04: [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #152](https://github.com/voidbrain/coordinator/pull/152) · F-026-T05: [PR #134](https://github.com/voidbrain/coordinator/pull/134) plan; [PR #155](https://github.com/voidbrain/coordinator/pull/155) T05 · F-026-T06: [PR #137](https://github.com/voidbrain/coordinator/pull/137); [PR #139](https://github.com/voidbrain/coordinator/pull/139). Plan: [#134](https://github.com/voidbrain/coordinator/pull/134); T01–T04 + harness 10.27.0: [#152](https://github.com/voidbrain/coordinator/pull/152); T05: [#155](https://github.com/voidbrain/coordinator/pull/155) |
-| Opened | 2026-11-27 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -731,44 +642,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
-
-</details>
-
----
-### <a id="f-031"></a>[✨ F-031](#top)
-
-**Live index serves any repository's record and step documents through one compact MCP read tool**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 𖣂 nerv:F-164 hand-off (2026-12-03): NERV's task panel reads a record's Markdown and a step's JSON only from repositories in its own `codingRepos` config and shows "not available here" for the others. The live index already holds a clone of every repository (F-030) but its tools answer only parsed fields. |
-| **Reproduce** | `record_lookup` on `nerv:F-164` answers title, status and source link, not the record's text; no tool answers a step's JSON. |
-| **Check** | A read tool `record_document` takes one `repo:ID` and answers the record's Markdown (its own file, or its section of a ledger or archive) or the step's JSON, read from the index's local clone at the cached commit, with the file, commit and link; small (one document per call, capped well under NERV's 32 KB limit, `truncated` when cut); errors for an unknown or unreadable repository; existing tool answers unchanged; tests on local fixture repositories, no network. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-031-t01"></a>F-031-T01 — record&#95;document: a record's Markdown or a step's JSON from the local clone | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [PR #175](https://github.com/voidbrain/coordinator/pull/175) T01 |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-031.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-031-T01: [PR #175](https://github.com/voidbrain/coordinator/pull/175) T01. T01: [#175](https://github.com/voidbrain/coordinator/pull/175) |
-| Opened | 2026-12-03 |
-| Verification | Pending |
-| Reviewed | 2026-12-03 |
 
 </details>
 

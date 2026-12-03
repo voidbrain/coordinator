@@ -4,7 +4,7 @@
   "parent": "F-025",
   "title": "The reorder job accepts new records added to the end of the draft",
   "goal": "NERV's Order tab can rank a record the order does not list yet (nerv:B-197 hand-off)",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "propose takes the new references explicitly (--added a,b or added in the call); each must be a well-formed reference of a known repository, not already in the order, and placed in the proposed list; a reference neither in the order nor named as added is still refused as unknown",
     "The base, duplicate, dropped-item and dependency checks are unchanged; a new item gets no note; moves name it as new and the PR title says it is added",
@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h",
-    "basis": "Estimated 2026-12-03 at agent speed from nerv:B-197's Coordinator hand-off. Not a measurement. Implemented 2026-12-03: proposeReorder takes added (tools/reorder.mjs --added a,b); test/reorder.test.mjs committed failing first, existing tests unchanged.",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-03 at agent speed from nerv:B-197's Coordinator hand-off. Not a measurement. Implemented 2026-12-03: proposeReorder takes added (tools/reorder.mjs --added a,b); test/reorder.test.mjs committed failing first, existing tests unchanged. Closed 2026-12-03 by the full audit: #174 merged on green CI; acceptance is the job and its tests, which pass at df3ab81.",
     "reviewed": "2026-12-03",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

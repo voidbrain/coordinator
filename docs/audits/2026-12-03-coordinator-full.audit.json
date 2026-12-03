@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-03T10:45:00.000Z",
+  "baseline": "df3ab81370a2ba51abcbd991f2f7f63f43805a38",
+  "report": "docs/audits/2026-12-03-coordinator-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: MCP server, clone sync, poller, read tools read; lint clean; finding 2",
+      "limits": "work-graph and screen judged by tests and live answers"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: live index path end to end on the running service; reorder rules and tests",
+      "limits": "JSON order in #178 is outside the baseline"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: 107 tests pass; failing-first tests for B-009; Host gap (finding 2)",
+      "limits": "no coverage tool for src/"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: README, AGENTS, area notes, SOLUTION against scripts and workflows",
+      "limits": "copied procedure wording is the template's"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: v10.27.0 copied files match; rules block; maintenance evidence; 11.0.0 in #178",
+      "limits": "rule-load budgets measured only"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: loopback, Origin check, body limit, token handling, protection; findings 1, 2",
+      "limits": "no live attack testing beyond the curl reproduction"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: 277 CI, 17 refresh, 6 maintenance runs since 2026-11-26",
+      "limits": "scheduling observed through run history"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-03-coordinator-full.md: every active record and step; closable work closed (finding 3)",
+      "limits": "component records referenced, not reviewed"
+    }
+  }
+}

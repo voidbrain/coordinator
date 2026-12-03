@@ -815,3 +815,139 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+### B-004
+
+**An hourly refresh would open a PR every hour: the coordinator's own revision row was not ignored**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): every step closed on merged green CI and the running live index.
+
+| | |
+|---|---|
+| **Issue** | Owner decision 2026-11-25: refresh the solution views hourly instead of daily (F-005's daily schedule of 2026-11-24). The workflow's "did anything change" check ignored the snapshot and the coordinator's rows by the label `solution`; since the 10.21.2 reconcile (F-011) the source row reads `coordinator`, so each merged refresh PR moved that row and made the next run open another PR: hourly, a PR every hour. |
+| **Reproduce** | `git diff -I '^Snapshot' -I '^\| solution \|' -I '^\| \[solution:' -I '^\| 🧭' -I '^\| [0-9]+ \| 🧭' --stat 615c443^ 615c443` (refresh PR #41) still shows one changed line, the `\| coordinator \|` source row. |
+| **Check** | `test/views-changed.test.mjs` passes; the workflow runs `tools/views-changed.mjs` on cron `17 * * * *`; `gh pr list -R voidbrain/coordinator --state all --search 'refresh solution views'` shows no refresh PR whose only change is the snapshot and the coordinator's revision. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): every step closed on merged green CI and the running live index. 2026-11-26 (full audit): the closing condition, a day of scheduled runs, is not met: the hourly schedule ran once in about 15 slots; investigated in [B-006](../work/records/B-006.md). 2026-11-25: the check moved into `tools/views-changed.mjs` with a failing test first; it also ignores every link pinned to this repository's commits. With the new patterns the PR #41 diff is empty. Same PR, owner decision 2026-11-25: the coordinator's emoji is 🚦 (was 🧭) in `.solution.json`, README, the style guide and the dashboard; the check reads it from the manifest.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#43](https://github.com/voidbrain/coordinator/pull/43) |
+| Opened | 2026-11-25 |
+| Verification | Pending |
+| Reviewed | 2026-11-25 |
+
+</details>
+
+---
+
+### F-031
+
+**Live index serves any repository's record and step documents through one compact MCP read tool**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): every step closed on merged green CI and the running live index.
+
+| | |
+|---|---|
+| **Issue** | 𖣂 nerv:F-164 hand-off (2026-12-03): NERV's task panel reads a record's Markdown and a step's JSON only from repositories in its own `codingRepos` config and shows "not available here" for the others. The live index already holds a clone of every repository (F-030) but its tools answer only parsed fields. |
+| **Reproduce** | `record_lookup` on `nerv:F-164` answers title, status and source link, not the record's text; no tool answers a step's JSON. |
+| **Check** | A read tool `record_document` takes one `repo:ID` and answers the record's Markdown (its own file, or its section of a ledger or archive) or the step's JSON, read from the index's local clone at the cached commit, with the file, commit and link; small (one document per call, capped well under NERV's 32 KB limit, `truncated` when cut); errors for an unknown or unreadable repository; existing tool answers unchanged; tests on local fixture repositories, no network. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): every step closed on merged green CI and the running live index. 2026-12-03: F-031-T01 implemented: MCP read tool `record_document {ref}` answers the record's Markdown (own file or its ledger/archive section) or the step's JSON from the index's local clone at the cached commit, capped at 24,000 characters (`truncated`), with file, commit and link; contract row in docs/SOLUTION.md. Live after the owner pulls the primary checkout and restarts the live index. Opened the same day from the nerv:F-164 hand-off.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | T01: [#175](https://github.com/voidbrain/coordinator/pull/175) |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+
+### B-009
+
+**The live index stops updating silently: one unbounded rebuild blocks the whole poll chain**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): #160 merged on green CI; the service runs main and has polled since the 2026-12-02 kickstart.
+
+| | |
+|---|---|
+| **Issue** | Owner report 2026-12-02 (qwen-queue item 0a). The live index stopped updating: index.log's last rebuild is 2026-12-02T02:08:37Z while nerv PRs merged later (#908 at 06:21Z); the process stayed alive. `serve` reschedules the next poll only after `poll()` settles (src/cli.mjs), and `poll()` awaits `rebuildOne` with no timeout (src/poller.mjs). A rebuild makes sequential GitHub fetches for every PR its backlog references, each with a 60 s abort, and per-PR failures become problem rows, not log lines; on a degraded network one poll blocks for an hour or more, logging nothing, and no further poll runs. Evidence: the 06:38:19Z kickstart's first full poll ended 07:39:38Z (61 min; healthy full rebuilds took 18–22 min: 11-27 12:29→12:51, 11-28 10:13→10:31) on about 21 s of CPU; the killed process left an orphan `index.sqlite.79915aeb-….next` (mtime 06:36:35Z). A throw in the failure log itself also skips the `.catch(…).then(setTimeout)` reschedule. |
+| **Reproduce** | `node --test test/poller.test.mjs test/serve-loop.test.mjs`: without the fix the two B-009 tests fail — an injected `rebuildOne` that never resolves leaves `poll()` pending forever, and a `cli serve` child whose tarball fetch hangs logs nothing after its start line and never runs a second poll. Live pickup after the merge: [install steps](../live-index-install.md#update-stop-remove). |
+| **Check** | Both B-009 tests pass unedited; `npm run check:fast` green; a hung rebuild is logged (`<repo>: rebuild timed out after … ms`), its ETags are kept and the next poll retries it. The live service picks the fix up only through the owner's update/kickstart ([install steps](../live-index-install.md#update-stop-remove)); on this machine the served checkout is `~/Projects/NERV/coordinator`, not the doc's `~/Projects/coordinator`. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): #160 merged on green CI; the service runs main and has polled since the 2026-12-02 kickstart. 2026-12-02: B-009-T02 added and implemented in the same PR: the snapshot label now explains that it is the oldest repository read and that partial polls refresh only changed repositories (the queue's snapshot symptom was definitional, not a stopped poller). 2026-12-02: implemented on `fix/b-poller-hang` (worktree only, no PR per owner instruction): the poller bounds one repository's rebuild (`rebuildMs`, default 15 min, injectable), logs `<repo>: rebuild timed out after … ms` and keeps the old ETags for the next poll; `serve` reschedules in `finally` even when a poll or its failure log throws. Both failing-first tests pass unedited; `npm test` 86/86 and `npm run check:fast` green (no build script in this project). The live service picks the fix up only via the owner's update/kickstart — not done here; until then the live index keeps the old behaviour. 2026-12-02: opened from the owner's report (qwen-queue item 0a); B-007/B-008 are taken per the owner's queue, so this record takes the next free id (B-008 was not found in this checkout). Failing tests committed before the fix (93d767e): `test/poller.test.mjs` "a rebuild that never resolves is timed out and logged; the next poll still runs and recovers" and `test/serve-loop.test.mjs` "serve keeps polling after a rebuild that never settles: a timeout is logged and the next poll rebuilds". Next: the owner's live update, then closure on a resumed rebuild line.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — (no PR per owner instruction: branch `fix/b-poller-hang`, worktree only). Test: test/poller.test.mjs "a rebuild that never resolves is timed out and logged…"; test/serve-loop.test.mjs "serve keeps polling after a rebuild that never settles…" |
+| Opened | 2026-12-02 |
+| Verification | Unit/integration 2026-12-02: pass (`npm test` 86/86, both B-009 tests unedited; `check:fast`). Human Pending: the live index after the owner's update/kickstart. |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---
+
+### F-026
+
+**Work graph: critical path and slack from the live index**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🔴 Large |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): all six steps closed on merged green CI.
+
+| | |
+|---|---|
+| **Issue** | Owner request 2026-11-27 (chat, "ok" to record it across three repositories): one view of the solution's work as a dependency graph, the critical path highlighted and each step's slack shown, laid out in swimlanes by who acts, with two looks (plain, and an Eva "skill tree" skin where finishing a step "unlocks" what depends on it). Explicitly not a Gantt (no calendar dates: work starts when an agent slot frees or the owner has time) and not PERT (no three-point estimates: one estimate per step, plus the recorded actual time). No equivalent record existed in the three repositories (searched `critical path`, `dependency graph`, `swimlane`, `skill tree` in docs on origin/main). Three records: 🚦 coordinator:F-026 (the computation and its read contract), 🧱 bricks:F-017 (the graph component), 𖣂 nerv:F-160 (the view on the "Work across projects" card, nerv:F-147, and the skin). This record is the computation: the critical path and the slack from the live index (depends_on, step estimates, recorded actuals), exposed through the read MCP tools additively and on the index screen. Depends on F-024 (done through T09) and, for the drag rule, F-025. Related: [F-024](../work/records/F-026.md#f-024), [F-025](../work/records/F-026.md#f-025), bricks:F-017, nerv:F-160. |
+| **Reproduce** | The live index holds every step's dependsOn, estimate and actual hours, and its screen lists open work by repository, but nothing computes a critical path or slack, and no tool returns the dependencies as a graph. |
+| **Check** | A pure function computes nodes, edges, the critical path and slack from the index's rows, with tests for each edge case (F-026-T02); a `work_graph` read tool returns it additively (T03); the screen lists it as text (T04); the reorder path refuses a move across a dependency (T05); the definitions are fixed first (T01). No dates, no PERT. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03 full audit (docs/audits/2026-12-03-coordinator-full.md, finding 3): all six steps closed on merged green CI. 2026-12-02: F-026-T01 to T05 closed on green CI of [#152](https://github.com/voidbrain/coordinator/pull/152) and [#155](https://github.com/voidbrain/coordinator/pull/155) (backlog reconcile). Next: F-026-T06. 2026-12-01: F-026-T05 implemented: the reorder job (`tools/reorder.mjs propose --deps-file`, `src/reorder.mjs`) refuses a proposal that flips the relative order of a dependent and its prerequisite, with the message "X depends on Y" the card can show; the edges are the work graph's `dependsOn`, supplied by the card (assumption, cheap to change: the job does not read the index cache itself, so it stays runnable offline and in CI). The existing rejections (unknown, duplicate, dropped, malformed, stale base) are unchanged and fire first; without edges the F-025-T03 behaviour stands. Tests committed failing first; the task's pre-decision clause about the tool opening the PR was replaced with decision b's wording (NERV opens it), stated in the task. The guard rails in [solution-order-reorder.md](../work/decisions/solution-order-reorder.md) list the new rejection. Next: F-025-T04 / nerv:F-150, the owner's try of the whole path. 2026-12-01: reconciled harness to v10.27.0 (`steps.areas` support) and implemented F-026-T01 (`docs/decisions/work-graph.md`), F-026-T02 (`src/work-graph.mjs`, critical path, slack, lanes from `runner`, `areas`, `mustFollow`/`mustPrecede`, gaps, problems, Workshop filters & goal time-to-reach), F-026-T03 (additive `work_graph` MCP read tool in `src/read-tools.mjs`, `docs/SOLUTION.md`, `docs/DOMAINS.md`), and F-026-T04 (text-only "Critical path" section on live screen `src/screen.mjs`). Measured on all nine local checkouts (2026-12-01): 841 nodes (705 open, 136 done prerequisites), 784 edges (58 cross-repo), 23.5 h critical path (8 steps across bricks/grover/coordinator), 0 problems, 22 records without steps, ~762 KB unfiltered JSON (`structuredContent` required). F-026-T05 (reorder refusal across dependency) stays `planned` waiting on `F-025-T03` (owner write-path decision `F-025-T02`). 2026-11-27 owner additions (chat), to plan as steps after the Claude weekly budget reset: query features over the work graph for NERV's "Workshop" page (nerv:F-160): filter by repository; dependencies and blockers in both directions; "time to reach it" for a chosen goal (open prerequisite steps, summed remaining hours split agent/owner, critical path); flagged gaps (records without steps, steps without estimates, dangling prerequisites, broken chains to a goal); grouping by runner and by step capabilities; grouping by project goal (each repository's roadmap goals or milestones; only nerv has a full ROADMAP.md today, so goals for the other repositories and the link from each record to its goal need defining first; large goals may need splitting into smaller ones), grouping by project area, several per step, via a new optional `areas` list field in the harness task format (like `runner`, project-harness first) ([PR #138](https://github.com/voidbrain/coordinator/pull/138)). 2026-11-27: opened from the owner's request, planning only: no code changed. Starts with F-026-T01 (agent, no prerequisite); T02 to T04 follow it; T05 waits on F-025-T03. nerv:F-160 and bricks:F-017 read the contract this record builds. Not added to the solution order: the owner places it. Open question for the owner, recorded in F-026-T01: which source names night runs and Codex as lanes (no step field says who runs a step today).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#134](https://github.com/voidbrain/coordinator/pull/134); T01–T04 + harness 10.27.0: [#152](https://github.com/voidbrain/coordinator/pull/152); T05: [#155](https://github.com/voidbrain/coordinator/pull/155) |
+| Opened | 2026-11-27 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
