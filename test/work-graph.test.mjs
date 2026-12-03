@@ -257,7 +257,7 @@ test('F-026-T03: work_graph MCP tool is additive (version stays 1, existing tool
   assert.deepEqual(JSON.parse(call.content[0].text), call.structuredContent);
   const g = call.structuredContent;
   assert.equal(g.version, 1);
-  assert.equal(g.snapshot, '2026-11-27T09:00:00.000Z');
+  assert.equal(g.snapshot, '2026-11-27T09:05:00.000Z'); // F-030-T03: the newest repository update
   assert.ok(g.nodes.some((n) => n.id === 'alpha:F-001-T02' && n.source.url.includes(`/blob/${A}/`)));
   assert.ok(g.problems.some((p) => p.kind === 'unreadable-repository' && p.repo === 'gamma'));
 

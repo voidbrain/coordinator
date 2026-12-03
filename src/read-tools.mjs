@@ -127,6 +127,13 @@ export function load(db) {
       depends: all('SELECT * FROM depends_on ORDER BY repo, item, rowid'),
       prs: all('SELECT * FROM prs ORDER BY repo, item, number'),
       problems: all('SELECT * FROM problems ORDER BY repo, rowid'),
+      fetches: (() => {
+        try {
+          return all('SELECT * FROM fetches ORDER BY repo');
+        } catch {
+          return []; // a cache from before F-030-T03 has no table yet
+        }
+      })(),
       merged: (() => {
         try {
           return all('SELECT * FROM merged_prs ORDER BY repo, merged_at');
@@ -197,9 +204,23 @@ export function answer(db, name, args, now = new Date()) {
     if (s) return DONE_STEPS.has(s.status.toLowerCase());
     return r ? r.archived === 1 || r.status === 'Closed' : false;
   };
+  // F-030-T03: a repository is current as of its last successful fetch, or its last read when newer; the snapshot is
+  // the newest of these, and each repository's time and failed-fetch reason are beside it.
+  const fetched = new Map(c.fetches.map((f) => [f.repo, f]));
+  const updated = c.sources.map((s) => ({
+    repo: s.repo,
+    at: [s.read_at, fetched.get(s.repo)?.fetched_at].filter(Boolean).sort().at(-1) ?? null,
+    error: fetched.get(s.repo)?.error ?? null,
+  }));
   const head = {
     version: VERSION,
-    snapshot: c.sources.map((s) => s.read_at).sort()[0] ?? null,
+    snapshot:
+      updated
+        .map((u) => u.at)
+        .filter(Boolean)
+        .sort()
+        .at(-1) ?? null,
+    updated,
     unknown,
   };
 

@@ -85,8 +85,8 @@ const TOOLS = [
 ];
 const answers = (db) =>
   TOOLS.map(([name, args]) => {
-    const { snapshot, ...rest } = answer(db, name, args, new Date('2026-12-03T00:00:00Z'));
-    assert.ok(snapshot);
+    const { snapshot, updated, ...rest } = answer(db, name, args, new Date('2026-12-03T00:00:00Z'));
+    assert.ok(snapshot && updated.length);
     return rest;
   });
 

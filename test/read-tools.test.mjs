@@ -10,12 +10,14 @@ import { tmpdir } from 'node:os';
 import { A, cache } from './fixture-cache.mjs';
 import { answer, TOOLS } from '../src/read-tools.mjs';
 import { mcpServer } from '../src/mcp.mjs';
+import { noteFetch } from '../src/clones.mjs';
+import { screen } from '../src/screen.mjs';
 
 test('record_lookup finds a record or a step by repo:ID, with its file, commit and link', (t) => {
   const db = cache(t);
   const r = answer(db, 'record_lookup', { ref: 'alpha:F-001' });
   assert.equal(r.version, 1);
-  assert.equal(r.snapshot, '2026-11-27T09:00:00.000Z');
+  assert.equal(r.snapshot, '2026-11-27T09:05:00.000Z'); // F-030-T03: the newest repository update
   assert.equal(r.item.kind, 'record');
   assert.equal(r.item.title, 'Invented F-001');
   assert.deepEqual(r.item.source, {
@@ -147,4 +149,24 @@ test('MCP: unknown methods and tools are JSON-RPC errors; other HTTP uses and fo
     200,
   );
   assert.equal((await post('x'.repeat(1024 * 1024 + 1))).status, 413);
+});
+
+// F-030-T03: the snapshot is the newest repository update; a successful fetch counts as an update, a failed one
+// keeps that repository's last good time and shows its reason, on every answer and on the screen.
+test('the snapshot is the newest repository update, with each repository time and failed-fetch reason', (t) => {
+  const db = cache(t);
+  noteFetch(db, 'beta', null, '2026-11-27T10:00:00.000Z');
+  noteFetch(db, 'alpha', null, '2026-11-27T09:30:00.000Z');
+  noteFetch(db, 'alpha', 'git fetch failed: invented reason');
+  const r = answer(db, 'waiting_on_me', {});
+  assert.equal(r.snapshot, '2026-11-27T10:00:00.000Z');
+  const alpha = r.updated.find((u) => u.repo === 'alpha');
+  assert.deepEqual(alpha, {
+    repo: 'alpha',
+    at: '2026-11-27T09:30:00.000Z',
+    error: 'git fetch failed: invented reason',
+  });
+  const html = screen(db, '/* bricks */');
+  assert.match(html, /fetch failed: git fetch failed: invented reason/);
+  assert.match(html, /Snapshot <time datetime="2026-11-27T10:00:00.000Z">/);
 });

@@ -17,7 +17,7 @@ test('the screen shows the snapshot time, every source, unreadable ones as unkno
   assert.match(html, /^<!doctype html>/);
   assert.match(html, /<style>\/\* bricks \*\/<\/style>/);
   assert.match(html, /<body data-bx-theme="base">/);
-  assert.match(html, /Snapshot <time datetime="2026-11-27T09:00:00.000Z">2026-11-27 09:00 UTC<\/time>/);
+  assert.match(html, /Snapshot <time datetime="2026-11-27T09:05:00.000Z">2026-11-27 09:05 UTC<\/time>/);
   assert.match(row(html, '>alpha<'), new RegExp(`https://github.com/example/alpha/commit/${A}">aaaaaaaaaaaa<`));
   assert.match(row(html, '>gamma<'), /unknown: unreadable repository: HTTP 404/);
 });

@@ -4,7 +4,7 @@
   "parent": "F-030",
   "title": "Measure and fix the snapshot time",
   "goal": "The owner sees how fresh the index really is",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Poll time and API calls per poll recorded before and after; the screen and work_graph snapshot show the newest per-repository update, with per-repository times available (the owner saw \"662 min\" while repositories were minutes old)"
   ],
@@ -41,6 +41,10 @@
     {
       "pr": 170,
       "note": "plan"
+    },
+    {
+      "pr": 173,
+      "note": "F-030-T03"
     }
   ]
 }
