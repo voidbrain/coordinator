@@ -12,7 +12,8 @@
   "dependsOn": [
     "F-033-T02",
     "F-032-T02",
-    "F-033-T08"
+    "F-033-T08",
+    "F-033-T09"
   ],
   "resources": [
     "docs/work/records/F-033.md",

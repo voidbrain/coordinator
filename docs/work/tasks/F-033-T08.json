@@ -4,13 +4,14 @@
   "parent": "F-033",
   "title": "Serve the owner view as data: states and blocks on work_graph nodes, runway and project_health tools",
   "goal": "NERV renders every remaining dashboard section from the live index tools",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the live index serves data only; 𖣂 nerv renders it",
     "A committed failing test first; each work_graph node carries its state (Ready, Owner, Waiting, Blocked) and its block (kind and id) from src/owner-view.mjs; the work_graph answer carries the source problems",
     "A `runway` read tool: per repository the doable agent hours, not-estimated steps, blocks, owner hours that unblock, and the projects with nothing to do and why",
     "A `project_health` read tool: per repository the harness version against the latest template release, the last audit and each periodic review date against its interval",
-    "Read-only like the other tools; documented in the tool descriptions; nerv reaches them through read grants"
+    "Read-only like the other tools; documented in the tool descriptions; nerv reaches them through read grants",
+    "2026-12-04, implemented: work_graph nodes carry ownerState and block from src/owner-view.mjs (computed on the whole graph so a filter never hides a cause) and the answer carries sourceProblems; new read tools runway and project_health (harness version and newest audit at the cached commit, null otherwise). Tests committed failing first (test/owner-tools.test.mjs); the pinned tool list in test/read-tools.test.mjs changed deliberately. Split out, stated here and in the PR: the latest template release and each periodic review date against its interval are not cached yet; they move to F-033-T09"
   ],
   "dependsOn": [
     "F-033-T02"

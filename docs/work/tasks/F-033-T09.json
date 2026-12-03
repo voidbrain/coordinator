@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-033-T09",
+  "parent": "F-033",
+  "title": "project_health: latest template release and each periodic review against its interval",
+  "goal": "𖣂 nerv shows which procedures are due or overdue per project",
+  "status": "planned",
+  "acceptance": [
+    "Split from F-033-T08 on 2026-12-04: the cache does not hold these yet",
+    "The index caches, at each source's commit, the review intervals from .harness.json (maintenance.reviewDays, reviews.<kind>.days, audit) and each review's last date from its evidence, and the latest template release; project_health returns per repository the harness version against the latest release and each review with last date, interval, next due date and due or overdue",
+    "A committed failing test first on invented fixtures; unknown reads as null, never as current"
+  ],
+  "dependsOn": [
+    "F-033-T08"
+  ],
+  "resources": [
+    "src/screen.mjs",
+    "src/work-graph.mjs",
+    "test/**",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "live-index-migration"
+  ]
+}
