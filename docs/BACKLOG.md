@@ -669,7 +669,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟡 Medium | <a id="f-032-t04"></a>F-032-T04 — The solution order as JSON: docs/solution-order.json, the Markdown file removed | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | `project-harness:F-124-T02` | [F-032-T01](#f-032-t01) | live-index-migration | 🤖 | [PR #178](https://github.com/voidbrain/coordinator/pull/178) |
 | 🟢 Small | <a id="f-032-t01"></a>F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes | 2 h | 0 h | 0 h | Implemented; verification pending | [F-032-T04](#f-032-t04) | [F-032-T02](#f-032-t02), [F-032-T05](#f-032-t05) | live-index-migration | 🤖 | [PR #180](https://github.com/voidbrain/coordinator/pull/180) |
 | 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — The live screen shows the solution order | 1 h | 0 h | 0 h | Implemented; verification pending | [F-032-T01](#f-032-t01) | [F-032-T03](#f-032-t03), [F-033-T05](#f-033-t05) | live-index-migration | 🤖 | [PR #181](https://github.com/voidbrain/coordinator/pull/181) |
-| 🟢 Small | <a id="f-032-t05"></a>F-032-T05 — solution&#95;order serves the reorder base | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-032-T01](#f-032-t01) | — | live-index-migration | 🤖 | — |
+| 🟢 Small | <a id="f-032-t05"></a>F-032-T05 — solution&#95;order serves the reorder base | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-032-T01](#f-032-t01) | — | live-index-migration | 🤖 | [PR #190](https://github.com/voidbrain/coordinator/pull/190) Implemented |
 | 🟢 Small | <a id="f-032-t03"></a>F-032-T03 — Owner: the order on the live screen matches a just-merged reorder | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T02](#f-032-t02) | — | live-index-migration | ⏳ 🧑‍🔧 | — |
 | 🟡 Medium | **Total** | 5 h | 0 h (0 of 5 steps recorded) | 2 h agent + 0.25 h owner | 0 of 5 completed | | | | | |
 
@@ -680,7 +680,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-032-T01: [PR #180](https://github.com/voidbrain/coordinator/pull/180) · F-032-T02: [PR #181](https://github.com/voidbrain/coordinator/pull/181) · F-032-T04: [PR #178](https://github.com/voidbrain/coordinator/pull/178). Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| PR / evidence | Steps: F-032-T01: [PR #180](https://github.com/voidbrain/coordinator/pull/180) · F-032-T02: [PR #181](https://github.com/voidbrain/coordinator/pull/181) · F-032-T04: [PR #178](https://github.com/voidbrain/coordinator/pull/178) · F-032-T05: [PR #190](https://github.com/voidbrain/coordinator/pull/190) Implemented. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
