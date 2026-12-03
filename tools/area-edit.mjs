@@ -1,9 +1,10 @@
 // F-035-T07: the area-edit job NERV's Orange card calls, like tools/reorder.mjs. It reads the coordinator checkout
 // (.solution.json, docs/solution-areas.json) and the project's checkout (docs/areas.json, docs/work/tasks/*.json) and
-// prints {ok, title, changes: [{repo, path, content}]}: one PR per repository touched. Read-only: no git, no network.
+// docs/solution-positions.json when present (F-035-T06), and prints {ok, title, changes: [{repo, path, content}]}: one PR per repository touched. Read-only: no git, no network.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { AREAS_FILE, SOLUTION_AREAS_FILE } from '../src/areas.mjs';
+import { POSITIONS_FILE } from '../src/positions.mjs';
 import { proposeAreaEdit } from '../src/area-edit.mjs';
 
 const USAGE =
@@ -67,6 +68,9 @@ const r = proposeAreaEdit({
   areas: readFileSync(join(project, AREAS_FILE), 'utf8'),
   steps,
   solutionAreas: readFileSync(join(coordinator, SOLUTION_AREAS_FILE), 'utf8'),
+  positions: existsSync(join(coordinator, POSITIONS_FILE))
+    ? readFileSync(join(coordinator, POSITIONS_FILE), 'utf8')
+    : undefined,
   op,
 });
 console.log(JSON.stringify(r));

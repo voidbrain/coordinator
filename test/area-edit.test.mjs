@@ -190,3 +190,22 @@ test('the CLI reads the checkouts from .solution.json and prints the change set'
   assert.equal(refusal.status, 1);
   assert.equal(JSON.parse(refusal.stdout).ok, false);
 });
+
+test('F-035-T06: positions travel with a renamed area and move with a removed one', () => {
+  const positions = pretty({
+    now: ['demo:F-001-T01'],
+    areas: { 'demo:alpha': ['demo:F-001-T01'], 'demo:beta': ['demo:F-002-T01'] },
+  });
+  const renamed = proposeAreaEdit(input({ kind: 'rename', area: 'alpha', to: 'alpha-two' }, { positions }));
+  assert.deepEqual(JSON.parse(file(renamed, 'coord', 'docs/solution-positions.json')).areas, {
+    'demo:alpha-two': ['demo:F-001-T01'],
+    'demo:beta': ['demo:F-002-T01'],
+  });
+  const removed = proposeAreaEdit(input({ kind: 'remove', area: 'alpha', moveTo: 'beta' }, { positions }));
+  const after = JSON.parse(file(removed, 'coord', 'docs/solution-positions.json'));
+  assert.deepEqual(after, { now: ['demo:F-001-T01'], areas: { 'demo:beta': ['demo:F-002-T01', 'demo:F-001-T01'] } });
+  const retitled = proposeAreaEdit(input({ kind: 'rename', area: 'alpha', title: 'New' }, { positions }));
+  assert.equal(file(retitled, 'coord', 'docs/solution-positions.json'), undefined);
+  const without = proposeAreaEdit(input({ kind: 'rename', area: 'alpha', to: 'alpha-two' }));
+  assert.equal(file(without, 'coord', 'docs/solution-positions.json'), undefined, 'no positions file, none written');
+});
