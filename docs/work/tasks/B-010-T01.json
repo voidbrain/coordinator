@@ -42,5 +42,11 @@
   ],
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 197,
+      "note": "fix"
+    }
   ]
 }

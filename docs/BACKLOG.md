@@ -29,10 +29,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | live-index-migration |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | live-index-migration | [PR #197](https://github.com/voidbrain/coordinator/pull/197) fix |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -41,7 +41,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-010-T01: [PR #197](https://github.com/voidbrain/coordinator/pull/197) fix. — |
 | Opened | 2026-12-03 |
 | Verification | Reproduced 2026-12-03 against the running service (curl above). |
 | Reviewed | 2026-12-03 |
