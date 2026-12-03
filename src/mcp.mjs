@@ -7,6 +7,8 @@ import { answer, TOOLS, VERSION } from './read-tools.mjs';
 const PROTOCOLS = ['2025-06-18', '2025-03-26'];
 const MAX_BODY = 1024 * 1024;
 const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+// B-010: a DNS-rebinding page reaches 127.0.0.1 under its own host name; only a loopback Host is answered.
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 function handle(db, m) {
   const { method, params } = m;
@@ -40,6 +42,7 @@ export function mcpServer(db, screen) {
       res.writeHead(status, body === undefined ? {} : { 'content-type': 'application/json' });
       res.end(body === undefined ? undefined : JSON.stringify(body));
     };
+    if (!LOCAL_HOST.test(req.headers.host ?? '')) return reply(421);
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path === '/' && req.method === 'GET' && screen) {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });

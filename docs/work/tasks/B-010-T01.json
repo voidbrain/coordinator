@@ -4,11 +4,12 @@
   "parent": "B-010",
   "title": "The live screen answers only a loopback Host",
   "goal": "A web page that rebinds its own name to 127.0.0.1 cannot read the live screen",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A test fails first: GET / with Host evil.example answers the screen today; after the fix it answers 403 (or 421), while localhost, 127.0.0.1 and [::1] with any port still answer the screen",
     "/mcp keeps its Origin check and gains the same Host check; existing tests unchanged",
-    "npm run check:fast passes; the live service picks it up only via the owner's update/kickstart"
+    "npm run check:fast passes; the live service picks it up only via the owner's update/kickstart",
+    "2026-12-03, implemented: src/mcp.mjs answers 421 to any Host other than localhost, 127.0.0.1 or [::1] (any port), before the screen and /mcp; test/host-check.test.mjs committed failing first. Live after the owner's pull and kickstart of the index service"
   ],
   "dependsOn": [],
   "resources": [
@@ -41,5 +42,11 @@
   ],
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 197,
+      "note": "fix"
+    }
   ]
 }
