@@ -165,3 +165,20 @@ test('the screen lists the areas in order with title, progress and problems', as
   const none = screen(cache(t), '');
   assert.match(none.slice(none.indexOf('<h2>Areas')), /^<h2>Areas<\/h2><p>No areas in the index\.<\/p>/);
 });
+
+// F-033-T02: the owner view on the live page: doable agent hours in the summary, the agent runway, blocked work,
+// projects with nothing to do, and each order item's state with ▶ on the first Ready one.
+test('the screen shows the agent runway, nothing to do and each order item state with the next pick marked', async (t) => {
+  const html = screen(await ordered(t, ORDER_FILES), '');
+  const section = (name, next) => html.slice(html.indexOf(`<h2>${name}`), html.indexOf(`<h2>${next}`));
+  const summary = section('Summary', 'Critical path');
+  assert.match(summary, /<th>Doable agent h<\/th>/);
+  assert.match(row(summary, '>beta<'), /<td>1<\/td><\/tr>/);
+  const runway = section('Agent runway', 'Blocked');
+  assert.match(row(runway, '>beta<'), /<td>beta<\/td><td>1<\/td>/);
+  assert.match(row(runway, '>alpha<'), /<td>alpha<\/td><td>0<\/td>/);
+  assert.match(section('Nothing to do', 'Waiting'), /alpha.*no open agent work/s);
+  const order = section('Solution order', 'Areas');
+  assert.match(row(order, 'alpha:F-001-T02'), /<td>Owner<\/td><\/tr>/);
+  assert.match(row(order, 'beta:F-003'), /<td>▶ Ready<\/td><\/tr>/);
+});
