@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 41.5 h agent + 3.75 h owner across 44 open steps of 18 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 42 h agent + 3.75 h owner across 44 open steps of 17 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -735,53 +735,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
-### <a id="f-029"></a>[✨ F-029](#top)
-
-**Live index: open record statuses and merged PRs per day and week (work_stats)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history (Ready).
-
-| | |
-|---|---|
-| **Issue** | Hand-off from nerv:F-149 (2026-12-02): NERV's live index card charts records per status, open steps per repository and PR throughput. The live index served no merged-PR counts, and work_graph gives a status only for step-less records. |
-| **Reproduce** | Ask the live index MCP tools for merged PRs per day: no tool answers; work_graph lists no status for a record that has steps. |
-| **Check** | A compact read tool `work_stats` (filters `repo`, `days`) answers every open record's status, open steps per status and merged PRs per day and week per repository, from merged PRs the poller already fetches (no extra GitHub request) (F-029-T01); the owner pulls the primary checkout, restarts the live index and sees the tool answer (F-029-T02); a one-time backfill fills the merged-PR history of the last 92 days from GitHub (F-029-T03, owner approval 2026-12-02). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | 🤖 | [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command |
-| 🟢 Small | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 1 h | 2 of 3 completed | | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | Completed | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
-| — | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | Completed | — |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-029.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table · F-029-T03: [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command. [#169](https://github.com/voidbrain/coordinator/pull/169), [#171](https://github.com/voidbrain/coordinator/pull/171) |
-| Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
-
-</details>
-
----
 ### <a id="f-031"></a>[✨ F-031](#top)
 
 **Live index serves any repository's record and step documents through one compact MCP read tool**
@@ -826,7 +779,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h agent + 0.25 h owner | — | [F-033-T05](#f-033-t05) | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🔴 Large | 4.5 h agent + 0.25 h owner | `project-harness:F-124-T02` | [F-033-T05](#f-033-t05) | ⏳ | — | — |
 
 💻 **→** Next: F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes (Planned).
 
@@ -834,16 +787,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|
 | **Issue** | Owner 2026-12-03 in a 𖣂 nerv session: the final solution has only the live index, and serving the order is high priority. Today the order lives only in `docs/solution-order.md`; 𖣂 NERV reads it from a local coordinator checkout and derives its own queue ("the coordinator serves no rank yet"). |
 | **Reproduce** | Ask the live index MCP tools for the solution order: no tool answers it, and work_graph nodes carry no rank. |
-| **Check** | The live index reads `docs/solution-order.md` at the cached coordinator commit and serves each item's rank and note (a `solution_order` read tool, and `rank` on work_graph nodes), with the commit and link; an unknown reference is flagged, not dropped; the live screen lists the order; tests on fixture repositories; 𖣂 nerv:F-164-T15 reads it instead of the checkout. |
+| **Check** | The order becomes data, `docs/solution-order.json` (owner 2026-12-03: data in JSON, prose in Markdown; F-032-T04 after project-harness:F-124); the live index reads it at the cached coordinator commit and serves each item's rank and note (a `solution_order` read tool, and `rank` on work_graph nodes), with the commit and link; an unknown reference is flagged, not dropped; the live screen lists the order; tests on fixture repositories; 𖣂 nerv:F-164-T15 reads it instead of the checkout. |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
 |---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes | 2 h | 0 h | 2 h | Planned | — | [F-032-T02](#f-032-t02) | 🤖 |
+| 🟡 Medium | <a id="f-032-t04"></a>F-032-T04 — The solution order as JSON: docs/solution-order.json, rules moved to a doc | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-124-T02` | [F-032-T01](#f-032-t01) | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes | 2 h | 0 h | 2 h | Planned | [F-032-T04](#f-032-t04) | [F-032-T02](#f-032-t02) | ⏳ 🤖 |
 | 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — The live screen shows the solution order | 1 h | 0 h | 1 h | Planned | [F-032-T01](#f-032-t01) | [F-032-T03](#f-032-t03), [F-033-T05](#f-033-t05) | ⏳ 🤖 |
 | 🟢 Small | <a id="f-032-t03"></a>F-032-T03 — Owner: the order on the live screen matches a just-merged reorder | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T02](#f-032-t02) | — | ⏳ 🧑‍🔧 |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 3 steps recorded) | 3 h agent + 0.25 h owner | 0 of 3 completed | | | |
+| 🔴 Large | **Total** | 4.5 h | 0 h (0 of 4 steps recorded) | 4.5 h agent + 0.25 h owner | 0 of 4 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

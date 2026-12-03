@@ -6,11 +6,13 @@
   "goal": "Any client gets the owner's order from the live index",
   "status": "planned",
   "acceptance": [
-    "The rebuild of the coordinator reads docs/solution-order.md between the order markers at the cached commit into the cache (rank, ref, note); a malformed list is a problem row, not a crash",
+    "The rebuild of the coordinator reads docs/solution-order.json at the cached commit into the cache (rank, ref, note); a malformed list is a problem row, not a crash",
     "MCP read tool solution_order answers the items in rank order with commit and link; work_graph nodes gain rank (null when unranked); an item naming an unknown record is answered with known: false",
     "Tests committed failing first on fixture repositories (no network); other tools' answers unchanged except the added field and tool name (deliberate)"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-032-T04"
+  ],
   "resources": [
     "src/live-index.mjs",
     "src/read-tools.mjs",
