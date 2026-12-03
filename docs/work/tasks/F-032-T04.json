@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-032-T04",
+  "parent": "F-032",
+  "title": "The solution order as JSON: docs/solution-order.json, rules moved to a doc",
+  "goal": "The order is data the live index and NERV read and write without pattern matching",
+  "status": "planned",
+  "acceptance": [
+    "docs/solution-order.json holds the items in rank order ({ref, note}, pending notes as a field), validated by the project-harness:F-124 schema; docs/solution-order.md is removed and its rules move to docs/SOLUTION.md (or a rules page) unchanged in meaning",
+    "tools/reorder.mjs and .solution.json read and write the JSON; the order history keeps one commit per reorder; tests committed failing first",
+    "Owner decision 2026-12-03 (nerv session, \"yes\"): data in JSON, prose in Markdown"
+  ],
+  "dependsOn": [
+    "project-harness:F-124-T02"
+  ],
+  "resources": [
+    "docs/solution-order.md",
+    "docs/solution-order.json",
+    "tools/reorder.mjs",
+    ".solution.json",
+    "test/**",
+    "docs/work/records/F-032.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  }
+}

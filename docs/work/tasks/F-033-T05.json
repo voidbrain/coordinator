@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-033-T05",
+  "parent": "F-033",
+  "title": "Owner: the full page replaces the dashboard",
+  "goal": "The owner confirms nothing is missing",
+  "status": "planned",
+  "acceptance": [
+    "Open the live screen and SOLUTION-DASHBOARD.md side by side. Expected: every section of the file is on the page with fresher data. Reply ok, or name what is missing"
+  ],
+  "dependsOn": [
+    "F-033-T02",
+    "F-033-T03",
+    "F-033-T04",
+    "F-032-T02"
+  ],
+  "resources": [
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "Owner check, recorded in F-033 Verification"
+  ],
+  "escalation": [
+    "The owner decides; the agent records the result"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent, 0.25 h owner",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 0,
+    "estimateAgentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "ownerLink": "docs/work/records/F-033.md"
+}

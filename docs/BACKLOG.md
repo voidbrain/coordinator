@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 25.5 h agent + 3.25 h owner across 36 open steps of 16 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 42 h agent + 3.75 h owner across 44 open steps of 17 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -494,7 +494,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04) | 🤖 | — | — |
 
 💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Planned).
 
@@ -506,10 +506,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Planned | 🤖 | — |
-| 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
+|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Planned | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04) | 🤖 | — |
+| 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | | | |
 
 <details><summary>Done steps (8)</summary>
 
@@ -735,87 +735,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
-### <a id="f-029"></a>[✨ F-029](#top)
-
-**Live index: open record statuses and merged PRs per day and week (work_stats)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h agent + 0.25 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Hand-off from nerv:F-149 (2026-12-02): NERV's live index card charts records per status, open steps per repository and PR throughput. The live index served no merged-PR counts, and work_graph gives a status only for step-less records. |
-| **Reproduce** | Ask the live index MCP tools for merged PRs per day: no tool answers; work_graph lists no status for a record that has steps. |
-| **Check** | A compact read tool `work_stats` (filters `repo`, `days`) answers every open record's status, open steps per status and merged PRs per day and week per repository, from merged PRs the poller already fetches (no extra GitHub request) (F-029-T01); the owner pulls the primary checkout, restarts the live index and sees the tool answer (F-029-T02); a one-time backfill fills the merged-PR history of the last 92 days from GitHub (F-029-T03, owner approval 2026-12-02). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who | PRs |
-|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-029-t01"></a>F-029-T01 — work&#95;stats read tool: open record statuses, open steps per status, merged PRs per day and week | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-029-T02](#f-029-t02), [F-029-T03](#f-029-t03) | 🤖 | [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table |
-| 🟢 Small | <a id="f-029-t02"></a>F-029-T02 — Owner: pull the primary checkout, restart the live index and see work&#95;stats answer | — | 0 h | 0.25 h owner | Planned | [F-029-T01](#f-029-t01) | — | ⏳ 🧑‍🔧 | — |
-| 🟢 Small | <a id="f-029-t03"></a>F-029-T03 — One-time backfill of merged PRs from each repository's closed-PR history | 1 h | 0 h | 1 h | Ready | [F-029-T01](#f-029-t01) | — | ⏳ 🤖 | [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command |
-| 🟡 Medium | **Total** | 2.5 h (2 of 3 steps) | 0 h (0 of 3 steps recorded) | 2.5 h agent + 0.25 h owner | 0 of 3 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-029.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-029-T01: [PR #169](https://github.com/voidbrain/coordinator/pull/169) work&#95;stats read tool and merged&#95;prs cache table · F-029-T03: [PR #171](https://github.com/voidbrain/coordinator/pull/171) one-time merged-PR backfill command. [#169](https://github.com/voidbrain/coordinator/pull/169), [#171](https://github.com/voidbrain/coordinator/pull/171) |
-| Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
-
-</details>
-
----
-### <a id="f-030"></a>[✨ F-030](#top)
-
-**Live index reads local git clones (git fetch) instead of GitHub's REST API**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.25 h owner | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-030-T01 — Design: local clones, fetch cadence and what still needs the API (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-02 in chat ("ok"), after the GitHub API rate limit (5,000 calls per hour shared by the owner's account) ran out three times in one day and the live index took 61 minutes for one full poll (B-009): the index reads records through the REST API. git fetch is not counted against the API rate limit, is faster for many files and works offline. |
-| **Reproduce** | src/poller.mjs fetches record paths through https://api.github.com; each poll costs API calls per repository and path. |
-| **Check** | The live index keeps a local bare clone (or mirror) per repository in its data folder, updates it with git fetch on each poll, and builds from those clones; the REST API is used only for what git cannot give (PR and check state, for work_stats); a measured poll time and API call count before and after are recorded; the snapshot time reflects the newest per-repository update. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-030-t01"></a>F-030-T01 — Design: local clones, fetch cadence and what still needs the API | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-030-T02](#f-030-t02) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T01 |
-| 🟡 Medium | <a id="f-030-t02"></a>F-030-T02 — Build from local clones updated by git fetch | 2.5 h | 0 h | 2.5 h | Implemented; verification pending | [F-030-T01](#f-030-t01) | [F-030-T03](#f-030-t03) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T02 |
-| 🟢 Small | <a id="f-030-t03"></a>F-030-T03 — Measure and fix the snapshot time | 1 h | 0 h | 1 h | Implemented; verification pending | [F-030-T02](#f-030-t02) | [F-030-T04](#f-030-t04) | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #173](https://github.com/voidbrain/coordinator/pull/173) F-030-T03 |
-| 🟢 Small | <a id="f-030-t04"></a>F-030-T04 — Owner: pull and restart the live index | — | 0 h | 0.25 h owner | Planned | [F-030-T03](#f-030-t03) | — | [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan |
-| 🟡 Medium | **Total** | 4 h (3 of 4 steps) | 0 h (0 of 4 steps recorded) | 4 h agent + 0.25 h owner | 0 of 4 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-030.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-030-T01: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T01 · F-030-T02: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #172](https://github.com/voidbrain/coordinator/pull/172) F-030-T02 · F-030-T03: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan; [PR #173](https://github.com/voidbrain/coordinator/pull/173) F-030-T03 · F-030-T04: [PR #170](https://github.com/voidbrain/coordinator/pull/170) plan. Plan: [#170](https://github.com/voidbrain/coordinator/pull/170); T01+T02: [#172](https://github.com/voidbrain/coordinator/pull/172); T03: [#173](https://github.com/voidbrain/coordinator/pull/173) |
-| Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
-
-</details>
-
----
 ### <a id="f-031"></a>[✨ F-031](#top)
 
 **Live index serves any repository's record and step documents through one compact MCP read tool**
@@ -847,6 +766,132 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-031-T01: [PR #175](https://github.com/voidbrain/coordinator/pull/175) T01. T01: [#175](https://github.com/voidbrain/coordinator/pull/175) |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="f-032"></a>[✨ F-032](#top)
+
+**Live index serves the solution order: rank per item from docs/solution-order.md**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🔴 Large | 4.5 h agent + 0.25 h owner | `project-harness:F-124-T02` | [F-033-T05](#f-033-t05) | ⏳ | — | — |
+
+💻 **→** Next: F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 nerv session: the final solution has only the live index, and serving the order is high priority. Today the order lives only in `docs/solution-order.md`; 𖣂 NERV reads it from a local coordinator checkout and derives its own queue ("the coordinator serves no rank yet"). |
+| **Reproduce** | Ask the live index MCP tools for the solution order: no tool answers it, and work_graph nodes carry no rank. |
+| **Check** | The order becomes data, `docs/solution-order.json` (owner 2026-12-03: data in JSON, prose in Markdown; F-032-T04 after project-harness:F-124); the live index reads it at the cached coordinator commit and serves each item's rank and note (a `solution_order` read tool, and `rank` on work_graph nodes), with the commit and link; an unknown reference is flagged, not dropped; the live screen lists the order; tests on fixture repositories; 𖣂 nerv:F-164-T15 reads it instead of the checkout. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
+|---|---|---|---|---|---|---|---|:---:|
+| 🟡 Medium | <a id="f-032-t04"></a>F-032-T04 — The solution order as JSON: docs/solution-order.json, rules moved to a doc | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-124-T02` | [F-032-T01](#f-032-t01) | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes | 2 h | 0 h | 2 h | Planned | [F-032-T04](#f-032-t04) | [F-032-T02](#f-032-t02) | ⏳ 🤖 |
+| 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — The live screen shows the solution order | 1 h | 0 h | 1 h | Planned | [F-032-T01](#f-032-t01) | [F-032-T03](#f-032-t03), [F-033-T05](#f-033-t05) | ⏳ 🤖 |
+| 🟢 Small | <a id="f-032-t03"></a>F-032-T03 — Owner: the order on the live screen matches a just-merged reorder | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T02](#f-032-t02) | — | ⏳ 🧑‍🔧 |
+| 🔴 Large | **Total** | 4.5 h | 0 h (0 of 4 steps recorded) | 4.5 h agent + 0.25 h owner | 0 of 4 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-032.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="f-033"></a>[✨ F-033](#top)
+
+**Retire SOLUTION-DASHBOARD.md: every section on the live index full page**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🔴 Large | 8 h agent + 0.25 h owner | [F-032-T02](#f-032-t02) | — | 🤖 | — | — |
+
+💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 nerv session: "the final solution has only the live index. yes, all the info in SOLUTION-DASHBOARD working in full page with live data. retire page and procedures". The generated dashboard trails git by hours (coordinator:B-006 refresh) and costs refresh PRs. |
+| **Reproduce** | Compare SOLUTION-DASHBOARD.md with the live screen: the source table and status are live, but the owner view, agent runway, remaining effort, audits/reviews/harness and gap review exist only in the generated file. |
+| **Check** | The live index full page (its own screen) shows every section of SOLUTION-DASHBOARD.md from live data; the owner confirms it; then the file, its scheduled refresh workflow, `solution:refresh`/`dashboard --write` use and this repository's copies of the dashboard procedures are removed and every link points to the live page; 🦺 project-harness:F-122 retires the template side; the decision page (decisions/live-index.md) records that the file view is retired. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
+|---|---|---|---|---|---|---|---|:---:|
+| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Map each dashboard section to the live index: served, or missing | 0.5 h | 0 h | 0.5 h | Planned | — | [F-033-T02](#f-033-t02), [F-033-T03](#f-033-t03), [F-033-T04](#f-033-t04) | 🤖 |
+| 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-033-t03"></a>F-033-T03 — Full page: remaining effort and audits, reviews and harness versions | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-033-t04"></a>F-033-T04 — Full page: gap review proposals | 2 h | 0 h | 2 h | Planned | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05) | ⏳ 🤖 |
+| 🟢 Small | <a id="f-033-t05"></a>F-033-T05 — Owner: the full page replaces the dashboard | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-033-T02](#f-033-t02), [F-033-T03](#f-033-t03), [F-033-T04](#f-033-t04), [F-032-T02](#f-032-t02) | [F-033-T06](#f-033-t06) | ⏳ 🧑‍🔧 |
+| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05) | — | ⏳ 🤖 |
+| 🔴 Large | **Total** | 8 h | 0 h (0 of 6 steps recorded) | 8 h agent + 0.25 h owner | 0 of 6 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-033.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="f-034"></a>[✨ F-034](#top)
+
+**Live index, phase 2: IDs, derived step closing, decisions pending, no header catch-up**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-024-T08](#f-024-t08), `project-harness:F-123-T03` | — | ⏳ | — | — |
+
+💻 **→** Next: F-034-T01 — S9: ID reservation tool, with expiry (Planned).
+
+| | |
+|---|---|
+| **Issue** | Planned in the decision page (decisions/live-index.md, "Steps, if approved", S9 to S11) but not a record yet. Owner 2026-12-03 in a 𖣂 nerv session agreed to record it, with one addition: the backlog header move and reconciliation log, bookkeeping the phase-1 measurements count, are not covered by S9 to S11. |
+| **Reproduce** | Read decisions/live-index.md: phase 2 is a table row with no record; 𖣂 nerv's 2026-12-03 reconciliation still moved the header and listed 48 PRs by hand. |
+| **Check** | S9 ID reservation, S10 derived step closing with one batched bot PR per repository per day, S11 decisions pending, and the header rule (freshness warns only on a merged PR whose step is still open; project-harness:F-123), each released and in use; starts after F-024-T08's measurements and F-020-T04/T05 accept the rule changes. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
+|---|---|---|---|---|---|---|---|:---:|
+| 🟡 Medium | <a id="f-034-t01"></a>F-034-T01 — S9: ID reservation tool, with expiry | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08) | [F-034-T03](#f-034-t03) | ⏳ 🤖 |
+| 🟢 Small | <a id="f-034-t03"></a>F-034-T03 — Owner: write token for the bot PRs | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-034-T02](#f-034-t02) | — | ⏳ 🧑‍🔧 |
+| 🟡 Medium | <a id="f-034-t04"></a>F-034-T04 — S11: decisions-pending tool, cleared when a PR records the decision | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | ⏳ 🤖 |
+| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | `project-harness:F-123-T03` | — | ⏳ 🤖 |
+| 🟣 Very large | **Total** | 10.5 h | 0 h (0 of 5 steps recorded) | 10.5 h agent + 0.5 h owner | 0 of 5 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-034.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
