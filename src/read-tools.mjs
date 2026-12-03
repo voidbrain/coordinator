@@ -402,7 +402,7 @@ export function answer(db, name, args, now = new Date()) {
       projects: c.sources.map((s) => {
         const h = current(s);
         const template = h?.template ? c.sources.find((x) => x.owner_name === h.template) : null;
-        let reviews = [];
+        let reviews;
         try {
           reviews = (JSON.parse(h?.reviews ?? '[]') ?? []).map((r) => {
             const due = r.last ? plus(r.last, r.days) : null;
