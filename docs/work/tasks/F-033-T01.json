@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "Map each dashboard section to the live index: served, or missing",
   "goal": "A list of what the full page still lacks",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A table in this record: every SOLUTION-DASHBOARD.md section, the live index tool/screen part serving it or 'missing', and the data it needs",
     "Updates decisions/live-index.md: the file view is retired (owner 2026-12-03), replacing 'stays as the git copy'"
