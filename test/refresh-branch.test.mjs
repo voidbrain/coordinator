@@ -93,8 +93,8 @@ test('the open-PR lookup decides between continuing and starting again', () => {
 
 // B-001: the refresh also drops closed items from the order; a reorder on main meanwhile must not stop the refresh.
 test('a conflict in the solution order takes main copy too: the refresh prunes it again', () => {
-  const work = setup({ alsoConflictIn: 'docs/solution-order.md' });
-  assert.match(prepare(work, 'chore/refresh', 'open'), /docs\/solution-order.md/);
-  assert.equal(readFileSync(join(work, 'docs/solution-order.md'), 'utf8'), 'main edit\n');
+  const work = setup({ alsoConflictIn: 'docs/solution-order.json' });
+  assert.match(prepare(work, 'chore/refresh', 'open'), /docs\/solution-order.json/);
+  assert.equal(readFileSync(join(work, 'docs/solution-order.json'), 'utf8'), 'main edit\n');
   assert.equal(git(work, 'status', '--porcelain'), '');
 });

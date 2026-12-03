@@ -2,12 +2,12 @@
   "version": 1,
   "id": "F-032-T04",
   "parent": "F-032",
-  "title": "The solution order as JSON: docs/solution-order.json, rules moved to a doc",
+  "title": "The solution order as JSON: docs/solution-order.json, the Markdown file removed",
   "goal": "The order is data the live index and NERV read and write without pattern matching",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "docs/solution-order.json holds the items in rank order ({ref, note}, pending notes as a field), validated by the project-harness:F-124 schema; docs/solution-order.md is removed and its rules move to docs/SOLUTION.md (or a rules page) unchanged in meaning",
-    "tools/reorder.mjs and .solution.json read and write the JSON; the order history keeps one commit per reorder; tests committed failing first",
+    "docs/solution-order.json holds the items in rank order ({ref, note}), validated by the project-harness:F-124 reader (harness 11.0.0); docs/solution-order.md is removed: its rules are already the harness solution profile's (\"Solution order\"), so none are copied into Markdown (owner 2026-12-03, \"filling md again?\"); the one project convention, \"pending:\" notes, is a project line in AGENTS.md",
+    "tools/reorder.mjs, tools/refresh-guard.mjs, the refresh workflow and .solution.json read and write the JSON; the order history keeps one commit per reorder; tests committed failing first",
     "Owner decision 2026-12-03 (nerv session, \"yes\"): data in JSON, prose in Markdown"
   ],
   "dependsOn": [

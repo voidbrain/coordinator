@@ -16,7 +16,7 @@ The solution coordinator for the voidbrain projects: one place to see and steer 
 
 - [Dashboard](docs/SOLUTION-DASHBOARD.md): a summary per project (🚦 coordinator, 𖣂 nerv, 🤖 gauntlet-protocol, 🦺 project-harness, 🚁 fpvbuddy, 🪴 grover, 🏚️ openbando, 🗺️ hobo) with harness and next audit, the solution order with each item's live state, agent and owner hours and open prerequisites, what is blocked and on what, which projects have nothing to do and why, what waits for the owner, the agent runway before the next owner block, audits and reviews, the gap review, each project's open steps, remaining hours with the solution total, and the component sources with their revisions and link checks.
 - [Domain map](docs/DOMAINS.md): each project's modules and domains, and the domains two or more projects share.
-- [Solution order](docs/solution-order.md): the owner's order; agents take the first ready item.
+- [Solution order](docs/solution-order.json): the owner's order; agents take the first ready item.
 - [Backlog](docs/BACKLOG.md): cross-repository work only. [Solution](docs/SOLUTION.md): components, contracts, integration acceptance.
 
 ## Run it
@@ -35,7 +35,7 @@ The Refresh solution views workflow does this hourly (owner decision 2026-11-25,
 
 ```
 .solution.json          the components: repository, ref, backlog path, local checkout path
-docs/solution-order.md  the owner's order across repositories
+docs/solution-order.json  the owner's order across repositories
 docs/SOLUTION-DASHBOARD.md  generated view (never edited by hand)
 docs/BACKLOG.md         cross-repository records
 docs/SOLUTION.md        components, contracts, integration acceptance

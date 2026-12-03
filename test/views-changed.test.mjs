@@ -34,7 +34,7 @@ function repo() {
   const dir = mkdtempSync(join(tmpdir(), 'views-changed-'));
   git(dir, 'init', '-q', '-b', 'main');
   write(dir, '.solution.json', JSON.stringify({ repository: 'example/coord', label: 'coordinator', emoji: '🚦' }));
-  write(dir, 'docs/solution-order.md', '# Order\n');
+  write(dir, 'docs/solution-order.json', '# Order\n');
   write(dir, 'docs/SOLUTION-DASHBOARD.md', dashboard({ time: '2026-11-25T10:00:00Z', sha: '1'.repeat(40) }));
   git(dir, 'add', '-A');
   git(dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'init');
@@ -65,7 +65,7 @@ test("a component's change opens a PR", () => {
 
 test('a change to the solution order opens a PR', () => {
   const dir = repo();
-  write(dir, 'docs/solution-order.md', '# Order\n\n1. alpha:F-001\n');
+  write(dir, 'docs/solution-order.json', '# Order\n\n1. alpha:F-001\n');
   assert.equal(viewsChanged(dir), true);
 });
 
@@ -110,7 +110,7 @@ function htmlRepo() {
     '.solution.json',
     JSON.stringify({ repository: 'example/coord', label: 'Coordinator', emoji: '🚦', htmlTables: true }),
   );
-  write(dir, 'docs/solution-order.md', '# Order\n');
+  write(dir, 'docs/solution-order.json', '# Order\n');
   write(dir, 'docs/SOLUTION-DASHBOARD.md', htmlDashboard({ time: '2026-11-25T10:00:00Z', sha: '1'.repeat(40) }));
   git(dir, 'add', '-A');
   git(dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'init');

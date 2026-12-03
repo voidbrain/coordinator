@@ -775,11 +775,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 ---
 ### <a id="f-032"></a>[✨ F-032](#top)
 
-**Live index serves the solution order: rank per item from docs/solution-order.md**
+**Live index serves the solution order: rank per item from docs/solution-order.json**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🔴 Large | 4.5 h agent + 0.25 h owner | `project-harness:F-124-T02` | [F-033-T05](#f-033-t05) | ⏳ | — | — |
+| 🔴 Open | 🔺 P1 | 🔴 Large | 4.5 h agent + 0.25 h owner | `project-harness:F-124-T02` | [F-033-T05](#f-033-t05) | 🤖 | — | — |
 
 💻 **→** Next: F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes (Planned).
 
@@ -793,7 +793,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
 |---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-032-t04"></a>F-032-T04 — The solution order as JSON: docs/solution-order.json, rules moved to a doc | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-124-T02` | [F-032-T01](#f-032-t01) | ⏳ 🤖 |
+| 🟡 Medium | <a id="f-032-t04"></a>F-032-T04 — The solution order as JSON: docs/solution-order.json, the Markdown file removed | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | `project-harness:F-124-T02` | [F-032-T01](#f-032-t01) | 🤖 |
 | 🟡 Medium | <a id="f-032-t01"></a>F-032-T01 — Cache the solution order and serve it: solution&#95;order tool and rank on work&#95;graph nodes | 2 h | 0 h | 2 h | Planned | [F-032-T04](#f-032-t04) | [F-032-T02](#f-032-t02) | ⏳ 🤖 |
 | 🟢 Small | <a id="f-032-t02"></a>F-032-T02 — The live screen shows the solution order | 1 h | 0 h | 1 h | Planned | [F-032-T01](#f-032-t01) | [F-032-T03](#f-032-t03), [F-033-T05](#f-033-t05) | ⏳ 🤖 |
 | 🟢 Small | <a id="f-032-t03"></a>F-032-T03 — Owner: the order on the live screen matches a just-merged reorder | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-032-T02](#f-032-t02) | — | ⏳ 🧑‍🔧 |

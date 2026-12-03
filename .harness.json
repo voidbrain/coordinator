@@ -96,7 +96,7 @@
       "id": "solution-views",
       "when": [
         ".solution.json",
-        "docs/solution-order.md",
+        "docs/solution-order.json",
         "docs/BACKLOG.md",
         "tools/solution.mjs"
       ],

@@ -8,7 +8,7 @@ Each component audits itself ([audit](audit.md)), and the gap review finds steps
 
 1. Refresh the views and run the gap review first: `GH_TOKEN=$(gh auth token) npm run solution:refresh`, then [gap review](gap-review.md), "Run it".
 2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
-3. Run the six checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.md); check 6 also reads each component's settings, test scripts and CI.
+3. Run the six checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI.
 4. Record the run on the current cross-project audit record (`coordinator:F-017` for the first run): the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
 
 ## The six checks
@@ -25,7 +25,7 @@ Read the referenced item's status in its own backlog, not in the dashboard alone
 
 ### 2. Decisions
 
-A plan in any repository (an open record or step) that contradicts a later decision recorded in [the domain map](../DOMAINS.md) (its dated owner decisions: where shared code goes, the rule for screens, a move between projects) or in [the solution order](../solution-order.md). Example (2026-11-26): `nerv:F-101-T05` had NERV import the FPV core, against the 2026-11-25 rule that screens and domain code stay with their project and NERV integrates over MCP.
+A plan in any repository (an open record or step) that contradicts a later decision recorded in [the domain map](../DOMAINS.md) (its dated owner decisions: where shared code goes, the rule for screens, a move between projects) or in [the solution order](../solution-order.json). Example (2026-11-26): `nerv:F-101-T05` had NERV import the FPV core, against the 2026-11-25 rule that screens and domain code stay with their project and NERV integrates over MCP.
 
 For each dated decision, search the open records and steps of every repository the decision names for work that still assumes the opposite. Compare dates: the later decision wins, so an older plan is a proposal to its repository (cancel or rewrite the step). A plan newer than the page it contradicts may mean the page is stale: report it to the owner as a question, never correct the decision yourself.
 

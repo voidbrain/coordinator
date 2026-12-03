@@ -4,26 +4,22 @@
 //
 // Compares HEAD with <base> (the workflow passes origin/main) over their merge base, like the PR's own diff. Auto-merge
 // is allowed only when the PR touches nothing but the generated views and, in the solution order, only drops items the
-// regenerated dashboard shows as Closed (B-058, --prune-order): no other line of the order changes but the numbering.
+// regenerated dashboard shows as Closed (B-058, --prune-order): no other item of the order changes.
 // Prints "ok" and exits 0 when allowed; otherwise prints each reason and exits 1. Any git error exits 2.
 import { execFileSync } from 'node:child_process';
 import { VIEWS } from './refresh-branch.mjs';
 
-export const ORDER = 'docs/solution-order.md';
+export const ORDER = 'docs/solution-order.json';
 export const DASHBOARD = 'docs/SOLUTION-DASHBOARD.md';
 
-const MARKERS = /(<!-- order:start -->)([\s\S]*?)(<!-- order:end -->)/;
-const ITEM = /^\d+\. (\S+)(.*)$/;
-
-// The order split into the text outside the markers and its lines inside, each item without its number.
+// The order's items (F-032-T04: JSON, harness 11.0.0), each with its whole text as the key; undefined when unreadable.
 function parseOrder(text) {
-  const m = MARKERS.exec(text);
-  if (!m) return undefined;
-  const lines = m[2].split('\n').map((line) => {
-    const item = ITEM.exec(line.trim());
-    return item ? { ref: item[1], rest: item[2] } : { line };
-  });
-  return { outside: text.replace(MARKERS, '$1$3'), lines };
+  try {
+    const items = JSON.parse(text)?.items;
+    return Array.isArray(items) ? items.map((item) => ({ ref: item?.ref, key: JSON.stringify(item) })) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 // References the dashboard lists as Closed in its solution order table. The columns are found by the table's header
@@ -74,21 +70,18 @@ function rowCells(line) {
 export function orderReasons(before, after, dashboard) {
   const a = parseOrder(before);
   const b = parseOrder(after);
-  if (!a || !b) return [`${ORDER}: the order markers are missing`];
+  if (!a || !b) return [`${ORDER}: the order is not a readable {"items": [...]} file`];
   const reasons = [];
-  if (a.outside !== b.outside) reasons.push(`${ORDER}: text outside the order list changed`);
   const closed = closedRefs(dashboard);
-  const key = (l) => (l.ref ? `${l.ref}${l.rest}` : `line:${l.line}`);
   let j = 0;
-  for (const l of a.lines) {
-    if (j < b.lines.length && key(b.lines[j]) === key(l)) {
+  for (const l of a) {
+    if (j < b.length && b[j].key === l.key) {
       j++;
       continue;
     }
-    if (!l.ref) reasons.push(`${ORDER}: a non-item line in the order list changed`);
-    else if (!closed.has(l.ref)) reasons.push(`${ORDER}: ${l.ref} was removed but the dashboard does not show it Closed`);
+    if (!closed.has(l.ref)) reasons.push(`${ORDER}: ${l.ref} was removed but the dashboard does not show it Closed`);
   }
-  if (j < b.lines.length) reasons.push(`${ORDER}: lines were added or changed in the order list`);
+  if (j < b.length) reasons.push(`${ORDER}: items were added or changed in the order`);
   return [...new Set(reasons)];
 }
 

@@ -8,8 +8,8 @@ Needs 𖣂 nerv:F-150 released (the sortable live index card) and 🚦 coordinat
 2. Drag one item to a new place between two items that do not depend on it and are not its
    prerequisites. Press Save.
 3. Approve the approval card showing the new order. NERV opens a PR in `voidbrain/coordinator`;
-   the card shows its link. Check the PR changes only `docs/solution-order.md`, only the numbered
-   lines between `<!-- order:start -->` and `<!-- order:end -->`, keeps every note, and is titled
+   the card shows its link. Check the PR changes only `docs/solution-order.json`, only the
+   order of its items, keeps every note, and is titled
    with the moved items.
 4. Merge the PR yourself (neither NERV nor the coordinator merges it).
 5. In a coordinator checkout: `npm run solution:refresh`, then open `docs/SOLUTION-DASHBOARD.md`

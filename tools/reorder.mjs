@@ -35,7 +35,7 @@ if (!o) {
   process.exit(2);
 }
 const manifest = JSON.parse(readFileSync(resolve(o.checkout, '.solution.json'), 'utf8'));
-const orderFile = resolve(o.checkout, manifest.order ?? 'docs/solution-order.md');
+const orderFile = resolve(o.checkout, manifest.order ?? 'docs/solution-order.json');
 const content = readFileSync(orderFile, 'utf8');
 const repos = [manifest.id ?? 'solution', ...(manifest.repositories ?? []).map((r) => r.id)];
 
