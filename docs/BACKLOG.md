@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 37.25 h agent + 3.5 h owner across 40 open steps of 16 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 50.25 h agent + 4 h owner across 45 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -765,6 +765,48 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="f-035"></a>[✨ F-035](#top)
+
+**Areas: each project's ordered area list, and the solution order of areas**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 13 h agent + 0.5 h owner | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-035-T01 — Reconcile the six projects below harness 10.27.0 (one-time owner exception) (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 (in a 𖣂 NERV session): progress should follow ordered areas across every project ("first Coordinator migration, then backlog integrations in NERV, then the old dashboard migration…"), labelled PROJ:area. Only 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet have a roadmap, kept by hand; six projects have none; the step `areas` field (harness 10.27.0) is used by no step; 𖣂 NERV's Workshop puts the ~290 records missing from the solution order first, sorted by repository name. Owner decisions: each project owns its own ordered list (`docs/areas.json`, which replaces its ROADMAP.md); the coordinator owns only the order across projects (`docs/solution-areas.json`); steps tag `areas` from their project's list; unranked work is placed by area order (option B); a one-time exception reconciles the six projects below 10.27.0 although the harness backlog is not empty. |
+| **Reproduce** | `grep -l '"areas"' */docs/work/tasks/*.json` across the nine repositories finds no step; 𖣂 NERV's Workshop graph starts with 🧱 Bricks:B-002-T01. |
+| **Check** | Every project has `docs/areas.json` and every open step names one of its areas; the coordinator reads them at the indexed commit, checks unknown or missing tags and areas absent from the order as problems, serves area, area rank and progress per node and per area, and shows areas on the live screen; 𖣂 NERV places unranked work by area order; the three roadmaps are areas and their files are gone; the owner confirms the lists. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
+|---|---|---|---|---|---|---|---|:---:|
+| 🟡 Medium | <a id="f-035-t01"></a>F-035-T01 — Reconcile the six projects below harness 10.27.0 (one-time owner exception) | 3.5 h | 0 h | 3.5 h | Planned | — | [F-035-T03](#f-035-t03) | 🤖 |
+| 🟡 Medium | <a id="f-035-t02"></a>F-035-T02 — Read each project's areas.json and the solution area order; checks, progress, live screen | 3.5 h | 0 h | 3.5 h | Planned | — | [F-035-T03](#f-035-t03) | 🤖 |
+| 🟡 Medium | <a id="f-035-t03"></a>F-035-T03 — Write each project's areas.json and tag its open steps | 4 h | 0 h | 4 h | Planned | [F-035-T01](#f-035-t01), [F-035-T02](#f-035-t02) | [F-035-T04](#f-035-t04), [F-035-T05](#f-035-t05) | ⏳ 🤖 |
+| 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Owner: confirm the area lists and their order | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-035-T03](#f-035-t03) | — | ⏳ 🤔 |
+| 🟡 Medium | <a id="f-035-t05"></a>F-035-T05 — Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet | 2 h | 0 h | 2 h | Planned | [F-035-T03](#f-035-t03) | — | ⏳ 🤖 |
+| 🟣 Very large | **Total** | 13 h | 0 h (0 of 5 steps recorded) | 13 h agent + 0.5 h owner | 0 of 5 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-035.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
