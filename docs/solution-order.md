@@ -18,8 +18,8 @@ The owner's order of work across all repositories: one reference per line, top =
 Set by the owner on 2026-11-24 (F-002): the proposed order kept as 1–17, `grover:F-005` removed for now, and the day's new work appended. Reordered on the owner's instruction of 2026-11-25: items whose next open work is agent work first, then items whose next step is the owner's, each group in its previous relative order. Items whose note starts with "pending" are ordered but their record has not merged yet; they show as Pending until it does, and the note is removed then. 2026-11-26: coordinator:F-016 added at 7 on the owner's instruction. 2026-11-26: coordinator:F-017 added at 8 on the owner's instruction. 2026-11-26: coordinator:F-020 added after coordinator:F-017 on the owner's instruction. 2026-11-26: coordinator:F-024 added at 7 on the owner's instruction. 2026-12-03: coordinator:F-032, coordinator:F-033, nerv:F-164 and project-harness:F-119 added at 1 to 4 on the owner's instruction ("ok reorder").
 
 <!-- order:start -->
-1. coordinator:F-032 — pending: coordinator#176; live index serves the order (owner: high priority)
-2. coordinator:F-033 — pending: coordinator#176; every dashboard section on the live full page, then retire the file
+1. coordinator:F-032 — live index serves the order (owner: high priority)
+2. coordinator:F-033 — every dashboard section on the live full page, then retire the file
 3. nerv:F-164 — Workshop v2: the work graph
 4. project-harness:F-119 — templates and generators instead of format prose
 5. nerv:F-016 — relocate the coordinator without split brain (after B-124)
