@@ -7,6 +7,8 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildWorkGraph } from './work-graph.mjs';
+import { ownerView } from './owner-view.mjs';
+import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 
 export const VERSION = 1;
@@ -84,6 +86,20 @@ export const TOOLS = [
     name: 'solution_order',
     description:
       "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from, and base (the hash a reorder proposal is checked against); problem names a malformed order.",
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: 'runway',
+    description:
+      'Agent runway per repository (F-033-T08): agent hours that can run before work reaches a block (atLeast when some steps are not estimated, listed in unestimated), the blocks the rest reaches (kind owner, unknown, unavailable, cycle or record-blocked, with the id), the owner hours that unblock the next layer, and the repositories with nothing to do and why.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: 'project_health',
+    description:
+      "Each repository's harness version and newest audit date (F-033-T08), read at the commit the backlog rows come from; null when unknown or read from another commit.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -177,6 +193,7 @@ export function load(db) {
           return { areas: [], solutionAreas: [], areaProblems: [] }; // a cache from before F-035
         }
       })(),
+      health: loadHealth(d),
       merged: (() => {
         try {
           return all('SELECT * FROM merged_prs ORDER BY repo, merged_at');
@@ -345,7 +362,45 @@ export function answer(db, name, args, now = new Date()) {
       n.area = n.areas?.[0] ?? 'misc';
       n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
     }
-    return { ...head, ...graph };
+    // F-033-T08: each node's state and block, from the whole graph so a filter never hides a block's cause.
+    const view = ownerView(buildWorkGraph(c));
+    for (const n of graph.nodes ?? []) {
+      const s = view.states.get(n.id);
+      n.ownerState = s?.state ?? (n.state === 'done' ? 'Done' : null);
+      n.block = s?.block ?? null;
+    }
+    const sourceProblems = c.problems.map((p) => ({ repo: p.repo, message: p.message }));
+    return { ...head, ...graph, sourceProblems };
+  }
+  if (name === 'runway') {
+    const view = ownerView(buildWorkGraph(c));
+    return {
+      ...head,
+      runway: [...view.runway].map(([repo, w]) => ({
+        repo,
+        agentHours: w.agent,
+        atLeast: w.unestimated.length > 0,
+        unestimated: w.unestimated,
+        blocks: w.blocks,
+        unblockOwnerHours: w.unblockOwnerHours,
+      })),
+      nothingToDo: view.nothingToDo,
+    };
+  }
+  if (name === 'project_health') {
+    const at = new Map(c.health.map((h) => [h.repo, h]));
+    return {
+      ...head,
+      projects: c.sources.map((s) => {
+        const h = at.get(s.repo);
+        const current = h && s.commit_sha && h.commit_sha === s.commit_sha;
+        return {
+          repo: s.repo,
+          harnessVersion: current ? (h.harness_version ?? null) : null,
+          lastAudit: current ? (h.last_audit ?? null) : null,
+        };
+      }),
+    };
   }
   if (name === 'solution_order') {
     const listed = c.order.filter((o) => o.rank !== null);

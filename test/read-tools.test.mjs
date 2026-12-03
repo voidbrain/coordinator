@@ -129,8 +129,10 @@ test('MCP: initialize, list read-only tools, call one; the cache file is never w
       'work_graph',
       'work_stats',
       'solution_order',
+      'runway',
+      'project_health',
       'solution_areas',
-    ], // F-032-T01 adds solution_order, F-035-T02 solution_areas (deliberate)
+    ], // F-032-T01 adds solution_order, F-035-T02 solution_areas, F-033-T08 runway and project_health (deliberate)
   );
   assert.deepEqual(tools, TOOLS);
   for (const x of tools) assert.deepEqual([x.annotations.readOnlyHint, x.annotations.destructiveHint], [true, false]);
