@@ -63,7 +63,7 @@ jobs:
           out=$(node tools/solution.mjs check --offline 2>&1) || true
           printf '%s\n' "$out"
           printf '%s\n' "$out" | grep -q '^Solution ' || { echo "::error::tools/solution.mjs check did not run"; exit 1; }
-          if printf '%s\n' "$out" | grep -q '^order:'; then echo "::error::docs/solution-order.md has problems (above)"; exit 1; fi
+          if printf '%s\n' "$out" | grep -q '^order:'; then echo "::error::docs/solution-order.json has problems (above)"; exit 1; fi
 
       - name: Optional backlog dependency validation
         run: |

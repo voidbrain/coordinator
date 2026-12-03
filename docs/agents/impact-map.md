@@ -9,7 +9,7 @@ What must follow a change, and what must run again after it (docs/agents/change-
 | Id | When these change | Made of (content) | This must follow | Command | Runs again after | Checked by |
 |---|---|---|---|---|---|---|
 | backlog-ledger | `docs/work/**` |  | docs/BACKLOG.md is generated from the record and task sources: rebuild it, then the views that read it. | `npm run work:build && npm run check:work` |  | check:work and check:backlog in CI |
-| solution-views | `.solution.json`, `docs/solution-order.md`, `docs/BACKLOG.md`, `tools/solution.mjs` |  | The generated dashboard reads these: regenerate it (the refresh also drops Done order items) and commit it with its snapshot and the order; reconcile docs/agents/gap-review.md when a gap rule changes. | `npm run solution:refresh` | backlog-ledger | check:solution in CI; the dashboard's problems section |
+| solution-views | `.solution.json`, `docs/solution-order.json`, `docs/BACKLOG.md`, `tools/solution.mjs` |  | The generated dashboard reads these: regenerate it (the refresh also drops Done order items) and commit it with its snapshot and the order; reconcile docs/agents/gap-review.md when a gap rule changes. | `npm run solution:refresh` | backlog-ledger | check:solution in CI; the dashboard's problems section |
 
 ## Content dependencies
 

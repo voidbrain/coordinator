@@ -1,39 +1,41 @@
 // F-025-T03: the validated rewrite a reorder PR carries. Decision (b), 2026-11-27:
 // NERV opens the PR with its own PR tool behind the owner's approval card; this
 // module only validates and rewrites, never writes git and never opens a PR.
-// The order format is the one tools/solution.mjs check enforces (harness 10.12.1).
+// The order is JSON, the format tools/solution.mjs check enforces (harness 11.0.0, F-032-T04):
+// {"items": [{"ref": "<repo>:<ID>", "note": "optional"}]} in rank order.
 import { createHash } from 'node:crypto';
 
-const START = '<!-- order:start -->';
-const END = '<!-- order:end -->';
-const ITEM = /^(\d+)\. ([a-z][a-z0-9-]*):(\S+?)(?: — (.+))?$/;
 const REF = /^[a-z][a-z0-9-]*:[BF]-\d{3}(?:-T\d{2})?$/;
+const SHAPE = 'write {"ref": "<repo>:<ID>", "note": "optional"}';
 
 export function parseOrder(content) {
-  const text = content.replace(/\r\n/g, '\n');
-  const pairs = [...text.matchAll(/<!-- order:start -->([\s\S]*?)<!-- order:end -->/g)];
-  if (pairs.length !== 1)
-    return { problem: `the order file has ${pairs.length} order lists; keep one between ${START} and ${END}` };
-  const items = [];
-  for (const line of pairs[0][1].split('\n').map((l) => l.trim())) {
-    if (!line) continue;
-    const m = ITEM.exec(line);
-    if (!m) return { problem: `order: ${line}: write a numbered item, "1. <repo>:<ID> — optional note"` };
-    const [, number, repo, id, note] = m;
-    if (Number(number) !== items.length + 1) return { problem: `order: ${line}: number it ${items.length + 1}` };
-    if (!/^[BF]-\d{3}(?:-T\d{2})?$/.test(id))
-      return { problem: `order: ${line}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
-    if (items.some((x) => x.ref === `${repo}:${id}`)) return { problem: `order: ${line}: listed twice` };
-    items.push({ ref: `${repo}:${id}`, repo, id, note: note ?? '' });
+  let data;
+  try {
+    data = JSON.parse(content);
+  } catch {
+    return { problem: 'the order file is not valid JSON' };
   }
-  const start = text.indexOf(START) + START.length;
-  const end = text.indexOf(END);
-  return { items, block: text.slice(start, end) };
+  if (!data || typeof data !== 'object' || !Array.isArray(data.items))
+    return { problem: `the order file must be {"items": [...]}: ${SHAPE} per item` };
+  const items = [];
+  for (const [i, item] of data.items.entries()) {
+    if (!item || typeof item.ref !== 'string' || (item.note !== undefined && typeof item.note !== 'string'))
+      return { problem: `order: item ${i + 1}: ${SHAPE}` };
+    if (!REF.test(item.ref)) return { problem: `order: ${item.ref}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
+    if (items.some((x) => x.ref === item.ref)) return { problem: `order: ${item.ref}: listed twice` };
+    const [repo, id] = item.ref.split(':');
+    items.push({ ref: item.ref, repo, id, note: item.note ?? '' });
+  }
+  return { items };
 }
+
+// The file as the job writes it; the base hashes this form, so formatting alone never makes a list stale.
+const serialize = (items) =>
+  JSON.stringify({ items: items.map(({ ref, note }) => (note ? { ref, note } : { ref })) }, null, 2) + '\n';
 
 export function orderBase(content) {
   const p = parseOrder(content);
-  return p.problem ? null : createHash('sha256').update(p.block).digest('hex');
+  return p.problem ? null : createHash('sha256').update(serialize(p.items)).digest('hex');
 }
 
 // F-025-T05: `added` names references the order does not list yet (NERV's "Add to the end"); any other
@@ -78,11 +80,7 @@ export function proposeReorder({ content, refs, base, repos, dependsOn, added = 
       const after = Math.sign(pos.get(a) - pos.get(b));
       if (before !== 0 && after !== 0 && before !== after) return { ok: false, message: `${a} depends on ${b}` };
     }
-  const lines = refs.map((ref, i) => `${i + 1}. ${ref}${current.get(ref)?.note ? ` — ${current.get(ref).note}` : ''}`);
-  const text = content.replace(/\r\n/g, '\n');
-  const start = text.indexOf(START) + START.length;
-  const end = text.indexOf(END);
-  const next = `${text.slice(0, start)}\n${lines.join('\n')}\n${text.slice(end)}`;
+  const next = serialize(refs.map((ref) => ({ ref, note: current.get(ref)?.note })));
   const moves = refs
     .map((ref, i) => ({ ref, from: current.has(ref) ? p.items.findIndex((x) => x.ref === ref) + 1 : null, to: i + 1 }))
     .filter((m) => m.from !== m.to);

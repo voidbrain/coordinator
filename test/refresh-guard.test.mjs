@@ -6,8 +6,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { guardReasons, orderReasons } from '../tools/refresh-guard.mjs';
 
+// F-032-T04: the order is JSON (harness 11.0.0); 'a:F-001 — one' is the item {ref: 'a:F-001', note: 'one'}.
 const order = (...items) =>
-  `# Solution order\n\nIntro.\n\n<!-- order:start -->\n${items.map((x, i) => `${i + 1}. ${x}`).join('\n')}\n<!-- order:end -->\n`;
+  JSON.stringify(
+    {
+      items: items.map((x) => {
+        const [ref, note] = x.split(' — ');
+        return { ref, note };
+      }),
+    },
+    null,
+    2,
+  ) + '\n';
 const dashboard = (closed) =>
   [
     '| # | Item | Title | Status | Priority | Remaining | State | Note |',
@@ -48,7 +58,7 @@ test('10.21 order layout: dropping Done items is allowed, dropping a Ready one i
   assert.deepEqual(orderReasons(before, order('a:F-002 — two', 'a:F-003 — three'), dashboard1021(false)), []);
   assert.deepEqual(orderReasons(before, order('a:F-003 — three'), dashboard1021(true)), []);
   assert.deepEqual(orderReasons(before, order('a:F-001 — one', 'a:F-003 — three'), dashboard1021(false)), [
-    'docs/solution-order.md: a:F-002 was removed but the dashboard does not show it Closed',
+    'docs/solution-order.json: a:F-002 was removed but the dashboard does not show it Closed',
   ]);
 });
 
@@ -68,39 +78,38 @@ test('HTML order table: dropping Done items is allowed, dropping a Ready one is 
   assert.deepEqual(orderReasons(before, order('a:F-002 — two', 'a:F-003 — three'), dashboardHtml(false)), []);
   assert.deepEqual(orderReasons(before, order('a:F-003 — three'), dashboardHtml(true)), []);
   assert.deepEqual(orderReasons(before, order('a:F-001 — one', 'a:F-003 — three'), dashboardHtml(false)), [
-    'docs/solution-order.md: a:F-002 was removed but the dashboard does not show it Closed',
+    'docs/solution-order.json: a:F-002 was removed but the dashboard does not show it Closed',
   ]);
 });
 
 test('numbered rows of a later HTML table are not read with the order table columns', () => {
   const later = `${dashboardHtml(false)}\n\n## Other\n\n<table>\n<tr><th>Kind</th><th>x</th><th>Item</th><th>y</th><th>Status</th></tr>\n<tr valign="top"><td>2</td><td>🅰</td><td>a:F-002</td><td>t</td><td>Closed: ✅ Done: closed</td></tr>\n</table>`;
   assert.deepEqual(orderReasons(before, order('a:F-001 — one', 'a:F-003 — three'), later), [
-    'docs/solution-order.md: a:F-002 was removed but the dashboard does not show it Closed',
+    'docs/solution-order.json: a:F-002 was removed but the dashboard does not show it Closed',
   ]);
 });
 
 test('numbered rows of a later table are not read with the order table columns', () => {
   const later = `${dashboard1021(false)}\n\n## Other\n\n| Kind | x | Item | y | Status |\n|---|---|---|---|---|\n| 2 | 🅰 | a:F-002 | t | Closed: ✅ Done: closed in [x](y) |`;
   assert.deepEqual(orderReasons(before, order('a:F-001 — one', 'a:F-003 — three'), later), [
-    'docs/solution-order.md: a:F-002 was removed but the dashboard does not show it Closed',
+    'docs/solution-order.json: a:F-002 was removed but the dashboard does not show it Closed',
   ]);
 });
 
 test('dropping an item the dashboard does not show Closed is refused', () => {
   assert.deepEqual(orderReasons(before, order('a:F-001 — one', 'a:F-003 — three'), dashboard(false)), [
-    'docs/solution-order.md: a:F-002 was removed but the dashboard does not show it Closed',
+    'docs/solution-order.json: a:F-002 was removed but the dashboard does not show it Closed',
   ]);
 });
 
-test('reordering, adding, editing a note or the text outside the list is refused', () => {
+test('reordering, adding, editing a note or an unreadable order is refused', () => {
   const d = dashboard(true);
   assert.ok(orderReasons(before, order('a:F-002 — two', 'a:F-001 — one', 'a:F-003 — three'), d).length);
   assert.ok(orderReasons(before, order('a:F-001 — one', 'a:F-002 — two', 'a:F-003 — three', 'a:F-004 — x'), d).length);
   assert.ok(orderReasons(before, order('a:F-001 — one', 'a:F-002 — two', 'a:F-003 — new note'), d).length);
-  assert.deepEqual(
-    orderReasons(before, order('a:F-001 — one', 'a:F-002 — two', 'a:F-003 — three').replace('Intro', 'Edited'), d),
-    ['docs/solution-order.md: text outside the order list changed'],
-  );
+  assert.deepEqual(orderReasons(before, '# Solution order\n', d), [
+    'docs/solution-order.json: the order is not a readable {"items": [...]} file',
+  ]);
 });
 
 test('the command reads the PR diff against the base over the merge base', () => {
@@ -128,12 +137,12 @@ test('the command reads the PR diff against the base over the merge base', () =>
     }
   };
   git('init', '-q', '-b', 'main');
-  write('docs/solution-order.md', before);
+  write('docs/solution-order.json', before);
   write('docs/SOLUTION-DASHBOARD.md', dashboard(false));
   write('README.md', 'r\n');
   commit('init');
   git('switch', '-qc', 'refresh');
-  write('docs/solution-order.md', order('a:F-002 — two', 'a:F-003 — three'));
+  write('docs/solution-order.json', order('a:F-002 — two', 'a:F-003 — three'));
   write('docs/SOLUTION-DASHBOARD.md', dashboard(false) + '\n');
   commit('refresh');
   // main moving on elsewhere is not part of the PR's diff

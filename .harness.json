@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "10.27.0",
+  "version": "11.0.0",
   "stacks": [
     "core",
     "solution"
@@ -96,7 +96,7 @@
       "id": "solution-views",
       "when": [
         ".solution.json",
-        "docs/solution-order.md",
+        "docs/solution-order.json",
         "docs/BACKLOG.md",
         "tools/solution.mjs"
       ],

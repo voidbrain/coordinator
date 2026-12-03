@@ -13,7 +13,8 @@ The project is **Coordinator**, the solution coordinator for the voidbrain proje
 
 ### Solution order
 
-- [docs/solution-order.md](docs/solution-order.md) is the owner's order across all repositories: references `repo:ID`, top = next. <!-- project -->
+- [docs/solution-order.json](docs/solution-order.json) is the owner's order across all repositories: references `repo:ID`, top = next; its rules are in the [solution profile](docs/agents/solution-profile.md), "Solution order". <!-- project -->
+- An item may be ordered before its record merges: its note starts with "pending: <where it is>", and the note goes when the record lands. <!-- project -->
 - Taking the first ready item and changing the order only on the owner's instruction are rules of the [solution profile](docs/agents/solution-profile.md), "Solution order". Here a ready item is marked ▶ in the dashboard; read its record first: Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early. A reorder lands as a small PR that changes only the order, and the order holds references only, no status. <!-- project -->
 
 ### Adding things
@@ -62,7 +63,7 @@ npm run check:tooling     # a formatter check and a linter exist and run in CI (
 
 Before editing a file listed in `.harness.json` (`copied`, `forked`, `adapted`, or `.harness.json` itself), decide: this project only, or every project. The edit is the trigger, whatever the request's words: an "allow X" that changes how work is done is a rule.
 - **This project only**: content or a setting stays here; a project line in a template section ends with `<!-- project -->`; a changed harness rule is an override (APPLY.md, "Project overrides").
-- **Every project**: the template first, then reconcile here (APPLY.md, "Changing the harness from a project").
+- **Every project**: the template first, then reconcile the harness here (APPLY.md, "Changing the harness from a project").
 - **Unsure**: ask the user before editing. Never decide silently. (`check:freshness` lists the harness files a branch changes.)
 
 ### Procedures: read before the task
@@ -85,7 +86,7 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 | set up the project or change its stack or workflow (capability assessment) | [MCP guidance](docs/agents/mcp.md), "In short" |
 | add, configure or rely on an MCP connection, or edit MCP selections | [MCP guidance](docs/agents/mcp.md) (commands inside) |
 | work across repositories of a solution | [solution profile](docs/agents/solution-profile.md) (the refresh is the coordinator's: its `docs/SOLUTION.md`) |
-| refresh the views or change the order | [solution refresh](docs/agents/solution-refresh.md) and [solution order](docs/solution-order.md) <!-- project --> |
+| refresh the views or change the order | [solution refresh](docs/agents/solution-refresh.md) and [solution order](docs/solution-order.json) <!-- project --> |
 | run a gap review or propose missing steps to a component | [gap review](docs/agents/gap-review.md) |
 | run a cross-project audit (with the gap review) or propose fixes where repositories disagree | [cross-project audit](docs/agents/cross-project-audit.md) |
 | add or use a shared skill | [skills](docs/agents/skills.md) |
@@ -110,7 +111,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 
 | Area | Covers |
 |---|---|
-| Solution views | `.solution.json`, `docs/solution-order.md`, the generated dashboard, the refresh workflow and its guard |
+| Solution views | `.solution.json`, `docs/solution-order.json`, the generated dashboard, the refresh workflow and its guard |
 | Cross-repository backlog | `docs/BACKLOG.md`, `docs/SOLUTION.md`, contracts and integration acceptance |
 
 ## Privacy
@@ -125,5 +126,6 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 - This backlog owns only this repository's work: reject foreign next actions and closure conditions; a master never waits on what derives from it (BACKLOG-RULES, "One repository, one backlog").
 - A component's work is referenced, never recorded here. <!-- project -->
 - Keep a confirmed bug, a candidate fix, an unimplemented feature and a completed check distinct: a merge is not verification, a unit test is not a visual, pointer or device check, a green CI run proves only the checks it ran. Archives and audits are dated evidence, not current status.
+- Before proposing a new record or step, search the backlogs of the repositories concerned (record and task sources, or the coordinator's live index) and cite the existing ID instead of opening a duplicate; updating a named record needs no search.
 - A plan or promise given to the user (steps, a table to build, a later fix) becomes backlog records in the same change, and the reply names them. Nothing promised lives only in the conversation.
 - When a request reads two ways that change the result, name both and ask before working; when the choice is cheap to undo, state the assumption in the record and the PR and go on. Never pick silently.

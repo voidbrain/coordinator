@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 
 export const VIEWS = ['docs/SOLUTION-DASHBOARD.md'];
 // Files the refresh writes: the views, and the order it drops Done items from (B-001).
-export const REFRESHED = [...VIEWS, 'docs/solution-order.md'];
+export const REFRESHED = [...VIEWS, 'docs/solution-order.json'];
 
 const git = (cwd, ...args) =>
   execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
