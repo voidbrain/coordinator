@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-032-T01",
+  "parent": "F-032",
+  "title": "Cache the solution order and serve it: solution_order tool and rank on work_graph nodes",
+  "goal": "Any client gets the owner's order from the live index",
+  "status": "planned",
+  "acceptance": [
+    "The rebuild of the coordinator reads docs/solution-order.md between the order markers at the cached commit into the cache (rank, ref, note); a malformed list is a problem row, not a crash",
+    "MCP read tool solution_order answers the items in rank order with commit and link; work_graph nodes gain rank (null when unranked); an item naming an unknown record is answered with known: false",
+    "Tests committed failing first on fixture repositories (no network); other tools' answers unchanged except the added field and tool name (deliberate)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/live-index.mjs",
+    "src/read-tools.mjs",
+    "src/work-graph.mjs",
+    "test/**",
+    "docs/work/records/F-032.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  }
+}
