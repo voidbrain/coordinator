@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-033-T07",
+  "parent": "F-033",
+  "title": "Full page: integration outcomes and component work",
+  "goal": "The two dashboard sections no other step covers are on the live page",
+  "status": "planned",
+  "acceptance": [
+    "Found by F-033-T01's section map: the record's Check needs every dashboard section; T02 to T04 left these two out",
+    "This repository's outcome records (status, human action, effort, component links) and component items (status, human action, effort, reviewed) on the live page from the cache, as the dashboard shows them",
+    "Tests committed failing first"
+  ],
+  "dependsOn": [
+    "F-033-T01"
+  ],
+  "resources": [
+    "src/screen.mjs",
+    "test/**",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 193,
+      "note": "planned"
+    }
+  ]
+}
