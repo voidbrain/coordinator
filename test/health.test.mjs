@@ -142,3 +142,35 @@ test('a cache from before this change still renders, health unknown', (t) => {
     assert.match(row(screen(db, ''), '>alpha<'), /<td>unknown<\/td><td>unknown<\/td>/);
   });
 });
+
+// F-033-T09: each periodic review's newest dated evidence and its interval from .harness.json, and the template the
+// repository follows, so project_health can say what is due or overdue.
+test('healthOf reads each review: the newest dated evidence, none in the future, and its interval', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      version: '10.27.0',
+      template: 'example/harness',
+      audit: { days: 7 },
+      maintenance: { reviewDays: 7 },
+      reviews: { token: { days: 30 }, skills: { days: 30 } },
+    }),
+    'docs/agents/maintenance-review.json': JSON.stringify({ reviewed: '2026-11-30T10:00:00.000Z' }),
+  };
+  const dirs = {
+    'docs/audits': ['2026-11-25.md'],
+    'docs/reviews/token': ['2026-11-01.md', '2099-01-01.md'],
+    'docs/reviews/skills': [],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-04',
+  });
+  assert.equal(h.template, 'example/harness');
+  assert.deepEqual(JSON.parse(h.reviews), [
+    { kind: 'audit', last: '2026-11-25', days: 7 },
+    { kind: 'maintenance', last: '2026-11-30', days: 7 },
+    { kind: 'token', last: '2026-11-01', days: 30 },
+    { kind: 'skills', last: null, days: 30 },
+  ]);
+});
