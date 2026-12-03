@@ -37,3 +37,23 @@ Owner, 2026-12-03 ("approve"): not urgent; an evaluation first, nothing moves in
 4. What graduation generates, exactly, and in which repositories; how the owner approves it.
 5. The effect on nerv:F-121 (printed parts per drone) and fpvbuddy:F-010 (spares), and whether F-121 moves here.
 6. Upload, preview and STEP conversion: effort and libraries; the gate for overwriting or deleting files.
+
+## Wiring, views and the digital twin (owner 2026-12-03)
+
+Owner in a 𖣂 nerv session ("Blueprints only supplies the drawing. approve"):
+
+- The **digital twin** of a drone is the build in 🚁 FPVBuddy (its parts, crashes and spares) together with the
+  blueprint it points to. The blueprint never stores a build's state: a broken arm is a crash in 🚁 FPVBuddy that
+  marks the arm damaged.
+- The blueprint **supplies the drawing**: the wiring (parts, pads, wires), a top view with each part's position, and
+  the 3D composed view. A build's view loads its blueprint's drawing and draws the build's state on it (a damaged
+  part in red, a replaced part marked); the geometry lives once, shared by Smoke and Supernova.
+- **Wiring import from a DIYFPV build** (the owner's AOS 5 v5.1 build, read 2026-12-03: 12 parts, 40 wires, pad to
+  pad): placements, pads with labels and wires come from the build page's data. A part shown on both sides (the flight
+  controller) is one physical part; a part missing from DIYFPV's catalogue (iFlight Xing2 motors) is placed as a
+  generic part and the blueprint records the real model.
+- **Stacked parts** stay exploded in the wiring view; the blueprint records the stack ("FC on the ESC") so the top
+  and 3D views stack them.
+- **Motor and arm names** follow Betaflight order (M1 rear right, M2 front right, M3 rear left, M4 front left); an arm
+  is named by position and motor, so "left front arm" and "M4 arm" are the same part.
+- The views are bricks surfaces (the board surface, bricks:F-021-T07, for wiring; a top view and the 3D viewer).

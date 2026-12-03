@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "Owner 2026-12-03 (\"approve\"), not urgent: answers the six questions in docs/ideas/blueprints.md: the data store (synced folder, private repository with large files outside history, or both), folder format and versions, inventory for non-drone parts, what graduation generates and where, the effect on nerv:F-121 and fpvbuddy:F-010, and upload, 3D preview and STEP conversion with effort",
-    "A recommendation with steps and hours per repository; nothing is created in another repository before the owner decides"
+    "A recommendation with steps and hours per repository; nothing is created in another repository before the owner decides",
+    "Owner 2026-12-03 (\"Blueprints only supplies the drawing. approve\"): the evaluation covers the section \"Wiring, views and the digital twin\" in docs/ideas/blueprints.md: the blueprint supplies the drawing (wiring, top view, 3D), 🚁 fpvbuddy keeps the build state, the DIYFPV wiring import, stacked parts and arm names"
   ],
   "dependsOn": [],
   "resources": [
