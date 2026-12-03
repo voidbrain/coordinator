@@ -10,6 +10,7 @@ import { A, cache } from './fixture-cache.mjs';
 import { bricksCss, screen } from '../src/screen.mjs';
 import { mcpServer } from '../src/mcp.mjs';
 import { addOrder } from '../src/order.mjs';
+import { addAreas } from '../src/areas.mjs';
 
 const row = (html, text) => html.split('<tr').find((r) => r.includes(text)) ?? '';
 
@@ -137,4 +138,30 @@ test('a malformed order shows its problem; no order says so', async (t) => {
     none.slice(none.indexOf('<h2>Solution order')),
     /^<h2>Solution order<\/h2><p>No solution order in the index\.<\/p>/,
   );
+});
+
+// F-035-T02: the areas in the solution's order, after the solution order, with progress and their problems.
+test('the screen lists the areas in order with title, progress and problems', async (t) => {
+  const db = cache(t);
+  const files = {
+    '.solution.json': JSON.stringify({ id: 'alpha' }),
+    'docs/areas.json': JSON.stringify({
+      areas: [
+        { id: 'core', title: 'Invented <core>' },
+        { id: 'extras', title: 'X' },
+      ],
+    }),
+    'docs/solution-areas.json': JSON.stringify({ items: [{ ref: 'alpha:core', note: 'first' }] }),
+  };
+  await addAreas(db, 'alpha', () => ({ read: async (path) => files[path] ?? null }));
+  const html = screen(db, '');
+  const areas = html.slice(html.indexOf('<h2>Areas'), html.indexOf('<h2>Sources'));
+  assert.ok(html.indexOf('<h2>Solution order') < html.indexOf('<h2>Areas'));
+  assert.match(
+    row(areas, 'alpha:core'),
+    /<td>1<\/td><td>alpha:core<\/td><td>Invented &lt;core&gt;<\/td><td>0 done · 0 open · 0 h<\/td><td>first<\/td>/,
+  );
+  assert.match(areas, /<p class="bad">[^<]*alpha:extras is not in the order/);
+  const none = screen(cache(t), '');
+  assert.match(none.slice(none.indexOf('<h2>Areas')), /^<h2>Areas<\/h2><p>No areas in the index\.<\/p>/);
 });

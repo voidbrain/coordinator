@@ -185,3 +185,27 @@ test('a build from the local clone caches the solution order the manifest names'
   );
   assert.equal(a.source.commit, sha);
 });
+
+// F-035-T02: the clone build reads the project's area list and the solution's area order (the join of clone, reader
+// and tool).
+test('a build from the local clone caches the area list and the area order', async () => {
+  const { s } = repository('areas');
+  const work = s.checkout;
+  writeFileSync(join(work, '.solution.json'), JSON.stringify({ id: 'areas' }));
+  writeFileSync(join(work, 'docs/areas.json'), JSON.stringify({ areas: [{ id: 'core', title: 'Invented core' }] }));
+  writeFileSync(join(work, 'docs/solution-areas.json'), JSON.stringify({ items: [{ ref: 'areas:core' }] }));
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'areas');
+  git(work, 'push', '-q', 'origin', 'main');
+  const data = join(root, 'data-areas');
+  await syncClone(data, s);
+  const db = join(data, 'index.sqlite');
+  const gh = fakeGitHub(join(remotes, 'example', 'areas.git'));
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  const a = answer(db, 'solution_areas', {}, new Date('2026-12-03T00:00:00Z'));
+  assert.deepEqual(
+    a.items.map((i) => [i.rank, i.ref, i.title, i.known]),
+    [[1, 'areas:core', 'Invented core', true]],
+  );
+  assert.deepEqual(a.problems, []);
+});

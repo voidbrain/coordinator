@@ -121,7 +121,16 @@ test('MCP: initialize, list read-only tools, call one; the cache file is never w
   const { tools } = (await rpc('tools/list')).result;
   assert.deepEqual(
     tools.map((x) => x.name),
-    ['record_lookup', 'record_document', 'waiting_on_me', 'blocked_by', 'work_graph', 'work_stats', 'solution_order'], // F-032-T01 adds solution_order (deliberate)
+    [
+      'record_lookup',
+      'record_document',
+      'waiting_on_me',
+      'blocked_by',
+      'work_graph',
+      'work_stats',
+      'solution_order',
+      'solution_areas',
+    ], // F-032-T01 adds solution_order, F-035-T02 solution_areas (deliberate)
   );
   assert.deepEqual(tools, TOOLS);
   for (const x of tools) assert.deepEqual([x.annotations.readOnlyHint, x.annotations.destructiveHint], [true, false]);
