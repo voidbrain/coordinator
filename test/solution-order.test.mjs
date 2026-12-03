@@ -11,6 +11,7 @@ import { cache, A } from './fixture-cache.mjs';
 import { localReader } from '../src/health.mjs';
 import { addOrder } from '../src/order.mjs';
 import { answer } from '../src/read-tools.mjs';
+import { orderBase } from '../src/reorder.mjs';
 
 const NOW = new Date('2026-12-03T00:00:00Z');
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).trim();
@@ -65,6 +66,14 @@ test('solution_order answers the items in rank order with known, the file, commi
   });
   assert.equal(a.problem, null);
   assert.ok(a.snapshot);
+});
+
+test('solution_order serves the base the reorder job checks, so a reorder can start from the index', async (t) => {
+  // F-032-T05: nerv:F-164-T15 reads the order from the live index and proposes against this base.
+  const db = await built(t, { '.solution.json': manifest, 'docs/solution-order.json': order(ITEMS) });
+  assert.equal(answer(db, 'solution_order', {}, NOW).base, orderBase(order(ITEMS)));
+  const bad = await built(t, { '.solution.json': manifest, 'docs/solution-order.json': '1. alpha:F-001\n' });
+  assert.equal(answer(bad, 'solution_order', {}, NOW).base, null);
 });
 
 test("work_graph nodes carry rank: their own, else their record's, else null", async (t) => {
