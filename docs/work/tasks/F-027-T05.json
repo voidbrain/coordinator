@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-027-T05",
+  "parent": "F-027",
+  "title": "Evaluate 🏗️ Blueprints: one place for designs, builds and ideas",
+  "goal": "docs/ideas/blueprints.md has an evaluation the owner can decide on",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-03 (\"approve\"), not urgent: answers the six questions in docs/ideas/blueprints.md: the data store (synced folder, private repository with large files outside history, or both), folder format and versions, inventory for non-drone parts, what graduation generates and where, the effect on nerv:F-121 and fpvbuddy:F-010, and upload, 3D preview and STEP conversion with effort",
+    "A recommendation with steps and hours per repository; nothing is created in another repository before the owner decides"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/**",
+    "docs/work/records/F-027.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Public product facts and the owner’s own notes only; no personal data in Git; the owner’s private parts inventory stays on the Mac.",
+  "validation": [
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "prs": [
+    {
+      "pr": 192,
+      "note": "plan"
+    }
+  ]
+}

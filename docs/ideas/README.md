@@ -13,3 +13,4 @@ Owner, 2026-12-02: the solar patrol wing is split into (a) a manual and autonomo
 | [b. Solar for the flying wing (maybe later)](solar-patrol-wing.md#4-power-solar--propulsion-system-3s-architecture) | 2026-11-29 | Split 2026-12-02: later, after (a) flies |
 | [d. Robot duck (XGO / microduck)](camera-robots.md) | 2026-11-30 | Split 2026-12-02 from the small robots |
 | [e. Self-balancing wheeled-leg robot](camera-robots.md) | 2026-11-30 | Split 2026-12-02 from the small robots; the Beni camera robot, the Diablo and the Arduino self-balancing robot are its references |
+| [🏗️ Blueprints: designs, builds and ideas in one place](blueprints.md) | 2026-12-03 | Owner 2026-12-03: evaluate (F-027-T05); not urgent |
