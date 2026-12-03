@@ -7,9 +7,10 @@ import { resolve } from 'node:path';
 import { orderBase, parseOrder, proposeReorder } from '../src/reorder.mjs';
 
 const USAGE =
-  'Usage: node tools/reorder.mjs (show | propose) [--checkout <dir>] [--refs <a,b,c> | --refs-file <path>] [--base <hash>]\n' +
+  'Usage: node tools/reorder.mjs (show | propose) [--checkout <dir>] [--refs <a,b,c> | --refs-file <path>] [--base <hash>] [--added <a,b>]\n' +
   '  show      print {ok, refs:[{ref,note}], base} for the card to load\n' +
   '  propose   print {ok, content, title, moves, base} or {ok:false, message}; exit 1 on a refusal\n' +
+  '  --added   references not yet in the order that the proposal places (new records)\n' +
   '  --deps-file  JSON {ref: [prerequisite refs]} (the card reads them from work_graph); a move across one is refused';
 
 function options(argv) {
@@ -21,6 +22,7 @@ function options(argv) {
     else if (rest[i] === '--refs' && rest[i + 1] !== undefined) o.refs = rest[++i].split(',').map((s) => s.trim());
     else if (rest[i] === '--refs-file' && rest[i + 1] !== undefined) o.refsFile = resolve(rest[++i]);
     else if (rest[i] === '--base' && rest[i + 1] !== undefined) o.base = rest[++i];
+    else if (rest[i] === '--added' && rest[i + 1] !== undefined) o.added = rest[++i].split(',').map((s) => s.trim());
     else if (rest[i] === '--deps-file' && rest[i + 1] !== undefined) o.depsFile = resolve(rest[++i]);
     else return null;
   }
@@ -48,7 +50,7 @@ if (o.command === 'show') {
   let refs = o.refs;
   if (o.refsFile) refs = JSON.parse(readFileSync(o.refsFile, 'utf8'));
   const dependsOn = o.depsFile ? JSON.parse(readFileSync(o.depsFile, 'utf8')) : undefined;
-  const r = proposeReorder({ content, refs, base: o.base, repos, dependsOn });
+  const r = proposeReorder({ content, refs, base: o.base, repos, dependsOn, added: o.added });
   console.log(JSON.stringify(r));
   process.exit(r.ok ? 0 : 1);
 }

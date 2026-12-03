@@ -247,3 +247,67 @@ test('the job refuses a crossing move from a deps file and writes nothing', () =
   assert.equal(accepted.ok, true);
   assert.equal(readFileSync(join(dir, 'docs/solution-order.md'), 'utf8'), CONTENT);
 });
+
+// F-025-T05: new records added to the end of NERV's draft (nerv:B-197 hand-off).
+test('a new reference named as added is placed and numbered, without a note', () => {
+  const refs = [...REFS, 'coordinator:F-031'];
+  const r = proposeReorder({
+    content: CONTENT,
+    refs,
+    base: orderBase(CONTENT),
+    repos: REPOS,
+    added: ['coordinator:F-031'],
+  });
+  assert.equal(r.ok, true);
+  assert.match(r.content, /\n4\. coordinator:F-031\n<!-- order:end -->/);
+  assert.deepEqual(r.moves, [{ ref: 'coordinator:F-031', from: null, to: 4 }]);
+  assert.match(r.title, /add coordinator:F-031 at 4/i);
+});
+
+test('an added reference may be placed anywhere and the others shift', () => {
+  const refs = ['coordinator:F-031', ...REFS];
+  const r = proposeReorder({
+    content: CONTENT,
+    refs,
+    base: orderBase(CONTENT),
+    repos: REPOS,
+    added: ['coordinator:F-031'],
+  });
+  assert.equal(r.ok, true);
+  assert.match(r.content, /1\. coordinator:F-031\n2\. coordinator:F-024 — live index\n/);
+});
+
+test('an added reference must be new, of a known repository and placed', () => {
+  const base = orderBase(CONTENT);
+  const run = (refs, added) => proposeReorder({ content: CONTENT, refs, base, repos: REPOS, added });
+  assert.match(run(REFS, ['coordinator:F-024']).message, /coordinator:F-024 is already in the order/);
+  assert.match(run([...REFS, 'other:F-001'], ['other:F-001']).message, /unknown repository other/);
+  assert.match(run(REFS, ['coordinator:F-031']).message, /coordinator:F-031 is added but not placed/);
+  assert.match(run([...REFS, 'coordinator:F-032'], ['coordinator:F-031']).message, /unknown item coordinator:F-032/);
+  assert.equal(run([...REFS, 'coordinator:F-031'], 'coordinator:F-031').ok, false);
+});
+
+test('a stale base still refuses a proposal with an added reference', () => {
+  const r = proposeReorder({
+    content: CONTENT,
+    refs: [...REFS, 'coordinator:F-031'],
+    base: '0'.repeat(64),
+    repos: REPOS,
+    added: ['coordinator:F-031'],
+  });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /changed since|reload/i);
+});
+
+test('the job takes --added, and the rewrite with a new record passes node tools/solution.mjs check', () => {
+  const dir = fixture();
+  const job = (...a) =>
+    execFileSync(process.execPath, [join(root, 'tools/reorder.mjs'), ...a, '--checkout', dir], { stdio: 'pipe' });
+  const { base } = JSON.parse(job('show'));
+  const r = JSON.parse(
+    job('propose', '--refs', [...REFS, 'coordinator:F-031'].join(','), '--added', 'coordinator:F-031', '--base', base),
+  );
+  assert.equal(r.ok, true);
+  writeFileSync(join(dir, 'docs/solution-order.md'), r.content);
+  check(dir);
+});

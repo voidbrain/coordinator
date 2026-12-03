@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-025-T05",
+  "parent": "F-025",
+  "title": "The reorder job accepts new records added to the end of the draft",
+  "goal": "NERV's Order tab can rank a record the order does not list yet (nerv:B-197 hand-off)",
+  "status": "implemented",
+  "acceptance": [
+    "propose takes the new references explicitly (--added a,b or added in the call); each must be a well-formed reference of a known repository, not already in the order, and placed in the proposed list; a reference neither in the order nor named as added is still refused as unknown",
+    "The base, duplicate, dropped-item and dependency checks are unchanged; a new item gets no note; moves name it as new and the PR title says it is added",
+    "Tests committed failing first in test/reorder.test.mjs, including the rewrite passing node tools/solution.mjs check; existing tests unchanged"
+  ],
+  "dependsOn": [
+    "F-025-T03"
+  ],
+  "resources": [
+    "src/reorder.mjs",
+    "tools/reorder.mjs",
+    "test/reorder.test.mjs",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h",
+    "basis": "Estimated 2026-12-03 at agent speed from nerv:B-197's Coordinator hand-off. Not a measurement. Implemented 2026-12-03: proposeReorder takes added (tools/reorder.mjs --added a,b); test/reorder.test.mjs committed failing first, existing tests unchanged.",
+    "reviewed": "2026-12-03",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 174,
+      "note": "T05"
+    }
+  ]
+}
