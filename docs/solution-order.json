@@ -9,6 +9,10 @@
       "note": "every dashboard section on the live full page, then retire the file"
     },
     {
+      "ref": "coordinator:F-035",
+      "note": "areas per project, solution order of areas (owner 2026-12-03)"
+    },
+    {
       "ref": "nerv:F-164",
       "note": "Workshop v2: the work graph"
     },

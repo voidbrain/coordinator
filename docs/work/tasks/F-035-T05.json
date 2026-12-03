@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-035-T05",
+  "parent": "F-035",
+  "title": "Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet",
+  "goal": "One roadmap source: the area lists",
+  "status": "planned",
+  "acceptance": [
+    "Each milestone's title, scope and acceptance move into the project's areas.json; prose sections move to decisions or the README; ROADMAP.md and links to it removed; NERV's roadmap status table retired",
+    "🦺 Harness:F-107-T03, 🚁 FPVBuddy:F-021 and 🤖 Gauntlet:F-030 closed as superseded in their own backlogs"
+  ],
+  "dependsOn": [
+    "F-035-T03"
+  ],
+  "resources": [
+    "docs/work/records/F-035.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "backlog",
+    "docs"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast in each project",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  }
+}
