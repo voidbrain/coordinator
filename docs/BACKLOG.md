@@ -793,7 +793,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Who |
 |---|---|---|---|---|---|---|---|:---:|
 | 🟡 Medium | <a id="f-035-t01"></a>F-035-T01 — Reconcile the six projects below harness 10.27.0 (one-time owner exception) | 3.5 h | 0 h | 3.5 h | Planned | — | [F-035-T03](#f-035-t03) | 🤖 |
-| 🟡 Medium | <a id="f-035-t02"></a>F-035-T02 — Read each project's areas.json and the solution area order; checks, progress, live screen | 3.5 h | 0 h | 3.5 h | Planned | — | [F-035-T03](#f-035-t03) | 🤖 |
+| 🟡 Medium | <a id="f-035-t02"></a>F-035-T02 — Read each project's areas.json and the solution area order; checks, progress, live screen | 3.5 h | 0 h | 3.5 h | Implemented; verification pending | — | [F-035-T03](#f-035-t03) | 🤖 |
 | 🟡 Medium | <a id="f-035-t03"></a>F-035-T03 — Write each project's areas.json and tag its open steps | 4 h | 0 h | 4 h | Planned | [F-035-T01](#f-035-t01), [F-035-T02](#f-035-t02) | [F-035-T04](#f-035-t04), [F-035-T05](#f-035-t05) | ⏳ 🤖 |
 | 🟢 Small | <a id="f-035-t04"></a>F-035-T04 — Owner: confirm the area lists and their order | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-035-T03](#f-035-t03) | — | ⏳ 🤔 |
 | 🟡 Medium | <a id="f-035-t05"></a>F-035-T05 — Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet | 2 h | 0 h | 2 h | Planned | [F-035-T03](#f-035-t03) | — | ⏳ 🤖 |

@@ -70,12 +70,13 @@ function healthRows(db) {
 }
 
 export function screen(db, css) {
-  let c, waiting, health, order;
+  let c, waiting, health, order, areas;
   try {
     c = load(db);
     health = healthRows(db);
     waiting = answer(db, 'waiting_on_me', {});
     order = answer(db, 'solution_order', {});
+    areas = answer(db, 'solution_areas', {});
   } catch (e) {
     return page(css ?? '', `<p class="bad">${esc(e.message)}.</p>`);
   }
@@ -205,6 +206,23 @@ export function screen(db, css) {
       : order.problem
         ? ''
         : '<p>No solution order in the index.</p>');
+  // F-035-T02: each project's areas in the solution's area order, with progress; wrong tags and missing areas above.
+  const areaSection =
+    areas.problems.map((p) => `<p class="bad">${esc(p)}</p>`).join('') +
+    (areas.items.length || areas.unordered.length
+      ? table(
+          ['#', 'Area', 'Title', 'Progress', 'Note'],
+          [...areas.items, ...areas.unordered].map((a) => [
+            a.rank ? String(a.rank) : '—',
+            esc(a.ref),
+            a.known ? esc(a.title) : '<span class="bad">not an area</span>',
+            `${a.done} done · ${a.open} open · ${a.hoursLeft} h`,
+            esc(a.note ?? ''),
+          ]),
+        )
+      : areas.problems.length
+        ? ''
+        : '<p>No areas in the index.</p>');
   const problems = table(
     ['Repository', 'File', 'Problem'],
     c.problems.map((p) => [esc(p.repo), esc(p.file ?? '—'), esc(p.message)]),
@@ -215,6 +233,7 @@ export function screen(db, css) {
       `The git copy is the committed <a href="${DASHBOARD}">solution dashboard</a>, which also holds the agent runway and the audit status against each interval.</p>` +
       (css ? '' : '<p class="bad">bricks styles not found in the bricks checkout: unstyled.</p>') +
       `<section><h2>Solution order</h2>${orderSection}</section>` +
+      `<section><h2>Areas</h2>${areaSection}</section>` +
       `<section><h2>Sources</h2>${sources}</section><section><h2>Summary</h2>${summary}</section>` +
       `<section><h2>Critical path</h2>${criticalSection}</section>` +
       `<section><h2>Waiting for the owner</h2>${owner}</section><section><h2>Open work by repository</h2>${open}</section>` +
