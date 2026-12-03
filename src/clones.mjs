@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { buildLocal } from '../tools/backlog-index.mjs';
 import { addHealth, localReader } from './health.mjs';
+import { addOrder } from './order.mjs';
 
 const run = promisify(execFile);
 const ASKPASS =
@@ -139,6 +140,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
     d.close();
   }
   await addHealth(file, s.repo, (sha) => localReader(dir, sha));
+  await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }
 

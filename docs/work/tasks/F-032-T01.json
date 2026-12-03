@@ -4,7 +4,7 @@
   "parent": "F-032",
   "title": "Cache the solution order and serve it: solution_order tool and rank on work_graph nodes",
   "goal": "Any client gets the owner's order from the live index",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The rebuild of the coordinator reads docs/solution-order.json at the cached commit into the cache (rank, ref, note); a malformed list is a problem row, not a crash",
     "MCP read tool solution_order answers the items in rank order with commit and link; work_graph nodes gain rank (null when unranked); an item naming an unknown record is answered with known: false",
@@ -36,11 +36,16 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-03: a node takes its own rank, else its record's (a step inherits its ranked record), else null.",
     "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
-  }
+  },
+  "prs": [
+    {
+      "pr": 180
+    }
+  ]
 }

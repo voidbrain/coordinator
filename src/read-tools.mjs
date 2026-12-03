@@ -79,6 +79,13 @@ export const TOOLS = [
     },
     annotations: READ_ONLY,
   },
+  {
+    name: 'solution_order',
+    description:
+      "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from; problem names a malformed order.",
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
 ];
 
 function parse(name, args) {
@@ -142,6 +149,13 @@ export function load(db) {
           return all('SELECT * FROM fetches ORDER BY repo');
         } catch {
           return []; // a cache from before F-030-T03 has no table yet
+        }
+      })(),
+      order: (() => {
+        try {
+          return all('SELECT * FROM solution_order ORDER BY repo, rank');
+        } catch {
+          return []; // a cache from before F-032 has no table yet
         }
       })(),
       merged: (() => {
@@ -301,7 +315,38 @@ export function answer(db, name, args, now = new Date()) {
       const bad = unknown.find((u) => u.repo === want.repo);
       if (bad) throw Error(`${want.repo} is unknown: ${bad.message}`);
     }
-    return { ...head, ...buildWorkGraph(c, want) };
+    // F-032-T01: a node's rank is its own place in the order, else its record's, else null.
+    const rank = new Map(c.order.filter((o) => o.rank !== null).map((o) => [o.ref, o.rank]));
+    const graph = buildWorkGraph(c, want);
+    for (const n of graph.nodes ?? [])
+      n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
+    return { ...head, ...graph };
+  }
+  if (name === 'solution_order') {
+    const listed = c.order.filter((o) => o.rank !== null);
+    const bad = c.order.find((o) => o.rank === null);
+    const row = listed[0] ?? bad;
+    const s = row ? source.get(row.repo) : null;
+    const item = (o) => {
+      const k = o.ref;
+      const kind = steps.has(k) ? 'step' : records.has(k) ? 'record' : null;
+      const r = steps.get(k) ?? records.get(k);
+      return {
+        rank: o.rank,
+        ref: k,
+        note: o.note ?? '',
+        known: kind !== null,
+        kind,
+        title: r?.title ?? null,
+        status: r?.status ?? null,
+      };
+    };
+    return {
+      ...head,
+      items: listed.map(item),
+      problem: bad?.note ?? null,
+      source: row && s ? from({ repo: row.repo, file: row.file }) : null,
+    };
   }
   if (name === 'work_stats') return { ...head, ...workStats(c, want, now, unknown) };
   const x = `${want.repo}:${want.id}`;
