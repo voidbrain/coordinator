@@ -44,5 +44,8 @@
       "pr": 85,
       "note": "split"
     }
+  ],
+  "areas": [
+    "grover-alerts"
   ]
 }

@@ -36,5 +36,8 @@
     "ownerHours": 0,
     "estimateAgentHours": 0.5
   },
-  "prs": []
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ]
 }

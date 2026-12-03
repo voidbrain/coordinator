@@ -41,5 +41,8 @@
       "pr": 92,
       "note": "plan"
     }
+  ],
+  "areas": [
+    "grover-alerts"
   ]
 }

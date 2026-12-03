@@ -35,5 +35,8 @@
     "ownerHours": 0.25,
     "ownerKind": "decision"
   },
-  "prs": []
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ]
 }

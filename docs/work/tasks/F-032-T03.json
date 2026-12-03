@@ -36,5 +36,8 @@
     "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
-  "ownerLink": "docs/work/records/F-032.md"
+  "ownerLink": "docs/work/records/F-032.md",
+  "areas": [
+    "live-index-migration"
+  ]
 }

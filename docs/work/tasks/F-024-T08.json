@@ -38,5 +38,8 @@
   "validation": [
     "npm run check:fast; final applicable CI"
   ],
-  "prs": []
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
 }

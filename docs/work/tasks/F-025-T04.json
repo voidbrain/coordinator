@@ -47,5 +47,8 @@
       "note": "plan"
     }
   ],
-  "ownerLink": "docs/acceptance/solution-order-reorder.md"
+  "ownerLink": "docs/acceptance/solution-order-reorder.md",
+  "areas": [
+    "live-index-migration"
+  ]
 }

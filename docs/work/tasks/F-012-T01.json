@@ -35,5 +35,8 @@
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5,
     "ownerHours": 0
-  }
+  },
+  "areas": [
+    "solution-planning"
+  ]
 }
