@@ -13,6 +13,9 @@
       "note": "Workshop v2: the work graph"
     },
     {
+      "ref": "nerv:F-170"
+    },
+    {
       "ref": "project-harness:F-119",
       "note": "templates and generators instead of format prose"
     },
