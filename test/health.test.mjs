@@ -74,11 +74,13 @@ const row = (html, text) =>
 test('healthOf reads the version and the newest dated audit, none in the future', async () => {
   const files = { '.harness.json': '{"version":"10.25.0"}' };
   const list = async () => ['2026-11-20.md', '2026-11-25.audit.json', '2099-01-01.md', 'notes.md'];
-  assert.deepEqual(await healthOf({ read: async (p) => files[p] ?? null, list, today: '2026-11-27' }), {
+  // F-033-T09 added template and reviews to the answer (deliberate); this test keeps checking its own two fields.
+  const two = ({ harness_version, last_audit }) => ({ harness_version, last_audit });
+  assert.deepEqual(two(await healthOf({ read: async (p) => files[p] ?? null, list, today: '2026-11-27' })), {
     harness_version: '10.25.0',
     last_audit: '2026-11-25',
   });
-  assert.deepEqual(await healthOf({ read: async () => null, list: async () => [] }), {
+  assert.deepEqual(two(await healthOf({ read: async () => null, list: async () => [] })), {
     harness_version: null,
     last_audit: null,
   });
@@ -98,7 +100,13 @@ test('a rebuild records each repository health at the commit of its backlog rows
       .map((s) => [s.repo, s.commit_sha]),
   );
   d.close();
-  const health = Object.fromEntries(rows(db).map((r) => [r.repo, { ...r }]));
+  // F-033-T09 added template and reviews to each row (deliberate); this test keeps checking its own four fields.
+  const health = Object.fromEntries(
+    rows(db).map((r) => [
+      r.repo,
+      { repo: r.repo, commit_sha: r.commit_sha, harness_version: r.harness_version, last_audit: r.last_audit },
+    ]),
+  );
   assert.deepEqual(health.alpha, {
     repo: 'alpha',
     commit_sha: commits.alpha,

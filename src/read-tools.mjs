@@ -99,7 +99,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), read at the commit the backlog rows come from; null when unknown or read from another commit.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue; read at the commit the backlog rows come from, null when unknown or read from another commit.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -389,16 +389,36 @@ export function answer(db, name, args, now = new Date()) {
   }
   if (name === 'project_health') {
     const at = new Map(c.health.map((h) => [h.repo, h]));
+    const current = (s) => {
+      const h = at.get(s.repo);
+      return h && s.commit_sha && h.commit_sha === s.commit_sha ? h : null;
+    };
+    // F-033-T09: the template's own harness version is the latest release; a review is due its interval after its
+    // newest evidence, overdue once that date has passed (or when it has none).
+    const today = now.toISOString().slice(0, 10);
+    const plus = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
     return {
       ...head,
       projects: c.sources.map((s) => {
-        const h = at.get(s.repo);
-        const current = h && s.commit_sha && h.commit_sha === s.commit_sha;
-        return {
+        const h = current(s);
+        const template = h?.template ? c.sources.find((x) => x.owner_name === h.template) : null;
+        let reviews = [];
+        try {
+          reviews = (JSON.parse(h?.reviews ?? '[]') ?? []).map((r) => {
+            const due = r.last ? plus(r.last, r.days) : null;
+            return { ...r, due, overdue: due === null || due < today };
+          });
+        } catch {
+          reviews = [];
+        }
+        const out = {
           repo: s.repo,
-          harnessVersion: current ? (h.harness_version ?? null) : null,
-          lastAudit: current ? (h.last_audit ?? null) : null,
+          harnessVersion: h?.harness_version ?? null,
+          lastAudit: h?.last_audit ?? null,
         };
+        if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
+        if (reviews.length) out.reviews = reviews;
+        return out;
       }),
     };
   }

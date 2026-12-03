@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "project_health: latest template release and each periodic review against its interval",
   "goal": "𖣂 nerv shows which procedures are due or overdue per project",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Split from F-033-T08 on 2026-12-04: the cache does not hold these yet",
     "The index caches, at each source's commit, the review intervals from .harness.json (maintenance.reviewDays, reviews.<kind>.days, audit) and each review's last date from its evidence, and the latest template release; project_health returns per repository the harness version against the latest release and each review with last date, interval, next due date and due or overdue",
-    "A committed failing test first on invented fixtures; unknown reads as null, never as current"
+    "A committed failing test first on invented fixtures; unknown reads as null, never as current",
+    "2026-12-04, implemented: the health row gains template and reviews (audit from audit.days, maintenance from maintenance.reviewDays and docs/agents/maintenance-review.json, each reviews.<kind>.days with the newest dated file in docs/reviews/<kind>/, none in the future); an old cache gains the columns; project_health adds latestRelease (the template repository's own harness version, when indexed at its commit) and each review with due and overdue (no evidence counts as overdue). Tests committed failing first; two older tests that pinned the row shape now check only their own fields (deliberate: T09 adds fields)"
   ],
   "dependsOn": [
     "F-033-T08"
