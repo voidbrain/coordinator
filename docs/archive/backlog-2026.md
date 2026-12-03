@@ -745,3 +745,73 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+## Closed 2026-12-03
+
+### F-030
+
+**Live index reads local git clones (git fetch) instead of GitHub's REST API**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03: #172 and #173 merged on green CI; the restarted live index polls from local clones (index.log: rebuilt … from local clones) and answers on 127.0.0.1:7380.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-02 in chat ("ok"), after the GitHub API rate limit (5,000 calls per hour shared by the owner's account) ran out three times in one day and the live index took 61 minutes for one full poll (B-009): the index reads records through the REST API. git fetch is not counted against the API rate limit, is faster for many files and works offline. |
+| **Reproduce** | src/poller.mjs fetches record paths through https://api.github.com; each poll costs API calls per repository and path. |
+| **Check** | The live index keeps a local bare clone (or mirror) per repository in its data folder, updates it with git fetch on each poll, and builds from those clones; the REST API is used only for what git cannot give (PR and check state, for work_stats); a measured poll time and API call count before and after are recorded; the snapshot time reflects the newest per-repository update. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03: #172 and #173 merged on green CI; the restarted live index polls from local clones (index.log: rebuilt … from local clones) and answers on 127.0.0.1:7380. 2026-12-03: T01 to T03 built (#172, #173); measured before about 2,700 API calls and 22 min 49 s per full poll, after 284 calls and 235 s for a first poll with empty clones, 18 calls and 31 s for a steady poll. Next F-030-T04 (owner): `git -C ~/Projects/NERV/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`, then `tail -f ~/.coordinator-index/logs/index.log`: expect the start line, then within about 5 minutes `rebuilt coordinator, nerv, … from local clones` and no HTTP 403 lines.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#170](https://github.com/voidbrain/coordinator/pull/170); T01+T02: [#172](https://github.com/voidbrain/coordinator/pull/172); T03: [#173](https://github.com/voidbrain/coordinator/pull/173) |
+| Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---
+
+### F-029
+
+**Live index: open record statuses and merged PRs per day and week (work_stats)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-03: 2026-12-03: work_stats live (#169), history complete after backfill-merged (#171, 0 to add).
+
+| | |
+|---|---|
+| **Issue** | Hand-off from nerv:F-149 (2026-12-02): NERV's live index card charts records per status, open steps per repository and PR throughput. The live index served no merged-PR counts, and work_graph gives a status only for step-less records. |
+| **Reproduce** | Ask the live index MCP tools for merged PRs per day: no tool answers; work_graph lists no status for a record that has steps. |
+| **Check** | A compact read tool `work_stats` (filters `repo`, `days`) answers every open record's status, open steps per status and merged PRs per day and week per repository, from merged PRs the poller already fetches (no extra GitHub request) (F-029-T01); the owner pulls the primary checkout, restarts the live index and sees the tool answer (F-029-T02); a one-time backfill fills the merged-PR history of the last 92 days from GitHub (F-029-T03, owner approval 2026-12-02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-03: 2026-12-03: work_stats live (#169), history complete after backfill-merged (#171, 0 to add). 2026-12-02: F-029-T03 backfill in #171; the owner runs it once with the live index stopped as part of F-029-T02. F-029-T01 in #169; next F-029-T02 (owner pulls the primary checkout and restarts the live index). Opened from the nerv:F-149 hand-off.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#169](https://github.com/voidbrain/coordinator/pull/169), [#171](https://github.com/voidbrain/coordinator/pull/171) |
+| Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---

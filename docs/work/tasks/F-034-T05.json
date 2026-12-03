@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-034-T05",
+  "parent": "F-034",
+  "title": "Header rule: no header catch-up for projects on the live index",
+  "goal": "Reconciliation keeps only record updates",
+  "status": "planned",
+  "acceptance": [
+    "After project-harness:F-123 releases: this repository adopts it; the reconciliation log keeps record-level notes only"
+  ],
+  "dependsOn": [
+    "project-harness:F-123-T03"
+  ],
+  "resources": [
+    "docs/**",
+    "docs/work/records/F-034.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  }
+}

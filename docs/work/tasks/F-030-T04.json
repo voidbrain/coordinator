@@ -4,7 +4,7 @@
   "parent": "F-030",
   "title": "Owner: pull and restart the live index",
   "goal": "The running index uses local clones",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner runs the pull and restart commands from the record; the log shows fetch-based polls; NERV's card shows a fresh snapshot"
   ],
@@ -30,10 +30,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-02",
-    "ownerHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. Closed 2026-12-03: the live index restarted at 08:02Z from the pulled checkout; tools/list on 127.0.0.1:7380/mcp names work_stats and record_document, work_stats answers (snapshot 08:51Z), and index.log shows \"rebuilt … from local clones\" every poll.",
+    "reviewed": "2026-12-03",
+    "ownerHours": 0,
+    "agentHours": 0
   },
   "prs": [
     {
