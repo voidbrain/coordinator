@@ -44,5 +44,11 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 198,
+      "note": "split from T08"
+    }
   ]
 }
