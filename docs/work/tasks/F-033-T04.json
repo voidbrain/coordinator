@@ -4,10 +4,11 @@
   "parent": "F-033",
   "title": "Full page: gap review proposals",
   "goal": "Gap proposals are live and numbered for the owner",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The gap kinds of harness solution-gaps.md computed from the cache and listed as numbered proposals naming the owning repository",
-    "Tests committed failing first on the documented kinds"
+    "Tests committed failing first on the documented kinds",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): dropped, not built: the live index serves data only (JSON read tools) and 𖣂 nerv renders it; this section is planned in nerv (Summary and procedures nerv:F-166-T02, proposals nerv:F-164-T11, open work in the Workshop, the runway panel nerv:F-164-T31) or served by F-033-T08"
   ],
   "dependsOn": [
     "F-033-T01"
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
