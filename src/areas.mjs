@@ -1,0 +1,146 @@
+// F-035-T02: areas in the live index. Each project owns its ordered area list (docs/areas.json); the repository whose
+// manifest is .solution.json owns the order of areas across projects (docs/solution-areas.json). Both are read at the
+// cached commit with the same reader as the order; a malformed file and a step tagged with an area its project does not
+// list become problem rows. This never throws.
+import { DatabaseSync } from 'node:sqlite';
+
+export const AREAS_FILE = 'docs/areas.json';
+export const SOLUTION_AREAS_FILE = 'docs/solution-areas.json';
+
+const SHA = /^[a-f0-9]{40}$/;
+const ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const REF = /^[a-z][a-z0-9-]*:[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const plain = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const optional = (v, max) => v === undefined || (typeof v === 'string' && v.length <= max);
+const json = (text, what) => {
+  try {
+    return { data: JSON.parse(text) };
+  } catch {
+    return { problem: `the ${what} is not valid JSON` };
+  }
+};
+
+/** A project's list: {"areas": [{"id", "title", "scope"?, "acceptance"?}]}, in the project's order. */
+export function parseAreaList(text) {
+  const { data, problem } = json(text, 'area list');
+  if (problem) return { problem };
+  if (!plain(data) || !Array.isArray(data.areas) || Object.keys(data).length !== 1)
+    return {
+      problem: 'write {"areas": [{"id": "kebab-id", "title": "…", "scope": "optional", "acceptance": "optional"}]}',
+    };
+  const seen = new Set();
+  const areas = [];
+  for (const [i, a] of data.areas.entries()) {
+    if (
+      !plain(a) ||
+      typeof a.id !== 'string' ||
+      a.id.length > 40 ||
+      !ID.test(a.id) ||
+      typeof a.title !== 'string' ||
+      !a.title.trim() ||
+      a.title.length > 120 ||
+      !optional(a.scope, 600) ||
+      !optional(a.acceptance, 600) ||
+      Object.keys(a).some((k) => !['id', 'title', 'scope', 'acceptance'].includes(k))
+    )
+      return { problem: `area ${i + 1}: write {"id": "kebab-id", "title": "…"} with optional scope and acceptance` };
+    if (seen.has(a.id)) return { problem: `area ${a.id} is listed twice` };
+    seen.add(a.id);
+    areas.push({ id: a.id, title: a.title, scope: a.scope ?? '', acceptance: a.acceptance ?? '' });
+  }
+  return { areas };
+}
+
+/** The solution's order of areas: {"items": [{"ref": "<repo>:<area>", "note"?}]}. */
+export function parseSolutionAreas(text) {
+  const { data, problem } = json(text, 'area order');
+  if (problem) return { problem };
+  if (!plain(data) || !Array.isArray(data.items) || Object.keys(data).length !== 1)
+    return { problem: 'write {"items": [{"ref": "<repo>:<area>", "note": "optional"}]}' };
+  const seen = new Set();
+  const items = [];
+  for (const [i, item] of data.items.entries()) {
+    if (
+      !plain(item) ||
+      typeof item.ref !== 'string' ||
+      !REF.test(item.ref) ||
+      !optional(item.note, 300) ||
+      Object.keys(item).some((k) => !['ref', 'note'].includes(k))
+    )
+      return { problem: `item ${i + 1}: write {"ref": "<repo>:<area>", "note": "optional"}` };
+    if (seen.has(item.ref)) return { problem: `${item.ref} is listed twice` };
+    seen.add(item.ref);
+    items.push({ ref: item.ref, note: item.note ?? '' });
+  }
+  return { items };
+}
+
+export async function addAreas(db, repo, readerFor) {
+  const d = new DatabaseSync(db);
+  try {
+    d.exec('CREATE TABLE IF NOT EXISTS areas (repo, rank, id, title, scope, acceptance)');
+    d.exec('CREATE TABLE IF NOT EXISTS solution_areas (repo, file, rank, ref, note)');
+    d.exec('CREATE TABLE IF NOT EXISTS area_problems (repo, file, message)');
+    for (const t of ['areas', 'solution_areas', 'area_problems'])
+      d.prepare(`DELETE FROM ${t} WHERE repo = ?`).run(repo);
+    const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
+    if (!SHA.test(s?.commit_sha ?? '')) return;
+    const problem = (file, message, shown) => {
+      d.prepare('INSERT INTO problems (repo, file, message) VALUES (?, ?, ?)').run(repo, file, message);
+      d.prepare('INSERT INTO area_problems (repo, file, message) VALUES (?, ?, ?)').run(repo, file, shown);
+    };
+    const read = (path) => readerFor(s.commit_sha, s.owner_name).read(path);
+    const text = async (path) => {
+      try {
+        return { text: await read(path) };
+      } catch (e) {
+        return { error: `could not be read: ${e.message}` };
+      }
+    };
+
+    const list = await text(AREAS_FILE);
+    if (list.error) problem(AREAS_FILE, `${AREAS_FILE}: ${list.error}`, `${repo}: ${AREAS_FILE}: ${list.error}`);
+    else if (typeof list.text === 'string') {
+      const parsed = parseAreaList(list.text);
+      if (parsed.problem)
+        problem(AREAS_FILE, `${AREAS_FILE}: ${parsed.problem}`, `${repo}: ${AREAS_FILE}: ${parsed.problem}`);
+      else {
+        const add = d.prepare('INSERT INTO areas (repo, rank, id, title, scope, acceptance) VALUES (?, ?, ?, ?, ?, ?)');
+        parsed.areas.forEach((a, i) => add.run(repo, i + 1, a.id, a.title, a.scope, a.acceptance));
+        const ids = new Set(parsed.areas.map((a) => a.id));
+        const tagged = d.prepare('SELECT id, file, areas FROM steps WHERE repo = ? AND areas IS NOT NULL').all(repo);
+        for (const step of tagged) {
+          let tags = [];
+          try {
+            tags = JSON.parse(step.areas);
+          } catch {
+            /* the backlog check refuses a malformed list; nothing to compare */
+          }
+          for (const tag of Array.isArray(tags) ? tags : [])
+            if (!ids.has(tag)) {
+              const message = `step ${step.id} names area ${tag}, not in ${AREAS_FILE}`;
+              problem(step.file, message, `${repo}: ${message}`);
+            }
+        }
+      }
+    }
+
+    const manifest = await text('.solution.json');
+    if (typeof manifest.text !== 'string') return;
+    const order = await text(SOLUTION_AREAS_FILE);
+    if (order.error)
+      problem(SOLUTION_AREAS_FILE, `${SOLUTION_AREAS_FILE}: ${order.error}`, `${SOLUTION_AREAS_FILE}: ${order.error}`);
+    else if (typeof order.text === 'string') {
+      const parsed = parseSolutionAreas(order.text);
+      if (parsed.problem) {
+        const message = `${SOLUTION_AREAS_FILE}: ${parsed.problem}`;
+        problem(SOLUTION_AREAS_FILE, message, message);
+      } else {
+        const add = d.prepare('INSERT INTO solution_areas (repo, file, rank, ref, note) VALUES (?, ?, ?, ?, ?)');
+        parsed.items.forEach((item, i) => add.run(repo, SOLUTION_AREAS_FILE, i + 1, item.ref, item.note));
+      }
+    }
+  } finally {
+    d.close();
+  }
+}

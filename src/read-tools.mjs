@@ -86,6 +86,13 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
+  {
+    name: 'solution_areas',
+    description:
+      "Areas across repositories (F-035): each project's ordered area list (docs/areas.json) in the solution's area order (docs/solution-areas.json), with scope, acceptance and progress (steps done, open, hours left); unordered lists areas missing from the order; problems names wrong tags, unknown or unordered areas and malformed files.",
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
 ];
 
 function parse(name, args) {
@@ -156,6 +163,17 @@ export function load(db) {
           return all('SELECT * FROM solution_order ORDER BY repo, rank');
         } catch {
           return []; // a cache from before F-032 has no table yet
+        }
+      })(),
+      ...(() => {
+        try {
+          return {
+            areas: all('SELECT * FROM areas ORDER BY repo, rank'),
+            solutionAreas: all('SELECT * FROM solution_areas ORDER BY repo, rank'),
+            areaProblems: all('SELECT * FROM area_problems ORDER BY repo, rowid'),
+          };
+        } catch {
+          return { areas: [], solutionAreas: [], areaProblems: [] }; // a cache from before F-035
         }
       })(),
       merged: (() => {
@@ -320,6 +338,12 @@ export function answer(db, name, args, now = new Date()) {
     const graph = buildWorkGraph(c, want);
     for (const n of graph.nodes ?? [])
       n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
+    // F-035-T02: a node's area is its first tag (misc when untagged), ranked by the solution's area order.
+    const areaRank = new Map(c.solutionAreas.filter((o) => o.rank !== null).map((o) => [o.ref, o.rank]));
+    for (const n of graph.nodes ?? []) {
+      n.area = n.areas?.[0] ?? 'misc';
+      n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
+    }
     return { ...head, ...graph };
   }
   if (name === 'solution_order') {
@@ -347,6 +371,50 @@ export function answer(db, name, args, now = new Date()) {
       items: listed.map(item),
       problem: bad?.note ?? null,
       source: row && s ? from({ repo: row.repo, file: row.file }) : null,
+    };
+  }
+  if (name === 'solution_areas') {
+    const known = new Map(c.areas.map((a) => [`${a.repo}:${a.id}`, a]));
+    const listed = c.solutionAreas.filter((o) => o.rank !== null);
+    const ordered = new Set(listed.map((o) => o.ref));
+    const tags = (s) => {
+      try {
+        const v = JSON.parse(s.areas ?? '[]');
+        return Array.isArray(v) ? v : [];
+      } catch {
+        return [];
+      }
+    };
+    const progress = (ref) => {
+      const [repo, id] = ref.split(':');
+      const mine = c.steps.filter((s) => s.repo === repo && tags(s).includes(id));
+      const open = mine.filter((s) => !done(`${s.repo}:${s.id}`));
+      const hours = open.reduce((h, s) => h + (s.agent_hours ?? 0) + (s.owner_hours ?? 0), 0);
+      return { done: mine.length - open.length, open: open.length, hoursLeft: Math.round(hours * 100) / 100 };
+    };
+    const area = (ref, a) => ({
+      ref,
+      repo: ref.split(':')[0],
+      id: ref.split(':')[1],
+      known: !!a,
+      title: a?.title ?? null,
+      scope: a?.scope ?? '',
+      acceptance: a?.acceptance ?? '',
+      ...progress(ref),
+    });
+    const unordered = c.areas.filter((a) => !ordered.has(`${a.repo}:${a.id}`)).map((a) => area(`${a.repo}:${a.id}`, a));
+    const file = listed[0]?.file;
+    return {
+      ...head,
+      items: listed.map((o) => ({ rank: o.rank, note: o.note ?? '', ...area(o.ref, known.get(o.ref)) })),
+      unordered,
+      problems: [
+        ...c.areaProblems.map((p) => p.message),
+        ...listed
+          .filter((o) => !known.has(o.ref))
+          .map((o) => `${o.file}: ${o.ref} is not an area of ${o.ref.split(':')[0]}`),
+        ...(file ? unordered.map((u) => `${file}: ${u.ref} is not in the order`) : []),
+      ],
     };
   }
   if (name === 'work_stats') return { ...head, ...workStats(c, want, now, unknown) };

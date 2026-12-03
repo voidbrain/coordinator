@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "Read each project's areas.json and the solution area order; checks, progress, live screen",
   "goal": "Areas are served with their progress, and wrong tags show as problems",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "At the indexed commit: each project's docs/areas.json ({\"areas\":[{\"id\",\"title\",\"scope\",\"acceptance\"}]}, in order) and docs/solution-areas.json here ({\"items\":[{\"ref\":\"<repo>:<area>\",\"note\"}]})",
     "Problems: a step tag not in its project's list, an area missing from the solution order, an order ref to an unknown area, malformed files",
@@ -13,9 +13,16 @@
   ],
   "dependsOn": [],
   "resources": [
-    "src/**",
-    "test/**",
-    "docs/solution-areas.json",
+    "src/areas.mjs",
+    "src/read-tools.mjs",
+    "src/screen.mjs",
+    "src/clones.mjs",
+    "src/live-index.mjs",
+    "test/areas.test.mjs",
+    "test/screen.test.mjs",
+    "test/clones.test.mjs",
+    "test/read-tools.test.mjs",
+    "docs/SOLUTION.md",
     "docs/work/records/F-035.md",
     "generated:backlog-views"
   ],
@@ -35,11 +42,17 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3.5 h",
+    "estimate": "0 h remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
     "agentHours": 3.5,
     "baselineAgentHours": 3.5,
     "estimateAgentHours": 3.5
-  }
+  },
+  "prs": [
+    {
+      "pr": 184,
+      "note": "Areas in the live index"
+    }
+  ]
 }
