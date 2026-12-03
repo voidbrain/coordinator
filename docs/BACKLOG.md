@@ -19,7 +19,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-010-T01 — The live screen answers only a loopback Host (Planned).
+💻 **→** Next: B-010-T01 — The live screen answers only a loopback Host (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Planned | live-index-migration |
+| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | live-index-migration |
 | 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | |
 
 <details>
