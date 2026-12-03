@@ -181,4 +181,7 @@ test('the screen shows the agent runway, nothing to do and each order item state
   const order = section('Solution order', 'Areas');
   assert.match(row(order, 'alpha:F-001-T02'), /<td>Owner<\/td><\/tr>/);
   assert.match(row(order, 'beta:F-003'), /<td>▶ Ready<\/td><\/tr>/);
+  const open = section('Open work', 'Source problems');
+  assert.match(row(open, 'alpha:F-001'), /<td>Owner<\/td><\/tr>/);
+  assert.match(row(open, 'beta:F-003'), /<td>Ready<\/td><\/tr>/);
 });

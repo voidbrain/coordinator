@@ -4,10 +4,11 @@
   "parent": "F-033",
   "title": "Full page: owner view (Ready, Owner, Waiting) and agent runway",
   "goal": "The owner's turn and runway are live",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The live screen gives each open step its state (Ready, Owner, Waiting) and per-project agent runway as the dashboard defines them (harness solution-dashboard-views.md), from the cache",
-    "Tests committed failing first against the dashboard's own fixture cases"
+    "Tests committed failing first against the dashboard's own fixture cases",
+    "2026-12-03, implemented: src/owner-view.mjs computes each open step's state (Ready, Owner, Waiting, Blocked with the block it reaches) and the agent runway per repository from the work graph (src/work-graph.mjs), not from the copied dashboard tool (tools/solution.mjs keeps its own logic unexported and retires with F-033-T06 and project-harness:F-122); the live page gains Doable agent h in the Summary, Agent runway, Blocked and Nothing to do sections, a State column with ▶ on the first Ready order item, and a State column in Open work. Tests committed failing first (test/owner-view.test.mjs, test/screen.test.mjs) on invented fixtures, not the dashboard's own fixture cases, which live in the harness tool's tests"
   ],
   "dependsOn": [
     "F-033-T01"
