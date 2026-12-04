@@ -4,10 +4,11 @@
   "parent": "F-033",
   "title": "gap_review: serve the Gap review proposals as a read tool",
   "goal": "NERV shows the Gap review without the dashboard file",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "F-033-T05 (2026-12-04): Gap review is the one dashboard section no live-index tool serves; tools/solution.mjs builds it only into SOLUTION-DASHBOARD.md",
-    "A read tool gap_review answers the same proposals (kind, where, evidence, proposal, owning repository) from the cache; docs/SOLUTION.md lists it; tests committed failing first"
+    "A read tool gap_review answers the same proposals (kind, where, evidence, proposal, owning repository) from the cache; docs/SOLUTION.md lists it; tests committed failing first",
+    "2026-12-04: served from the cache: prerequisite missing or unknown, no next step, no estimate, order item not in its backlog, behind the harness. The cache holds no record prose, Who links or ⏳ marks, so the text heuristic, waits on work that is done and owner's turn without a page are named in notServed and moved to F-033-T14 (assumption, cheap to undo)"
   ],
   "dependsOn": [],
   "resources": [
@@ -47,6 +48,10 @@
     {
       "pr": 204,
       "note": "recorded"
+    },
+    {
+      "pr": 0,
+      "note": "implemented"
     }
   ]
 }

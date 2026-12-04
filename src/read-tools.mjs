@@ -11,6 +11,7 @@ import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
+import { gapReview, NOT_SERVED } from './gap-review.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -108,6 +109,13 @@ export const TOOLS = [
     name: 'solution_areas',
     description:
       "Areas across repositories (F-035): each project's ordered area list (docs/areas.json) in the solution's area order (docs/solution-areas.json), with scope, acceptance and progress (steps done, open, hours left); unordered lists areas missing from the order; problems names wrong tags, unknown or unordered areas and malformed files.",
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: 'gap_review',
+    description:
+      "The dashboard's gap review (F-033-T10): proposals only, each with kind, where, evidence and the repository that would own the fix: a prerequisite missing or in an unreadable source, an open record with no next step, steps without an estimate, an order item not in its backlog, a project behind its template's latest release; notServed names the kinds that need record text the index does not cache.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -412,41 +420,9 @@ export function answer(db, name, args, now = new Date()) {
       nothingToDo: view.nothingToDo,
     };
   }
-  if (name === 'project_health') {
-    const at = new Map(c.health.map((h) => [h.repo, h]));
-    const current = (s) => {
-      const h = at.get(s.repo);
-      return h && s.commit_sha && h.commit_sha === s.commit_sha ? h : null;
-    };
-    // F-033-T09: the template's own harness version is the latest release; a review is due its interval after its
-    // newest evidence, overdue once that date has passed (or when it has none).
-    const today = now.toISOString().slice(0, 10);
-    const plus = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
-    return {
-      ...head,
-      projects: c.sources.map((s) => {
-        const h = current(s);
-        const template = h?.template ? c.sources.find((x) => x.owner_name === h.template) : null;
-        let reviews;
-        try {
-          reviews = (JSON.parse(h?.reviews ?? '[]') ?? []).map((r) => {
-            const due = r.last ? plus(r.last, r.days) : null;
-            return { ...r, due, overdue: due === null || due < today };
-          });
-        } catch {
-          reviews = [];
-        }
-        const out = {
-          repo: s.repo,
-          harnessVersion: h?.harness_version ?? null,
-          lastAudit: h?.last_audit ?? null,
-        };
-        if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
-        if (reviews.length) out.reviews = reviews;
-        return out;
-      }),
-    };
-  }
+  if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now) };
+  if (name === 'gap_review')
+    return { ...head, gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done), notServed: NOT_SERVED };
   if (name === 'solution_order') {
     const listed = c.order.filter((o) => o.rank !== null);
     const bad = c.order.find((o) => o.rank === null);
@@ -530,6 +506,41 @@ export function answer(db, name, args, now = new Date()) {
     else if (records.has(k)) items.push(recordOut(records.get(k)));
   }
   return { ...head, ref: x, items };
+}
+
+// F-033-T09: each repository's harness version, last audit, latest template release and periodic reviews; the
+// project_health answer and (F-033-T10) the gap review's harness gaps.
+function healthOfProjects(c, now) {
+  const at = new Map(c.health.map((h) => [h.repo, h]));
+  const current = (s) => {
+    const h = at.get(s.repo);
+    return h && s.commit_sha && h.commit_sha === s.commit_sha ? h : null;
+  };
+  // F-033-T09: the template's own harness version is the latest release; a review is due its interval after its
+  // newest evidence, overdue once that date has passed (or when it has none).
+  const today = now.toISOString().slice(0, 10);
+  const plus = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  return c.sources.map((s) => {
+    const h = current(s);
+    const template = h?.template ? c.sources.find((x) => x.owner_name === h.template) : null;
+    let reviews;
+    try {
+      reviews = (JSON.parse(h?.reviews ?? '[]') ?? []).map((r) => {
+        const due = r.last ? plus(r.last, r.days) : null;
+        return { ...r, due, overdue: due === null || due < today };
+      });
+    } catch {
+      reviews = [];
+    }
+    const out = {
+      repo: s.repo,
+      harnessVersion: h?.harness_version ?? null,
+      lastAudit: h?.last_audit ?? null,
+    };
+    if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
+    if (reviews.length) out.reviews = reviews;
+    return out;
+  });
 }
 
 // F-029-T01: the numbers behind NERV's live index charts, small enough to send whole.
