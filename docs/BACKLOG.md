@@ -4,51 +4,13 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 66.75 h agent + 3 h owner across 54 open steps of 17 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 66 h agent + 3 h owner across 53 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
 
-### <a id="b-010"></a>[🐞 B-010](#top)
-
-**The live screen answers any Host: a rebinding page could read it**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-010-T01 — The live screen answers only a loopback Host (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Full audit 2026-12-03, finding 2. `src/mcp.mjs` serves the live screen at `GET /` without checking `Host` or `Origin`; only `/mcp` checks `Origin`. The service listens on 127.0.0.1 only, but a page the owner opens could rebind its own name to 127.0.0.1 and read the screen same-origin (a GET sends no `Origin`), which lists record titles of private repositories. |
-| **Reproduce** | With the service running: `curl -s -H "Host: evil.example" http://127.0.0.1:7380/` answers the screen HTML. |
-| **Check** | B-010-T01: a non-loopback `Host` is refused on `/` and `/mcp`; tests fail first. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-010-t01"></a>B-010-T01 — The live screen answers only a loopback Host | 0.75 h | 0 h | 0.75 h | Implemented; verification pending | live-index-migration | [PR #197](https://github.com/voidbrain/coordinator/pull/197) fix |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-010.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-010-T01: [PR #197](https://github.com/voidbrain/coordinator/pull/197) fix. — |
-| Opened | 2026-12-03 |
-| Verification | Reproduced 2026-12-03 against the running service (curl above). |
-| Reviewed | 2026-12-03 |
-
-</details>
-
----
 ### <a id="b-011"></a>[🐞 B-011](#top)
 
 **A task's PR on another repository shows as a GitHub 404 source problem**
