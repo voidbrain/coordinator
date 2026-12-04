@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "F-033-T14",
+  "parent": "F-033",
+  "title": "gap_review: the three kinds that need record text (cross-repository need, waits on done work, owner's turn without a page)",
+  "goal": "The live gap review matches the dashboard file before it is removed",
+  "status": "planned",
+  "acceptance": [
+    "F-033-T10 (2026-12-04) serves five of the eight gap kinds; the other three read record prose, a step's Who links and its ⏳ mark, which the cache does not hold",
+    "gap_review answers them too (from the index's local clones at the cached commit, or from new cache columns); notServed is empty; tests committed failing first",
+    "docs/SOLUTION.md's live index contract also lists runway and project_health (found missing 2026-12-04)"
+  ],
+  "dependsOn": [
+    "F-033-T10"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 212,
+      "note": "recorded"
+    }
+  ]
+}
