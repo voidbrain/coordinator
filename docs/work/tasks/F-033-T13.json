@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-033-T13",
+  "parent": "F-033",
+  "title": "work_graph nodes carry their PRs with state and CI",
+  "goal": "nerv's Kanban preset sorts open work into planned, in PR and done from the live index",
+  "status": "implemented",
+  "acceptance": [
+    "Asked for by 𖣂 nerv:F-164-T29; owner 2026-12-04 (\"ok\"): In PR is a step whose task names an open PR, In progress a step with a running nerv coding job, Planned every other open step, Done done",
+    "Each work_graph node carries `prs` ([{number, state, ci}], as the other tools' items); a node with none has an empty list",
+    "A committed failing test first; documented in docs/SOLUTION.md and the tool description",
+    "2026-12-04, implemented: the work_graph tool fills `prs` per node from the cached PR rows. test/node-prs.test.mjs committed failing first"
+  ],
+  "dependsOn": [
+    "F-033-T08"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "areas": [
+    "live-index-migration"
+  ]
+}
