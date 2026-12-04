@@ -56,7 +56,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      'Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems. Optional filters: repo, lane, area, target.',
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -199,6 +199,13 @@ export function load(db) {
           };
         } catch {
           return { areas: [], solutionAreas: [], areaProblems: [], positions: null }; // a cache from before F-035
+        }
+      })(),
+      repoNames: (() => {
+        try {
+          return all('SELECT id, emoji, label FROM solution_repos ORDER BY repo, rank');
+        } catch {
+          return []; // a cache from before F-033-T11 has no table yet
         }
       })(),
       health: loadHealth(d),
@@ -384,7 +391,9 @@ export function answer(db, name, args, now = new Date()) {
       n.block = s?.block ?? null;
     }
     const sourceProblems = c.problems.map((p) => ({ repo: p.repo, message: p.message }));
-    return { ...head, ...graph, sourceProblems };
+    // F-033-T11: each repository's icon and label from the manifest.
+    const repos = c.repoNames.map((r) => ({ id: r.id, emoji: r.emoji ?? null, label: r.label }));
+    return { ...head, ...graph, sourceProblems, repos };
   }
   if (name === 'runway') {
     const view = ownerView(buildWorkGraph(c));
