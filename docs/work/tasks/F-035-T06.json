@@ -9,7 +9,8 @@
     "docs/solution-order.json gains the Now pins and per-area positions (the reorder job validates and rewrites it with docs/solution-areas.json); the live index ranks nodes: Now in order, then area by area, each area in its own order, then unpositioned work by ID",
     "Owner 2026-12-03 (\"ok\"): option B with a Now lane (nerv:F-164-T26): positions are kept inside each area and travel with it; Now pins keep their home area",
     "The harness order reader accepts the new shape first (a project-harness release, or a coordinator-owned file if the harness keeps the order file closed); tests committed failing first",
-    "Owner 2026-12-04 in a 𖣂 nerv session (\"B\"): the Now pins and per-area positions live in a coordinator-owned docs/solution-positions.json, not in docs/solution-order.json, so no project-harness file changes (the harness order reader retires with project-harness:F-122); docs/solution-order.json keeps today's shape. This replaces the first and third acceptance lines' \"solution-order.json gains\" and \"harness order reader accepts the new shape first\""
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"B\"): the Now pins and per-area positions live in a coordinator-owned docs/solution-positions.json, not in docs/solution-order.json, so no project-harness file changes (the harness order reader retires with project-harness:F-122); docs/solution-order.json keeps today's shape. This replaces the first and third acceptance lines' \"solution-order.json gains\" and \"harness order reader accepts the new shape first\"",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"Option 1\"): unpositioned work sorts by ID at the end of its own area, not after every area (as built in #202)"
   ],
   "dependsOn": [],
   "resources": [

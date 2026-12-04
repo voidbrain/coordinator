@@ -4,9 +4,10 @@
   "parent": "F-032",
   "title": "Owner: the order on the live screen matches a just-merged reorder",
   "goal": "The owner sees the served order follow a merged reorder within one poll",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "After pulling the primary checkout and restarting the live index: open the live screen, note item 1; merge any reorder PR (or use the next one). Expected: within 10 minutes the screen shows the new order. Reply ok or what differs"
+    "After pulling the primary checkout and restarting the live index: open the live screen, note item 1; merge any reorder PR (or use the next one). Expected: within 10 minutes the screen shows the new order. Reply ok or what differs",
+    "Owner 2026-12-04 in a 𖣂 nerv session: \"f.035 moved up, saved, live index shows saved order\" (passed)"
   ],
   "dependsOn": [
     "F-032-T02"
@@ -33,7 +34,7 @@
     "agentHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "ownerLink": "docs/work/records/F-032.md",
