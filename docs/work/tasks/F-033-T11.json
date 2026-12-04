@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-033-T11",
+  "parent": "F-033",
+  "title": "work_graph names each repository with its icon and label from the manifest",
+  "goal": "nerv shows a repository as its icon (🚦 F-035-T03) from the live index, without its own copy of the manifest",
+  "status": "implemented",
+  "acceptance": [
+    "Asked for by 𖣂 nerv:F-164-T34 (owner 2026-12-04: \"use proj icon instead of full name, so 🚦 F-032-T04 can stay not truncated\"); the live index is the source nerv reads (owner direction: the final solution reads only the live index)",
+    "The index stores each manifest repository's id, emoji and label when it builds the coordinator; the work_graph answer carries `repos` ([{id, emoji, label}], the coordinator first); a missing or malformed emoji is null, a missing label the id; a cache from before has none",
+    "A committed failing test first; documented in docs/SOLUTION.md and the tool description",
+    "2026-12-04, implemented: `solution_repos` filled by addAreas from .solution.json (a malformed manifest is a problem); work_graph adds `repos`. test/repo-labels.test.mjs committed failing first"
+  ],
+  "dependsOn": [
+    "F-033-T08"
+  ],
+  "resources": [
+    "src/areas.mjs",
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 207,
+      "note": "Repository icons and labels"
+    }
+  ]
+}

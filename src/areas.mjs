@@ -125,7 +125,8 @@ export async function addAreas(db, repo, readerFor) {
     d.exec('CREATE TABLE IF NOT EXISTS solution_areas (repo, file, rank, ref, note)');
     d.exec('CREATE TABLE IF NOT EXISTS area_problems (repo, file, message)');
     d.exec('CREATE TABLE IF NOT EXISTS solution_positions (repo, file, content)');
-    for (const t of ['areas', 'solution_areas', 'area_problems', 'solution_positions'])
+    d.exec('CREATE TABLE IF NOT EXISTS solution_repos (repo, rank, id, emoji, label)');
+    for (const t of ['areas', 'solution_areas', 'area_problems', 'solution_positions', 'solution_repos'])
       d.prepare(`DELETE FROM ${t} WHERE repo = ?`).run(repo);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     if (!SHA.test(s?.commit_sha ?? '')) return;
@@ -171,6 +172,27 @@ export async function addAreas(db, repo, readerFor) {
 
     const manifest = await text('.solution.json');
     if (typeof manifest.text !== 'string') return;
+
+    // F-033-T11: each repository's icon and label, the coordinator first, so a consumer names a repository as the
+    // manifest does. A missing or malformed icon reads as none; a missing label as the id.
+    try {
+      const m = JSON.parse(manifest.text);
+      const add = d.prepare('INSERT INTO solution_repos (repo, rank, id, emoji, label) VALUES (?, ?, ?, ?, ?)');
+      [m, ...(Array.isArray(m.repositories) ? m.repositories : [])]
+        .filter((r) => r && typeof r.id === 'string' && r.id)
+        .forEach((r, i) =>
+          add.run(
+            repo,
+            i + 1,
+            r.id,
+            typeof r.emoji === 'string' && r.emoji.trim() && r.emoji.length <= 16 ? r.emoji : null,
+            typeof r.label === 'string' && r.label.trim() ? r.label.slice(0, 60) : r.id,
+          ),
+        );
+    } catch (e) {
+      const message = `.solution.json: ${e instanceof Error ? e.message : 'unreadable'}`;
+      problem('.solution.json', message, message);
+    }
     const order = await text(SOLUTION_AREAS_FILE);
     if (order.error)
       problem(SOLUTION_AREAS_FILE, `${SOLUTION_AREAS_FILE}: ${order.error}`, `${SOLUTION_AREAS_FILE}: ${order.error}`);
