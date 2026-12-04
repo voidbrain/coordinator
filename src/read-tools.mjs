@@ -56,7 +56,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -389,6 +389,8 @@ export function answer(db, name, args, now = new Date()) {
       const s = view.states.get(n.id);
       n.ownerState = s?.state ?? (n.state === 'done' ? 'Done' : null);
       n.block = s?.block ?? null;
+      // F-033-T13: the PRs the step or record lists, as the other tools' items carry them.
+      n.prs = prs({ repo: n.repo, id: n.id.slice(n.repo.length + 1) });
     }
     const sourceProblems = c.problems.map((p) => ({ repo: p.repo, message: p.message }));
     // F-033-T11: each repository's icon and label from the manifest.
