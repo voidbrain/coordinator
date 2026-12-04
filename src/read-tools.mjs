@@ -399,7 +399,7 @@ export function answer(db, name, args, now = new Date()) {
         skipped.push(s.repo);
         continue;
       }
-      let out = '';
+      let out;
       try {
         out = execFileSync(
           'git',
