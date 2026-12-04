@@ -11,7 +11,11 @@
     "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the screen HTML added for F-033-T02 goes with the dashboard file; the page is not extended further"
   ],
   "dependsOn": [
-    "F-033-T05"
+    "F-033-T05",
+    "F-033-T10",
+    "nerv:F-164-T31",
+    "nerv:F-166-T02",
+    "nerv:F-166-T05"
   ],
   "resources": [
     "docs/**",
