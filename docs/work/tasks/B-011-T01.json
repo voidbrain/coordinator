@@ -4,11 +4,12 @@
   "parent": "B-011",
   "title": "A task's PR on another repository is checked there, not as a 404 on its own",
   "goal": "Source problems list only real failures",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Failing test first: a task citing another repository's PR (F-035-T05 cites NERV #974 and Harness #350) adds no \"#974: GitHub returned HTTP 404\" problem to its own repository",
     "Decide in the step, the least change: `prs` entries carry a `repo` for a foreign PR and the PR-state lookup asks that repository, or a foreign PR is written only in the note and not as `pr`; existing entries in Coordinator, NERV, Harness and Bricks fixed or recorded in their own backlogs",
-    "After the update the Workshop's Source problems no longer list Coordinator #974 and #350; Harness #400, #404 and Bricks #95 traced (NERV PR numbers cited in Harness's archive are the likely cause)"
+    "After the update the Workshop's Source problems no longer list Coordinator #974 and #350; Harness #400, #404 and Bricks #95 traced (NERV PR numbers cited in Harness's archive are the likely cause)",
+    "2026-12-04, implemented: least change chosen: `prs` name this repository's PRs only; another repository's PR is cited as a link in the step's text. test/foreign-prs.test.mjs committed failing first (F-035-T05 listed nerv#974, FPVBuddy#63, gauntlet-protocol#156 and project-harness#350; #63 and #156 did not 404 only because Coordinator has PRs with those numbers, so the index showed the wrong PR's state). No other project's steps list another repository's PR (scan of NERV, Harness, Bricks, FPVBuddy, Grover, Gauntlet, Hobo, Openbando). Harness #400 and #404 traced: Harness's archive says \"NERV #404\" in plain text and tools/backlog-index.mjs (a copied Harness tool) counts a bare #N as its own PR: recorded as project-harness:B-135"
   ],
   "dependsOn": [],
   "resources": [
@@ -41,5 +42,11 @@
   ],
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 216,
+      "note": "implemented"
+    }
   ]
 }
