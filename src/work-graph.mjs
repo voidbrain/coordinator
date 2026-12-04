@@ -207,7 +207,7 @@ function computeCpm(openIds, nodesById, predsMap, succsMap, cycleBlockedSet) {
     }
   }
 
-  return { totalHours, criticalPath, slackMap, criticalSet };
+  return { totalHours, criticalPath, slackMap, criticalSet, es };
 }
 
 export function buildWorkGraph(cache, options = {}) {
@@ -482,7 +482,7 @@ export function buildWorkGraph(cache, options = {}) {
   }
 
   // 5. Compute CPM (critical path & slack) on open non-cyclic nodes.
-  const { totalHours, criticalPath, slackMap, criticalSet } = computeCpm(
+  const { totalHours, criticalPath, slackMap, criticalSet, es } = computeCpm(
     openIds,
     nodesById,
     predsMap,
@@ -497,6 +497,11 @@ export function buildWorkGraph(cache, options = {}) {
     node.mustFollow = reachable(node.id, predsMap);
     node.mustPrecede = reachable(node.id, succsMap);
 
+    // F-033-T12: the hours of unfinished work on the longest chain of prerequisites (null when done or in a cycle);
+    // a floor when a prerequisite has no estimate.
+    node.earliestStart = node.state === 'done' ? null : (es.get(node.id) ?? null);
+    node.earliestStartAtLeast =
+      node.state !== 'done' && node.mustFollow.some((p) => openIds.has(p) && nodesById.get(p)?.estimateMissing);
     if (node.state === 'done') {
       node.slack = null;
       node.onCriticalPath = false;
