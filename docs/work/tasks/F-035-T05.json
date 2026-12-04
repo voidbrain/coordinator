@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "Each milestone's title, scope and acceptance move into the project's areas.json; prose sections move to decisions or the README; ROADMAP.md and links to it removed; NERV's roadmap status table retired",
-    "🦺 Harness:F-107-T03, 🚁 FPVBuddy:F-021 and 🤖 Gauntlet:F-030 closed as superseded in their own backlogs"
+    "🦺 Harness:F-107-T03, 🚁 FPVBuddy:F-021 and 🤖 Gauntlet:F-030 closed as superseded in their own backlogs",
+    "Evidence in other repositories (B-011-T01 moved them out of prs, which name this repository's PRs only): [nerv#974](https://github.com/voidbrain/nerv/pull/974): roadmap archived, milestones into docs/areas.json; [FPVBuddy#63](https://github.com/voidbrain/FPVBuddy/pull/63): roadmap archived; F-021 closed; [gauntlet-protocol#156](https://github.com/voidbrain/gauntlet-protocol/pull/156): roadmap archived; F-030 closed; [project-harness#350](https://github.com/voidbrain/project-harness/pull/350): F-107-T03 closed; F-107-T05 for the copied docs"
   ],
   "dependsOn": [
     "F-035-T03"
@@ -41,22 +42,6 @@
     "live-index-migration"
   ],
   "prs": [
-    {
-      "pr": 974,
-      "note": "nerv#974: roadmap archived, milestones into docs/areas.json"
-    },
-    {
-      "pr": 63,
-      "note": "FPVBuddy#63: roadmap archived; F-021 closed"
-    },
-    {
-      "pr": 156,
-      "note": "gauntlet-protocol#156: roadmap archived; F-030 closed"
-    },
-    {
-      "pr": 350,
-      "note": "project-harness#350: F-107-T03 closed; F-107-T05 for the copied docs"
-    },
     {
       "pr": 188,
       "note": "Step implemented"
