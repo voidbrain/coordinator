@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "Check that every dashboard section is shown in 𖣂 NERV, and list the gaps",
   "goal": "Nothing is lost when SOLUTION-DASHBOARD.md goes, without a manual owner comparison",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Open the live screen and SOLUTION-DASHBOARD.md side by side. Expected: every section of the file is on the page with fresher data. Reply ok, or name what is missing",
     "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the check is that 𖣂 nerv's dashboard shows every dashboard section from the live index tools, not this repository's page",
@@ -53,6 +53,10 @@
     {
       "pr": 203,
       "note": "owner answers 2026-12-04"
+    },
+    {
+      "pr": 204,
+      "note": "section mapping"
     }
   ]
 }
