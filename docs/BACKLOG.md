@@ -79,7 +79,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Recorded in [#210](https://github.com/voidbrain/coordinator/pull/210) |
 | Opened | 2026-12-04 |
 | Verification | `gh pr view` 2026-12-04: #974 and #350 are not Coordinator PRs. |
 | Reviewed | 2026-12-04 |
