@@ -42,6 +42,21 @@ export const TOOLS = [
     annotations: READ_ONLY,
   },
   {
+    name: 'search',
+    description:
+      "Text search, ignoring case, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read; each hit gives repo:ID, kind, title and the first matching line. limit defaults to 50.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', minLength: 2, maxLength: 200 },
+        limit: { type: 'integer', minimum: 1, maximum: 200 },
+      },
+      required: ['query'],
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
     name: 'waiting_on_me',
     description:
       "The owner's turn: open owner steps (procedure or decision) whose prerequisites are all done, across every repository.",
@@ -152,6 +167,16 @@ function parse(name, args) {
     const days = args?.days ?? 28;
     if (!Number.isInteger(days) || days < 1 || days > 92) throw Error('days must be an integer from 1 to 92');
     return { repo: args?.repo, days };
+  }
+  if (name === 'search') {
+    const extra = keys.find((k) => k !== 'query' && k !== 'limit');
+    if (extra) throw Error(`unknown argument ${extra}`);
+    const query = typeof args?.query === 'string' ? args.query.trim() : '';
+    if (query.length < 2 || query.length > 200)
+      throw Error('search needs a query of at least 2 characters (at most 200)');
+    const limit = args?.limit ?? 50;
+    if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw Error('limit must be an integer from 1 to 200');
+    return { query, limit };
   }
   if (!tool.inputSchema.required) {
     if (keys.length) throw Error(`${name} takes no arguments`);
@@ -361,6 +386,65 @@ export function answer(db, name, args, now = new Date()) {
         source: from(row),
       },
     };
+  }
+  // F-036-T01: `git grep` in each local clone at the cached commit (nerv:F-169 hand-off); open records and steps only.
+  if (name === 'search') {
+    const { query, limit } = want;
+    const hits = [],
+      skipped = [];
+    let truncated = false;
+    for (const s of c.sources) {
+      const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+      if (!s.commit_sha || !existsSync(clone)) {
+        skipped.push(s.repo);
+        continue;
+      }
+      let out = '';
+      try {
+        out = execFileSync(
+          'git',
+          [
+            '-C',
+            clone,
+            'grep',
+            '-I',
+            '-i',
+            '-F',
+            '-n',
+            '-e',
+            query,
+            s.commit_sha,
+            '--',
+            'docs/work/records',
+            'docs/work/tasks',
+          ],
+          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024 },
+        );
+      } catch (e) {
+        if (e.status !== 1) skipped.push(s.repo); // 1: no match
+        continue;
+      }
+      const seen = new Set();
+      for (const line of out.split('\n')) {
+        const m = /^[0-9a-f]+:(docs\/work\/(records|tasks)\/([^/:]+)\.(?:md|json)):\d+:(.*)$/.exec(line);
+        if (!m || seen.has(m[3])) continue;
+        seen.add(m[3]);
+        const k = `${s.repo}:${m[3]}`;
+        const row = (m[2] === 'tasks' ? steps : records).get(k);
+        if (!row) continue;
+        if (hits.length >= limit) {
+          truncated = true;
+          break;
+        }
+        hits.push({
+          ref: k,
+          kind: m[2] === 'tasks' ? 'step' : 'record',
+          title: row.title,
+          snippet: m[4].trim().slice(0, 200),
+        });
+      }
+    }
+    return { ...head, query, hits, truncated, skipped };
   }
   if (name === 'waiting_on_me') {
     const turn = c.steps.filter(

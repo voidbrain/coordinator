@@ -132,3 +132,9 @@ test('search refuses a query under two characters and caps its hits', (t) => {
   assert.equal(capped.hits.length, 1);
   assert.equal(capped.truncated, true);
 });
+
+test('search refuses an unknown argument and a bad limit', (t) => {
+  const { db } = fixture(t);
+  assert.throws(() => answer(db, 'search', { query: 'invented', repo: 'alpha' }), /unknown argument repo/);
+  assert.throws(() => answer(db, 'search', { query: 'invented', limit: 0 }), /limit must be an integer from 1 to 200/);
+});

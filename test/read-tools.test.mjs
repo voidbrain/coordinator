@@ -124,6 +124,7 @@ test('MCP: initialize, list read-only tools, call one; the cache file is never w
     [
       'record_lookup',
       'record_document',
+      'search',
       'waiting_on_me',
       'blocked_by',
       'work_graph',
