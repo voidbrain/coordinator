@@ -42,7 +42,6 @@
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
-  "ownerLink": "docs/work/records/F-033.md",
   "areas": [
     "live-index-migration"
   ],
@@ -50,6 +49,10 @@
     {
       "pr": 195,
       "note": "re-scope"
+    },
+    {
+      "pr": 203,
+      "note": "owner answers 2026-12-04"
     }
   ]
 }

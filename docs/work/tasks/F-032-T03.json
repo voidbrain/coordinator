@@ -40,5 +40,11 @@
   "ownerLink": "docs/work/records/F-032.md",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 203,
+      "note": "owner answers 2026-12-04"
+    }
   ]
 }
