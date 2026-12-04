@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-033-T15",
+  "parent": "F-033",
+  "title": "work_graph: a step whose notBefore date is ahead reads Waiting until that date, not Available",
+  "goal": "A calendar wait never looks like work to start",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-04 in a 𖣂 nerv session: \"coordinator:F-024-T08 · Available, in details Depends on coordinator:F-024-T07. is F-024-T07 closed? otherwise why coordinator:F-024-T08 in second position?\" F-024-T07 closed 2026-12-01, so T08 is Available by its prerequisites, but it is two weeks of measurements whose report cannot start before 2026-12-15",
+    "After project-harness:F-126 releases notBefore: the cache keeps it, work_graph nodes carry notBefore and an ownerState Waiting with block {kind: 'date', id: <date>} while the date is ahead, runway does not count it, earliestStart is at least the days left; tests on the fixture cache committed failing first",
+    "F-024-T08 gets notBefore 2026-12-15 (two weeks after F-024-T07 closed)"
+  ],
+  "dependsOn": [
+    "project-harness:F-126-T01"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}
