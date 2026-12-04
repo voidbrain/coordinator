@@ -293,3 +293,44 @@ test('F-026-T02: load(db) works with buildWorkGraph directly', (t) => {
   assert.ok(g.nodes.length >= 3);
   assert.ok(g.criticalPath.length >= 1);
 });
+
+// F-033-T12: each open node carries its earliest start: the hours of unfinished work on its longest chain of
+// prerequisites (0: it can start now), and whether a prerequisite has no estimate, so the hours are a floor.
+test('F-033-T12: earliest start is the longest chain of unfinished prerequisites; a done step has none', () => {
+  const g = buildWorkGraph(
+    makeCache(
+      [src('alpha')],
+      [rec('alpha', 'F-001')],
+      [
+        step('alpha', 'F-001-T01', { agent_hours: 1 }),
+        step('alpha', 'F-001-T02', { agent_hours: 4 }),
+        step('alpha', 'F-001-T03', { agent_hours: 1 }),
+        step('alpha', 'F-001-T04', { agent_hours: 2 }),
+        step('alpha', 'F-001-T05', { agent_hours: null }),
+        step('alpha', 'F-001-T06', { agent_hours: 1 }),
+        step('alpha', 'F-001-T07', { status: 'closed', agent_hours: 9 }),
+        step('alpha', 'F-001-T08', { agent_hours: 1 }),
+      ],
+      [
+        dep('alpha', 'F-001-T02', 'F-001-T01'),
+        dep('alpha', 'F-001-T03', 'F-001-T01'),
+        dep('alpha', 'F-001-T04', 'F-001-T02'),
+        dep('alpha', 'F-001-T04', 'F-001-T03'),
+        dep('alpha', 'F-001-T06', 'F-001-T05'),
+        dep('alpha', 'F-001-T08', 'F-001-T07'),
+      ],
+    ),
+  );
+  const at = (id) => {
+    const n = g.nodes.find((x) => x.id === `alpha:${id}`);
+    return [n.earliestStart, n.earliestStartAtLeast];
+  };
+  assert.deepEqual(at('F-001-T01'), [0, false]);
+  assert.deepEqual(at('F-001-T03'), [1, false]);
+  assert.deepEqual(at('F-001-T04'), [5, false]);
+  // An unestimated prerequisite counts as nothing, so the start is a floor.
+  assert.deepEqual(at('F-001-T06'), [0, true]);
+  // Closed work never delays: the dependent starts now; the closed step itself has no start.
+  assert.deepEqual(at('F-001-T08'), [0, false]);
+  assert.deepEqual(at('F-001-T07'), [null, false]);
+});
