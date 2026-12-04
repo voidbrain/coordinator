@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 67 h agent + 3 h owner across 54 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 68.5 h agent + 3 h owner across 55 open steps of 18 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -865,6 +865,44 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="f-036"></a>[✨ F-036](#top)
+
+**Search: text across every repository's open records and steps**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-036-T01 — search: text across every repository's open records and steps (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV:F-169 (owner 2026-12-03 and 2026-12-04 in chat): a search box on NERV's Work across projects section that searches every repository's records and steps. Its step says to choose the smallest change: the live index already holds every repository's clone at the indexed commit (record_document reads it), so it serves the search and NERV only shows the results. |
+| **Reproduce** | The live index has no tool that finds a record or step by its text; NERV can only filter by ID and title. |
+| **Check** | A read-only `search` tool: text, ignoring case, over every indexed repository's open records and steps at the cached commit; hits name repo:ID, kind, title and the matching line; a short query and bad arguments are refused; tests on local fixture repositories. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-036-t01"></a>F-036-T01 — search: text across every repository's open records and steps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-036.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217) |
+| Opened | 2026-12-04 |
+| Verification | Pending |
+| Reviewed | 2026-12-04 |
 
 </details>
 
