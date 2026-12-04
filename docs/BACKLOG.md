@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 63.75 h agent + 3.5 h owner across 53 open steps of 17 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 65.25 h agent + 3.5 h owner across 54 open steps of 17 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -45,6 +45,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-03 |
 | Verification | Reproduced 2026-12-03 against the running service (curl above). |
 | Reviewed | 2026-12-03 |
+
+</details>
+
+---
+### <a id="b-011"></a>[🐞 B-011](#top)
+
+**A task's PR on another repository shows as a GitHub 404 source problem**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own (Planned).
+
+| | |
+|---|---|
+| **Issue** | The NERV owner saw five Source problems in the Workshop on 2026-12-04, among them Coordinator "#974: GitHub returned HTTP 404" and "#350". `addPrStates` in `src/clones.mjs` checks every number in a task's `prs` as a PR of the task's own repository; F-035-T05 lists NERV #974 and Harness #350 as bare numbers (the repository is only in the note), so GitHub answers 404. |
+| **Reproduce** | Read `solution_areas` or the runway's problems: Coordinator `#974` and `#350` answer HTTP 404; `gh pr view 974 -R voidbrain/coordinator` has no such PR, `-R voidbrain/nerv` does. |
+| **Check** | B-011-T01: a test fails first; the problems list no longer names those numbers. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-011-t01"></a>B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own | 1.5 h | 0 h | 1.5 h | Planned | live-index-migration |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-011.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in [#210](https://github.com/voidbrain/coordinator/pull/210) |
+| Opened | 2026-12-04 |
+| Verification | `gh pr view` 2026-12-04: #974 and #350 are not Coordinator PRs. |
+| Reviewed | 2026-12-04 |
 
 </details>
 

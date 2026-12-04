@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-011-T01",
+  "parent": "B-011",
+  "title": "A task's PR on another repository is checked there, not as a 404 on its own",
+  "goal": "Source problems list only real failures",
+  "status": "planned",
+  "acceptance": [
+    "Failing test first: a task citing another repository's PR (F-035-T05 cites NERV #974 and Harness #350) adds no \"#974: GitHub returned HTTP 404\" problem to its own repository",
+    "Decide in the step, the least change: `prs` entries carry a `repo` for a foreign PR and the PR-state lookup asks that repository, or a foreign PR is written only in the note and not as `pr`; existing entries in Coordinator, NERV, Harness and Bricks fixed or recorded in their own backlogs",
+    "After the update the Workshop's Source problems no longer list Coordinator #974 and #350; Harness #400, #404 and Bricks #95 traced (NERV PR numbers cited in Harness's archive are the likely cause)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/clones.mjs",
+    "test/**",
+    "docs/work/**",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 1.5,
+    "ownerHours": 0,
+    "days": 1,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
