@@ -1,7 +1,13 @@
 // F-035-T07: the area-edit job NERV's Orange card calls, like the reorder job (F-025-T03): it validates one edit to a
 // project's areas and returns the rewritten files, one change set per repository touched; NERV opens one PR for each.
 // It never writes git. Areas change through reviewed PRs, never by hand.
-import { AREAS_FILE, SOLUTION_AREAS_FILE, parseAreaList, parseSolutionAreas } from './areas.mjs';
+import {
+  AREAS_FILE,
+  SOLUTION_AREAS_FILE,
+  parseAreaList,
+  parseSolutionAreas,
+  serializeSolutionAreas,
+} from './areas.mjs';
 import { POSITIONS_FILE, parsePositions } from './positions.mjs';
 
 const ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -21,12 +27,6 @@ const serializeAreas = (areas) =>
     null,
     2,
   ) + '\n';
-
-// One item per line, the layout docs/solution-areas.json is kept in.
-const serializeOrder = (items) =>
-  `{\n  "items": [\n${items
-    .map(({ ref, note }) => `    { "ref": ${JSON.stringify(ref)}${note ? `, "note": ${JSON.stringify(note)}` : ''} }`)
-    .join(',\n')}\n  ]\n}\n`;
 
 const AREAS_RE = /("areas"\s*:\s*)\[[^\]]*\]/;
 
@@ -85,7 +85,7 @@ export function proposeAreaEdit({ repo, solution, areas, steps, solutionAreas, p
   const changes = [];
   const writeAreas = (next) => changes.push({ repo, path: AREAS_FILE, content: serializeAreas(next) });
   const writeOrder = (next) =>
-    changes.push({ repo: solution, path: SOLUTION_AREAS_FILE, content: serializeOrder(next) });
+    changes.push({ repo: solution, path: SOLUTION_AREAS_FILE, content: serializeSolutionAreas(next) });
   const retagAll = (map) => {
     for (const s of read.steps) {
       const next = [...new Set(s.areas.flatMap(map))];

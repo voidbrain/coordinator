@@ -5,21 +5,24 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { orderBase, parseOrder, proposeReorder } from '../src/reorder.mjs';
-import { parseSolutionAreas, SOLUTION_AREAS_FILE } from '../src/areas.mjs';
+import { areaOrderBase, parseSolutionAreas, proposeAreaOrder, SOLUTION_AREAS_FILE } from '../src/areas.mjs';
 import { POSITIONS_FILE, parsePositions, positionsBase, proposePositions } from '../src/positions.mjs';
 
 const USAGE =
-  'Usage: node tools/reorder.mjs (show | propose | show-positions | propose-positions) [--checkout <dir>] [--refs <a,b,c> | --refs-file <path>] [--base <hash>] [--added <a,b>]\n' +
+  'Usage: node tools/reorder.mjs (show | propose | show-positions | propose-positions | show-areas | propose-areas) [--checkout <dir>] [--refs <a,b,c> | --refs-file <path>] [--base <hash>] [--added <a,b>]\n' +
   '  show      print {ok, refs:[{ref,note}], base} for the card to load\n' +
   '  propose   print {ok, content, title, moves, base} or {ok:false, message}; exit 1 on a refusal\n' +
   '  show-positions     print {ok, now, areas, base} from docs/solution-positions.json (F-035-T06)\n' +
   '  propose-positions  --positions-file <path> --base <hash>: print {ok, content, title, base} or {ok:false, message}\n' +
+  '  show-areas         print {ok, items:[{ref,note}], base} from docs/solution-areas.json (F-035-T08)\n' +
+  '  propose-areas      --refs-file <path> --base <hash>: print {ok, content, title, moves, base} or {ok:false, message}\n' +
   '  --added   references not yet in the order that the proposal places (new records)\n' +
   '  --deps-file  JSON {ref: [prerequisite refs]} (the card reads them from work_graph); a move across one is refused';
 
 function options(argv) {
   const [command, ...rest] = argv;
-  if (!['show', 'propose', 'show-positions', 'propose-positions'].includes(command)) return null;
+  if (!['show', 'propose', 'show-positions', 'propose-positions', 'show-areas', 'propose-areas'].includes(command))
+    return null;
   const o = { command, checkout: process.cwd(), refs: null, base: null };
   for (let i = 0; i < rest.length; i++) {
     if (rest[i] === '--checkout' && rest[i + 1] !== undefined) o.checkout = resolve(rest[++i]);
@@ -40,6 +43,21 @@ if (!o) {
   process.exit(2);
 }
 const manifest = JSON.parse(readFileSync(resolve(o.checkout, '.solution.json'), 'utf8'));
+if (o.command.endsWith('-areas')) {
+  const content = readFileSync(resolve(o.checkout, SOLUTION_AREAS_FILE), 'utf8');
+  let r;
+  if (o.command === 'show-areas') {
+    const p = parseSolutionAreas(content);
+    r = p.problem
+      ? { ok: false, message: `${SOLUTION_AREAS_FILE}: ${p.problem}` }
+      : { ok: true, items: p.items, base: areaOrderBase(content) };
+  } else {
+    const refs = o.refsFile ? JSON.parse(readFileSync(o.refsFile, 'utf8')) : o.refs;
+    r = proposeAreaOrder({ content, base: o.base, refs });
+  }
+  console.log(JSON.stringify(r));
+  process.exit(r.ok ? 0 : 1);
+}
 if (o.command.endsWith('-positions')) {
   const read = (path) => (existsSync(resolve(o.checkout, path)) ? readFileSync(resolve(o.checkout, path), 'utf8') : null);
   const content = read(POSITIONS_FILE) ?? '{"now": [], "areas": {}}';

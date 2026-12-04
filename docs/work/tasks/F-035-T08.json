@@ -4,7 +4,7 @@
   "parent": "F-035",
   "title": "The reorder job rewrites the area order",
   "goal": "The owner drags areas into a new order from the Workshop",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "tools/reorder.mjs show-areas prints the solution area order (docs/solution-areas.json) with its base; propose-areas checks a proposed order against that base, refuses a proposal that drops, adds or repeats an area, keeps each area's note, and prints the rewrite with its moves, like propose; read-only on git",
     "Owner 2026-12-04 in a 𖣂 nerv session (\"1\"): nerv:F-164-T26's area drag needs this job; it lands first",

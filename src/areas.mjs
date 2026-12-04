@@ -2,6 +2,7 @@
 // manifest is .solution.json owns the order of areas across projects (docs/solution-areas.json). Both are read at the
 // cached commit with the same reader as the order; a malformed file and a step tagged with an area its project does not
 // list become problem rows. This never throws.
+import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { POSITIONS_FILE, parsePositions } from './positions.mjs';
 
@@ -74,6 +75,47 @@ export function parseSolutionAreas(text) {
     items.push({ ref: item.ref, note: item.note ?? '' });
   }
   return { items };
+}
+
+// One item per line, the layout docs/solution-areas.json is kept in.
+export const serializeSolutionAreas = (items) =>
+  `{\n  "items": [\n${items
+    .map(({ ref, note }) => `    { "ref": ${JSON.stringify(ref)}${note ? `, "note": ${JSON.stringify(note)}` : ''} }`)
+    .join(',\n')}\n  ]\n}\n`;
+
+/** F-035-T08: the base a proposed area order is checked against: the hash of the order as it is laid out. */
+export function areaOrderBase(content) {
+  const p = parseSolutionAreas(content);
+  return p.problem ? null : createHash('sha256').update(serializeSolutionAreas(p.items)).digest('hex');
+}
+
+/** F-035-T08: the reorder job's area-order rewrite: every area once, notes kept, checked against the loaded base. */
+export function proposeAreaOrder({ content, base, refs }) {
+  const no = (message) => ({ ok: false, message });
+  const p = parseSolutionAreas(content);
+  if (p.problem) return no(`${SOLUTION_AREAS_FILE}: ${p.problem}`);
+  if (typeof base !== 'string' || base !== areaOrderBase(content))
+    return no('the area order changed since the card loaded it; reload it and try again');
+  if (!Array.isArray(refs) || refs.some((r) => typeof r !== 'string'))
+    return no('write the proposed order as a list of <repo>:<area>');
+  const current = new Map(p.items.map((i, k) => [i.ref, { ...i, at: k + 1 }]));
+  const seen = new Set();
+  for (const ref of refs) {
+    if (seen.has(ref)) return no(`${ref} listed twice in the proposed order`);
+    if (!current.has(ref)) return no(`unknown area ${ref} in the proposed order`);
+    seen.add(ref);
+  }
+  const dropped = p.items.find((i) => !seen.has(i.ref));
+  if (dropped) return no(`the proposal drops ${dropped.ref}; a reorder keeps every area`);
+  const next = serializeSolutionAreas(refs.map((ref) => current.get(ref)));
+  const moves = refs.map((ref, i) => ({ ref, from: current.get(ref).at, to: i + 1 })).filter((m) => m.from !== m.to);
+  return {
+    ok: true,
+    content: next,
+    moves,
+    title: moves.length ? `Reorder solution areas: ${moves.map((m) => `${m.ref} ${m.from}→${m.to}`).join(', ')}` : null,
+    base: areaOrderBase(next),
+  };
 }
 
 export async function addAreas(db, repo, readerFor) {
