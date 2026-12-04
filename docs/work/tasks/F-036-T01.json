@@ -10,7 +10,8 @@
     "A read-only `search` tool takes `query` (2–200 characters) and optional `limit` (1–200, default 50); it runs `git grep -i -F` in each repository's local clone at the cached commit over docs/work/records and docs/work/tasks and answers each hit's repo:ID, kind, title and first matching line, with `truncated` and `skipped`",
     "Unknown arguments, a short query and a bad limit are refused, with tests",
     "Tests on local fixture repositories committed failing first; docs/SOLUTION.md names the tool",
-    "2026-12-04, implemented: tests committed failing first (test/search.test.mjs); archived records are not searched (open work only); accents are matched as typed (no folding)"
+    "2026-12-04, implemented: tests committed failing first (test/search.test.mjs); archived records are not searched (open work only); accents are matched as typed (no folding)",
+    "Review: design-reviewer (Sonnet, fresh context) on #217, 2026-12-04: no blockers; injection checked safe (`-e` before the query, no shell); hits now map through each row's file (a file need not be named after its ID), closed and archived work is left out, each repository's grep has a 10 s timeout and core.quotePath=false; tests for a dash-led query, the file mapping and a closed record"
   ],
   "prs": [
     {

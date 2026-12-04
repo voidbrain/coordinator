@@ -138,3 +138,47 @@ test('search refuses an unknown argument and a bad limit', (t) => {
   assert.throws(() => answer(db, 'search', { query: 'invented', repo: 'alpha' }), /unknown argument repo/);
   assert.throws(() => answer(db, 'search', { query: 'invented', limit: 0 }), /limit must be an integer from 1 to 200/);
 });
+
+test('search leaves out closed work and matches a query that starts with a dash as text (review of #217)', (t) => {
+  const { db } = fixture(t);
+  assert.deepEqual(answer(db, 'search', { query: '--open-files-in-pager=x' }).hits, []);
+  assert.deepEqual(answer(db, 'search', { query: 'Old prose' }).hits, [], 'archived records are not searched');
+});
+
+test('search maps hits through each row file and skips a record the index reads as closed', (t) => {
+  const { db, sha } = fixture(t);
+  const row = (id, file, status) => ({
+    repo: 'alpha',
+    id,
+    kind: 'F',
+    title: `Invented ${id}`,
+    status,
+    priority: 'P2',
+    effort: 'Small',
+    human_action: 'No',
+    next: null,
+    file,
+    archived: 0,
+  });
+  const src = {
+    repo: 'alpha',
+    owner_name: 'example/alpha',
+    ref: 'main',
+    commit_sha: sha,
+    read_at: '2026-12-03T09:00:00.000Z',
+    layout: 'source-owned',
+  };
+  write(db, 'alpha', src, {
+    records: [row('F-009', 'docs/work/records/F-001.md', 'Open'), row('F-002', 'docs/work/records/F-002.md', 'Closed')],
+    steps: [],
+    depends_on: [],
+    prs: [],
+    problems: [],
+  });
+  assert.deepEqual(
+    answer(db, 'search', { query: 'invented prose' }).hits.map((h) => h.ref),
+    ['alpha:F-009'],
+    'the row whose file matched, not the file name',
+  );
+  assert.deepEqual(answer(db, 'search', { query: 'xxxx' }).hits, [], 'F-002 is closed');
+});

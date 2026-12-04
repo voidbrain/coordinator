@@ -406,6 +406,8 @@ export function answer(db, name, args, now = new Date()) {
           [
             '-C',
             clone,
+            '-c',
+            'core.quotePath=false',
             'grep',
             '-I',
             '-i',
@@ -418,29 +420,34 @@ export function answer(db, name, args, now = new Date()) {
             'docs/work/records',
             'docs/work/tasks',
           ],
-          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024 },
+          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024, timeout: 10_000 },
         );
       } catch (e) {
-        if (e.status !== 1) skipped.push(s.repo); // 1: no match
+        if (e.status !== 1) skipped.push(s.repo); // 1: no match; else a timeout, a full buffer or a git error
         continue;
       }
+      // rows by file, so a file need not be named after its ID; open work only (review of #217)
+      const byFile = new Map(
+        [...c.records, ...c.steps]
+          .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
+          .map((r) => [r.file, r]),
+      );
       const seen = new Set();
       for (const line of out.split('\n')) {
-        const m = /^[0-9a-f]+:(docs\/work\/(records|tasks)\/([^/:]+)\.(?:md|json)):\d+:(.*)$/.exec(line);
-        if (!m || seen.has(m[3])) continue;
-        seen.add(m[3]);
-        const k = `${s.repo}:${m[3]}`;
-        const row = (m[2] === 'tasks' ? steps : records).get(k);
-        if (!row) continue;
+        const m = /^[0-9a-f]+:(docs\/work\/(?:records|tasks)\/[^:]+):\d+:(.*)$/.exec(line);
+        const row = m && byFile.get(m[1]);
+        if (!row || seen.has(row.id)) continue;
+        seen.add(row.id);
+        const k = `${s.repo}:${row.id}`;
         if (hits.length >= limit) {
           truncated = true;
           break;
         }
         hits.push({
           ref: k,
-          kind: m[2] === 'tasks' ? 'step' : 'record',
+          kind: steps.has(k) ? 'step' : 'record',
           title: row.title,
-          snippet: m[4].trim().slice(0, 200),
+          snippet: m[2].trim().slice(0, 200),
         });
       }
     }
