@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Owner: confirm the area lists and their order",
   "goal": "The areas are the owner's",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The owner reads the areas on the live screen (or 𖣂 NERV's Workshop) and confirms or edits the lists, the solution order and the unclear steps",
     "Owner 2026-12-03, first changes (\"nerv:workshop-and-planning before nerv:old-dashboard-migration\"; \"rule change, go with all\"): workshop before the dashboard migration; project-harness:agent-speed added third (project-harness#349)",
-    "Owner 2026-12-03 in chat: \"areas ok\" (after workshop before the dashboard migration and agent-speed third)"
+    "Owner 2026-12-03 in chat: \"areas ok\" (after workshop before the dashboard migration and agent-speed third)",
+    "Owner 2026-12-04 in a 𖣂 NERV session: \"is coordinator:F-035-T04 still waiting? confirm eventually\": confirmed; closed on the owner's \"areas ok\" of 2026-12-03"
   ],
   "dependsOn": [
     "F-035-T03"
@@ -35,7 +36,7 @@
     "agentHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "ownerLink": "docs/work/records/F-035.md",
@@ -46,6 +47,10 @@
     {
       "pr": 189,
       "note": "Owner confirmed the area lists"
+    },
+    {
+      "pr": 211,
+      "note": "closed"
     }
   ]
 }
