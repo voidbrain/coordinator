@@ -19,7 +19,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own (Planned).
+💻 **→** Next: B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -29,10 +29,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-011-t01"></a>B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own | 1.5 h | 0 h | 1.5 h | Planned | live-index-migration |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-011-t01"></a>B-011-T01 — A task's PR on another repository is checked there, not as a 404 on its own | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #216](https://github.com/voidbrain/coordinator/pull/216) implemented |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -41,7 +41,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Recorded in [#210](https://github.com/voidbrain/coordinator/pull/210) |
+| PR / evidence | Steps: B-011-T01: [PR #216](https://github.com/voidbrain/coordinator/pull/216) implemented. Recorded in [#210](https://github.com/voidbrain/coordinator/pull/210) |
 | Opened | 2026-12-04 |
 | Verification | `gh pr view` 2026-12-04: #974 and #350 are not Coordinator PRs. |
 | Reviewed | 2026-12-04 |
