@@ -46,5 +46,11 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 207,
+      "note": "Repository icons and labels"
+    }
   ]
 }
