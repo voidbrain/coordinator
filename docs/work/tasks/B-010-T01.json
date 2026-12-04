@@ -4,7 +4,7 @@
   "parent": "B-010",
   "title": "The live screen answers only a loopback Host",
   "goal": "A web page that rebinds its own name to 127.0.0.1 cannot read the live screen",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A test fails first: GET / with Host evil.example answers the screen today; after the fix it answers 403 (or 421), while localhost, 127.0.0.1 and [::1] with any port still answer the screen",
     "/mcp keeps its Origin check and gains the same Host check; existing tests unchanged",
@@ -23,12 +23,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.75 h agent",
-    "basis": "Estimated 2026-12-03 at agent speed by the full audit: one regex, two tests. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-03 at agent speed by the full audit: one regex, two tests. Not a measurement. Closed 2026-12-04.",
     "reviewed": "2026-12-03",
-    "agentHours": 0.75,
+    "agentHours": 0,
     "ownerHours": 0,
-    "days": 1,
+    "days": 0,
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },

@@ -951,3 +951,39 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+## Closed 2026-12-04
+
+### B-010
+
+**The live screen answers any Host: a rebinding page could read it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-04: Implemented in coordinator PR on 2026-12-03 (test/host-check.test.mjs committed failing first, CI green); live check 2026-12-04 on the running index: GET / with Host evil.example answers 421, with the loopback Host 200.
+
+| | |
+|---|---|
+| **Issue** | Full audit 2026-12-03, finding 2. `src/mcp.mjs` serves the live screen at `GET /` without checking `Host` or `Origin`; only `/mcp` checks `Origin`. The service listens on 127.0.0.1 only, but a page the owner opens could rebind its own name to 127.0.0.1 and read the screen same-origin (a GET sends no `Origin`), which lists record titles of private repositories. |
+| **Reproduce** | With the service running: `curl -s -H "Host: evil.example" http://127.0.0.1:7380/` answers the screen HTML. |
+| **Check** | B-010-T01: a non-loopback `Host` is refused on `/` and `/mcp`; tests fail first. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-04: Implemented in coordinator PR on 2026-12-03 (test/host-check.test.mjs committed failing first, CI green); live check 2026-12-04 on the running index: GET / with Host evil.example answers 421, with the loopback Host 200. 2026-12-03: opened by the full audit in [#179](https://github.com/voidbrain/coordinator/pull/179) ([report](../audits/2026-12-03-coordinator-full.md), finding 2). Next: B-010-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-03 |
+| Verification | Agent, 2026-12-04: curl -H 'Host: evil.example' http://127.0.0.1:7380/ → 421; curl http://127.0.0.1:7380/ → 200 |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
