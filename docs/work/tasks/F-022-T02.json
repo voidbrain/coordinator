@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "The owner runs the commands of the baseline page for each repository (secret scanning and push protection on project-harness, coordinator, gauntlet-protocol and grover; Dependabot alerts and security updates on all nine; CodeQL default setup where code exists)",
-    "The cross-project audit check reports no gap for the nine repositories; a refusal or a paid-plan limit is recorded with the repository"
+    "The cross-project audit check reports no gap for the nine repositories; a refusal or a paid-plan limit is recorded with the repository",
+    "2026-12-05 reading (F-022-T01): only CodeQL default setup is missing, in gauntlet-protocol, project-harness, FPVBuddy, Grover, hobo, bricks and coordinator; every other setting is on in all nine. Commands: docs/reviews/2026-11-security-baseline.md, \"Commands for the owner\""
   ],
   "dependsOn": [
     "F-022-T01"
@@ -46,5 +47,6 @@
   ],
   "areas": [
     "security-baseline"
-  ]
+  ],
+  "ownerLink": "docs/reviews/2026-11-security-baseline.md#commands-for-the-owner"
 }
