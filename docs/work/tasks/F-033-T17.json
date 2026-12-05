@@ -9,10 +9,12 @@
     "Moved from project-harness:F-103 (owner decision 2026-12-05 in the NERV chat: close it there, build it in the live index, since solution.mjs retires with the dashboard file, F-033-T06). Design and evidence: project-harness archive, F-103; proposal docs/proposals/shared-asset-checks in this repository",
     "gap_review serves a fourth group of kinds: UI work in a project that names a shared UI library but does not use it, logic that bypasses a shared domain-logic repository, model-facing work with no evaluation case; each with evidence and a proposal naming the owning repository; a recorded skip (with its reason) is not a gap",
     "Where the shared assets are declared is decided first and stated in docs/SOLUTION.md; a material design choice goes to the owner",
-    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md names the kinds"
+    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md names the kinds",
+    "2026-12-05, waits for the owner's decision in F-033-T26: where the shared assets and their recorded skips are declared. (A) both in this repository's .solution.json (sharedAssets, with skips per component and reason): no component or template change, built here at once; (B) assets in .solution.json, skips in each component's .harness.json (docs/proposals/shared-asset-checks.md): a 🦺 Harness schema change and release first, then each component records its own skips. The agent proposes A, since F-103 closed in the template and nothing there reads the skips"
   ],
   "dependsOn": [
-    "F-033-T14"
+    "F-033-T14",
+    "F-033-T26"
   ],
   "resources": [
     "src/read-tools.mjs",
@@ -51,6 +53,10 @@
     {
       "pr": 222,
       "note": "plan"
+    },
+    {
+      "pr": 231,
+      "note": "decision asked"
     }
   ]
 }
