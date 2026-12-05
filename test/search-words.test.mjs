@@ -96,7 +96,10 @@ function fixture(t) {
     },
   );
   const d = new DatabaseSync(db);
+  // the areas tables come together, as addAreas writes them
   d.exec('CREATE TABLE areas (repo, rank, id, title, scope, acceptance)');
+  d.exec('CREATE TABLE solution_areas (repo, file, rank, ref, note)');
+  d.exec('CREATE TABLE area_problems (repo, file, message)');
   d.prepare("INSERT INTO areas VALUES ('alpha', 1, 'data-flow', 'Data flow', 'Invented scope', 'Invented')").run();
   d.close();
   return db;
