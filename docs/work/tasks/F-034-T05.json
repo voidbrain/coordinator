@@ -6,7 +6,8 @@
   "goal": "Reconciliation keeps only record updates",
   "status": "planned",
   "acceptance": [
-    "After project-harness:F-123 releases: this repository adopts it; the reconciliation log keeps record-level notes only"
+    "After project-harness:F-123 releases: this repository adopts it; the reconciliation log keeps record-level notes only",
+    "2026-12-05, not run (queue 2 batch 4): project-harness:F-123 is released (v11.2.0), but adopting it is the harness reconcile to v11.2.0, which session start holds until the template backlog is empty (15 open records on 2026-12-05); F-034 also starts only after F-024-T08 (not before 2026-12-15) and F-020's acceptance of the rule changes"
   ],
   "dependsOn": [
     "project-harness:F-123-T03"
