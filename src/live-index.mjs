@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { addHealth, localReader, remoteReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
+import { addStepDates } from './step-dates.mjs';
 import { buildLocal, buildRemote } from '../tools/backlog-index.mjs';
 
 // The coordinator and every component in its manifest; checkout paths are relative to the coordinator checkout.
@@ -30,6 +31,8 @@ export async function buildOne(file, s, remote) {
   await addHealth(file, s.repo, reader);
   await addOrder(file, s.repo, reader);
   await addAreas(file, s.repo, reader);
+  // F-033-T28: the remote read has no git history, so its step days stay unknown.
+  if (!remote) await addStepDates(file, s.repo, s.checkout);
 }
 
 // Builds every source into a file of its own beside `db`, then moves it over `db`: readers see the old cache or a new
