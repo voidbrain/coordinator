@@ -3,6 +3,9 @@
 // builder recorded in `sources`, so the row and the backlog rows come from the same tree; the screen shows a row only
 // while its commit is the source's, and anything missing reads as unknown (null), never as current.
 import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { calibrate, estimationDefaults } from '../tools/work-items.mjs';
 
@@ -13,7 +16,19 @@ const SHA = /^[a-f0-9]{40}$/;
 // future. `read(path)` answers a file's text or null; `list(dir)` its entry names ([] when absent).
 // F-033-T21: `changed(path)` answers the day a file last changed at the commit and `readAll(paths)` many files at once;
 // a reader without them leaves coverage and calibration unknown.
-export async function healthOf({ read, list, changed, readAll, today = new Date().toISOString().slice(0, 10) }) {
+// F-033-T22: `lastJob(names)`, `landed(from)` and `descends(child, parent)` (below, localReader) date the work-usage
+// ledger and the backlog header; `names` are the repository's labels in that ledger (its id and owner/name).
+export async function healthOf({
+  read,
+  list,
+  changed,
+  readAll,
+  lastJob,
+  landed,
+  descends,
+  names = [],
+  today = new Date().toISOString().slice(0, 10),
+}) {
   let harness = null;
   try {
     harness = JSON.parse((await read('.harness.json')) ?? 'null');
@@ -118,12 +133,91 @@ export async function healthOf({ read, list, changed, readAll, today = new Date(
         : event('estimate-calibration', null, null),
     );
   }
+  // F-033-T22: work-usage measurement, when enabled: the newest job the private local ledger holds for the repository
+  // (only its start day is read and served); none there reads never run, an unreadable ledger unknown.
+  if (harness?.workUsage?.enabled) {
+    const started = lastJob ? lastJob(names, today) : undefined;
+    const day = typeof started === 'string' ? started.slice(0, 10) : null;
+    activities.push({
+      ...event('work-usage', day, 'work-usage ledger (local)'),
+      ...(started === null ? { state: 'never run' } : {}),
+    });
+  }
+  // Backlog freshness, as check:freshness reads it: the PRs merged on the first-parent line since the commit the
+  // backlog header names (docs/BACKLOG.md, else the newest entry of the reconciliation log for a built ledger), a merge
+  // that only records evidence exempt; due while under freshness.backlogPRs and backlogDays, overdue at either or for
+  // a commit with no PR; a header or commit that cannot be read is unknown.
+  const ledger = await read('docs/BACKLOG.md');
+  if (harness && (ledger !== null || harness.workItems?.enabled)) {
+    activities.push(await backlogFreshness({ harness, ledger, read, list, landed, descends, today }));
+  }
   return {
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
     template: text(harness?.template),
     reviews: JSON.stringify(reviews),
+  };
+}
+
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const ENTRY = /^## (\d{4}-\d{2}-\d{2}) — [A-Za-z0-9._/-]+ `([0-9a-f]{7,40})`$/gm;
+async function backlogFreshness({ harness, ledger, read, list, landed, descends, today }) {
+  const unknown = {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: null,
+    next: null,
+    state: 'unknown',
+    evidence: null,
+  };
+  let header = null;
+  const m = ledger?.match(/^Current work ledger, reviewed (\d{1,2}) (\w+) (\d{4}) against [^\s`]+ `([0-9a-f]{7,40})`/m);
+  if (m && MONTHS.includes(m[2])) {
+    const day = `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    header = { last: day, sha: m[4], evidence: 'docs/BACKLOG.md' };
+  } else if (ledger === null) {
+    const entries = [];
+    for (const f of (await list('docs/archive')).filter((f) => /^reconciliation-\d{4}\.md$/.test(f)).sort())
+      for (const e of ((await read(`docs/archive/${f}`)) ?? '').replace(/\r\n/g, '\n').matchAll(ENTRY))
+        entries.push({ last: e[1], sha: e[2] });
+    const latest = entries.reduce((a, e) => (e.last > a ? e.last : a), '');
+    const tied = entries.filter((e) => e.last === latest);
+    const newest = tied.length && descends ? tied.reduce((a, b) => (descends(b.sha, a.sha) ? b : a)) : tied[0];
+    if (newest) header = { ...newest, evidence: 'docs/archive' };
+  }
+  const commits = header && landed ? landed(header.sha) : null;
+  if (!commits || header.last > today) return unknown;
+  const recordsOnly = (files) =>
+    files.length > 0 && files.every((f) => /^docs\/(BACKLOG\.md|archive\/|audits\/)/.test(f));
+  const prs = [],
+    bare = [];
+  let oldest = null;
+  for (const c of commits) {
+    if (recordsOnly(c.files)) continue;
+    oldest = oldest === null || c.day < oldest ? c.day : oldest;
+    const pr = /^Merge pull request #(\d+)/.exec(c.subject)?.[1] ?? /\(#(\d+)\)$/.exec(c.subject)?.[1];
+    if (pr) prs.push(Number(pr));
+    else bare.push(c.hash.slice(0, 7));
+  }
+  const limit = (v, d) => (Number.isInteger(v) && v > 0 ? v : d);
+  const age = oldest === null ? 0 : Math.floor((Date.parse(today) - Date.parse(oldest)) / 86_400_000);
+  const state =
+    !prs.length && !bare.length
+      ? 'fine'
+      : bare.length ||
+          prs.length >= limit(harness.freshness?.backlogPRs, 10) ||
+          age >= limit(harness.freshness?.backlogDays, 1)
+        ? 'overdue'
+        : 'due';
+  return {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: header.last,
+    next: null,
+    state,
+    evidence: header.evidence,
+    behind: { prs: prs.reverse(), commits: bare.reverse() },
   };
 }
 
@@ -137,7 +231,47 @@ const missing = (fn) => {
   }
 };
 
-export const localReader = (checkout, sha) => ({
+const STORE = join(homedir(), '.local', 'state', 'project-harness', 'work-usage');
+export const localReader = (checkout, sha, store = STORE) => ({
+  // F-033-T22: the newest `started` among the ledger's jobs for these labels, none after `today`; null when none,
+  // undefined when the ledger cannot be read
+  lastJob: (names, today) => {
+    try {
+      let newest = null;
+      for (const f of readdirSync(join(store, 'jobs')).filter((f) => f.endsWith('.json'))) {
+        try {
+          const j = JSON.parse(readFileSync(join(store, 'jobs', f), 'utf8'));
+          if (
+            names.includes(j.repository) &&
+            typeof j.started === 'string' &&
+            j.started.slice(0, 10) <= today &&
+            (!newest || j.started > newest)
+          )
+            newest = j.started;
+        } catch {
+          // one unreadable job file is skipped
+        }
+      }
+      return newest;
+    } catch {
+      return undefined;
+    }
+  },
+  // the first-parent commits from `from` (excluded) to the commit, newest first, each with the files it changed
+  // against its first parent; null when `from` is not in the clone
+  landed: (from) =>
+    missing(() => {
+      git(checkout, 'merge-base', '--is-ancestor', from, sha);
+      return git(checkout, 'log', '--first-parent', '-m', '--name-only', '--format=%x00%H %cs %s', `${from}..${sha}`)
+        .split('\0')
+        .filter(Boolean)
+        .map((block) => {
+          const [line, ...files] = block.split('\n');
+          const [hash, day, ...subject] = line.split(' ');
+          return { hash, day, subject: subject.join(' '), files: files.filter(Boolean) };
+        });
+    }),
+  descends: (child, parent) => missing(() => git(checkout, 'merge-base', '--is-ancestor', parent, child)) !== null,
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
   changed: async (path) => missing(() => git(checkout, 'log', '-1', '--format=%cs', sha, '--', path).trim()) || null,
   // every file in one `git cat-file --batch`; a path not there is null
@@ -204,7 +338,7 @@ export async function addHealth(db, repo, readerFor) {
     const sha = SHA.test(s?.commit_sha ?? '') ? s.commit_sha : null;
     let found = { harness_version: null, last_audit: null, template: null, reviews: null, activities: null };
     try {
-      if (sha) found = await healthOf(readerFor(sha, s.owner_name));
+      if (sha) found = await healthOf({ ...readerFor(sha, s.owner_name), names: [repo, s.owner_name] });
     } catch {
       // unknown
     }
