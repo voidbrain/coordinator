@@ -77,6 +77,9 @@ function fakeGitHub(bare) {
   return { fetch, asked };
 }
 
+// F-033-T23: the project_health reads beside the PR reads
+const HEALTH = /^(actions\/runs|code-scanning\/alerts|dependabot\/alerts)\?/;
+
 const TOOLS = [
   ['record_lookup', { ref: 'hub:F-002' }],
   ['waiting_on_me', {}],
@@ -107,8 +110,9 @@ test('a build from the local clone answers every read tool as the remote read of
   gh.asked.length = 0;
   const db = join(data, 'index.sqlite');
   await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  // F-033-T23 (deliberate): the clone build also asks Actions runs and open alert counts for project_health
   assert.ok(
-    gh.asked.every((p) => p.startsWith('pulls/') || p.includes('/check-runs')),
+    gh.asked.every((p) => p.startsWith('pulls/') || p.includes('/check-runs') || HEALTH.test(p)),
     gh.asked.join(', '),
   );
   assert.deepEqual(answers(db), answers(remoteDb));
@@ -126,7 +130,10 @@ test('a new commit is fetched; a merged PR keeps its answer and only the open on
   assert.equal(await syncClone(data, s), git(bare, 'rev-parse', 'main'));
   gh.asked.length = 0;
   await build();
-  assert.deepEqual(gh.asked, ['pulls/8', `commits/${'d'.repeat(40)}/check-runs?per_page=100`]);
+  assert.deepEqual(
+    gh.asked.filter((p) => !HEALTH.test(p)),
+    ['pulls/8', `commits/${'d'.repeat(40)}/check-runs?per_page=100`],
+  );
   const { item } = answer(db, 'record_lookup', { ref: 'alpha:F-002' });
   assert.equal(item.title, 'Invented feature, renamed');
   assert.deepEqual(
@@ -208,4 +215,39 @@ test('a build from the local clone caches the area list and the area order', asy
     [[1, 'areas:core', 'Invented core', true]],
   );
   assert.deepEqual(a.problems, []);
+});
+
+test('F-033-T23: a clone build adds the GitHub activities to the health row; a refused API reads unknown', async () => {
+  const { s, bare } = repository('gamma');
+  const gh = fakeGitHub(bare);
+  const fetch = async (url) =>
+    String(url).includes('/actions/runs?branch=main')
+      ? new Response(
+          JSON.stringify({
+            workflow_runs: [
+              {
+                name: 'CI',
+                path: '.github/workflows/ci.yml',
+                status: 'completed',
+                conclusion: 'success',
+                run_attempt: 1,
+                updated_at: '2026-12-04T10:00:00Z',
+                html_url: 'https://github.com/example/gamma/actions/runs/1',
+              },
+            ],
+          }),
+          { status: 200 },
+        )
+      : gh.fetch(url);
+  const data = join(root, 'data-health');
+  const db = join(data, 'index.sqlite');
+  await syncClone(data, s);
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch }));
+  const { projects } = answer(db, 'project_health', {});
+  const kinds = projects.find((p) => p.repo === 'gamma').activities.map((a) => [a.kind, a.state]);
+  assert.deepEqual(kinds, [
+    ['ci', 'fine'],
+    ['flaky-tests', 'unknown'],
+    ['security-alerts', 'unknown'],
+  ]);
 });
