@@ -44,12 +44,14 @@ export const TOOLS = [
   {
     name: 'search',
     description:
-      "Text search, ignoring case, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read; each hit gives repo:ID, kind, title and the first matching line. limit defaults to 50.",
+      "Search, ignoring case and punctuation, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order (F-036-T02). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Optional kinds (records, steps, areas) and fields (id, title, description) narrow it; limit defaults to 50.",
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', minLength: 2, maxLength: 200 },
         limit: { type: 'integer', minimum: 1, maximum: 200 },
+        kinds: { type: 'array', items: { enum: ['records', 'steps', 'areas'] }, minItems: 1, uniqueItems: true },
+        fields: { type: 'array', items: { enum: ['id', 'title', 'description'] }, minItems: 1, uniqueItems: true },
       },
       required: ['query'],
       additionalProperties: false,
@@ -169,14 +171,26 @@ function parse(name, args) {
     return { repo: args?.repo, days };
   }
   if (name === 'search') {
-    const extra = keys.find((k) => k !== 'query' && k !== 'limit');
+    const extra = keys.find((k) => !['query', 'limit', 'kinds', 'fields'].includes(k));
     if (extra) throw Error(`unknown argument ${extra}`);
     const query = typeof args?.query === 'string' ? args.query.trim() : '';
     if (query.length < 2 || query.length > 200)
       throw Error('search needs a query of at least 2 characters (at most 200)');
     const limit = args?.limit ?? 50;
     if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw Error('limit must be an integer from 1 to 200');
-    return { query, limit };
+    // F-036-T02: optional lists, each a non-empty set of known names
+    const list = (k, known) => {
+      const v = args?.[k] ?? known;
+      if (!Array.isArray(v) || !v.length || new Set(v).size !== v.length || v.some((x) => !known.includes(x)))
+        throw Error(`${k} must be a list of distinct ${known.join(', ')}`);
+      return v;
+    };
+    return {
+      query,
+      limit,
+      kinds: list('kinds', ['records', 'steps', 'areas']),
+      fields: list('fields', ['id', 'title', 'description']),
+    };
   }
   if (!tool.inputSchema.required) {
     if (keys.length) throw Error(`${name} takes no arguments`);
@@ -442,71 +456,118 @@ export function answer(db, name, args, now = new Date()) {
       },
     };
   }
-  // F-036-T01: `git grep` in each local clone at the cached commit (nerv:F-169 hand-off); open records and steps only.
+  // F-036-T01: search open records and steps in each local clone at the cached commit (nerv:F-169 hand-off). F-036-T02:
+  // every word on its own, punctuation ignored, read from the files (one git cat-file per repository); each hit with
+  // the area, remaining hours and state work_graph gives; a query of IDs lists each item.
   if (name === 'search') {
-    const { query, limit } = want;
+    const { query, limit, kinds, fields } = want;
     const hits = [],
       skipped = [];
-    let truncated = false;
+    const graph = buildWorkGraph(c);
+    const nodes = new Map((graph.nodes ?? []).map((n) => [n.id, n]));
+    const STATES = ['ready', 'to verify', 'waiting', 'blocked', 'done'];
+    const stateOf = (n) =>
+      n.state === 'done'
+        ? 'done'
+        : n.state === 'blocked'
+          ? 'blocked'
+          : n.state === 'locked'
+            ? 'waiting'
+            : String(n.status).toLowerCase() === 'implemented'
+              ? 'to verify'
+              : 'ready';
+    const areaOf = (n) => n.areas?.[0] ?? 'misc';
+    // a record with steps: its first step's area, its open steps' hours, its most advanced step's state
+    const facts = (repo, id) => {
+      const own = nodes.get(`${repo}:${id}`);
+      const parts = own ? [own] : (graph.nodes ?? []).filter((n) => n.repo === repo && n.parent === id);
+      if (!parts.length) return { area: null, remainingHours: null, state: null };
+      const states = parts.map(stateOf);
+      return {
+        area: areaOf(parts[0]),
+        remainingHours: parts.some((n) => n.state !== 'done' && n.remainingHours === null)
+          ? null
+          : parts.filter((n) => n.state !== 'done').reduce((h, n) => h + n.remainingHours, 0),
+        state: STATES.find((x) => states.includes(x)),
+      };
+    };
+    const hit = (row, snippet) => {
+      const k = `${row.repo}:${row.id}`;
+      return {
+        ref: k,
+        kind: steps.has(k) ? 'step' : 'record',
+        title: row.title,
+        snippet: snippet.trim().slice(0, 200),
+        ...facts(row.repo, row.id),
+      };
+    };
+    const tokens = query.split(/[\s,;]+/).filter(Boolean);
+    const ID = /^(?:([a-z][a-z0-9-]*):)?([BF]-\d+(?:-T\d+)?)$/;
+    if (tokens.every((x) => ID.test(x))) {
+      for (const x of tokens) {
+        const [, repo, id] = ID.exec(x);
+        for (const row of [...c.records, ...c.steps].filter((r) => r.id === id && (!repo || r.repo === repo)))
+          if (!hits.some((h) => h.ref === `${row.repo}:${row.id}`)) hits.push(hit(row, row.title));
+      }
+      return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
+    }
+    const words = query
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
+    if (!words.length) throw Error('search needs a word: letters or digits');
+    const holds = (text) => words.every((w) => text.includes(w));
     for (const s of c.sources) {
       const clone = join(dirname(db), 'clones', `${s.repo}.git`);
       if (!s.commit_sha || !existsSync(clone)) {
         skipped.push(s.repo);
         continue;
       }
-      let out;
+      const rows = [...(kinds.includes('records') ? c.records : []), ...(kinds.includes('steps') ? c.steps : [])]
+        .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
+        .sort((a, b) => a.file.localeCompare(b.file) || a.id.localeCompare(b.id));
+      let files;
       try {
-        out = execFileSync(
-          'git',
-          [
-            '-C',
-            clone,
-            '-c',
-            'core.quotePath=false',
-            'grep',
-            '-I',
-            '-i',
-            '-F',
-            '-n',
-            '-e',
-            query,
-            s.commit_sha,
-            '--',
-            'docs/work/records',
-            'docs/work/tasks',
-          ],
-          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024, timeout: 10_000 },
-        );
-      } catch (e) {
-        if (e.status !== 1) skipped.push(s.repo); // 1: no match; else a timeout, a full buffer or a git error
+        files = fields.includes('description')
+          ? filesAt(clone, s.commit_sha, [...new Set(rows.map((r) => r.file))])
+          : new Map();
+      } catch {
+        skipped.push(s.repo); // a git error: unread, never no hits
         continue;
       }
-      // rows by file, so a file need not be named after its ID; open work only (review of #217)
-      const byFile = new Map(
-        [...c.records, ...c.steps]
-          .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
-          .map((r) => [r.file, r]),
-      );
-      const seen = new Set();
-      for (const line of out.split('\n')) {
-        const m = /^[0-9a-f]+:(docs\/work\/(?:records|tasks)\/[^:]+):\d+:(.*)$/.exec(line);
-        const row = m && byFile.get(m[1]);
-        if (!row || seen.has(row.id)) continue;
-        seen.add(row.id);
-        const k = `${s.repo}:${row.id}`;
-        if (hits.length >= limit) {
-          truncated = true;
-          break;
-        }
-        hits.push({
-          ref: k,
-          kind: steps.has(k) ? 'step' : 'record',
-          title: row.title,
-          snippet: m[2].trim().slice(0, 200),
-        });
+      for (const row of rows) {
+        const text = files.get(row.file) ?? '';
+        const hay = [
+          fields.includes('id') ? `${row.repo}:${row.id}` : '',
+          fields.includes('title') ? row.title : '',
+          text,
+        ]
+          .join('\n')
+          .toLowerCase();
+        if (!holds(hay)) continue;
+        const lines = text.split('\n');
+        const any = (l) => words.some((w) => l.toLowerCase().includes(w));
+        hits.push(hit(row, lines.find((l) => holds(l.toLowerCase())) ?? lines.find(any) ?? row.title));
       }
+      if (kinds.includes('areas'))
+        for (const a of c.areas.filter((x) => x.repo === s.repo)) {
+          const hay = [fields.includes('id') ? a.id : '', a.title].join('\n').toLowerCase();
+          if (!holds(hay)) continue;
+          const open = (graph.nodes ?? []).filter((n) => n.repo === a.repo && n.state !== 'done' && areaOf(n) === a.id);
+          hits.push({
+            ref: `${a.repo}:${a.id}`,
+            kind: 'area',
+            title: a.title,
+            snippet: a.title,
+            area: a.id,
+            remainingHours: open.some((n) => n.remainingHours === null)
+              ? null
+              : open.reduce((h, n) => h + n.remainingHours, 0),
+            state: null,
+          });
+        }
     }
-    return { ...head, query, hits, truncated, skipped };
+    return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
   }
   if (name === 'waiting_on_me') {
     const turn = c.steps.filter(
