@@ -90,5 +90,21 @@
       "label": "Bricks"
     }
   ],
-  "htmlTables": true
+  "htmlTables": true,
+  "sharedAssets": [
+    {
+      "id": "bricks",
+      "component": "bricks",
+      "kind": "ui",
+      "package": "@voidbrain/bricks",
+      "skips": []
+    },
+    {
+      "id": "gauntlet",
+      "component": "gauntlet-protocol",
+      "kind": "evaluation",
+      "package": "@voidbrain/gauntlet-protocol",
+      "skips": []
+    }
+  ]
 }
