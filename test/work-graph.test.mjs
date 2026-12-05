@@ -334,3 +334,23 @@ test('F-033-T12: earliest start is the longest chain of unfinished prerequisites
   assert.deepEqual(at('F-001-T08'), [0, false]);
   assert.deepEqual(at('F-001-T07'), [null, false]);
 });
+
+test('F-033-T18: a step that only waits for verification counts no remaining work and holds nothing back', () => {
+  const g = buildWorkGraph(
+    makeCache(
+      [src('alpha')],
+      [rec('alpha', 'F-001')],
+      [
+        step('alpha', 'F-001-T01', { status: 'implemented', agent_hours: 5 }),
+        step('alpha', 'F-001-T02', { agent_hours: 2 }),
+      ],
+      [dep('alpha', 'F-001-T02', 'F-001-T01')],
+    ),
+  );
+  const at = (id) => g.nodes.find((n) => n.id === `alpha:${id}`);
+  assert.equal(at('F-001-T01').remainingHours, 0, 'implemented: nothing left to do');
+  assert.equal(at('F-001-T01').estimateMissing, false);
+  assert.equal(at('F-001-T02').state, 'available', 'what waits on it can start');
+  assert.equal(at('F-001-T02').earliestStart, 0);
+  assert.equal(g.totalHours, 2, 'the critical path counts only the work still to do');
+});

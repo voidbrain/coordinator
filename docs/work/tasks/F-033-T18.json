@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "Steps that only wait for verification count no remaining work in the critical path and runway",
   "goal": "The critical path, earliest starts and agent runway measure work still to do, not work waiting to be checked",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "resources": [
     "src/work-graph.mjs",
@@ -43,12 +43,17 @@
   "acceptance": [
     "From 𖣂 nerv:F-164-T59 (2026-12-05): an implemented step (done, waiting for verification and closing) still adds its remainingHours to work_graph's critical path, slack and earliestStart, to the goal's criticalPathHours, and to runway's agent hours, because only closed, verified and completed steps count as done (src/work-graph.mjs DONE_STEPS)",
     "An implemented step counts 0 remaining hours in those sums and never blocks what depends on it from reading as startable; it stays in the graph with its state, so NERV still shows it as To verify",
-    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md says it"
+    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md says it",
+    "2026-12-05, implemented: src/work-graph.mjs counts an implemented step 0 remaining hours (so the critical path, slack, earliestStart, the goal's hours and runway leave it out) and treats it like a done prerequisite when deciding whether a dependent is available; it stays a node with its status. Test: test/work-graph.test.mjs (F-033-T18), committed failing first; docs/SOLUTION.md says it"
   ],
   "prs": [
     {
       "pr": 224,
       "note": "plan"
+    },
+    {
+      "pr": 225,
+      "note": "implemented"
     }
   ]
 }
