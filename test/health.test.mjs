@@ -175,12 +175,16 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  assert.deepEqual(JSON.parse(h.reviews), [
-    { kind: 'audit', last: '2026-11-25', days: 7 },
-    { kind: 'maintenance', last: '2026-11-30', days: 7 },
-    { kind: 'token', last: '2026-11-01', days: 30 },
-    { kind: 'skills', last: null, days: 30 },
-  ]);
+  // F-033-T16 added `result` to each review (deliberate); its own test checks it, this one its other fields.
+  assert.deepEqual(
+    JSON.parse(h.reviews).map(({ result: _, ...r }) => r),
+    [
+      { kind: 'audit', last: '2026-11-25', days: 7 },
+      { kind: 'maintenance', last: '2026-11-30', days: 7 },
+      { kind: 'token', last: '2026-11-01', days: 30 },
+      { kind: 'skills', last: null, days: 30 },
+    ],
+  );
 });
 test('F-033-T16: each review names the document its last run wrote, or null', async () => {
   const files = {
