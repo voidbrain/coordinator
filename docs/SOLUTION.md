@@ -301,6 +301,20 @@ A battery stored and later left charged again gets a new `since`: a new episode,
 | 7 | Delivery line `Grover · <roomId>: …` | `<Producer> · <scope>: …`, scope optional | nerv |
 | 8 | Probe kind read from `grover_overview` | Probe kind may come in `context` (`probeKind`) when the hub adds it; overview stays the fallback | grover (optional), nerv |
 
+## Security baseline
+
+Every component repository has these GitHub settings on (owner decision 2026-11-26, `coordinator:F-022`). Repository settings are the owner's to change; the [cross-project audit](agents/cross-project-audit.md), check 6, reads them, and the [baseline page](reviews/2026-11-security-baseline.md) has the commands.
+
+| Setting | Read with | Expected |
+|---|---|---|
+| Secret scanning | `gh api repos/voidbrain/<repo> --jq .security_and_analysis.secret_scanning.status` | `enabled` |
+| Push protection | `gh api repos/voidbrain/<repo> --jq .security_and_analysis.secret_scanning_push_protection.status` | `enabled` |
+| Dependabot alerts | `gh api -i repos/voidbrain/<repo>/vulnerability-alerts` | `HTTP/2.0 204` (404 means off) |
+| Dependabot security updates | `gh api repos/voidbrain/<repo>/automated-security-fixes --jq .enabled` | `true` |
+| CodeQL, where code exists | `gh api repos/voidbrain/<repo>/code-scanning/default-setup --jq .state`, or a CodeQL workflow with recent analyses | `configured`, or analyses from the workflow |
+
+A setting that cannot be read is unknown, never on.
+
 ## Integration acceptance
 
 | Join | Observable check | Where it can run |
