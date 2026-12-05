@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "F-033-T18",
+  "parent": "F-033",
+  "title": "Steps that only wait for verification count no remaining work in the critical path and runway",
+  "goal": "The critical path, earliest starts and agent runway measure work still to do, not work waiting to be checked",
+  "status": "planned",
+  "dependsOn": [],
+  "resources": [
+    "src/work-graph.mjs",
+    "src/owner-view.mjs",
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 1.5,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "acceptance": [
+    "From 𖣂 nerv:F-164-T59 (2026-12-05): an implemented step (done, waiting for verification and closing) still adds its remainingHours to work_graph's critical path, slack and earliestStart, to the goal's criticalPathHours, and to runway's agent hours, because only closed, verified and completed steps count as done (src/work-graph.mjs DONE_STEPS)",
+    "An implemented step counts 0 remaining hours in those sums and never blocks what depends on it from reading as startable; it stays in the graph with its state, so NERV still shows it as To verify",
+    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md says it"
+  ],
+  "prs": [
+    {
+      "pr": PRN,
+      "note": "plan"
+    }
+  ]
+}
