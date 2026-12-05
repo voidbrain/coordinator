@@ -9,7 +9,7 @@
     "Planned 2026-12-05 in F-033-T19 (its first part): From project-harness:F-105 design (its archive, 2026-11-26 column groups), T03/T05: work-usage measurement (when workUsage.enabled: newest ledger entry) and backlog freshness (merged PRs whose named step is still open, as check:freshness reads them)",
     "Each activity is one entry {kind, last, next, state (fine, due, overdue, never run, unknown), evidence (path or URL)}, the shape F-033-T20 sets; missing or unreadable evidence reads unknown, never fine; tests on fixture repositories committed failing first; docs/SOLUTION.md names the fields",
     "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here",
-    "2026-12-05, implemented in #PR. Two entries in the F-033-T20 shape. work-usage appears when .harness.json sets workUsage.enabled: `last` is the newest job start day (none after today) in the private local ledger (~/.local/state/project-harness/work-usage/jobs) whose repository label is the repository's id or owner/name; only `repository` and `started` are read and only the day is served; `never run` when the ledger holds none for it, `unknown` when it cannot be read (the remote reader); evidence 'work-usage ledger (local)', never the path. backlog-freshness appears when the project has docs/BACKLOG.md or workItems.enabled: the header's commit from docs/BACKLOG.md, else the newest reconciliation-log entry (NERV's built ledger; ties by ancestry); `behind` {prs, commits} are the first-parent commits since it (git log -m --name-only, one call), a records-only merge exempt; `due` under freshness.backlogPRs/backlogDays (defaults 10 and 1), `overdue` at either or with a commit that has no PR, `fine` when none, `unknown` when the header or its commit cannot be read. This is the header form check:freshness reads today; project-harness:F-123's `views: \"live\"` form (a merged PR whose named step is still open) is not served until that setting exists. Checked on the local checkouts at origin/main: NERV, 🚦 Coordinator, 🦺 Harness, FPVBuddy and Hobo all overdue (64, 70, 39, 8 and 8 PRs behind), at most 0.45 s per repository. Test: test/health.test.mjs, committed failing first"
+    "2026-12-05, implemented in #237. Two entries in the F-033-T20 shape. work-usage appears when .harness.json sets workUsage.enabled: `last` is the newest job start day (none after today) in the private local ledger (~/.local/state/project-harness/work-usage/jobs) whose repository label is the repository's id or owner/name; only `repository` and `started` are read and only the day is served; `never run` when the ledger holds none for it, `unknown` when it cannot be read (the remote reader); evidence 'work-usage ledger (local)', never the path. backlog-freshness appears when the project has docs/BACKLOG.md or workItems.enabled: the header's commit from docs/BACKLOG.md, else the newest reconciliation-log entry (NERV's built ledger; ties by ancestry); `behind` {prs, commits} are the first-parent commits since it (git log -m --name-only, one call), a records-only merge exempt; `due` under freshness.backlogPRs/backlogDays (defaults 10 and 1), `overdue` at either or with a commit that has no PR, `fine` when none, `unknown` when the header or its commit cannot be read. This is the header form check:freshness reads today; project-harness:F-123's `views: \"live\"` form (a merged PR whose named step is still open) is not served until that setting exists. Checked on the local checkouts at origin/main: NERV, 🚦 Coordinator, 🦺 Harness, FPVBuddy and Hobo all overdue (64, 70, 39, 8 and 8 PRs behind), at most 0.45 s per repository. Test: test/health.test.mjs, committed failing first"
   ],
   "dependsOn": [
     "F-033-T20"
@@ -51,6 +51,10 @@
     {
       "pr": 229,
       "note": "plan"
+    },
+    {
+      "pr": 237,
+      "note": "implemented"
     }
   ]
 }
