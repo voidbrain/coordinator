@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-021-T03",
+  "parent": "F-021",
+  "title": "The cross-project audit reads BACKUPS and CREDENTIALS",
+  "goal": "The audit lists durable stores with no restore drill and credentials with no rotation date or revocation path",
+  "status": "planned",
+  "acceptance": [
+    "docs/agents/cross-project-audit.md names BACKUPS and CREDENTIALS among what a run reads, and reports rows whose drill is \"never\" or whose rotation is \"unknown\" as findings for the owning repository",
+    "Found 2026-12-05 while closing F-021-T02: the record's Check asks for it and no step had it"
+  ],
+  "dependsOn": [
+    "F-021-T02"
+  ],
+  "resources": [
+    "docs/agents/cross-project-audit.md",
+    "docs/work/records/F-021.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "npm run check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-05 at agent speed: one paragraph in one procedure page. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 0.25,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25
+  },
+  "areas": [
+    "security-baseline"
+  ]
+}
