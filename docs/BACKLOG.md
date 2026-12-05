@@ -93,7 +93,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | [F-033-T06](#f-033-t06) | — | ⏳ | — | — |
 
 💻 **→** Next: B-013-T01 — The refresh workflow updates its PR's branch when main moved (Planned).
 
@@ -105,10 +105,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — The refresh workflow updates its PR's branch when main moved | 1 h | 0 h | 1 h | Planned | live-index-migration | [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — The refresh workflow updates its PR's branch when main moved | 1 h | 0 h | 1 h | Planned | [F-033-T06](#f-033-t06) | — | live-index-migration | [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -117,7 +117,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232) |
+| PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232); [#254](https://github.com/voidbrain/coordinator/pull/254) |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
@@ -777,7 +777,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | [B-013-T01](#b-013-t01) | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -831,7 +831,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #238](https://github.com/voidbrain/coordinator/pull/238) implemented |
 | 🟡 Medium | <a id="f-033-t24"></a>F-033-T24 — project&#95;health activities: dependency currency, housekeeping and owner queue | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #239](https://github.com/voidbrain/coordinator/pull/239) implemented |
 | 🟡 Medium | <a id="f-033-t25"></a>F-033-T25 — project&#95;health: the solution row | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #240](https://github.com/voidbrain/coordinator/pull/240) implemented |
-| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | [B-013-T01](#b-013-t01) | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
 | 🟣 Very large | **Total** | 39.75 h (25 of 27 steps) | 0 h (0 of 27 steps recorded) | 33.75 h | 5 of 27 completed | | | | | |
 
