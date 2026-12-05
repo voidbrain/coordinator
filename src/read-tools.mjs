@@ -476,7 +476,8 @@ export function answer(db, name, args, now = new Date()) {
       n.area = n.areas?.[0] ?? 'misc';
       n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
     }
-    // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest by ID.
+    // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest;
+    // unpositioned work by priority (B-012: rank, dependencies, ID).
     placeNodes(
       graph.nodes ?? [],
       c.positions,
