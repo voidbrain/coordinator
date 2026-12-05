@@ -85,6 +85,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Reviewed | 2026-12-05 |
 
 </details>
+
+---
 ### <a id="f-006"></a>[✨ F-006](#top)
 
 **NERV delivers Grover alerts end to end**
