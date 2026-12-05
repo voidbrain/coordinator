@@ -483,7 +483,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04) | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | 🤖 | — | — |
 
 💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Planned).
 
@@ -497,7 +497,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Planned | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15 |
+| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Planned | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15 |
 | 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -839,7 +839,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08) | [F-034-T03](#f-034-t03) | live-index-migration | ⏳ 🤖 |
 | 🟢 Small | <a id="f-034-t03"></a>F-034-T03 — Owner: write token for the bot PRs | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-034-T02](#f-034-t02) | — | live-index-migration | ⏳ 🧑‍🔧 |
 | 🟡 Medium | <a id="f-034-t04"></a>F-034-T04 — S11: decisions-pending tool, cleared when a PR records the decision | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 |
-| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | `project-harness:F-123-T03` | — | live-index-migration | ⏳ 🤖 |
+| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | `project-harness:F-123-T03`, [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 |
 | 🟣 Very large | **Total** | 10.5 h | 0 h (0 of 5 steps recorded) | 10.5 h agent + 0.5 h owner | 0 of 5 completed | | | | |
 
 <details>
@@ -849,7 +849,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176); [#251](https://github.com/voidbrain/coordinator/pull/251) |
+| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176); [#251](https://github.com/voidbrain/coordinator/pull/251); [#255](https://github.com/voidbrain/coordinator/pull/255) |
 | Opened | 2026-12-03 |
 | Verification | Pending |
 | Reviewed | 2026-12-03 |
