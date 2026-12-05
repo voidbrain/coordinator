@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 87 h agent + 2.5 h owner across 63 open steps of 16 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 86.75 h agent + 2.5 h owner across 62 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -399,9 +399,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-021-T03 — The cross-project audit reads BACKUPS and CREDENTIALS (Planned).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -411,17 +411,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-021-t03"></a>F-021-T03 — The cross-project audit reads BACKUPS and CREDENTIALS | 0.25 h | 0 h | 0.25 h | Planned | security-baseline | — |
-| 🟢 Small | **Total** | 3.25 h | 0 h (0 of 3 steps recorded) | 0.25 h | 2 of 3 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 3.25 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-021-t01"></a>F-021-T01 — Table of durable data and backups | 1.5 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #159](https://github.com/voidbrain/coordinator/pull/159) docs/BACKUPS.md durable data and backups inventory |
 | — | <a id="f-021-t02"></a>F-021-T02 — Table of credentials | 1.5 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #247](https://github.com/voidbrain/coordinator/pull/247) docs/CREDENTIALS.md credentials inventory |
+| — | <a id="f-021-t03"></a>F-021-T03 — The cross-project audit reads BACKUPS and CREDENTIALS | 0.25 h | 0 h | Completed | — |
 
 </details>
 

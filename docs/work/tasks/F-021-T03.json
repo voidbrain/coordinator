@@ -4,10 +4,11 @@
   "parent": "F-021",
   "title": "The cross-project audit reads BACKUPS and CREDENTIALS",
   "goal": "The audit lists durable stores with no restore drill and credentials with no rotation date or revocation path",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "docs/agents/cross-project-audit.md names BACKUPS and CREDENTIALS among what a run reads, and reports rows whose drill is \"never\" or whose rotation is \"unknown\" as findings for the owning repository",
-    "Found 2026-12-05 while closing F-021-T02: the record's Check asks for it and no step had it"
+    "Found 2026-12-05 while closing F-021-T02: the record's Check asks for it and no step had it",
+    "2026-12-05, closed (queue 2 batch 5): docs/agents/cross-project-audit.md gains check 7, \"Backups and credentials\": a run reads BACKUPS and CREDENTIALS and reports each store whose last restore drill is \"never\" and each credential whose last rotation is \"unknown\" as a finding for the holder's repository"
   ],
   "dependsOn": [
     "F-021-T02"
@@ -32,7 +33,7 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-05 at agent speed: one paragraph in one procedure page. Not a measurement.",
     "reviewed": "2026-12-05",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "baselineAgentHours": 0.25,
     "estimateAgentHours": 0.25
   },
