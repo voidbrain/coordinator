@@ -37,7 +37,13 @@ function laneOfStep(s) {
   return isOwnerStep(s) ? 'owner' : 'agent';
 }
 
+// F-033-T18: an implemented step is finished and only waits for verification and closing.
+function isImplementedStep(s) {
+  return String(s.status ?? '').toLowerCase() === 'implemented';
+}
+
 function remainingOfStep(s) {
+  if (isImplementedStep(s)) return 0;
   if (isOwnerStep(s)) return typeof s.owner_hours === 'number' ? s.owner_hours : null;
   return typeof s.agent_hours === 'number' ? s.agent_hours : null;
 }
@@ -512,7 +518,9 @@ export function buildWorkGraph(cache, options = {}) {
     node.onCriticalPath = criticalSet.has(node.id);
     if (blockedAll.has(node.id)) {
       node.state = 'blocked';
-    } else if (node.dependsOn.every((p) => nodesById.get(p)?.state === 'done')) {
+    } else if (
+      node.dependsOn.every((p) => nodesById.get(p)?.state === 'done' || isImplementedStep(nodesById.get(p) ?? {}))
+    ) {
       node.state = 'available';
     } else {
       node.state = 'locked';

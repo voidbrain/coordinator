@@ -11,7 +11,7 @@ import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
-import { gapReview, NOT_SERVED } from './gap-review.mjs';
+import { gapReview } from './gap-review.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -44,12 +44,14 @@ export const TOOLS = [
   {
     name: 'search',
     description:
-      "Text search, ignoring case, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read; each hit gives repo:ID, kind, title and the first matching line. limit defaults to 50.",
+      "Search, ignoring case and punctuation, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order (F-036-T02). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Optional kinds (records, steps, areas) and fields (id, title, description) narrow it; limit defaults to 50.",
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', minLength: 2, maxLength: 200 },
         limit: { type: 'integer', minimum: 1, maximum: 200 },
+        kinds: { type: 'array', items: { enum: ['records', 'steps', 'areas'] }, minItems: 1, uniqueItems: true },
+        fields: { type: 'array', items: { enum: ['id', 'title', 'description'] }, minItems: 1, uniqueItems: true },
       },
       required: ['query'],
       additionalProperties: false,
@@ -116,7 +118,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue; read at the commit the backlog rows come from, null when unknown or read from another commit.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none; read at the commit the backlog rows come from, null when unknown or read from another commit.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -130,7 +132,7 @@ export const TOOLS = [
   {
     name: 'gap_review',
     description:
-      "The dashboard's gap review (F-033-T10): proposals only, each with kind, where, evidence and the repository that would own the fix: a prerequisite missing or in an unreadable source, an open record with no next step, steps without an estimate, an order item not in its backlog, a project behind its template's latest release; notServed names the kinds that need record text the index does not cache.",
+      "The dashboard's gap review (F-033-T10): proposals only, each with kind, where, evidence and the repository that would own the fix: a prerequisite missing or in an unreadable source, an open record with no next step, steps without an estimate, an order item not in its backlog, a project behind its template's latest release, and (F-033-T14, from the local clones) a cross-repository need with no counterpart, a step that waits on done work and the owner's turn without a page; notServed names the repositories whose record text could not be read.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -169,14 +171,26 @@ function parse(name, args) {
     return { repo: args?.repo, days };
   }
   if (name === 'search') {
-    const extra = keys.find((k) => k !== 'query' && k !== 'limit');
+    const extra = keys.find((k) => !['query', 'limit', 'kinds', 'fields'].includes(k));
     if (extra) throw Error(`unknown argument ${extra}`);
     const query = typeof args?.query === 'string' ? args.query.trim() : '';
     if (query.length < 2 || query.length > 200)
       throw Error('search needs a query of at least 2 characters (at most 200)');
     const limit = args?.limit ?? 50;
     if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw Error('limit must be an integer from 1 to 200');
-    return { query, limit };
+    // F-036-T02: optional lists, each a non-empty set of known names
+    const list = (k, known) => {
+      const v = args?.[k] ?? known;
+      if (!Array.isArray(v) || !v.length || new Set(v).size !== v.length || v.some((x) => !known.includes(x)))
+        throw Error(`${k} must be a list of distinct ${known.join(', ')}`);
+      return v;
+    };
+    return {
+      query,
+      limit,
+      kinds: list('kinds', ['records', 'steps', 'areas']),
+      fields: list('fields', ['id', 'title', 'description']),
+    };
   }
   if (!tool.inputSchema.required) {
     if (keys.length) throw Error(`${name} takes no arguments`);
@@ -190,6 +204,61 @@ function parse(name, args) {
 }
 
 // Every row the tools read, in one pass over the small cache.
+// F-033-T14: files of one clone at one commit, by path, in one `git cat-file --batch`; a path not there is left out.
+function filesAt(clone, commit, paths) {
+  const out = execFileSync('git', ['-C', clone, 'cat-file', '--batch'], {
+    input: paths.map((p) => `${commit}:${p}\n`).join(''),
+    stdio: ['pipe', 'pipe', 'ignore'],
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  const files = new Map();
+  let at = 0;
+  for (const p of paths) {
+    const end = out.indexOf(10, at);
+    const size = / blob (\d+)$/.exec(out.subarray(at, end).toString())?.[1];
+    at = end + 1;
+    if (size === undefined) continue;
+    files.set(p, out.subarray(at, at + Number(size)).toString('utf8'));
+    at += Number(size) + 1;
+  }
+  return files;
+}
+
+// F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
+// record's Markdown and its open steps' JSON. A repository without a clone or with an authored ledger is named in
+// notServed, never read as having no gaps; an unreadable one is already in the answer's unknown.
+function recordTexts(db, c) {
+  const read = new Set(),
+    prose = new Map(),
+    tasks = new Map(),
+    notServed = [];
+  for (const s of c.sources.filter((x) => x.layout !== 'unreadable')) {
+    const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+    if (s.layout !== 'source-owned' || !s.commit_sha || !existsSync(clone)) {
+      notServed.push(
+        `${s.repo}: ${s.layout === 'source-owned' ? 'no local clone' : `${s.layout} ledger`}, so the kinds that read record text skip it`,
+      );
+      continue;
+    }
+    const records = c.records.filter(
+      (r) => r.repo === s.repo && r.archived !== 1 && !['Closed', 'Verified'].includes(r.status),
+    );
+    const parents = new Set(records.map((r) => r.id));
+    const steps = c.steps.filter(
+      (x) => x.repo === s.repo && parents.has(x.parent) && !DONE_STEPS.has(x.status.toLowerCase()),
+    );
+    const files = filesAt(
+      clone,
+      s.commit_sha,
+      [...records, ...steps].map((x) => x.file),
+    );
+    for (const r of records) prose.set(`${s.repo}:${r.id}`, files.get(r.file) ?? '');
+    for (const x of steps) if (files.has(x.file)) tasks.set(`${s.repo}:${x.id}`, JSON.parse(files.get(x.file)));
+    read.add(s.repo);
+  }
+  return { read, prose, tasks, notServed };
+}
+
 export function load(db) {
   if (!existsSync(db)) throw Error('the live index has no cache yet: it is still building, or serve has not started');
   const d = new DatabaseSync(db, { readOnly: true });
@@ -387,71 +456,118 @@ export function answer(db, name, args, now = new Date()) {
       },
     };
   }
-  // F-036-T01: `git grep` in each local clone at the cached commit (nerv:F-169 hand-off); open records and steps only.
+  // F-036-T01: search open records and steps in each local clone at the cached commit (nerv:F-169 hand-off). F-036-T02:
+  // every word on its own, punctuation ignored, read from the files (one git cat-file per repository); each hit with
+  // the area, remaining hours and state work_graph gives; a query of IDs lists each item.
   if (name === 'search') {
-    const { query, limit } = want;
+    const { query, limit, kinds, fields } = want;
     const hits = [],
       skipped = [];
-    let truncated = false;
+    const graph = buildWorkGraph(c);
+    const nodes = new Map((graph.nodes ?? []).map((n) => [n.id, n]));
+    const STATES = ['ready', 'to verify', 'waiting', 'blocked', 'done'];
+    const stateOf = (n) =>
+      n.state === 'done'
+        ? 'done'
+        : n.state === 'blocked'
+          ? 'blocked'
+          : n.state === 'locked'
+            ? 'waiting'
+            : String(n.status).toLowerCase() === 'implemented'
+              ? 'to verify'
+              : 'ready';
+    const areaOf = (n) => n.areas?.[0] ?? 'misc';
+    // a record with steps: its first step's area, its open steps' hours, its most advanced step's state
+    const facts = (repo, id) => {
+      const own = nodes.get(`${repo}:${id}`);
+      const parts = own ? [own] : (graph.nodes ?? []).filter((n) => n.repo === repo && n.parent === id);
+      if (!parts.length) return { area: null, remainingHours: null, state: null };
+      const states = parts.map(stateOf);
+      return {
+        area: areaOf(parts[0]),
+        remainingHours: parts.some((n) => n.state !== 'done' && n.remainingHours === null)
+          ? null
+          : parts.filter((n) => n.state !== 'done').reduce((h, n) => h + n.remainingHours, 0),
+        state: STATES.find((x) => states.includes(x)),
+      };
+    };
+    const hit = (row, snippet) => {
+      const k = `${row.repo}:${row.id}`;
+      return {
+        ref: k,
+        kind: steps.has(k) ? 'step' : 'record',
+        title: row.title,
+        snippet: snippet.trim().slice(0, 200),
+        ...facts(row.repo, row.id),
+      };
+    };
+    const tokens = query.split(/[\s,;]+/).filter(Boolean);
+    const ID = /^(?:([a-z][a-z0-9-]*):)?([BF]-\d+(?:-T\d+)?)$/;
+    if (tokens.every((x) => ID.test(x))) {
+      for (const x of tokens) {
+        const [, repo, id] = ID.exec(x);
+        for (const row of [...c.records, ...c.steps].filter((r) => r.id === id && (!repo || r.repo === repo)))
+          if (!hits.some((h) => h.ref === `${row.repo}:${row.id}`)) hits.push(hit(row, row.title));
+      }
+      return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
+    }
+    const words = query
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
+    if (!words.length) throw Error('search needs a word: letters or digits');
+    const holds = (text) => words.every((w) => text.includes(w));
     for (const s of c.sources) {
       const clone = join(dirname(db), 'clones', `${s.repo}.git`);
       if (!s.commit_sha || !existsSync(clone)) {
         skipped.push(s.repo);
         continue;
       }
-      let out;
+      const rows = [...(kinds.includes('records') ? c.records : []), ...(kinds.includes('steps') ? c.steps : [])]
+        .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
+        .sort((a, b) => a.file.localeCompare(b.file) || a.id.localeCompare(b.id));
+      let files;
       try {
-        out = execFileSync(
-          'git',
-          [
-            '-C',
-            clone,
-            '-c',
-            'core.quotePath=false',
-            'grep',
-            '-I',
-            '-i',
-            '-F',
-            '-n',
-            '-e',
-            query,
-            s.commit_sha,
-            '--',
-            'docs/work/records',
-            'docs/work/tasks',
-          ],
-          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024, timeout: 10_000 },
-        );
-      } catch (e) {
-        if (e.status !== 1) skipped.push(s.repo); // 1: no match; else a timeout, a full buffer or a git error
+        files = fields.includes('description')
+          ? filesAt(clone, s.commit_sha, [...new Set(rows.map((r) => r.file))])
+          : new Map();
+      } catch {
+        skipped.push(s.repo); // a git error: unread, never no hits
         continue;
       }
-      // rows by file, so a file need not be named after its ID; open work only (review of #217)
-      const byFile = new Map(
-        [...c.records, ...c.steps]
-          .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
-          .map((r) => [r.file, r]),
-      );
-      const seen = new Set();
-      for (const line of out.split('\n')) {
-        const m = /^[0-9a-f]+:(docs\/work\/(?:records|tasks)\/[^:]+):\d+:(.*)$/.exec(line);
-        const row = m && byFile.get(m[1]);
-        if (!row || seen.has(row.id)) continue;
-        seen.add(row.id);
-        const k = `${s.repo}:${row.id}`;
-        if (hits.length >= limit) {
-          truncated = true;
-          break;
-        }
-        hits.push({
-          ref: k,
-          kind: steps.has(k) ? 'step' : 'record',
-          title: row.title,
-          snippet: m[2].trim().slice(0, 200),
-        });
+      for (const row of rows) {
+        const text = files.get(row.file) ?? '';
+        const hay = [
+          fields.includes('id') ? `${row.repo}:${row.id}` : '',
+          fields.includes('title') ? row.title : '',
+          text,
+        ]
+          .join('\n')
+          .toLowerCase();
+        if (!holds(hay)) continue;
+        const lines = text.split('\n');
+        const any = (l) => words.some((w) => l.toLowerCase().includes(w));
+        hits.push(hit(row, lines.find((l) => holds(l.toLowerCase())) ?? lines.find(any) ?? row.title));
       }
+      if (kinds.includes('areas'))
+        for (const a of c.areas.filter((x) => x.repo === s.repo)) {
+          const hay = [fields.includes('id') ? a.id : '', a.title].join('\n').toLowerCase();
+          if (!holds(hay)) continue;
+          const open = (graph.nodes ?? []).filter((n) => n.repo === a.repo && n.state !== 'done' && areaOf(n) === a.id);
+          hits.push({
+            ref: `${a.repo}:${a.id}`,
+            kind: 'area',
+            title: a.title,
+            snippet: a.title,
+            area: a.id,
+            remainingHours: open.some((n) => n.remainingHours === null)
+              ? null
+              : open.reduce((h, n) => h + n.remainingHours, 0),
+            state: null,
+          });
+        }
     }
-    return { ...head, query, hits, truncated, skipped };
+    return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
   }
   if (name === 'waiting_on_me') {
     const turn = c.steps.filter(
@@ -476,7 +592,8 @@ export function answer(db, name, args, now = new Date()) {
       n.area = n.areas?.[0] ?? 'misc';
       n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
     }
-    // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest by ID.
+    // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest;
+    // unpositioned work by priority (B-012: rank, dependencies, ID).
     placeNodes(
       graph.nodes ?? [],
       c.positions,
@@ -512,8 +629,14 @@ export function answer(db, name, args, now = new Date()) {
     };
   }
   if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now) };
-  if (name === 'gap_review')
-    return { ...head, gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done), notServed: NOT_SERVED };
+  if (name === 'gap_review') {
+    const texts = recordTexts(db, c);
+    return {
+      ...head,
+      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done, texts),
+      notServed: texts.notServed,
+    };
+  }
   if (name === 'solution_order') {
     const listed = c.order.filter((o) => o.rank !== null);
     const bad = c.order.find((o) => o.rank === null);

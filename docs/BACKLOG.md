@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 70 h agent + 3 h owner across 56 open steps of 18 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 91.25 h agent + 3.25 h owner across 68 open steps of 18 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -45,6 +45,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-04 |
 | Verification | `gh pr view` 2026-12-04: #974 and #350 are not Coordinator PRs. |
 | Reviewed | 2026-12-04 |
+
+</details>
+
+---
+### <a id="b-012"></a>[🐞 B-012](#top)
+
+**Inside an area, steps without a dragged position are ordered by ID instead of by priority**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-012-T01 — Inside an area, unpositioned steps follow the solution order's priority, then dependencies, then ID (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-05 in the 𖣂 NERV chat: "why the fuck is order alphabetical if we always talked about priority?!?" and "if task has global priority, area priority can ereditate, no?". The agreed order (nerv's docs/decisions/workshop-v2.md, "One order"): records in solution-order order, then inside a record its steps in dependency order, ties by ID. F-035-T06's `placeNodes` (`src/positions.mjs`) places, inside each area, the steps with no dragged position by ID only, and every node outside the listed areas by ID, so the solution order's record ranks (each node's `rank`) no longer reach the Workshop numbering. The owner's 2026-12-04 "Option 1" chose only where unpositioned work goes (the end of its own area), not ID over priority. |
+| **Reproduce** | `work_graph` on 2026-12-05: in "Live index replaces the files" the placements run B-011-T01, F-024-T08, F-032-T04, … by ID, though F-032 ranks 1 and F-024 is unranked. |
+| **Check** | B-012-T01: a test fails first; inside an area, unpositioned steps follow their rank (own, else their record's; unranked last), then dependency order, then ID; the same for nodes outside the listed areas. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-012-t01"></a>B-012-T01 — Inside an area, unpositioned steps follow the solution order's priority, then dependencies, then ID | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #223](https://github.com/voidbrain/coordinator/pull/223) implemented |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-012.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-012-T01: [PR #223](https://github.com/voidbrain/coordinator/pull/223) implemented. [#223](https://github.com/voidbrain/coordinator/pull/223) |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
 
 </details>
 
@@ -702,7 +740,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 16 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h agent + 0.25 h owner | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | 🤔 |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -734,22 +772,32 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Map each dashboard section to the live index: served, or missing | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02) | live-index-migration | [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented |
-| 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05), [F-033-T08](#f-033-t08) | live-index-migration | [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented |
-| 🟡 Medium | <a id="f-033-t08"></a>F-033-T08 — Serve the owner view as data: states and blocks on work&#95;graph nodes, runway and project&#95;health tools | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T02](#f-033-t02) | [F-033-T05](#f-033-t05), [F-033-T09](#f-033-t09), [F-033-T11](#f-033-t11), [F-033-T12](#f-033-t12), [F-033-T13](#f-033-t13) | live-index-migration | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented |
-| 🟡 Medium | <a id="f-033-t09"></a>F-033-T09 — project&#95;health: latest template release and each periodic review against its interval | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | [F-033-T05](#f-033-t05) | live-index-migration | [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented |
-| 🟡 Medium | <a id="f-033-t05"></a>F-033-T05 — Check that every dashboard section is shown in 𖣂 NERV, and list the gaps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T02](#f-033-t02), [F-032-T02](#f-032-t02), [F-033-T08](#f-033-t08), [F-033-T09](#f-033-t09) | [F-033-T06](#f-033-t06) | live-index-migration | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping |
-| 🟡 Medium | <a id="f-033-t10"></a>F-033-T10 — gap&#95;review: serve the Gap review proposals as a read tool | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-033-T06](#f-033-t06), [F-033-T14](#f-033-t14) | live-index-migration | [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented |
-| 🟢 Small | <a id="f-033-t11"></a>F-033-T11 — work&#95;graph names each repository with its icon and label from the manifest | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels |
-| 🟢 Small | <a id="f-033-t12"></a>F-033-T12 — work&#95;graph nodes carry their earliest start: the unfinished hours on the longest chain of prerequisites | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start |
-| 🟢 Small | <a id="f-033-t13"></a>F-033-T13 — work&#95;graph nodes carry their PRs with state and CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes |
-| 🟡 Medium | <a id="f-033-t16"></a>F-033-T16 — project&#95;health: each review's result document | 1.5 h | 0 h | 1.5 h | Planned | — | — | live-index-migration | [PR #218](https://github.com/voidbrain/coordinator/pull/218) planned |
-| 🟡 Medium | <a id="f-033-t14"></a>F-033-T14 — gap&#95;review: the three kinds that need record text (cross-repository need, waits on done work, owner's turn without a page) | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T10](#f-033-t10) | [F-033-T06](#f-033-t06) | live-index-migration | [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded |
-| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
-| 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
-| 🟣 Very large | **Total** | 22 h | 0 h (0 of 16 steps recorded) | 16 h | 3 of 16 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Map each dashboard section to the live index: served, or missing | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02) | live-index-migration | 🤖 | [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented |
+| 🟡 Medium | <a id="f-033-t02"></a>F-033-T02 — Full page: owner view (Ready, Owner, Waiting) and agent runway | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T01](#f-033-t01) | [F-033-T05](#f-033-t05), [F-033-T08](#f-033-t08) | live-index-migration | 🤖 | [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented |
+| 🟡 Medium | <a id="f-033-t08"></a>F-033-T08 — Serve the owner view as data: states and blocks on work&#95;graph nodes, runway and project&#95;health tools | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T02](#f-033-t02) | [F-033-T05](#f-033-t05), [F-033-T09](#f-033-t09), [F-033-T11](#f-033-t11), [F-033-T12](#f-033-t12), [F-033-T13](#f-033-t13) | live-index-migration | 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented |
+| 🟡 Medium | <a id="f-033-t09"></a>F-033-T09 — project&#95;health: latest template release and each periodic review against its interval | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | [F-033-T05](#f-033-t05) | live-index-migration | 🤖 | [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented |
+| 🟡 Medium | <a id="f-033-t05"></a>F-033-T05 — Check that every dashboard section is shown in 𖣂 NERV, and list the gaps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T02](#f-033-t02), [F-032-T02](#f-032-t02), [F-033-T08](#f-033-t08), [F-033-T09](#f-033-t09) | [F-033-T06](#f-033-t06) | live-index-migration | 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping |
+| 🟡 Medium | <a id="f-033-t10"></a>F-033-T10 — gap&#95;review: serve the Gap review proposals as a read tool | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-033-T06](#f-033-t06), [F-033-T14](#f-033-t14) | live-index-migration | 🤖 | [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented |
+| 🟢 Small | <a id="f-033-t11"></a>F-033-T11 — work&#95;graph names each repository with its icon and label from the manifest | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | 🤖 | [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels |
+| 🟢 Small | <a id="f-033-t12"></a>F-033-T12 — work&#95;graph nodes carry their earliest start: the unfinished hours on the longest chain of prerequisites | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | 🤖 | [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start |
+| 🟢 Small | <a id="f-033-t13"></a>F-033-T13 — work&#95;graph nodes carry their PRs with state and CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | 🤖 | [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes |
+| 🟡 Medium | <a id="f-033-t14"></a>F-033-T14 — gap&#95;review: the three kinds that need record text (cross-repository need, waits on done work, owner's turn without a page) | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | [F-033-T10](#f-033-t10) | [F-033-T06](#f-033-t06), [F-033-T17](#f-033-t17) | live-index-migration | 🤖 | [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded; [PR #226](https://github.com/voidbrain/coordinator/pull/226) implemented |
+| 🟡 Medium | <a id="f-033-t16"></a>F-033-T16 — project&#95;health: each review's result document | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-033-T19](#f-033-t19) | live-index-migration | 🤖 | [PR #220](https://github.com/voidbrain/coordinator/pull/220) implemented |
+| 🟡 Medium | <a id="f-033-t18"></a>F-033-T18 — Steps that only wait for verification count no remaining work in the critical path and runway | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | — | live-index-migration | 🤖 | [PR #224](https://github.com/voidbrain/coordinator/pull/224) plan; [PR #225](https://github.com/voidbrain/coordinator/pull/225) implemented |
+| 🟢 Small | <a id="f-033-t19"></a>F-033-T19 — project&#95;health: every periodic activity per project and for the solution, with last, next, state and evidence | 0.25 h | 0 h | 0.25 h | Implemented; verification pending | [F-033-T16](#f-033-t16) | [F-033-T20](#f-033-t20) | live-index-migration | 🤖 | [PR #228](https://github.com/voidbrain/coordinator/pull/228) plan; [PR #229](https://github.com/voidbrain/coordinator/pull/229) implemented |
+| 🟢 Small | <a id="f-033-t26"></a>F-033-T26 — Owner: where shared assets and their skips are declared (for F-033-T17) | — | 0 h | 0.25 h owner | Planned | — | [F-033-T17](#f-033-t17) | live-index-migration | [🤔](proposals/shared-asset-declarations.md) | [PR #231](https://github.com/voidbrain/coordinator/pull/231) plan |
+| 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
+| 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
+| 🟡 Medium | <a id="f-033-t17"></a>F-033-T17 — gap&#95;review: shared-asset checks (UI library, shared domain logic, model evaluation cases) | 4 h | 0 h | 4 h | Planned | [F-033-T14](#f-033-t14), [F-033-T26](#f-033-t26) | — | live-index-migration | ⏳ 🤖 | [PR #222](https://github.com/voidbrain/coordinator/pull/222) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) decision asked |
+| 🟡 Medium | <a id="f-033-t20"></a>F-033-T20 — project&#95;health activities: the shared shape, rule review and behaviour checks | 2 h | 0 h | 2 h | Planned | [F-033-T19](#f-033-t19) | [F-033-T21](#f-033-t21), [F-033-T22](#f-033-t22), [F-033-T23](#f-033-t23), [F-033-T24](#f-033-t24), [F-033-T25](#f-033-t25) | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note |
+| 🟡 Medium | <a id="f-033-t21"></a>F-033-T21 — project&#95;health activities: coverage and estimate calibration | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
+| 🟡 Medium | <a id="f-033-t22"></a>F-033-T22 — project&#95;health activities: work-usage measurement and backlog freshness | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
+| 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
+| 🟡 Medium | <a id="f-033-t24"></a>F-033-T24 — project&#95;health activities: dependency currency, housekeeping and owner queue | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
+| 🟡 Medium | <a id="f-033-t25"></a>F-033-T25 — project&#95;health: the solution row | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
+| 🟣 Very large | **Total** | 39.75 h (25 of 26 steps) | 0 h (0 of 26 steps recorded) | 33.75 h agent + 0.25 h owner | 3 of 26 completed | | | | | |
 
 <details><summary>Done steps (3)</summary>
 
@@ -768,7 +816,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T03: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T04: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T05: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping · F-033-T06: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T08: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented · F-033-T09: [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented · F-033-T10: [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented · F-033-T11: [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels · F-033-T12: [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start · F-033-T13: [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes · F-033-T14: [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded · F-033-T15: [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded · F-033-T16: [PR #218](https://github.com/voidbrain/coordinator/pull/218) planned. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T03: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T04: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T05: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping · F-033-T06: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T08: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented · F-033-T09: [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented · F-033-T10: [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented · F-033-T11: [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels · F-033-T12: [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start · F-033-T13: [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes · F-033-T14: [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded; [PR #226](https://github.com/voidbrain/coordinator/pull/226) implemented · F-033-T15: [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded · F-033-T16: [PR #220](https://github.com/voidbrain/coordinator/pull/220) implemented · F-033-T17: [PR #222](https://github.com/voidbrain/coordinator/pull/222) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) decision asked · F-033-T18: [PR #224](https://github.com/voidbrain/coordinator/pull/224) plan; [PR #225](https://github.com/voidbrain/coordinator/pull/225) implemented · F-033-T19: [PR #228](https://github.com/voidbrain/coordinator/pull/228) plan; [PR #229](https://github.com/voidbrain/coordinator/pull/229) implemented · F-033-T20: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note · F-033-T21: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan · F-033-T22: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan · F-033-T23: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan · F-033-T24: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan · F-033-T25: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan · F-033-T26: [PR #231](https://github.com/voidbrain/coordinator/pull/231) plan. Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
 | Opened | 2026-12-03 |
 | Verification | F-033-T05 (2026-12-04, agent, from the code at main): each SOLUTION-DASHBOARD.md section, the live-index tool that serves it, and the 𖣂 NERV view. Summary: work_stats, work_graph → nerv:F-166-T02 Summary tab (planned). Solution order: solution_order → Order tab (shown). Blocked: runway, work_graph block → nerv:F-164-T31 (planned). Nothing to do: runway → nerv:F-164-T31 (planned). Waiting for the owner: waiting_on_me, work_graph → Your turn list (shown). Agent runway: runway → nerv:F-164-T31 (planned). Audits, reviews and harness: project_health → nerv:F-166-T02 (planned). Gap review: no tool → F-033-T10, then nerv:F-166-T05 (gap, recorded). Open work by repository: work_graph → Workshop graph, tree and list with the repository filter (shown). Remaining effort: work_stats → nerv:F-166-T02 (planned). Integration outcomes and Component work: their records and steps in work_graph and record_document → Workshop and task panel (shown). Source and link problems: work_graph problems, sourceProblems → nerv:F-164-T31 (planned). F-033-T06 waits on F-033-T10, nerv:F-164-T31, nerv:F-166-T02 and nerv:F-166-T05; a browser screenshot of the finished set is taken when they land. |
 | Reviewed | 2026-12-03 |
@@ -876,7 +924,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-036-T01 — search: text across every repository's open records and steps (Implemented; verification pending).
 
@@ -891,7 +939,8 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-036-t01"></a>F-036-T01 — search: text across every repository's open records and steps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+| 🟡 Medium | <a id="f-036-t02"></a>F-036-T02 — search: every word matches on its own, punctuation ignored, with area, hours and state on each hit | 2 h | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented |
+| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -900,7 +949,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217) |
+| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented · F-036-T02: [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217) |
 | Opened | 2026-12-04 |
 | Verification | Pending |
 | Reviewed | 2026-12-04 |

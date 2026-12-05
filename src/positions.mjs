@@ -69,7 +69,7 @@ export function proposePositions({ content, base, proposal, repos, areaRefs }) {
 
 /**
  * Placement for work-graph nodes: Now pins in order, then area by area in the solution's area order (each area's
- * positions, then its unpositioned nodes by ID), then every other node by ID. A node's position is its own ref's,
+ * positions, then its unpositioned nodes by priority: rank, dependencies, ID), then every other node by priority. A node's position is its own ref's,
  * else its record's. Sets n.placement (1…) and n.pinned on each node.
  */
 export function placeNodes(nodes, positions, areaOrder) {
@@ -80,6 +80,20 @@ export function placeNodes(nodes, positions, areaOrder) {
     return own !== -1 ? own : n.parent ? list.indexOf(`${n.repo}:${n.parent}`) : -1;
   };
   const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  // B-012: work with no dragged position follows the solution order's priority (its rank, its own else its record's;
+  // unranked last), then dependency order (a prerequisite before what waits on it), then ID.
+  const ids = new Map(nodes.map((n) => [n.id, n]));
+  const depth = new Map();
+  const depthOf = (n, seen = new Set()) => {
+    if (depth.has(n.id)) return depth.get(n.id);
+    if (seen.has(n.id)) return 0;
+    seen.add(n.id);
+    const d = Math.max(-1, ...(n.dependsOn ?? []).map((id) => (ids.has(id) ? depthOf(ids.get(id), seen) : -1))) + 1;
+    depth.set(n.id, d);
+    return d;
+  };
+  const rankOf = (n) => (typeof n.rank === 'number' ? n.rank : Infinity);
+  const byPriority = (a, b) => rankOf(a) - rankOf(b) || depthOf(a) - depthOf(b) || byId(a, b);
   const out = [];
   const taken = new Set();
   const take = (list) => list.forEach((n) => !taken.has(n) && (taken.add(n), out.push(n)));
@@ -90,9 +104,9 @@ export function placeNodes(nodes, positions, areaOrder) {
     const mine = nodes.filter((n) => `${n.repo}:${n.area}` === ref);
     const positioned = mine.filter((n) => at(list, n) !== -1);
     take(positioned.sort((a, b) => at(list, a) - at(list, b) || byId(a, b)));
-    take(mine.filter((n) => at(list, n) === -1).sort(byId));
+    take(mine.filter((n) => at(list, n) === -1).sort(byPriority));
   }
-  take([...nodes].sort(byId));
+  take([...nodes].sort(byPriority));
   out.forEach((n, i) => (n.placement = i + 1));
   for (const n of nodes) n.pinned = pinned.includes(n);
 }

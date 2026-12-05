@@ -175,10 +175,44 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  assert.deepEqual(JSON.parse(h.reviews), [
-    { kind: 'audit', last: '2026-11-25', days: 7 },
-    { kind: 'maintenance', last: '2026-11-30', days: 7 },
-    { kind: 'token', last: '2026-11-01', days: 30 },
-    { kind: 'skills', last: null, days: 30 },
-  ]);
+  // F-033-T16 added `result` to each review (deliberate); its own test checks it, this one its other fields.
+  assert.deepEqual(
+    JSON.parse(h.reviews).map(({ result: _, ...r }) => r),
+    [
+      { kind: 'audit', last: '2026-11-25', days: 7 },
+      { kind: 'maintenance', last: '2026-11-30', days: 7 },
+      { kind: 'token', last: '2026-11-01', days: 30 },
+      { kind: 'skills', last: null, days: 30 },
+    ],
+  );
+});
+test('F-033-T16: each review names the document its last run wrote, or null', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      audit: { days: 7 },
+      maintenance: { reviewDays: 7 },
+      reviews: { token: { days: 30 }, skills: { days: 30 } },
+    }),
+    'docs/agents/maintenance-review.json': JSON.stringify({ reviewed: '2026-11-30T10:00:00.000Z' }),
+  };
+  const dirs = {
+    // the report is preferred to its manifest of the same day; a future one is never the last
+    'docs/audits': ['2026-11-20.md', '2026-11-25.audit.json', '2026-11-25-full.md', '2099-01-01.md'],
+    'docs/reviews/token': ['2026-11-01.md', '2099-01-01.md'],
+    'docs/reviews/skills': [],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-04',
+  });
+  assert.deepEqual(
+    JSON.parse(h.reviews).map((r) => [r.kind, r.result]),
+    [
+      ['audit', 'docs/audits/2026-11-25-full.md'],
+      ['maintenance', 'docs/agents/maintenance-review.json'],
+      ['token', 'docs/reviews/token/2026-11-01.md'],
+      ['skills', null],
+    ],
+  );
 });

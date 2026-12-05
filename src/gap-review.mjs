@@ -1,11 +1,20 @@
 // F-033-T10: the Gap review of SOLUTION-DASHBOARD.md (tools/solution.mjs, F-097-T03), served from the live index cache.
-// Proposals only, each naming the repository that would own the fix; the index never writes a record. The cache holds
-// no record prose, no Who links and no ⏳ marks, so three kinds stay unserved and are named in `notServed`.
-export const NOT_SERVED = [
-  'Cross-repository need with no counterpart (text heuristic)',
-  'Waits on work that is done',
-  "Owner's turn without a page",
-];
+// Proposals only, each naming the repository that would own the fix; the index never writes a record. F-033-T14: the
+// three kinds that read record text (record prose, a step's page and prerequisites met elsewhere) take it from
+// `texts`, read from the index's local clones (read-tools recordTexts); the dashboard's rules are copied here because
+// tools/solution.mjs, a copied harness tool, does not export them.
+const NEED =
+  /\b(?:wait|waits|waiting|request|requests|requested|need|needs|needed|depend|depends|dependency|requires|required|blocked|tracked|recorded in|from that repository)\b/i;
+const OWNER_HUMAN = new Set(['Procedure', 'Decision', 'Both']);
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const plain = (text) =>
+  text
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/→ Human action required: \w+/g, '')
+    .replace(/\*\*/g, '');
+const clip = (t, n = 140) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
 const version = (v) => (typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v) ? v.split('.').map(Number) : null);
 const newer = (a, b) => {
@@ -13,11 +22,50 @@ const newer = (a, b) => {
   return i >= 0 && a[i] > b[i];
 };
 
-// c: the rows read-tools load(); graph: buildWorkGraph(c); projects: project_health's answer; done(k): repo:ID is done.
-export function gapReview(c, graph, projects, done) {
+// c: the rows read-tools load(); graph: buildWorkGraph(c); projects: project_health's answer; done(k): repo:ID is done;
+// texts: { read (repositories whose text was read), prose ('repo:ID' → record Markdown), tasks ('repo:ID' → step JSON) }.
+export function gapReview(c, graph, projects, done, texts) {
   const gaps = [];
   const local = (from, target) => (target.startsWith(`${from.split(':')[0]}:`) ? target.split(':')[1] : target);
   const where = (k) => k.split(':')[0];
+  const known = new Set([...c.records, ...c.steps].map((x) => `${x.repo}:${x.id}`));
+  const isOpen = (r) => r.archived !== 1 && !['Closed', 'Verified'].includes(r.status);
+  // 0. a sentence in an open record of A naming B with a dependency word, and no open record in B naming A back; a
+  // repository is named by its ID or repository name, a name of three characters or fewer only in backticks or as name:ID
+  const coordinator = c.repoNames[0]?.id;
+  const repos = c.sources.filter((s) => s.repo !== coordinator && texts.read.has(s.repo));
+  const names = new Map(
+    repos.map((s) => [
+      s.repo,
+      new RegExp(
+        [...new Set([s.repo, s.owner_name?.split('/')[1]].filter(Boolean))]
+          .map((x) => (x.length > 3 ? `(?<![\\w-])${esc(x)}(?![\\w-])` : `\`${esc(x)}\`|(?<![\\w-])${esc(x)}:[BF]-\\d`))
+          .join('|'),
+      ),
+    ]),
+  );
+  const prose = new Map([...texts.prose].map(([k, v]) => [k, plain(v)]));
+  const openOf = (repo) => c.records.filter((r) => r.repo === repo && isOpen(r));
+  for (const a of repos)
+    for (const r of openOf(a.repo))
+      for (const b of repos.filter((x) => x.repo !== a.repo)) {
+        const sentence = (prose.get(`${a.repo}:${r.id}`) ?? '')
+          .split(/(?<=[.;])\s+|\n+|\s*\|\s*/)
+          .find((t) => names.get(b.repo).test(t) && NEED.test(t));
+        if (!sentence) continue;
+        // a reference into B that resolves is its counterpart; so is any open record of B that names A
+        const resolved = [
+          ...sentence.matchAll(new RegExp(`(?<![\\w-])${esc(b.repo)}:([BF]-\\d{3}(?:-T\\d{2})?)`, 'g')),
+        ].some((m) => known.has(`${b.repo}:${m[1]}`));
+        const back = openOf(b.repo).some((x) => names.get(a.repo).test(prose.get(`${b.repo}:${x.id}`) ?? ''));
+        if (resolved || back) continue;
+        gaps.push({
+          kind: 'Cross-repository need with no counterpart (text heuristic)',
+          where: `${a.repo}:${r.id}`,
+          evidence: `"${clip(sentence.trim())}"; ${b.repo} has no open record that names ${a.repo}`,
+          proposal: `${b.repo}: a record for what ${a.repo}:${r.id} needs from it, or ${a.repo}: drop the dependency`,
+        });
+      }
   // 1. a prerequisite no backlog holds, or one in a repository the index could not read
   const missing = [
     ...graph.gaps.danglingPrerequisites.map((g) => ({ ...g, why: 'not in' })),
@@ -40,6 +88,51 @@ export function gapReview(c, graph, projects, done) {
       proposal: `${repo}: correct the prerequisites of ${id}`,
     });
   }
+  // A step waits (⏳ in its generated Who cell, work-items) while planned or ready with a prerequisite that is neither
+  // in externalMet nor verified or closed in its own repository; one in another repository waits until externalMet.
+  for (const x of c.steps.filter((s) => texts.tasks.has(`${s.repo}:${s.id}`))) {
+    const t = texts.tasks.get(`${x.repo}:${x.id}`);
+    const finished = (d) =>
+      ['closed', 'verified'].includes(c.steps.find((s) => s.repo === x.repo && s.id === d)?.status);
+    const deps = (t.dependsOn ?? [])
+      .filter((d) => !(t.externalMet ?? []).includes(d) && !finished(d))
+      .map((d) => (d.includes(':') ? d : `${x.repo}:${d}`));
+    const waits = ['planned', 'ready'].includes(x.status) && deps.length > 0;
+    if (waits && deps.every(done))
+      gaps.push({
+        kind: 'Waits on work that is done',
+        where: `${x.repo}:${x.id}`,
+        evidence: `every prerequisite of ${x.id} is done, but it still waits`,
+        proposal: deps.some((d) => !d.startsWith(`${x.repo}:`))
+          ? `${x.repo}: record the met prerequisites of other repositories (externalMet) so ${x.id} can start`
+          : `${x.repo}: ${x.id} waits on nothing: regenerate the views (or drop its ⏳)`,
+      });
+    // the owner's face in the Who cell: an ownerKind not yet acted on, or owner hours still owed once implemented
+    const e = t.effort ?? {},
+      built = x.status === 'implemented',
+      owed = (e.ownerHours ?? 0) > 0;
+    if (((e.ownerKind && (!built || owed)) || (built && owed)) && !waits && !t.ownerLink)
+      gaps.push({
+        kind: "Owner's turn without a page",
+        where: `${x.repo}:${x.id}`,
+        evidence: `${x.id} is the owner's turn and links no procedure or decision page`,
+        proposal: `${x.repo}: write the page for ${x.id} (the commands or text to paste and the expected result) and link it`,
+      });
+  }
+  // a record without steps that waits on the owner and whose action line links no page and gives no command
+  for (const r of c.records.filter(
+    (r) =>
+      isOpen(r) &&
+      OWNER_HUMAN.has(r.human_action) &&
+      !/\]\(|`/.test(r.next ?? '') &&
+      !c.steps.some((s) => s.repo === r.repo && s.parent === r.id),
+  ))
+    gaps.push({
+      kind: "Owner's turn without a page",
+      where: `${r.repo}:${r.id}`,
+      evidence: `${r.id} waits on the owner and its action line links no page and gives no command`,
+      proposal: `${r.repo}: add the exact commands or text to paste, and the expected result, to ${r.id}`,
+    });
   // 2. an open record with no open step or, without steps, no next action; and open steps without an estimate
   const unestimated = new Set(graph.gaps.missingEstimate);
   for (const r of c.records.filter((x) => x.archived !== 1 && ['Open', 'Investigate'].includes(x.status))) {
@@ -62,7 +155,6 @@ export function gapReview(c, graph, projects, done) {
       });
   }
   // 3. an order item no backlog holds
-  const known = new Set([...c.records, ...c.steps].map((x) => `${x.repo}:${x.id}`));
   for (const o of c.order.filter((x) => x.rank !== null && !known.has(x.ref)))
     gaps.push({
       kind: 'Order item not in its backlog',

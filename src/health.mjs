@@ -18,17 +18,25 @@ export async function healthOf({ read, list, today = new Date().toISOString().sl
     // not valid JSON: unknown
   }
   const text = (v) => (typeof v === 'string' && v ? v : null);
-  const newest = async (dir) =>
-    (await list(dir))
-      .map((f) => /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1])
-      .filter((d) => d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today)
-      .sort()
-      .at(-1) ?? null;
-  const lastAudit = await newest('docs/audits');
+  // F-033-T16: the newest dated entry of a folder, none in the future, with its path (on a day with several, a
+  // Markdown report before a manifest).
+  const newestFile = async (dir) => {
+    const dated = (await list(dir))
+      .map((f) => ({ f, d: /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1] }))
+      .filter(({ d }) => d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today)
+      .sort(
+        (a, b) =>
+          a.d.localeCompare(b.d) || Number(a.f.endsWith('.md')) - Number(b.f.endsWith('.md')) || a.f.localeCompare(b.f),
+      );
+    const top = dated.at(-1);
+    return top ? { last: top.d, result: `${dir}/${top.f}` } : { last: null, result: null };
+  };
+  const audit = await newestFile('docs/audits');
+  const lastAudit = audit.last;
   // F-033-T09: each periodic review with its newest dated evidence and its interval from .harness.json.
   const days = (v) => (Number.isInteger(v) && v > 0 ? v : null);
   const reviews = [];
-  if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', last: lastAudit, days: harness.audit.days });
+  if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', ...audit, days: harness.audit.days });
   if (days(harness?.maintenance?.reviewDays)) {
     let last = null;
     try {
@@ -37,11 +45,16 @@ export async function healthOf({ read, list, today = new Date().toISOString().sl
     } catch {
       // not valid JSON: unknown
     }
-    reviews.push({ kind: 'maintenance', last, days: harness.maintenance.reviewDays });
+    reviews.push({
+      kind: 'maintenance',
+      last,
+      result: last ? 'docs/agents/maintenance-review.json' : null,
+      days: harness.maintenance.reviewDays,
+    });
   }
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
     if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
-      reviews.push({ kind, last: await newest(`docs/reviews/${kind}`), days: r.days });
+      reviews.push({ kind, ...(await newestFile(`docs/reviews/${kind}`)), days: r.days });
   return {
     harness_version: text(harness?.version),
     last_audit: lastAudit,
