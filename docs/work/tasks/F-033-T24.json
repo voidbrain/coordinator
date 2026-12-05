@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "project_health activities: dependency currency, housekeeping and owner queue",
   "goal": "project_health activities: dependency currency, housekeeping and owner queue",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Planned 2026-12-05 in F-033-T19 (its first part): From project-harness:F-105 design (its archive, 2026-11-26 column groups), T04/T05: dependency currency (outdated direct dependencies as the project records them), housekeeping (merged remote branches left), the owner queue (owner steps waiting, oldest age)",
     "Each activity is one entry {kind, last, next, state (fine, due, overdue, never run, unknown), evidence (path or URL)}, the shape F-033-T20 sets; missing or unreadable evidence reads unknown, never fine; tests on fixture repositories committed failing first; docs/SOLUTION.md names the fields",
-    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here"
+    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here",
+    "2026-12-05, implemented in #PR. Three entries in the F-033-T20 shape. Assumption, stated because it is cheap to undo: 'as the project records them' is read as the open Dependabot PRs, since no project keeps another record of outdated dependencies (none has a dependabot.yml; GitHub's security updates open them). dependency-currency (from GitHub, clone build): `openPrs` and the `oldest` one's day; due when any. housekeeping (from GitHub): `branches`, merged PR branches still on the remote at the merged commit (the newest 100 closed PRs against the branch list); due when any. owner-queue (at answer time, from the cache, for each project with activities): `waiting` is waiting_on_me's steps for that repository, `last` and `oldestDays` from the oldest one's first merged PR, `undated` those no merged PR names. A refused or unreachable answer reads unknown. Checked against GitHub: FPVBuddy and Gauntlet each have one open Dependabot PR since 2026-12-02; no merged branch left on 𖣂 NERV, 🚦 Coordinator, 🦺 Harness, FPVBuddy or Gauntlet. Tests: test/github-health.test.mjs and test/owner-tools.test.mjs, committed failing first; the earlier F-033-T20/T23 tests now check their own kinds (deliberate: this step adds entries)"
   ],
   "dependsOn": [
     "F-033-T20"

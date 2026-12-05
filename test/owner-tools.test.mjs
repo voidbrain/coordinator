@@ -95,7 +95,11 @@ test("F-033-T20: project_health passes each project's activities through; an old
   d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?)').run('beta', B, '11.0.0', null, null, '[]', null);
   d.close();
   const h = answer(db, 'project_health', {}, new Date('2026-12-04T12:00:00Z')).projects;
-  assert.deepEqual(h.find((x) => x.repo === 'alpha').activities, activities);
+  // F-033-T24 appends the owner queue (deliberate); the stored activities pass through unchanged before it
+  assert.deepEqual(
+    h.find((x) => x.repo === 'alpha').activities.filter((a) => a.kind !== 'owner-queue'),
+    activities,
+  );
   assert.equal(h.find((x) => x.repo === 'beta').activities, undefined);
 });
 

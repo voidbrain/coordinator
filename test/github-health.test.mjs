@@ -49,6 +49,8 @@ const reader = {
   read: async (p) => files[p] ?? null,
   list: async (d) => (d === '.github/workflows' ? ['ci.yml', 'nightly.yml', 'weekly.yml'] : []),
 };
+// F-033-T24 added dependency-currency and housekeeping (deliberate); the F-033-T23 tests check their own kinds
+const T23 = ['ci', 'flaky-tests', 'scheduled-workflows', 'security-alerts'];
 const ask = (answers) =>
   githubActivities({
     ...reader,
@@ -83,55 +85,58 @@ test('F-033-T23: CI, reruns, scheduled workflows and alert counts from GitHub', 
     'code-scanning/alerts': [{ number: 1 }, { number: 2 }],
     'dependabot/alerts': [],
   });
-  assert.deepEqual(entries, [
-    {
-      kind: 'ci',
-      trigger: 'event',
-      last: '2026-12-04',
-      next: null,
-      state: 'overdue',
-      evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-1',
-      failing: ['CI'],
-    },
-    {
-      kind: 'flaky-tests',
-      trigger: 'event',
-      last: '2026-12-04',
-      next: null,
-      state: 'due',
-      evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-2',
-      reruns: 1,
-      runs: 2,
-    },
-    {
-      kind: 'scheduled-workflows',
-      trigger: 'event',
-      last: '2026-11-20',
-      next: null,
-      state: 'overdue',
-      evidence: 'https://github.com/example/alpha/actions',
-      workflows: [
-        { path: NIGHTLY, days: 1, last: '2026-12-05', conclusion: 'success', state: 'fine' },
-        { path: WEEKLY, days: 7, last: '2026-11-20', conclusion: 'success', state: 'overdue' },
-      ],
-    },
-    {
-      kind: 'security-alerts',
-      trigger: 'event',
-      last: '2026-12-05',
-      next: null,
-      state: 'due',
-      evidence: 'https://github.com/example/alpha/security',
-      codeScanning: 2,
-      dependabot: 0,
-    },
-  ]);
+  assert.deepEqual(
+    entries.filter((e) => T23.includes(e.kind)),
+    [
+      {
+        kind: 'ci',
+        trigger: 'event',
+        last: '2026-12-04',
+        next: null,
+        state: 'overdue',
+        evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-1',
+        failing: ['CI'],
+      },
+      {
+        kind: 'flaky-tests',
+        trigger: 'event',
+        last: '2026-12-04',
+        next: null,
+        state: 'due',
+        evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-2',
+        reruns: 1,
+        runs: 2,
+      },
+      {
+        kind: 'scheduled-workflows',
+        trigger: 'event',
+        last: '2026-11-20',
+        next: null,
+        state: 'overdue',
+        evidence: 'https://github.com/example/alpha/actions',
+        workflows: [
+          { path: NIGHTLY, days: 1, last: '2026-12-05', conclusion: 'success', state: 'fine' },
+          { path: WEEKLY, days: 7, last: '2026-11-20', conclusion: 'success', state: 'overdue' },
+        ],
+      },
+      {
+        kind: 'security-alerts',
+        trigger: 'event',
+        last: '2026-12-05',
+        next: null,
+        state: 'due',
+        evidence: 'https://github.com/example/alpha/security',
+        codeScanning: 2,
+        dependabot: 0,
+      },
+    ],
+  );
 });
 
 test('F-033-T23: a refused or unreachable API reads unknown, never fine', async () => {
   const entries = await ask({ 'actions/runs#main': 403, 'code-scanning/alerts': 404, 'dependabot/alerts': [] });
   assert.deepEqual(
-    entries.map((e) => [e.kind, e.state, e.last]),
+    entries.filter((e) => T23.includes(e.kind)).map((e) => [e.kind, e.state, e.last]),
     [
       ['ci', 'unknown', null],
       ['flaky-tests', 'unknown', null],
@@ -140,7 +145,8 @@ test('F-033-T23: a refused or unreachable API reads unknown, never fine', async 
     ],
   );
   assert.deepEqual(
-    entries.at(-1).codeScanning === null && entries.at(-1).dependabot,
+    entries.find((e) => e.kind === 'security-alerts').codeScanning === null &&
+      entries.find((e) => e.kind === 'security-alerts').dependabot,
     0,
     'a count that was read is kept beside the unread one',
   );
@@ -160,7 +166,7 @@ test('F-033-T23: a refused or unreachable API reads unknown, never fine', async 
     today: '2026-12-05',
   });
   assert.deepEqual(
-    quiet.map((e) => [e.kind, e.state]),
+    quiet.filter((e) => T23.includes(e.kind)).map((e) => [e.kind, e.state]),
     [
       ['ci', 'never run'],
       ['flaky-tests', 'never run'],

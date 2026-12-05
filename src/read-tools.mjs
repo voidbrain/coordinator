@@ -386,6 +386,11 @@ export function answer(db, name, args, now = new Date()) {
   });
   const steps = new Map(c.steps.map((s) => [`${s.repo}:${s.id}`, s]));
   const records = new Map(c.records.map((r) => [`${r.repo}:${r.id}`, r]));
+  // the owner steps whose prerequisites are all done (waiting_on_me; F-033-T24 the owner queue)
+  const ownerTurn = () =>
+    c.steps.filter(
+      (s) => s.owner_kind && !done(`${s.repo}:${s.id}`) && dependsOn(s).every((t) => done(key(s.repo, t))),
+    );
   const done = (k) => {
     const s = steps.get(k),
       r = records.get(k);
@@ -580,12 +585,7 @@ export function answer(db, name, args, now = new Date()) {
     }
     return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
   }
-  if (name === 'waiting_on_me') {
-    const turn = c.steps.filter(
-      (s) => s.owner_kind && !done(`${s.repo}:${s.id}`) && dependsOn(s).every((t) => done(key(s.repo, t))),
-    );
-    return { ...head, steps: turn.map(stepOut) };
-  }
+  if (name === 'waiting_on_me') return { ...head, steps: ownerTurn().map(stepOut) };
   if (name === 'work_graph') {
     if (want.repo && !source.has(want.repo)) throw Error(`${want.repo} is not in the index`);
     if (want.repo) {
@@ -639,12 +639,12 @@ export function answer(db, name, args, now = new Date()) {
       nothingToDo: view.nothingToDo,
     };
   }
-  if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now) };
+  if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now, ownerTurn()) };
   if (name === 'gap_review') {
     const texts = recordTexts(db, c);
     return {
       ...head,
-      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done, texts),
+      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now, ownerTurn()), done, texts),
       notServed: texts.notServed,
     };
   }
@@ -735,7 +735,8 @@ export function answer(db, name, args, now = new Date()) {
 
 // F-033-T09: each repository's harness version, last audit, latest template release and periodic reviews; the
 // project_health answer and (F-033-T10) the gap review's harness gaps.
-function healthOfProjects(c, now) {
+// F-033-T24: `turn` (the owner steps waiting) adds the owner queue to each project that has activities.
+function healthOfProjects(c, now, turn) {
   const at = new Map(c.health.map((h) => [h.repo, h]));
   const current = (s) => {
     const h = at.get(s.repo);
@@ -771,6 +772,34 @@ function healthOfProjects(c, now) {
       if (Array.isArray(activities)) out.activities = activities;
     } catch {
       // unreadable: left out, never read as fine
+    }
+    if (out.activities) {
+      // since: the day the first merged PR naming the step merged; a step no merged PR names is undated
+      const waiting = turn
+        .filter((t) => t.repo === s.repo)
+        .map((t) => ({
+          file: t.file,
+          since:
+            c.prs
+              .filter((p) => p.repo === t.repo && p.item === t.id && p.merged_at)
+              .map((p) => p.merged_at.slice(0, 10))
+              .sort()[0] ?? null,
+        }));
+      const oldest = waiting.filter((w) => w.since).sort((a, b) => a.since.localeCompare(b.since))[0];
+      out.activities = [
+        ...out.activities,
+        {
+          kind: 'owner-queue',
+          trigger: 'event',
+          last: oldest?.since ?? null,
+          next: null,
+          state: waiting.length ? 'due' : 'fine',
+          evidence: oldest?.file ?? waiting[0]?.file ?? null,
+          waiting: waiting.length,
+          oldestDays: oldest ? Math.floor((Date.parse(today) - Date.parse(oldest.since)) / 86400000) : null,
+          undated: waiting.filter((w) => !w.since).length,
+        },
+      ];
     }
     return out;
   });
