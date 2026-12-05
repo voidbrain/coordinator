@@ -61,10 +61,11 @@ test('gap_review lists each gap the cache shows, with the repository that would 
   assert.deepEqual(at('alpha .harness.json'), [
     ['Behind the harness', 'alpha: a record "Reconcile to harness v11.0.0", done in a session of that repository'],
   ]);
+  // F-033-T14 (deliberate change): every gap kind is served now; notServed names the repositories whose record text
+  // could not be read (here no local clone), where it named the three kinds that need record text before.
   assert.deepEqual(r.notServed, [
-    'Cross-repository need with no counterpart (text heuristic)',
-    'Waits on work that is done',
-    "Owner's turn without a page",
+    'alpha: no local clone, so the kinds that read record text skip it',
+    'beta: no local clone, so the kinds that read record text skip it',
   ]);
   assert.throws(() => answer(withGaps(t), 'gap_review', { repo: 'beta' }), /gap_review takes no arguments/);
 });
