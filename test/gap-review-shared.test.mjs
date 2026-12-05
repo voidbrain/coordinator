@@ -1,7 +1,7 @@
 // F-033-T17: the shared-asset kinds of gap_review (owner decision F-033-T26, option A): the shared assets and each
 // component's skips are declared in the coordinator's .solution.json (sharedAssets); each component's package.json,
 // web/package.json and .harness.json are read from the index's local clones at the cached commit. Invented local
-// fixture repositories only, no network.
+// fixture repositories only, no network. Gaps come declaration problems first, then by component.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -107,14 +107,20 @@ test('gap_review finds work that bypasses a shared asset without a recorded skip
     [
       'Shared-asset declaration invalid',
       'hub .solution.json',
-      'sharedAssets ghost: component nowhere is not in the manifest; kind colour is not ui, logic or evaluation',
-      'hub: correct sharedAssets ghost',
+      'sharedAssets kit: the skip for nameless gives no reason',
+      'hub: give the reason for the skip, or remove it',
     ],
     [
       'Shared-asset declaration invalid',
       'hub .solution.json',
-      'sharedAssets kit: the skip for nameless gives no reason',
-      'hub: give the reason for the skip, or remove it',
+      'sharedAssets ghost: component nowhere is not in the manifest; kind colour is not ui, logic or evaluation',
+      'hub: correct sharedAssets ghost',
+    ],
+    [
+      'Shared logic bypassed',
+      'borrower',
+      'borrower imports @example/lender from lender, not from @example/shared, and records no skip',
+      'shared: a package for what borrower imports from lender, or hub: record a skip with its reason in .solution.json sharedAssets',
     ],
     [
       'Shared UI library not used',
@@ -127,12 +133,6 @@ test('gap_review finds work that bypasses a shared asset without a recorded skip
       'plain',
       'plain depends on react but not on @example/kit, and records no skip',
       'plain: build its screens with @example/kit, or hub: record a skip with its reason in .solution.json sharedAssets',
-    ],
-    [
-      'Shared logic bypassed',
-      'borrower',
-      'borrower imports @example/lender from lender, not from @example/shared, and records no skip',
-      'shared: a package for what borrower imports from lender, or hub: record a skip with its reason in .solution.json sharedAssets',
     ],
     [
       'Model-facing work without an evaluation case',

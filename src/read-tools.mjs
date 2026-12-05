@@ -227,10 +227,12 @@ function filesAt(clone, commit, paths) {
 // F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
 // record's Markdown and its open steps' JSON. A repository without a clone or with an authored ledger is named in
 // notServed, never read as having no gaps; an unreadable one is already in the answer's unknown.
+const META = ['.solution.json', 'package.json', 'web/package.json', '.harness.json'];
 function recordTexts(db, c) {
   const read = new Set(),
     prose = new Map(),
     tasks = new Map(),
+    meta = new Map(),
     notServed = [];
   for (const s of c.sources.filter((x) => x.layout !== 'unreadable')) {
     const clone = join(dirname(db), 'clones', `${s.repo}.git`);
@@ -247,16 +249,25 @@ function recordTexts(db, c) {
     const steps = c.steps.filter(
       (x) => x.repo === s.repo && parents.has(x.parent) && !DONE_STEPS.has(x.status.toLowerCase()),
     );
-    const files = filesAt(
-      clone,
-      s.commit_sha,
-      [...records, ...steps].map((x) => x.file),
-    );
+    const files = filesAt(clone, s.commit_sha, [...records, ...steps].map((x) => x.file).concat(META));
     for (const r of records) prose.set(`${s.repo}:${r.id}`, files.get(r.file) ?? '');
     for (const x of steps) if (files.has(x.file)) tasks.set(`${s.repo}:${x.id}`, JSON.parse(files.get(x.file)));
+    // F-033-T17: the files the shared-asset kinds read; one that does not parse counts as absent
+    meta.set(
+      s.repo,
+      Object.fromEntries(
+        META.filter((f) => files.has(f)).flatMap((f) => {
+          try {
+            return [[f, JSON.parse(files.get(f))]];
+          } catch {
+            return [];
+          }
+        }),
+      ),
+    );
     read.add(s.repo);
   }
-  return { read, prose, tasks, notServed };
+  return { read, prose, tasks, meta, notServed };
 }
 
 export function load(db) {
