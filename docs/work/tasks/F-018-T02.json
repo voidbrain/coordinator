@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "closed",
   "id": "F-018-T02",
   "title": "Write the side-change proposals for the eight differences from nerv:F-122",
   "goal": "Each repository that would move gets a numbered proposal, ready for the owner to decide",
@@ -33,7 +33,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-11-26 at agent speed for coordinator-only work, from the size of F-017-T02 and the F-122 design page. Not a measurement. Split 2026-11-26: the owner decision moved to F-018-T03 (one actor per step).",
     "reviewed": "2026-11-26",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
@@ -46,6 +46,10 @@
     {
       "pr": 85,
       "note": "split"
+    },
+    {
+      "pr": 249,
+      "note": "proposals page docs/proposals/alert-contract-side-changes.md"
     }
   ],
   "areas": [
