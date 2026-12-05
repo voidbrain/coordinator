@@ -10,7 +10,7 @@ The service (`node src/cli.mjs serve`) reads GitHub every 5 minutes with this to
 2. Token name: `coordinator live index (read-only)`. Expiration: 90 days (the service stops with a clear error in its log when it expires; repeat this section). Resource owner: `voidbrain`.
 3. Repository access: **Only select repositories**, these nine (the coordinator and the eight in `.solution.json`):
    `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`, `openbando`, `hobo`, `bricks`.
-4. Repository permissions, each **Read-only**: **Contents**, **Pull requests**, **Actions**, **Commit statuses**, and **Checks** if the list shows it. **Metadata** turns to Read-only by itself. Leave every other permission at No access, and every account permission too.
+4. Repository permissions, each **Read-only**: **Contents**, **Pull requests**, **Actions**, **Commit statuses**, **Code scanning alerts** and **Dependabot alerts** (counts for project_health, F-033-T23; without them the alert counts read unknown), and **Checks** if the list shows it. **Metadata** turns to Read-only by itself. Leave every other permission at No access, and every account permission too.
 5. Generate token and copy it (it starts with `github_pat_`). GitHub shows it once.
 
 ## 2. Put it on the base

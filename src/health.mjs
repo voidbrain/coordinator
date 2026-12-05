@@ -221,6 +221,127 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
   };
 }
 
+// F-033-T23: the activities GitHub answers, read-only: CI on the default branch (each workflow's newest completed push
+// run), reruns among the newest 20 runs (flaky-test evidence), each scheduled workflow's newest run against its cron,
+// and open code-scanning and Dependabot alerts (counts only; 100 means 100 or more). A refused or unreachable answer
+// reads unknown, never fine. `read` and `list` read the workflow files at the indexed commit.
+const FAILED = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure']);
+export async function githubActivities({ ownerName, branch, read, list, token, fetch, today }) {
+  const api = async (path) => {
+    try {
+      const response = await fetch(`https://api.github.com/repos/${ownerName}/${path}`, {
+        headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        signal: AbortSignal.timeout(60000),
+      });
+      return response.ok ? await response.json() : null;
+    } catch {
+      return null;
+    }
+  };
+  const entry = (kind, last, state, evidence, more) => ({
+    kind,
+    trigger: 'event',
+    last,
+    next: null,
+    state,
+    evidence,
+    ...more,
+  });
+  const unknown = (kind) => entry(kind, null, 'unknown', null);
+  const day = (r) => (typeof r?.updated_at === 'string' ? r.updated_at.slice(0, 10) : null);
+  const runsOf = (body) => (Array.isArray(body?.workflow_runs) ? body.workflow_runs : null);
+  const out = [];
+
+  const main = runsOf(
+    await api(`actions/runs?branch=${encodeURIComponent(branch)}&event=push&status=completed&per_page=50`),
+  );
+  if (!main) out.push(unknown('ci'));
+  else {
+    const newest = new Map();
+    for (const r of main) if (!newest.has(r.name)) newest.set(r.name, r);
+    const failing = [...newest.values()].filter((r) => FAILED.has(r.conclusion));
+    out.push(
+      main.length
+        ? entry('ci', day(main[0]), failing.length ? 'overdue' : 'fine', (failing[0] ?? main[0]).html_url ?? null, {
+            failing: failing.map((r) => r.name),
+          })
+        : entry('ci', null, 'never run', null, { failing: [] }),
+    );
+  }
+
+  const recent = runsOf(await api('actions/runs?per_page=20'));
+  if (!recent) out.push(unknown('flaky-tests'));
+  else {
+    const reruns = recent.filter((r) => Number(r.run_attempt) > 1);
+    out.push(
+      recent.length
+        ? entry('flaky-tests', day(recent[0]), reruns.length ? 'due' : 'fine', reruns[0]?.html_url ?? null, {
+            reruns: reruns.length,
+            runs: recent.length,
+          })
+        : entry('flaky-tests', null, 'never run', null, { reruns: 0, runs: 0 }),
+    );
+  }
+
+  // each workflow file with a cron: its interval in days (31 when a day of the month is set, 7 a day of the week, else 1)
+  const scheduled = [];
+  for (const f of (await list('.github/workflows')).filter((f) => /\.ya?ml$/.test(f)).sort()) {
+    const path = `.github/workflows/${f}`;
+    const crons = [...((await read(path)) ?? '').matchAll(/cron:\s*['"]([^'"]+)['"]/g)].map((m) =>
+      m[1].trim().split(/\s+/),
+    );
+    if (crons.length)
+      scheduled.push({ path, days: Math.min(...crons.map((c) => (c[2] !== '*' ? 31 : c[4] !== '*' ? 7 : 1))) });
+  }
+  if (scheduled.length) {
+    const runs = runsOf(await api('actions/runs?event=schedule&per_page=100'));
+    if (!runs) out.push(unknown('scheduled-workflows'));
+    else {
+      const workflows = scheduled.map(({ path, days }) => {
+        const r = runs.find((r) => String(r.path ?? '').split('@')[0] === path && r.status === 'completed');
+        const last = r ? day(r) : null;
+        const late = last && (Date.parse(today) - Date.parse(last)) / 86_400_000 > days + 1;
+        return {
+          path,
+          days,
+          last,
+          conclusion: r?.conclusion ?? null,
+          state: !last ? 'never run' : late || FAILED.has(r.conclusion) ? 'overdue' : 'fine',
+        };
+      });
+      const states = workflows.map((w) => w.state);
+      const dated = workflows
+        .map((w) => w.last)
+        .filter(Boolean)
+        .sort();
+      out.push(
+        entry(
+          'scheduled-workflows',
+          dated[0] ?? null,
+          states.includes('overdue') ? 'overdue' : states.includes('never run') ? 'never run' : 'fine',
+          `https://github.com/${ownerName}/actions`,
+          { workflows },
+        ),
+      );
+    }
+  }
+
+  const count = (body) => (Array.isArray(body) ? body.length : null);
+  const codeScanning = count(await api('code-scanning/alerts?state=open&per_page=100'));
+  const dependabot = count(await api('dependabot/alerts?state=open&per_page=100'));
+  const read2 = codeScanning !== null && dependabot !== null;
+  out.push(
+    entry(
+      'security-alerts',
+      read2 ? today : null,
+      !read2 ? 'unknown' : codeScanning + dependabot ? 'due' : 'fine',
+      read2 ? `https://github.com/${ownerName}/security` : null,
+      { codeScanning, dependabot },
+    ),
+  );
+  return out;
+}
+
 const git = (cwd, ...args) =>
   execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const missing = (fn) => {
@@ -322,7 +443,8 @@ export const remoteReader = (ownerName, sha) => ({
 
 // Replaces this repository's health row with what its commit says; a repository the builder could not read, or a
 // failed read, leaves nulls. `readerFor(sha, ownerName)` gives the reader of that commit. Never throws: the backlog rows are the cache's job, this is additive.
-export async function addHealth(db, repo, readerFor) {
+// F-033-T23: `github` ({ branch, token, fetch }) adds the activities GitHub answers.
+export async function addHealth(db, repo, readerFor, github) {
   const d = new DatabaseSync(db);
   try {
     d.exec(`CREATE TABLE IF NOT EXISTS health (${COLUMNS.join(', ')})`);
@@ -338,7 +460,15 @@ export async function addHealth(db, repo, readerFor) {
     const sha = SHA.test(s?.commit_sha ?? '') ? s.commit_sha : null;
     let found = { harness_version: null, last_audit: null, template: null, reviews: null, activities: null };
     try {
-      if (sha) found = await healthOf({ ...readerFor(sha, s.owner_name), names: [repo, s.owner_name] });
+      if (sha) {
+        const reader = readerFor(sha, s.owner_name);
+        found = await healthOf({ ...reader, names: [repo, s.owner_name] });
+        if (github) {
+          const today = new Date().toISOString().slice(0, 10);
+          const extra = await githubActivities({ ...reader, ...github, ownerName: s.owner_name, today });
+          found.activities = JSON.stringify([...JSON.parse(found.activities), ...extra]);
+        }
+      }
     } catch {
       // unknown
     }

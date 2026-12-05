@@ -140,7 +140,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   } finally {
     d.close();
   }
-  await addHealth(file, s.repo, (sha) => localReader(dir, sha));
+  await addHealth(file, s.repo, (sha) => localReader(dir, sha), { branch: s.ref, token, fetch });
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
