@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-03T10:29:56.597Z",
+  "reviewed": "2026-12-05T13:42:08.729Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
-    "AGENTS.md": "631b88cdcfae308022dc4a2d363d5b640b99b2488270a4c64501a9e2cec86efd",
+    "AGENTS.md": "0b4eed0545e817e6787fd0bf7f45b4b772379c1cfd791a2c5a331568289187a4",
     "docs/BACKLOG-RULES.md": "688d07054ff7ae26bde90c1c1e4628198487d31bf87236a0698d8d68e4e49588",
     "docs/agents/architecture-review.md": "5d967314854912b1a5f1446aeab309763b14f9856bceb3c82df5c6c25c166526",
-    "docs/agents/areas.md": "da9e1d735b871501e0f41af7973c893804e0548a3a1679311d43dc30e4dd1c72",
+    "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
     "docs/agents/audit.md": "625d74dde8863743997ed68896b73d49c1735c15bbf7d129087d3d0af540d10c",
     "docs/agents/change-impact.md": "dc1c473e274f76bd70a87ff57bbc53fc75dc75a35d121cf67baf163a2fd2e975",
     "docs/agents/coverage-guide.md": "3d539eb8beedfa101a5e47d9973cdf85dce197436fab2ab096f760e12d208106",
@@ -14,12 +14,12 @@
     "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
     "docs/agents/parallel-work.md": "a3ca9a484304bfd175b628d1d6112355847f100ca25da723b8d5088e0bdf52c0",
-    "docs/agents/procedures.md": "80f39c8f9512090faa392034d8e12e181e5cab8f2c53968db9718cba2335ccc0",
+    "docs/agents/procedures.md": "9098751144a7164efce49bcdc25b6944561245b7c0ed81d2bce21d2a02b33c8a",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
     "docs/agents/rule-review.md": "20edef109354858933477c5284ff91a16179a3aad85346fd1bb44b4e80bdb195",
     "docs/agents/skills-discovery.md": "ad322a2b93f2dc1b8f27d0b052248d57c050ca852077589ba889447577357057",
     "docs/agents/skills.md": "7da9fc43bd0886b06580cc15b9a45e47d097c6fa7fca627bf7ed0f0202a409a1",
-    "docs/agents/solution-profile.md": "0a762f62589d06afa340d01ac463f59250798935992663e9a47ae08792917f46",
+    "docs/agents/solution-profile.md": "a817895f48345e60103937226c2702bbbd07aeac08193e45f03d8a9d1e832015",
     "docs/agents/task-context.md": "c689f02b9571ff747a4866d71690bb01afd7e6654dea640a1ce1c66e7c0fa204",
     "docs/agents/work-usage-launch.md": "3225858b8b840322d2bb073f30659c376826eea3d1f772df8582fb37eef74465",
     "docs/agents/work-usage.md": "9a4c574e6cd2b0af3ddd1cb5a70560dc84c962c991d42567b7829b9a25cae3be",
@@ -32,7 +32,7 @@
     "docs/backlog/ledger-header.md": "4dd8812beb438eb2fa8f70539c32da9e51c7bee61a245893b2e4989a9ba0424c",
     "docs/backlog/ordering.md": "d8ce4bc274180852634c5cc33517346653c35c60aac4db669525358c74c43db2",
     "docs/backlog/outcomes.md": "c6f1d8e4ac3afd85e6d90ac7cef8ae39fba765b13c821522fb005edd2b5b88e4",
-    "docs/backlog/ownership.md": "d2d39a4e2a56fb7a18c5cce2fe5490282a9c89c947574746bacd71f1040c457f",
+    "docs/backlog/ownership.md": "17680a87035d9324bcbeaf4d8f1fd6292ce2619fd9c791e2e9f7800108ed233a",
     "docs/backlog/records.md": "d7b02554622b29436241c941b42fcefb7b0ec1a104fb5eceb2ad9dadfc14b814",
     "docs/backlog/review.md": "ef87c07f91c8bf43b56d200dc3ab5d32326fcc35d13733e99a0da2cf5c094d2a",
     "docs/backlog/steps.md": "21fc9c5c872bb16ada649253b3317482e1531c14f116babfae4d87b29b7ee2a8",
@@ -98,13 +98,13 @@
       "kind": "rule",
       "disposition": "implemented",
       "target": "AGENTS.md",
-      "evidence": "2026-12-03, harness 11.0.0 reconcile (owner exception \"1\", for F-032-T04): template lines taken word for word (reconcile the harness here; search the backlogs before proposing a record); docs/solution-order.md removed because its rules are the solution profile's \"Solution order\" section, already copied; the one project convention, \"pending:\" notes, kept as an AGENTS project line. No requirement removed: the four project rules (first ready item, unlisted work follows repo priority, reorder by owner PR, never skip a prerequisite) are the profile's bullets."
+      "evidence": "2026-12-05, F-033-T06 (owner 2026-12-03: retire the dashboard file, its refresh and procedures): AGENTS, areas and the gap review name the live index and NERV's Workshop instead of docs/SOLUTION-DASHBOARD.md and solution:refresh. No requirement removed: the hours, runway, first-ready-item and reorder rules stay, now of the live index; the template's F-122 part of v12.0.0 copied word for word (solution-profile, procedures, solution-refresh, ownership's adapted sentence)."
     },
     {
       "kind": "tool",
       "disposition": "implemented",
-      "target": "tools/reorder.mjs",
-      "evidence": "2026-12-03, F-032-T04: src/reorder.mjs, tools/refresh-guard.mjs and the refresh workflow read and write docs/solution-order.json; tests committed failing first (0130cf2 and the guard test commit), 107 tests pass."
+      "target": "tools/solution.mjs",
+      "evidence": "2026-12-05, F-033-T06: tools/solution.mjs and tools/backlog-index.mjs copied from v12.0.0 (no dashboard command); the refresh tools refresh-branch, refresh-guard and views-changed and their tests deleted with the workflow; 164 tests pass."
     }
   ]
 }

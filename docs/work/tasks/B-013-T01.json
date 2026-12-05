@@ -4,10 +4,11 @@
   "parent": "B-013",
   "title": "The refresh workflow updates its PR's branch when main moved",
   "goal": "A green refresh PR merges itself without anyone updating it",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Not built: owner 2026-12-05 in the 𖣂 NERV chat (\"fine, if will be not needed\"): F-033-T06 deletes the scheduled refresh workflow, and this step closes with it as superseded. Until then a stuck refresh PR is landed with tools/merge-when-green.mjs",
-    "2026-12-05, not run (queue 2 batch 5): nothing to build by the owner's decision; the step now depends on F-033-T06, which deletes the refresh workflow and closes this record as superseded. Refresh PR #243 (green, auto-merge on) was mergeable that day"
+    "2026-12-05, not run (queue 2 batch 5): nothing to build by the owner's decision; the step now depends on F-033-T06, which deletes the refresh workflow and closes this record as superseded. Refresh PR #243 (green, auto-merge on) was mergeable that day",
+    "2026-12-05: closed unbuilt, superseded: F-033-T06 deleted the refresh workflow"
   ],
   "dependsOn": [
     "F-033-T06"
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h",
-    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement. Closed 2026-12-05 unbuilt (superseded).",
     "reviewed": "2026-12-05",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },

@@ -1057,3 +1057,37 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+### B-013
+
+**A refresh PR waits forever once main moves: auto-merge needs it up to date and nothing updates it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-05: Superseded: F-033-T06 deleted the Refresh solution views workflow (owner 2026-12-05, "fine, if will be not needed"); B-013-T01 not built.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-05 by the agent after the owner asked "why coordinator has pr#219 6h ago?": the scheduled refresh PR #219 (opened 01:51 UTC, checks green, auto-merge on) was 38 commits behind main. Branch protection requires an up-to-date branch, so GitHub's auto-merge never fires, and the workflow, which runs only a few times a day although scheduled hourly, does not update the branch. |
+| **Reproduce** | Let the refresh workflow open its PR, then merge any other PR to main: the refresh PR stays open, green, with auto-merge on, until someone updates its branch (`node tools/merge-when-green.mjs 219` did). |
+| **Check** | A refresh PR behind main is brought up to date and merges on green without a person or an agent; or, if the dashboard file retires first (F-033-T06), the workflow and this record close with it. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-05: Superseded: F-033-T06 deleted the Refresh solution views workflow (owner 2026-12-05, "fine, if will be not needed"); B-013-T01 not built. 2026-12-05: recorded, unranked; #219 landed by hand with the lander. Owner 2026-12-05: not built; F-033-T06 deletes the refresh workflow and closes this record as superseded.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232); [#254](https://github.com/voidbrain/coordinator/pull/254) |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---

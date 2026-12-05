@@ -1,14 +1,14 @@
 name: CI
 
 # Coordinator-owned checks only: this repository's backlog, rules, harness evidence and the solution order.
-# Component availability is not a gate here; refreshing the views is deliberate (npm run solution:refresh).
+# Component availability is not a gate here; the live index reads the components.
 # tools/ci-status.mjs reads this workflow by its name (CI); keep it.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
-  # By hand on any branch. (Refresh PRs get CI from pull_request: they are opened and pushed with REFRESH_TOKEN.)
+  # By hand on any branch.
   workflow_dispatch:
 
 permissions:

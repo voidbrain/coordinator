@@ -1,12 +1,12 @@
 # Cross-project audit
 
-Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same refresh.
+Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same day.
 
-Each component audits itself ([audit](audit.md)), and the gap review finds steps missing between components ([solution gaps](solution-gaps.md)). Neither checks that the repositories agree with each other: a plan written before a later decision, a step waiting on work another repository already delivered, a producer and a consumer that expect different things. This audit does. Like the gap review, it reads and proposes; the coordinator edits no component.
+Each component audits itself ([audit](audit.md)), and the gap review finds steps missing between components (the live index's `gap_review`). Neither checks that the repositories agree with each other: a plan written before a later decision, a step waiting on work another repository already delivered, a producer and a consumer that expect different things. This audit does. Like the gap review, it reads and proposes; the coordinator edits no component.
 
 ## Run it
 
-1. Refresh the views and run the gap review first: `GH_TOKEN=$(gh auth token) npm run solution:refresh`, then [gap review](gap-review.md), "Run it".
+1. Run the gap review first: [gap review](gap-review.md), "Run it".
 2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
 3. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
 4. Record the run on the current cross-project audit record (`coordinator:F-017` for the first run): the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
@@ -21,7 +21,7 @@ A step or record that depends on another repository's step or record (`repo:ID` 
 - **missing**: not in that backlog, active or archived (a wrong ID). The gap review's "Prerequisite missing or unknown" kind already lists these; confirm them here, do not report them twice.
 - **delivered but still open**: the other repository's PR delivered the work, but its step is still open there. Example (2026-11-26): `fpvbuddy:F-005` waited on `nerv:F-101-T04`, which FPVBuddy#17 had delivered. The proposal goes to the repository that owns the open step.
 
-Read the referenced item's status in its own backlog, not in the dashboard alone: the dashboard is a snapshot.
+Read the referenced item's status in its own backlog, not in the live index alone: the index is a cache.
 
 ### 2. Decisions
 
@@ -46,7 +46,7 @@ Use the [shared-asset checks](gap-review.md#shared-asset-checks) in the gap revi
 
 ### 5. Audit cadence
 
-The cadence rule (interval, default and `enforce`) is owned by [audit](audit.md); the values live in each repository's `.harness.json` `audit` settings. Read the dashboard's audit gaps once project-harness F-104-T03 reports them; until then, apply `audit.md`: for each component, read `docs/audits/*.audit.json` on `main` and its `audit` settings, and list per repository:
+The cadence rule (interval, default and `enforce`) is owned by [audit](audit.md); the values live in each repository's `.harness.json` `audit` settings. The live index's `project_health` tool gives each audit against its interval; check it against `audit.md`: for each component, read `docs/audits/*.audit.json` on `main` and its `audit` settings, and list per repository:
 
 - the date of its last full audit (manifest `kind: full`), and of its last audit of any kind;
 - **overdue**: its last full audit is older than its `days`;
