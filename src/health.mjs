@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 
-const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit', 'template', 'reviews'];
+const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit', 'template', 'reviews', 'activities'];
 const SHA = /^[a-f0-9]{40}$/;
 
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
@@ -37,14 +37,17 @@ export async function healthOf({ read, list, today = new Date().toISOString().sl
   const days = (v) => (Number.isInteger(v) && v > 0 ? v : null);
   const reviews = [];
   if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', ...audit, days: harness.audit.days });
+  let receipt = null;
+  try {
+    receipt = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null');
+  } catch {
+    // not valid JSON: unknown
+  }
+  const r = receipt?.reviewed;
+  const receiptDay =
+    typeof r === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r) && r.slice(0, 10) <= today ? r.slice(0, 10) : null;
   if (days(harness?.maintenance?.reviewDays)) {
-    let last = null;
-    try {
-      const r = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null')?.reviewed;
-      if (typeof r === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r) && r.slice(0, 10) <= today) last = r.slice(0, 10);
-    } catch {
-      // not valid JSON: unknown
-    }
+    const last = receiptDay;
     reviews.push({
       kind: 'maintenance',
       last,
@@ -55,7 +58,29 @@ export async function healthOf({ read, list, today = new Date().toISOString().sl
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
     if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
       reviews.push({ kind, ...(await newestFile(`docs/reviews/${kind}`)), days: r.days });
+  // F-033-T20 (owner 2026-12-05, "t20 event"): the template gives the rule review and the behaviour checks no interval,
+  // so they are event-driven: `last` from evidence the project keeps (a rule outcome in its maintenance receipt), else
+  // unknown, never fine; no `next`. The behaviour checks are listed when a runner is set; their runs are local only.
+  const event = (kind, last, evidence) => ({
+    kind,
+    trigger: 'event',
+    last,
+    next: null,
+    state: last ? 'fine' : 'unknown',
+    evidence: last ? evidence : null,
+  });
+  const activities = harness
+    ? [
+        event(
+          'rule-review',
+          Array.isArray(receipt?.outcomes) && receipt.outcomes.some((o) => o?.kind === 'rule') ? receiptDay : null,
+          'docs/agents/maintenance-review.json',
+        ),
+        ...(text(harness.behaviour?.runner) ? [event('behaviour-checks', null, null)] : []),
+      ]
+    : [];
   return {
+    activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
     template: text(harness?.template),
@@ -118,20 +143,21 @@ export async function addHealth(db, repo, readerFor) {
     for (const c of COLUMNS) if (!have.has(c)) d.exec(`ALTER TABLE health ADD COLUMN ${c}`);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     const sha = SHA.test(s?.commit_sha ?? '') ? s.commit_sha : null;
-    let found = { harness_version: null, last_audit: null, template: null, reviews: null };
+    let found = { harness_version: null, last_audit: null, template: null, reviews: null, activities: null };
     try {
       if (sha) found = await healthOf(readerFor(sha, s.owner_name));
     } catch {
       // unknown
     }
     d.prepare('DELETE FROM health WHERE repo = ?').run(repo);
-    d.prepare(`INSERT INTO health (${COLUMNS.join(', ')}) VALUES (?, ?, ?, ?, ?, ?)`).run(
+    d.prepare(`INSERT INTO health (${COLUMNS.join(', ')}) VALUES (${COLUMNS.map(() => '?').join(', ')})`).run(
       repo,
       sha,
       found.harness_version,
       found.last_audit,
       found.template,
       found.reviews,
+      found.activities,
     );
   } finally {
     d.close();

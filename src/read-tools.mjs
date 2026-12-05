@@ -764,6 +764,14 @@ function healthOfProjects(c, now) {
     };
     if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
     if (reviews.length) out.reviews = reviews;
+    // F-033-T20: the activities beyond the reviews, each { kind, trigger, last, next, state, evidence }; a cache from
+    // before it has none
+    try {
+      const activities = JSON.parse(h?.activities ?? 'null');
+      if (Array.isArray(activities)) out.activities = activities;
+    } catch {
+      // unreadable: left out, never read as fine
+    }
     return out;
   });
 }

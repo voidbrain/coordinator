@@ -216,3 +216,46 @@ test('F-033-T16: each review names the document its last run wrote, or null', as
     ],
   );
 });
+
+// F-033-T20 (owner 2026-12-05: "t20 event"): the rule review and the behaviour checks have no interval in the template,
+// so they are event-driven activities: `last` from the evidence the project keeps (a rule outcome in its maintenance
+// receipt), else unknown; never `next`, never due.
+test('F-033-T20: healthOf serves the rule review and the behaviour checks as event-driven activities', async () => {
+  const read = (files) => async (p) => files[p] ?? null;
+  const h = await healthOf({
+    read: read({
+      '.harness.json': JSON.stringify({ behaviour: { runner: 'invented-runner' } }),
+      'docs/agents/maintenance-review.json': JSON.stringify({
+        reviewed: '2026-11-30T10:00:00.000Z',
+        outcomes: [{ kind: 'rule', disposition: 'implemented', target: 'AGENTS.md', evidence: 'Invented.' }],
+      }),
+    }),
+    list: async () => [],
+    today: '2026-12-04',
+  });
+  assert.deepEqual(JSON.parse(h.activities), [
+    {
+      kind: 'rule-review',
+      trigger: 'event',
+      last: '2026-11-30',
+      next: null,
+      state: 'fine',
+      evidence: 'docs/agents/maintenance-review.json',
+    },
+    { kind: 'behaviour-checks', trigger: 'event', last: null, next: null, state: 'unknown', evidence: null },
+  ]);
+  // no rule outcome in the receipt: unknown, never fine; no runner: no behaviour entry; no .harness.json: none at all
+  const bare = await healthOf({
+    read: read({
+      '.harness.json': '{}',
+      'docs/agents/maintenance-review.json': JSON.stringify({ reviewed: '2026-11-30T10:00:00.000Z', outcomes: [] }),
+    }),
+    list: async () => [],
+    today: '2026-12-04',
+  });
+  assert.deepEqual(JSON.parse(bare.activities), [
+    { kind: 'rule-review', trigger: 'event', last: null, next: null, state: 'unknown', evidence: null },
+  ]);
+  const none = await healthOf({ read: read({}), list: async () => [], today: '2026-12-04' });
+  assert.deepEqual(JSON.parse(none.activities), []);
+});

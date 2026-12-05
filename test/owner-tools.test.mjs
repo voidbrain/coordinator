@@ -75,3 +75,26 @@ test('project_health gives each review its next due date and whether it is overd
     { kind: 'skills', last: null, days: 30, due: null, overdue: true },
   ]);
 });
+
+test("F-033-T20: project_health passes each project's activities through; an older cache has none", (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.exec('CREATE TABLE health (repo, commit_sha, harness_version, last_audit, template, reviews, activities)');
+  const activities = [
+    { kind: 'rule-review', trigger: 'event', last: '2026-11-30', next: null, state: 'fine', evidence: 'x.json' },
+  ];
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?)').run(
+    'alpha',
+    A,
+    '10.27.0',
+    null,
+    null,
+    '[]',
+    JSON.stringify(activities),
+  );
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?)').run('beta', B, '11.0.0', null, null, '[]', null);
+  d.close();
+  const h = answer(db, 'project_health', {}, new Date('2026-12-04T12:00:00Z')).projects;
+  assert.deepEqual(h.find((x) => x.repo === 'alpha').activities, activities);
+  assert.equal(h.find((x) => x.repo === 'beta').activities, undefined);
+});
