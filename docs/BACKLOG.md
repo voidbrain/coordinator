@@ -393,53 +393,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 </details>
 
 ---
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**Solution-wide inventories of durable data and of credentials**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Durable data lives in several components with different backup states (nerv F-062: snapshots, off-host copies, owner drill pending; grover F-010: backup command, no schedule, SD card; fpvbuddy data until it moves; the hobo server), and credentials are spread over components (Telegram, APNs, Gmail OAuth, GitHub token, `OPENBANDO_AI_KEY`, hobo routing keys, bricks npm trusted publishing). No page lists them, so the owner cannot see which data has no restore drill or which credential has no revocation path. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class C items C4 and C5; situation-gap rows X3 and X4; missing practice M8. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 15). |
-| **Reproduce** | Read [SOLUTION](https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION.md): no table of durable data, backup schedule, off-host copy or restore drill, and no list of credentials. |
-| **Check** | SOLUTION has a table of durable data (holder, what, backup schedule, off-host copy, last restore drill with a link or "never") (F-021-T01) and a table of credentials (name, holder component, place, rotation date, how to revoke; never a value) (F-021-T02); each row cites the record that owns the fix; unknown cells say unknown; the tables are linked from DOMAINS and the cross-project audit page reads them. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 3.25 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-021-t01"></a>F-021-T01 — Table of durable data and backups | 1.5 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #159](https://github.com/voidbrain/coordinator/pull/159) docs/BACKUPS.md durable data and backups inventory |
-| — | <a id="f-021-t02"></a>F-021-T02 — Table of credentials | 1.5 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #247](https://github.com/voidbrain/coordinator/pull/247) docs/CREDENTIALS.md credentials inventory |
-| — | <a id="f-021-t03"></a>F-021-T03 — The cross-project audit reads BACKUPS and CREDENTIALS | 0.25 h | 0 h | Completed | — |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #159](https://github.com/voidbrain/coordinator/pull/159) docs/BACKUPS.md durable data and backups inventory · F-021-T02: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #247](https://github.com/voidbrain/coordinator/pull/247) docs/CREDENTIALS.md credentials inventory. [#159](https://github.com/voidbrain/coordinator/pull/159) (F-021-T01 backups inventory); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26; [#247](https://github.com/voidbrain/coordinator/pull/247); [#256](https://github.com/voidbrain/coordinator/pull/256) |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-26 |
-
-</details>
-
----
 ### <a id="f-022"></a>[✨ F-022](#top)
 
 **GitHub security settings baseline for the nine repositories**

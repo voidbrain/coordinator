@@ -1023,3 +1023,37 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+### F-021
+
+**Solution-wide inventories of durable data and of credentials**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-05: #256 merged with green CI: check 7 of the cross-project audit reads BACKUPS and CREDENTIALS; F-021-T01 (#159) and F-021-T02 (#247) delivered both tables; check:fast green.
+
+| | |
+|---|---|
+| **Issue** | Durable data lives in several components with different backup states (nerv F-062: snapshots, off-host copies, owner drill pending; grover F-010: backup command, no schedule, SD card; fpvbuddy data until it moves; the hobo server), and credentials are spread over components (Telegram, APNs, Gmail OAuth, GitHub token, `OPENBANDO_AI_KEY`, hobo routing keys, bricks npm trusted publishing). No page lists them, so the owner cannot see which data has no restore drill or which credential has no revocation path. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class C items C4 and C5; situation-gap rows X3 and X4; missing practice M8. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 15). |
+| **Reproduce** | Read [SOLUTION](https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION.md): no table of durable data, backup schedule, off-host copy or restore drill, and no list of credentials. |
+| **Check** | SOLUTION has a table of durable data (holder, what, backup schedule, off-host copy, last restore drill with a link or "never") (F-021-T01) and a table of credentials (name, holder component, place, rotation date, how to revoke; never a value) (F-021-T02); each row cites the record that owns the fix; unknown cells say unknown; the tables are linked from DOMAINS and the cross-project audit page reads them. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-05: #256 merged with green CI: check 7 of the cross-project audit reads BACKUPS and CREDENTIALS; F-021-T01 (#159) and F-021-T02 (#247) delivered both tables; check:fast green. 2026-12-05: `F-021-T03` closed: the [cross-project audit](../agents/cross-project-audit.md) gains check 7, which reads BACKUPS and CREDENTIALS and reports each store never drilled and each credential with an unknown rotation as a finding for its holder. Every part of the Check is met. 2026-12-05: `F-021-T02` closed in [#247](https://github.com/voidbrain/coordinator/pull/247): [docs/CREDENTIALS.md](../CREDENTIALS.md) lists eleven credentials (holder, place by name, last rotation or unknown, how to revoke, owning record), linked from SOLUTION and DOMAINS; a scan for token-like strings found none. The Check's last clause, the cross-project audit reading both tables, had no step: added as `F-021-T03`. 2026-12-02: `F-021-T01` completed — added [docs/BACKUPS.md](../BACKUPS.md) (linked from `docs/SOLUTION.md` and `docs/DOMAINS.md`) covering every durable store (`𖣂 nerv` SQLite, `🪴 Grover` hub SQLite on Calvary, `🚁 FPVBuddy` data, `🗺️ hobo` server SQLite + images, `🏚️ openbando` client export, Git) and rebuildable caches (coordinator live index, Hobo leg cache, Gauntlet run caches), plus recorded the missing Hobo backup as `🗺️ hobo:F-019`. Remaining: `F-021-T02` (table of credentials).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#159](https://github.com/voidbrain/coordinator/pull/159) (F-021-T01 backups inventory); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26; [#247](https://github.com/voidbrain/coordinator/pull/247); [#256](https://github.com/voidbrain/coordinator/pull/256) |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
