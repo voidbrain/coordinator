@@ -1,6 +1,7 @@
 // F-033-T23: project_health activities read from GitHub (read-only): CI on the default branch, reruns (flaky-test
 // evidence), scheduled workflows against their cron, and open code-scanning and Dependabot alerts (counts only). A
 // refused or unreachable API reads unknown, never fine. Responses are invented.
+/* global Response */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { githubActivities } from '../src/health.mjs';

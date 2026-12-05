@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 92.25 h agent + 3 h owner across 68 open steps of 18 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 93.25 h agent + 3.25 h owner across 70 open steps of 18 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -118,6 +118,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232) |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---
+### <a id="b-014"></a>[🐞 B-014](#top)
+
+**The live index's clones are shallow: coverage reads the tip's day and backlog freshness reads unknown**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-014-T01 — Clones keep the history project&#95;health reads (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-05 by the agent after F-033-T22 landed (#237): `syncClone` fetches `--depth=1`, so each clone in `~/.coordinator-index/clones` holds one commit. `localReader.changed` (F-033-T21 coverage) then answers the tip's day, not the day `docs/agents/coverage.json` last changed: a false `fine`. `localReader.landed` (F-033-T22 backlog freshness) cannot find the header's commit, so it reads `unknown` for every repository. On local checkouts both are right (NERV coverage 2026-12-02, the live answer 2026-12-04). |
+| **Reproduce** | `git -C ~/.coordinator-index/clones/nerv.git rev-parse --is-shallow-repository` prints `true`; the `project_health` answer shows coverage `last` equal to each repository's newest commit day and backlog-freshness `unknown`. |
+| **Check** | The clones hold the history these activities read (an existing shallow clone is deepened once), and a clone build answers the coverage day and backlog freshness the same as a local checkout of the same commit; test committed failing first. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Clones keep the history project&#95;health reads | 1 h | 0 h | 1 h | Planned | live-index-migration |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-014.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in #PR |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
@@ -778,7 +816,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h agent + 0.25 h owner | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -829,12 +867,13 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟡 Medium | <a id="f-033-t20"></a>F-033-T20 — project&#95;health activities: the shared shape, rule review and behaviour checks | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T19](#f-033-t19) | [F-033-T21](#f-033-t21), [F-033-T22](#f-033-t22), [F-033-T23](#f-033-t23), [F-033-T24](#f-033-t24), [F-033-T25](#f-033-t25) | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note; [PR #235](https://github.com/voidbrain/coordinator/pull/235) implemented |
 | 🟡 Medium | <a id="f-033-t21"></a>F-033-T21 — project&#95;health activities: coverage and estimate calibration | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #236](https://github.com/voidbrain/coordinator/pull/236) implemented |
 | 🟡 Medium | <a id="f-033-t22"></a>F-033-T22 — project&#95;health activities: work-usage measurement and backlog freshness | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #237](https://github.com/voidbrain/coordinator/pull/237) implemented |
+| 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | [F-033-T27](#f-033-t27) | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
 | 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
-| 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
 | 🟡 Medium | <a id="f-033-t24"></a>F-033-T24 — project&#95;health activities: dependency currency, housekeeping and owner queue | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
 | 🟡 Medium | <a id="f-033-t25"></a>F-033-T25 — project&#95;health: the solution row | 2 h | 0 h | 2 h | Planned | [F-033-T20](#f-033-t20) | — | live-index-migration | ⏳ 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan |
-| 🟣 Very large | **Total** | 39.75 h (25 of 26 steps) | 0 h (0 of 26 steps recorded) | 33.75 h | 4 of 26 completed | | | | | |
+| 🟢 Small | <a id="f-033-t27"></a>F-033-T27 — Owner: let the live index's token read code-scanning and Dependabot alerts (for F-033-T23) | — | 0 h | 0.25 h owner | Planned | [F-033-T23](#f-033-t23) | — | live-index-migration | ⏳ 🧑‍🔧 | — |
+| 🟣 Very large | **Total** | 39.75 h (25 of 27 steps) | 0 h (0 of 27 steps recorded) | 33.75 h agent + 0.25 h owner | 4 of 27 completed | | | | | |
 
 <details><summary>Done steps (4)</summary>
 

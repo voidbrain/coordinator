@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "project_health activities: CI health, flaky tests and security alerts from GitHub",
   "goal": "project_health activities: CI health, flaky tests and security alerts from GitHub",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Planned 2026-12-05 in F-033-T19 (its first part): From project-harness:F-105 design (its archive, 2026-11-26 column groups), T04: the default branch's latest CI runs and scheduled workflows (stale or failing), flaky-test evidence, open code-scanning and Dependabot alerts (counts only, read-only token); a refused or unreachable API reads unknown",
     "Each activity is one entry {kind, last, next, state (fine, due, overdue, never run, unknown), evidence (path or URL)}, the shape F-033-T20 sets; missing or unreadable evidence reads unknown, never fine; tests on fixture repositories committed failing first; docs/SOLUTION.md names the fields",
-    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here"
+    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here",
+    "2026-12-05, implemented in #PR. Four entries in the F-033-T20 shape, from the GitHub REST API read-only, added by the live service's clone build (src/clones.mjs passes branch, token and fetch to addHealth; a rebuild from local checkouts has none): ci (each workflow's newest completed push run on the default branch; overdue, with `failing`, when one failed; never run when none), flaky-tests (reruns, run_attempt over 1, among the newest 20 runs on any branch; due when any), scheduled-workflows (only when a workflow file at the indexed commit has a cron; each workflow's newest scheduled run against its interval, 31, 7 or 1 days from the cron; overdue when it failed or is more than a day late) and security-alerts (open code-scanning and Dependabot alert counts; due when any). Four or five API calls per rebuild of a repository. A refused or unreachable answer reads unknown, never fine. Checked against GitHub on 🚦 Coordinator, 🦺 Harness and 𖣂 NERV: CI fine; NERV's scheduled CodeQL run of 2026-11-30 failed (overdue); the security counts read unknown with the index's token, which lacks the alert permissions (owner step F-033-T27; the install page now lists them). Tests: test/github-health.test.mjs and the join test in test/clones.test.mjs, committed failing first; the clone tests' list of allowed API reads now includes the health reads (deliberate)"
   ],
   "dependsOn": [
     "F-033-T20"
