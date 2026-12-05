@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 87 h agent + 3.25 h owner across 65 open steps of 17 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 87 h agent + 2.5 h owner across 63 open steps of 16 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -446,9 +446,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h owner | — | — | — | 🧑‍🔧 | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-🧑 **→** Next: [🧑‍🔧](reviews/2026-11-security-baseline.md#commands-for-the-owner) F-022-T02 — Owner: apply the security baseline to the repositories (Planned).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -458,16 +458,16 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-022-t02"></a>F-022-T02 — Owner: apply the security baseline to the repositories | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | security-baseline | [🧑‍🔧](reviews/2026-11-security-baseline.md#commands-for-the-owner) | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0.5 h owner | 1 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
+|---|---|---|---|---|---|:---:|---|
+| — | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-022-t01"></a>F-022-T01 — Write the baseline and the cross-project audit check | 1 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #248](https://github.com/voidbrain/coordinator/pull/248) baseline in SOLUTION, audit check 6, owner command page |
+| — | <a id="f-022-t02"></a>F-022-T02 — Owner: apply the security baseline to the repositories | 0 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan |
 
 </details>
 
@@ -777,7 +777,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h agent + 0.25 h owner | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 33.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -828,15 +828,14 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟡 Medium | <a id="f-033-t20"></a>F-033-T20 — project&#95;health activities: the shared shape, rule review and behaviour checks | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T19](#f-033-t19) | [F-033-T21](#f-033-t21), [F-033-T22](#f-033-t22), [F-033-T23](#f-033-t23), [F-033-T24](#f-033-t24), [F-033-T25](#f-033-t25) | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note; [PR #235](https://github.com/voidbrain/coordinator/pull/235) implemented |
 | 🟡 Medium | <a id="f-033-t21"></a>F-033-T21 — project&#95;health activities: coverage and estimate calibration | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #236](https://github.com/voidbrain/coordinator/pull/236) implemented |
 | 🟡 Medium | <a id="f-033-t22"></a>F-033-T22 — project&#95;health activities: work-usage measurement and backlog freshness | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #237](https://github.com/voidbrain/coordinator/pull/237) implemented |
-| 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | [F-033-T27](#f-033-t27) | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #238](https://github.com/voidbrain/coordinator/pull/238) implemented |
+| 🟡 Medium | <a id="f-033-t23"></a>F-033-T23 — project&#95;health activities: CI health, flaky tests and security alerts from GitHub | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #238](https://github.com/voidbrain/coordinator/pull/238) implemented |
 | 🟡 Medium | <a id="f-033-t24"></a>F-033-T24 — project&#95;health activities: dependency currency, housekeeping and owner queue | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #239](https://github.com/voidbrain/coordinator/pull/239) implemented |
 | 🟡 Medium | <a id="f-033-t25"></a>F-033-T25 — project&#95;health: the solution row | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #240](https://github.com/voidbrain/coordinator/pull/240) implemented |
 | 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | ⏳ 🤖 | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
-| 🟢 Small | <a id="f-033-t27"></a>F-033-T27 — Owner: let the live index's token read code-scanning and Dependabot alerts (for F-033-T23) | — | 0 h | 0.25 h owner | Planned | [F-033-T23](#f-033-t23) | — | live-index-migration | ⏳ 🧑‍🔧 | [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded |
-| 🟣 Very large | **Total** | 39.75 h (25 of 27 steps) | 0 h (0 of 27 steps recorded) | 33.75 h agent + 0.25 h owner | 4 of 27 completed | | | | | |
+| 🟣 Very large | **Total** | 39.75 h (25 of 27 steps) | 0 h (0 of 27 steps recorded) | 33.75 h | 5 of 27 completed | | | | | |
 
-<details><summary>Done steps (4)</summary>
+<details><summary>Done steps (5)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -844,6 +843,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | — | <a id="f-033-t04"></a>F-033-T04 — Full page: gap review proposals | 2 h | 0 h | Completed | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | — | <a id="f-033-t07"></a>F-033-T07 — Full page: integration outcomes and component work | 2 h | 0 h | Completed | [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | — | <a id="f-033-t26"></a>F-033-T26 — Owner: where shared assets and their skips are declared (for F-033-T17) | — | 0 h | Completed | [PR #231](https://github.com/voidbrain/coordinator/pull/231) plan; [PR #234](https://github.com/voidbrain/coordinator/pull/234) decision recorded |
+| — | <a id="f-033-t27"></a>F-033-T27 — Owner: let the live index's token read code-scanning and Dependabot alerts (for F-033-T23) | — | 0 h | Completed | [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded |
 
 </details>
 
