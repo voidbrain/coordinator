@@ -6,8 +6,7 @@
   "goal": "A green refresh PR merges itself without anyone updating it",
   "status": "planned",
   "acceptance": [
-    "Failing check first: a test of the workflow step (or the script it calls) showing a PR behind main is updated (`gh pr update-branch`) before auto-merge is enabled, and on every run that finds the PR open",
-    "Or, if F-033-T06 retires the dashboard refresh first, close this record with it"
+    "Not built: owner 2026-12-05 in the 𖣂 NERV chat (\"fine, if will be not needed\"): F-033-T06 deletes the scheduled refresh workflow, and this step closes with it as superseded. Until then a stuck refresh PR is landed with tools/merge-when-green.mjs"
   ],
   "dependsOn": [],
   "resources": [
