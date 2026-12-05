@@ -6,9 +6,12 @@
   "goal": "A green refresh PR merges itself without anyone updating it",
   "status": "planned",
   "acceptance": [
-    "Not built: owner 2026-12-05 in the 𖣂 NERV chat (\"fine, if will be not needed\"): F-033-T06 deletes the scheduled refresh workflow, and this step closes with it as superseded. Until then a stuck refresh PR is landed with tools/merge-when-green.mjs"
+    "Not built: owner 2026-12-05 in the 𖣂 NERV chat (\"fine, if will be not needed\"): F-033-T06 deletes the scheduled refresh workflow, and this step closes with it as superseded. Until then a stuck refresh PR is landed with tools/merge-when-green.mjs",
+    "2026-12-05, not run (queue 2 batch 5): nothing to build by the owner's decision; the step now depends on F-033-T06, which deletes the refresh workflow and closes this record as superseded. Refresh PR #243 (green, auto-merge on) was mergeable that day"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-033-T06"
+  ],
   "resources": [
     "src/positions.mjs",
     "src/read-tools.mjs",
