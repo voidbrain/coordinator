@@ -329,9 +329,9 @@ export function buildWorkGraph(cache, options = {}) {
     openIds.add(id);
   }
 
-  function ensureDoneStepNode(stepKey) {
+  function ensureDoneStepNode(stepKey, row) {
     if (nodesById.has(stepKey)) return;
-    const s = stepsByKey.get(stepKey);
+    const s = row ?? stepsByKey.get(stepKey);
     if (!s) return;
     const est = remainingOfStep(s);
     nodesById.set(stepKey, {
@@ -367,6 +367,39 @@ export function buildWorkGraph(cache, options = {}) {
   if (options.target && stepsByKey.has(options.target) && !nodesById.has(options.target)) {
     ensureDoneStepNode(options.target);
   }
+
+  // F-033-T29: the steps closed on or after `options.doneSince` (from cache.stepDates) are done nodes too, even when
+  // nothing depends on them; one whose task file left the folder is drawn from the JSON that file last held.
+  if (options.doneSince)
+    for (const d of cache.stepDates ?? []) {
+      if (!d.closed_on || d.closed_on < options.doneSince || unreadableRepos.has(d.repo)) continue;
+      const key = `${d.repo}:${d.id}`;
+      const s = stepsByKey.get(key);
+      if (s) {
+        if (isDoneStep(s)) ensureDoneStepNode(key);
+        continue;
+      }
+      let t = null;
+      try {
+        t = JSON.parse(d.task ?? 'null');
+      } catch {
+        // unreadable: left out
+      }
+      if (t?.id !== d.id || typeof t.title !== 'string') continue;
+      ensureDoneStepNode(key, {
+        repo: d.repo,
+        id: d.id,
+        parent: t.parent ?? null,
+        title: t.title,
+        status: 'closed',
+        owner_kind: t.effort?.ownerKind ?? null,
+        agent_hours: t.effort?.agentHours ?? null,
+        owner_hours: t.effort?.ownerHours ?? null,
+        runner: t.runner ?? null,
+        areas: Array.isArray(t.areas) ? t.areas : [],
+        file: null,
+      });
+    }
 
   // 3. Resolve edges for open nodes (and report unreadable repos / unknown refs as problems).
   const edges = [];

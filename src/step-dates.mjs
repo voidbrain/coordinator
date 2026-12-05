@@ -3,6 +3,8 @@
 // left the tasks folder (the archive move) is closed that day. Days are in the solution's time zone: the local time
 // zone of the host the index runs on. Kept in a `step_dates` table, rebuilt whole on every refresh; a failed read is
 // a problem row, never a throw.
+// F-033-T29: a step whose task file left the folder keeps, in `task`, the JSON that file last held (so a done node can
+// still name it).
 import { execFile } from 'node:child_process';
 import { dirname, basename } from 'node:path';
 import { promisify } from 'node:util';
@@ -16,6 +18,14 @@ export async function addStepDates(db, repo, dir) {
   const d = new DatabaseSync(db);
   try {
     d.exec('CREATE TABLE IF NOT EXISTS step_dates (repo, id, implemented_on, closed_on, PRIMARY KEY (repo, id))');
+    // A cache from before F-033-T29 lacks the task column.
+    if (
+      !d
+        .prepare('PRAGMA table_info(step_dates)')
+        .all()
+        .some((c) => c.name === 'task')
+    )
+      d.exec('ALTER TABLE step_dates ADD COLUMN task');
     d.prepare('DELETE FROM step_dates WHERE repo = ?').run(repo);
     const sha = d.prepare('SELECT commit_sha FROM sources WHERE repo = ?').get(repo)?.commit_sha;
     const file = d.prepare('SELECT file FROM steps WHERE repo = ? LIMIT 1').get(repo)?.file;
@@ -58,18 +68,28 @@ export async function addStepDates(db, repo, dir) {
       return dates;
     }
     let day = null,
-      id = null;
+      id = null,
+      gone = null;
+    const tasks = new Map();
     const of = (step) => {
       if (!dates.has(step)) dates.set(step, { implementedOn: null, closedOn: null });
       return dates.get(step);
     };
     for (const line of stdout.split('\n')) {
+      if (gone && line.startsWith('@@')) continue;
+      if (gone && line.startsWith('-') && !line.startsWith('--- ')) {
+        gone.push(line.slice(1));
+        continue;
+      }
+      if (gone) tasks.set(id, gone.join('\n'));
+      gone = null;
       if (line.startsWith('\x01')) day = line.slice(1);
       else if (line.startsWith('--- a/')) id = basename(line.slice(6), '.json');
       else if (line.startsWith('+++ b/')) id = basename(line.slice(6), '.json');
       else if (line === '+++ /dev/null') {
         const s = of(id);
         s.closedOn ??= day;
+        gone = [];
       } else {
         const status = /^\+ {2}"status": "([^"]+)"/.exec(line)?.[1];
         if (!status || !id) continue;
@@ -78,8 +98,9 @@ export async function addStepDates(db, repo, dir) {
         if (CLOSED.has(status)) s.closedOn ??= day;
       }
     }
-    const put = d.prepare('INSERT INTO step_dates (repo, id, implemented_on, closed_on) VALUES (?, ?, ?, ?)');
-    for (const [step, s] of dates) put.run(repo, step, s.implementedOn, s.closedOn);
+    if (gone) tasks.set(id, gone.join('\n'));
+    const put = d.prepare('INSERT INTO step_dates (repo, id, implemented_on, closed_on, task) VALUES (?, ?, ?, ?, ?)');
+    for (const [step, s] of dates) put.run(repo, step, s.implementedOn, s.closedOn, tasks.get(step) ?? null);
     return dates;
   } finally {
     d.close();
