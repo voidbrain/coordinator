@@ -504,3 +504,18 @@ test('F-033-T25: a shallow clone dates no file', async (t) => {
   assert.match((await full.changed('docs/a.md')) ?? '', /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(await localReader(thin, git(thin, 'rev-parse', 'HEAD')).changed('docs/a.md'), null);
 });
+
+// F-033-T31: the package.json dependency on @voidbrain/bricks, and the newest vX.Y.Z tag the reader knows.
+test('F-033-T31: healthOf reads the Bricks dependency and the newest release tag', async () => {
+  const pkg = (deps) => ({ '.harness.json': '{}', 'package.json': JSON.stringify(deps) });
+  const of = async (files, tags) =>
+    healthOf({ read: async (p) => files[p] ?? null, list: async () => [], tags, today: '2026-12-05' });
+  assert.equal((await of(pkg({ dependencies: { '@voidbrain/bricks': '0.9.2' } }))).bricks_version, '0.9.2');
+  assert.equal((await of(pkg({ devDependencies: { '@voidbrain/bricks': '^0.8.0' } }))).bricks_version, '^0.8.0');
+  assert.equal((await of(pkg({ dependencies: { other: '1.0.0' } }))).bricks_version, null);
+  assert.equal((await of({})).bricks_version, null);
+  assert.equal((await of({ 'package.json': '{ no' })).bricks_version, null);
+  const tagged = await of({}, async () => ['v0.9.2', 'v0.10.0', 'v0.9.10', 'nightly', 'v1.0.0-rc.1']);
+  assert.equal(tagged.release_tag, 'v0.10.0');
+  assert.equal((await of({})).release_tag, null);
+});

@@ -679,9 +679,15 @@ export function answer(db, name, args, now = new Date()) {
     const days = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
     const gaps = gapReview(c, buildWorkGraph(c), projects, done, recordTexts(db, c)).length;
     const hours = head.snapshot ? Math.floor((now - Date.parse(head.snapshot)) / 3600000) : null;
+    // F-033-T31: the newest Bricks release, from the bricks source's row at its cached commit
+    const bricks = c.health.find((h) => {
+      const s = c.sources.find((x) => x.repo === h.repo);
+      return h.repo === 'bricks' && s?.commit_sha && h.commit_sha === s.commit_sha;
+    });
     return {
       ...head,
       projects,
+      latestBricks: bricks?.release_tag ?? null,
       solution: {
         repo: Array.isArray(stored) ? row.repo : null,
         activities: [
@@ -818,6 +824,7 @@ function healthOfProjects(c, now, turn) {
       repo: s.repo,
       harnessVersion: h?.harness_version ?? null,
       lastAudit: h?.last_audit ?? null,
+      bricksVersion: h?.bricks_version ?? null,
     };
     if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
     if (reviews.length) out.reviews = reviews;

@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "project_health: each project's Bricks version and the newest Bricks release",
   "goal": "NERV's Summary can say which project is behind on Bricks",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Needed by nerv:F-166-T11 (the Bricks column says \"not served yet\" until then); found by NERV queue 1 on 2026-12-05",
     "project_health returns bricksVersion per project (from its package.json dependency on @voidbrain/bricks, null when it has none) and latestBricks (the newest Bricks release tag)",
