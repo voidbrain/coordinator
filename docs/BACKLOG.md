@@ -133,7 +133,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-014-T01 — Clones keep the history project&#95;health reads (Planned).
+💻 **→** Next: B-014-T01 — Clones keep the history project&#95;health reads (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -145,7 +145,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Clones keep the history project&#95;health reads | 1 h | 0 h | 1 h | Planned | live-index-migration | [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded |
+| 🟢 Small | <a id="b-014-t01"></a>B-014-T01 — Clones keep the history project&#95;health reads | 1 h | 0 h | 1 h | Implemented; verification pending | live-index-migration | [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded; [PR #242](https://github.com/voidbrain/coordinator/pull/242) fix and test failing first |
 | 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -155,7 +155,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-014-T01: [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded. Recorded in #238 |
+| PR / evidence | Steps: B-014-T01: [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded; [PR #242](https://github.com/voidbrain/coordinator/pull/242) fix and test failing first. Recorded in #238; fix #242 |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
