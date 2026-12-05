@@ -27,7 +27,9 @@ export function askpass(data) {
   return file;
 }
 
-// Creates the bare clone once, then fetches the tip of `s.ref` (depth 1, no tags) and answers its commit. A failure
+// Creates the bare clone once, then fetches `s.ref` with its history (no tags) and answers its commit: project_health
+// dates files and reads the commits since the backlog header (B-014). A clone left shallow by an earlier version is
+// deepened once; later fetches stay incremental. A failure
 // throws a short reason and leaves the clone as it was. (Fixtures point github.com elsewhere with git's insteadOf.)
 export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) {
   const dir = clonePath(data, s);
@@ -43,7 +45,8 @@ export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) 
   const branch = `refs/heads/${s.ref}`;
   await git('symbolic-ref', 'HEAD', branch);
   try {
-    await git('-c', 'credential.helper=', 'fetch', '-q', '--depth=1', '--no-tags', 'origin', `+${branch}:${branch}`);
+    const deepen = (await git('rev-parse', '--is-shallow-repository')) === 'true' ? ['--unshallow'] : [];
+    await git('-c', 'credential.helper=', 'fetch', '-q', ...deepen, '--no-tags', 'origin', `+${branch}:${branch}`);
   } catch (e) {
     const why = e.killed
       ? `timed out after ${timeout} ms`
