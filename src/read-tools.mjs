@@ -116,7 +116,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue; read at the commit the backlog rows come from, null when unknown or read from another commit.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none; read at the commit the backlog rows come from, null when unknown or read from another commit.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
