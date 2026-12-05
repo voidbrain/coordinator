@@ -145,3 +145,29 @@ test('the reorder CLI shows and proposes positions', (t) => {
   const r = JSON.parse(run('propose-positions', '--positions-file', file, '--base', shown.base));
   assert.deepEqual([r.ok, JSON.parse(r.content)], [true, { now: [], areas: {} }]);
 });
+
+test('B-012: inside an area, unpositioned steps follow the priority, then dependencies, then ID', async () => {
+  const { placeNodes } = await import('../src/positions.mjs');
+  const node = (id, rank, dependsOn = []) => ({
+    id: `alpha:${id}`,
+    repo: 'alpha',
+    parent: id.slice(0, 5),
+    area: 'core',
+    rank,
+    dependsOn: dependsOn.map((d) => `alpha:${d}`),
+  });
+  // F-009 ranks first and F-002 second in the solution order; F-001 is not ranked; F-002-T01 waits on F-002-T03.
+  const nodes = [
+    node('F-001-T01', null),
+    node('F-002-T01', 2, ['F-002-T03']),
+    node('F-002-T03', 2),
+    node('F-009-T01', 1),
+    { ...node('F-005-T01', 3), area: 'unlisted' },
+    { ...node('F-004-T01', null), area: 'unlisted' },
+  ];
+  placeNodes(nodes, { now: [], areas: {} }, ['alpha:core']);
+  assert.deepEqual(
+    [...nodes].sort((a, b) => a.placement - b.placement).map((n) => n.id.slice(6)),
+    ['F-009-T01', 'F-002-T03', 'F-002-T01', 'F-001-T01', 'F-005-T01', 'F-004-T01'],
+  );
+});

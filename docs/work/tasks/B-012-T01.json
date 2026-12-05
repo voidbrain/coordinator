@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "B-012-T01",
+  "parent": "B-012",
+  "title": "Inside an area, unpositioned steps follow the solution order's priority, then dependencies, then ID",
+  "goal": "The Workshop's numbering is the owner's priority, not the alphabet",
+  "status": "planned",
+  "acceptance": [
+    "Failing test first on placeNodes: inside an area, unpositioned steps sort by rank (the node's own, else its record's; unranked last), then dependency order (a prerequisite before what waits on it), then ID; nodes outside the listed areas the same; dragged positions and Now pins unchanged",
+    "docs/SOLUTION.md and the work_graph description say how placement orders unpositioned work"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/positions.mjs",
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/**",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 1.5,
+    "ownerHours": 0,
+    "days": 1,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 0,
+      "note": "implemented"
+    }
+  ]
+}
