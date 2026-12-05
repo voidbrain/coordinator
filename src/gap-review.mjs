@@ -174,5 +174,80 @@ export function gapReview(c, graph, projects, done, texts) {
         proposal: `${p.repo}: a record "Reconcile to harness v${p.latestRelease}", done in a session of that repository`,
       });
   }
+  gaps.push(...sharedAssetGaps(texts.meta ?? new Map()));
+  return gaps;
+}
+
+// F-033-T17 (owner decision F-033-T26, option A): the shared assets and each component's skips are declared in the
+// coordinator's .solution.json `sharedAssets`: [{ id, component, kind: ui | logic | evaluation, package, skips:
+// [{ component, reason }] }]. A component's package.json files and .harness.json say what it uses; a skip with its
+// reason is not a gap. Heuristics: a prompt to read the code, not proof.
+const UI = /^(@angular\/core|react|vue|svelte|lit)$/;
+const MCP = /^@modelcontextprotocol\/(server|sdk)$/;
+function sharedAssetGaps(meta) {
+  const gaps = [];
+  const [hub, manifest] = [...meta].find(([, m]) => Array.isArray(m['.solution.json']?.sharedAssets)) ?? [];
+  if (!hub) return gaps;
+  const assets = manifest['.solution.json'].sharedAssets;
+  const deps = (m) =>
+    ['package.json', 'web/package.json'].flatMap((f) =>
+      Object.keys({ ...m[f]?.dependencies, ...m[f]?.devDependencies }),
+    );
+  const ownPackages = new Map([...meta].map(([repo, m]) => [m['package.json']?.name, repo]));
+  const assetPackages = new Set(assets.map((a) => a.package));
+  const skip = `${hub}: record a skip with its reason in .solution.json sharedAssets`;
+  const valid = assets.filter((a) => {
+    const wrong = [
+      !meta.has(a.component) && `component ${a.component} is not in the manifest`,
+      !['ui', 'logic', 'evaluation'].includes(a.kind) && `kind ${a.kind} is not ui, logic or evaluation`,
+      !a.package && 'it names no package',
+    ].filter(Boolean);
+    if (wrong.length)
+      gaps.push({
+        kind: 'Shared-asset declaration invalid',
+        where: `${hub} .solution.json`,
+        evidence: `sharedAssets ${a.id}: ${wrong.join('; ')}`,
+        proposal: `${hub}: correct sharedAssets ${a.id}`,
+      });
+    for (const k of (a.skips ?? []).filter((k) => !k.reason?.trim()))
+      gaps.push({
+        kind: 'Shared-asset declaration invalid',
+        where: `${hub} .solution.json`,
+        evidence: `sharedAssets ${a.id}: the skip for ${k.component} gives no reason`,
+        proposal: `${hub}: give the reason for the skip, or remove it`,
+      });
+    return !wrong.length;
+  });
+  for (const [repo, m] of meta) {
+    const used = deps(m);
+    for (const a of valid.filter((a) => a.component !== repo)) {
+      if ((a.skips ?? []).some((k) => k.component === repo && k.reason?.trim())) continue;
+      const ui = used.find((d) => UI.test(d));
+      if (a.kind === 'ui' && ui && !used.includes(a.package))
+        gaps.push({
+          kind: 'Shared UI library not used',
+          where: repo,
+          evidence: `${repo} depends on ${ui} but not on ${a.package}, and records no skip`,
+          proposal: `${repo}: build its screens with ${a.package}, or ${skip}`,
+        });
+      for (const d of a.kind === 'logic'
+        ? used.filter((d) => ownPackages.has(d) && ownPackages.get(d) !== repo && !assetPackages.has(d))
+        : [])
+        gaps.push({
+          kind: 'Shared logic bypassed',
+          where: repo,
+          evidence: `${repo} imports ${d} from ${ownPackages.get(d)}, not from ${a.package}, and records no skip`,
+          proposal: `${a.component}: a package for what ${repo} imports from ${ownPackages.get(d)}, or ${skip}`,
+        });
+      const mcp = used.find((d) => MCP.test(d));
+      if (a.kind === 'evaluation' && mcp && !m['.harness.json']?.evaluations?.length)
+        gaps.push({
+          kind: 'Model-facing work without an evaluation case',
+          where: repo,
+          evidence: `${repo} exposes MCP tools (${mcp}) and declares no evaluations in .harness.json, and records no skip`,
+          proposal: `${repo}: write its evaluation cases for ${a.id}, or ${skip}`,
+        });
+    }
+  }
   return gaps;
 }

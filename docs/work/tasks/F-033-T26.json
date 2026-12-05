@@ -4,9 +4,10 @@
   "parent": "F-033",
   "title": "Owner: where shared assets and their skips are declared (for F-033-T17)",
   "goal": "A recorded decision",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "Asked 2026-12-05 because F-033-T17's acceptance sends a material design choice to the owner. (A) assets and skips (per component, with a reason) both in this repository's .solution.json: no component or template change. (B) assets in .solution.json, skips in each component's .harness.json, as docs/proposals/shared-asset-checks.md proposed: a 🦺 Harness schema change and release first. The agent proposes A. The owner answers A or B in the 𖣂 NERV chat"
+    "Asked 2026-12-05 because F-033-T17's acceptance sends a material design choice to the owner. (A) assets and skips (per component, with a reason) both in this repository's .solution.json: no component or template change. (B) assets in .solution.json, skips in each component's .harness.json, as docs/proposals/shared-asset-checks.md proposed: a 🦺 Harness schema change and release first. The agent proposes A. The owner answers A or B in the 𖣂 NERV chat",
+    "2026-12-05, decided: the owner in the 𖣂 NERV chat, verbatim: \"F-033-T26: A\" (relayed by the coordinating agent). The shared assets and their skips are both declared in this repository's .solution.json `sharedAssets`; F-033-T17 builds on it in #234"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,7 +31,7 @@
     "estimate": "0.25 h owner",
     "basis": "Estimated 2026-12-05. Not a measurement.",
     "reviewed": "2026-12-05",
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "areas": [
@@ -40,6 +41,10 @@
     {
       "pr": 231,
       "note": "plan"
+    },
+    {
+      "pr": 234,
+      "note": "decision recorded"
     }
   ],
   "ownerLink": "docs/proposals/shared-asset-declarations.md"
