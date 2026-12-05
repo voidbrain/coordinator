@@ -987,3 +987,39 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 </details>
 
 ---
+
+## Closed 2026-12-05
+
+### F-019
+
+**Turn on the dormant procedure settings: reviews, work usage, behaviour runner**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-05: F-019-T03 closed: the first token and skills reviews are docs/reviews/token/2026-12-02.md and docs/reviews/skills/2026-12-02.md (merged in #167); check:freshness reports neither missing. Every step closed.
+
+| | |
+|---|---|
+| **Issue** | The 2026-11-26 dormant-checks sweep (`docs/audits/2026-11-26-dormant-checks.md`, rows S1, S2, S3, S5) found no periodic reviews (`reviews` unset), work-usage measurement off and no `behaviour.runner` here; this repository measures no coverage. |
+| **Reproduce** | `.harness.json` on `main` `2f93786`: no `reviews`, `workUsage.enabled: false`, `behaviour` `{times: 3}`, no `coverage`. |
+| **Check** | `.harness.json` sets `reviews` (token, architecture, skills at 30 days), `workUsage.enabled: true` and `behaviour.runner`; the first architecture review with its outside-landscape comparison and the owner's seven leads of 2026-11-26 is `docs/reviews/architecture/2026-11-26.md`. Coverage stays unmeasured (decision below). First token and skills reviews: F-019-T03. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-05: F-019-T03 closed: the first token and skills reviews are docs/reviews/token/2026-12-02.md and docs/reviews/skills/2026-12-02.md (merged in #167); check:freshness reports neither missing. Every step closed. 2026-11-26: F-019-T01 and F-019-T02 closed on PR #88's green CI (merged `8c11444`, check job passed). Next: F-019-T03. 2026-11-26: owner decisions in chat: "Accept all fixes", "coverage enforcement all", "work-usage all", and "ok" to the behaviour runner (Claude Code, `claude -p`). F-019-T01 (settings) and F-019-T02 (first architecture review, owner leads included) implemented. Coverage decision: not applicable for now. The four tools this repository writes (`tools/refresh-branch.mjs`, `refresh-guard.mjs`, `views-changed.mjs`, `with-gh-token.mjs`) share `tools/` with 33 copied harness tools, and `lcov-summary` counts every untested file of a folder at zero, so the table would report the template's tools as untested here; reconsider when the own tools move to their own folder. No behaviour campaign was run (each run costs agent time; on demand). `work:pr` is not a script here yet (sweep T7): PR numbers are written by hand.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#88](https://github.com/voidbrain/coordinator/pull/88); [#94](https://github.com/voidbrain/coordinator/pull/94); [#167](https://github.com/voidbrain/coordinator/pull/167) (reviews); [#245](https://github.com/voidbrain/coordinator/pull/245) (close) |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---

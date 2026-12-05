@@ -4,7 +4,7 @@
   "parent": "F-019",
   "title": "First token and skills reviews",
   "goal": "docs/reviews/token/<date>.md and docs/reviews/skills/<date>.md",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Token review per rule-review \"Periodic token review\"",
     "Skills review per skills \"Skill discovery review\""
@@ -28,7 +28,7 @@
     "estimate": "1 h agent",
     "basis": "Two short reviews like those of nerv and gauntlet-protocol. Estimate, not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1,
@@ -37,5 +37,11 @@
   },
   "areas": [
     "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 245,
+      "note": "closed: reviews docs/reviews/token/2026-12-02.md and docs/reviews/skills/2026-12-02.md (from #167)"
+    }
   ]
 }
