@@ -1,5 +1,6 @@
 {
   "name": "coordinator",
+  "version": "0.0.0",
   "private": true,
   "description": "Solution coordinator: one view and order of all voidbrain project work",
   "type": "module",
