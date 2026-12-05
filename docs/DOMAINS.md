@@ -1,6 +1,6 @@
 # Domain map
 
-What each project is made of, and which domains two or more projects share. Components and contracts are in [SOLUTION](SOLUTION.md); durable data stores, backups and rebuildable caches are in [BACKUPS](BACKUPS.md) (`coordinator:F-021-T01`); this page says where the code for a domain lives, so a session can see when two projects are about to write the same thing twice. Links point at each repository's `main`; the owning repository is authoritative.
+What each project is made of, and which domains two or more projects share. Components and contracts are in [SOLUTION](SOLUTION.md); durable data stores, backups and rebuildable caches are in [BACKUPS](BACKUPS.md) (`coordinator:F-021-T01`); credentials, where they are kept and how to revoke them are in [CREDENTIALS](CREDENTIALS.md) (`coordinator:F-021-T02`); this page says where the code for a domain lives, so a session can see when two projects are about to write the same thing twice. Links point at each repository's `main`; the owning repository is authoritative.
 
 ## The rule for shared code
 
