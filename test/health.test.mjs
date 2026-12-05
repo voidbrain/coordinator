@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
-import { healthOf, loadHealth } from '../src/health.mjs';
+import { healthOf, loadHealth, localReader } from '../src/health.mjs';
 import { rebuild, sources } from '../src/live-index.mjs';
 import { screen } from '../src/screen.mjs';
 
@@ -323,4 +323,117 @@ test('F-033-T21: healthOf serves coverage and estimate calibration', async () =>
       ['estimate-calibration', 'unknown', null],
     ],
   );
+});
+
+// F-033-T22: work-usage measurement (the newest job of the private local ledger for the repository, when
+// workUsage.enabled) and backlog freshness (the merged PRs since the commit the backlog header names, as
+// check:freshness reads them: records-only merges exempt, due under freshness.backlogPRs and backlogDays, overdue at
+// either or for a commit with no PR; listed when the project keeps a backlog: docs/BACKLOG.md or workItems.enabled).
+test('F-033-T22: healthOf serves work-usage measurement from the newest ledger job', async (t) => {
+  const store = mkdtempSync(join(tmpdir(), 'usage '));
+  t.after(() => rmSync(store, { recursive: true, force: true }));
+  mkdirSync(join(store, 'jobs'));
+  const job = (id, repository, started) =>
+    writeFileSync(join(store, 'jobs', `${id}.json`), JSON.stringify({ version: 1, id, repository, started }));
+  job('a', 'alpha', '2026-11-30T10:00:00.000Z');
+  job('b', 'example/alpha', '2026-12-02T09:05:02.524Z');
+  job('c', 'beta', '2026-12-03T08:00:00.000Z');
+  job('d', 'alpha', '2099-01-01T00:00:00.000Z');
+  const harness = JSON.stringify({ workUsage: { enabled: true } });
+  const reader = (names, s = store) => ({
+    ...localReader('/nowhere', 'f'.repeat(40), s),
+    read: async (p) => (p === '.harness.json' ? harness : null),
+    list: async () => [],
+    names,
+    today: '2026-12-04',
+  });
+  const usage = async (r) => JSON.parse((await healthOf(r)).activities).find((a) => a.kind === 'work-usage');
+  assert.deepEqual(await usage(reader(['alpha', 'example/alpha'])), {
+    kind: 'work-usage',
+    trigger: 'event',
+    last: '2026-12-02',
+    next: null,
+    state: 'fine',
+    evidence: 'work-usage ledger (local)',
+  });
+  // a store with no job for the repository: never run; an unreadable store: unknown, never fine
+  assert.equal((await usage(reader(['gamma']))).state, 'never run');
+  assert.equal((await usage(reader(['alpha'], join(store, 'missing')))).state, 'unknown');
+  // not enabled: no entry
+  const off = { read: async () => '{}', list: async () => [], names: ['alpha'] };
+  assert.equal(
+    JSON.parse((await healthOf(off)).activities).find((a) => a.kind === 'work-usage'),
+    undefined,
+  );
+});
+
+test('F-033-T22: healthOf serves backlog freshness from the PRs merged since the backlog header', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'freshness '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, 'alpha');
+  repository(dir, 'alpha', {
+    '.harness.json': { workItems: { enabled: true }, freshness: { backlogPRs: 2, backlogDays: 3 } },
+    'src/a.txt': '1',
+  });
+  const base = git(dir, 'rev-parse', 'HEAD');
+  const merge = (n, path) => {
+    git(dir, 'checkout', '-qb', `b${n}`);
+    put(dir, path, String(n));
+    git(dir, 'add', '.');
+    git(dir, 'commit', '-qm', `change ${n}`);
+    git(dir, 'checkout', '-q', 'main');
+    git(dir, 'merge', '-q', '--no-ff', '-m', `Merge pull request #${n} from example/b${n}`, `b${n}`);
+  };
+  const header = (sha) =>
+    `# Invented backlog\n\nCurrent work ledger, reviewed 3 December 2026 against main \`${sha.slice(0, 7)}\`. Fixture.\n`;
+  put(dir, 'docs/BACKLOG.md', header(base));
+  git(dir, 'commit', '-qam', 'reconcile');
+  merge(11, 'src/a.txt');
+  merge(12, 'docs/archive/note.md'); // records only: exempt
+  const day = git(dir, 'log', '-1', '--format=%cs');
+  const freshness = async (sha, today = day) =>
+    JSON.parse((await healthOf({ ...localReader(dir, sha), today })).activities).find(
+      (a) => a.kind === 'backlog-freshness',
+    );
+  const head = git(dir, 'rev-parse', 'HEAD');
+  assert.deepEqual(await freshness(head), {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: '2026-12-03',
+    next: null,
+    state: 'due',
+    evidence: 'docs/BACKLOG.md',
+    behind: { prs: [11], commits: [] },
+  });
+  // older than backlogDays: overdue
+  const later = new Date(Date.parse(day) + 5 * 86_400_000).toISOString().slice(0, 10);
+  assert.equal((await freshness(head, later)).state, 'overdue');
+  // backlogPRs reached: overdue
+  merge(13, 'src/a.txt');
+  assert.deepEqual((await freshness(git(dir, 'rev-parse', 'HEAD'))).behind, { prs: [11, 13], commits: [] });
+  assert.equal((await freshness(git(dir, 'rev-parse', 'HEAD'))).state, 'overdue');
+  // the header moved to the tip: fine
+  put(dir, 'docs/BACKLOG.md', header(git(dir, 'rev-parse', 'HEAD')));
+  git(dir, 'commit', '-qam', 'reconcile again');
+  assert.equal((await freshness(git(dir, 'rev-parse', 'HEAD'))).state, 'fine');
+  // no ledger: the newest entry of the reconciliation log names the commit (views "built")
+  git(dir, 'rm', '-q', 'docs/BACKLOG.md');
+  put(
+    dir,
+    'docs/archive/reconciliation-2026.md',
+    `# Log\n\n## 2026-12-04 — main \`${base.slice(0, 7)}\`\n\nFixture.\n`,
+  );
+  git(dir, 'add', '.');
+  git(dir, 'commit', '-qm', 'log only');
+  const logged = await freshness(git(dir, 'rev-parse', 'HEAD'));
+  assert.deepEqual([logged.last, logged.evidence, logged.behind.prs], ['2026-12-04', 'docs/archive', [11, 13]]);
+  // a header naming a commit the clone lacks, or no header at all: unknown, never fine
+  put(dir, 'docs/archive/reconciliation-2026.md', '# Log\n\n## 2026-12-04 — main `abcdef1`\n\nFixture.\n');
+  git(dir, 'commit', '-qam', 'unknown commit');
+  assert.equal((await freshness(git(dir, 'rev-parse', 'HEAD'))).state, 'unknown');
+  const none = await healthOf({
+    read: async (p) => (p === '.harness.json' ? '{"workItems":{"enabled":true}}' : null),
+    list: async () => [],
+  });
+  assert.equal(JSON.parse(none.activities).find((a) => a.kind === 'backlog-freshness').state, 'unknown');
 });
