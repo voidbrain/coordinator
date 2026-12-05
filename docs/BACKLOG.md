@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 68.5 h agent + 3 h owner across 55 open steps of 18 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 70 h agent + 3 h owner across 56 open steps of 18 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -702,7 +702,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 14.5 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 16 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -745,10 +745,11 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟢 Small | <a id="f-033-t11"></a>F-033-T11 — work&#95;graph names each repository with its icon and label from the manifest | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels |
 | 🟢 Small | <a id="f-033-t12"></a>F-033-T12 — work&#95;graph nodes carry their earliest start: the unfinished hours on the longest chain of prerequisites | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start |
 | 🟢 Small | <a id="f-033-t13"></a>F-033-T13 — work&#95;graph nodes carry their PRs with state and CI | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | [F-033-T08](#f-033-t08) | — | live-index-migration | [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes |
+| 🟡 Medium | <a id="f-033-t16"></a>F-033-T16 — project&#95;health: each review's result document | 1.5 h | 0 h | 1.5 h | Planned | — | — | live-index-migration | — |
 | 🟡 Medium | <a id="f-033-t14"></a>F-033-T14 — gap&#95;review: the three kinds that need record text (cross-repository need, waits on done work, owner's turn without a page) | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T10](#f-033-t10) | [F-033-T06](#f-033-t06) | live-index-migration | [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded |
 | 🟡 Medium | <a id="f-033-t06"></a>F-033-T06 — Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures | 1.5 h | 0 h | 1.5 h | Planned | [F-033-T05](#f-033-t05), [F-033-T10](#f-033-t10), [F-033-T14](#f-033-t14), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05` | — | live-index-migration | [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
-| 🟣 Very large | **Total** | 20.5 h | 0 h (0 of 15 steps recorded) | 14.5 h | 3 of 15 completed | | | | |
+| 🟣 Very large | **Total** | 22 h | 0 h (0 of 16 steps recorded) | 16 h | 3 of 16 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
 
