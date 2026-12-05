@@ -117,7 +117,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232) |
+| PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232); [#254](https://github.com/voidbrain/coordinator/pull/254) |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
