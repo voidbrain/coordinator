@@ -39,7 +39,12 @@ test("project_health gives each repository's harness version and last audit at t
   d.prepare('INSERT INTO health VALUES (?, ?, ?, ?)').run('beta', 'f'.repeat(40), '10.20.0', '2026-11-01');
   d.close();
   const h = answer(db, 'project_health', {});
-  const repo = (name) => h.projects.find((x) => x.repo === name);
+  // F-033-T31 added bricksVersion to every project (deliberate); this test keeps checking its own fields.
+  const repo = (name) => {
+    const { bricksVersion, ...rest } = h.projects.find((x) => x.repo === name);
+    assert.equal(bricksVersion, null);
+    return rest;
+  };
   assert.deepEqual(repo('alpha'), { repo: 'alpha', harnessVersion: '10.27.0', lastAudit: '2026-12-01' });
   // beta's row is from another commit than the cached backlog: unknown, never stale.
   assert.deepEqual(repo('beta'), { repo: 'beta', harnessVersion: null, lastAudit: null });
@@ -213,4 +218,34 @@ test('F-033-T25: project_health answers one solution row', (t) => {
       ['cross-project-audit', 'unknown', null],
     ],
   );
+});
+
+// F-033-T31: each project's Bricks version (its package.json dependency) and the newest Bricks release tag, read from
+// the bricks source's health row at its cached commit; null when unknown.
+test("F-033-T31: project_health gives each project's bricksVersion and the latestBricks tag", (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.prepare('INSERT INTO sources (repo, owner_name, ref, commit_sha) VALUES (?, ?, ?, ?)').run(
+    'bricks',
+    'example/bricks',
+    'main',
+    B,
+  );
+  d.exec('CREATE TABLE health (repo, commit_sha, harness_version, last_audit, bricks_version, release_tag)');
+  const row = d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?)');
+  row.run('alpha', A, null, null, '0.9.2', null);
+  row.run('beta', B, null, null, null, null);
+  row.run('bricks', B, null, null, null, 'v0.10.0');
+  d.close();
+  const h = answer(db, 'project_health', {});
+  const version = (repo) => h.projects.find((x) => x.repo === repo).bricksVersion;
+  assert.equal(version('alpha'), '0.9.2');
+  assert.equal(version('beta'), null);
+  assert.equal(version('gamma'), null);
+  assert.equal(h.latestBricks, 'v0.10.0');
+  // without a current bricks row the newest release is unknown
+  const e = new DatabaseSync(db);
+  e.prepare('UPDATE health SET commit_sha = ? WHERE repo = ?').run('f'.repeat(40), 'bricks');
+  e.close();
+  assert.equal(answer(db, 'project_health', {}).latestBricks, null);
 });
