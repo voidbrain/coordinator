@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-033-T31",
+  "parent": "F-033",
+  "title": "project_health: each project's Bricks version and the newest Bricks release",
+  "goal": "NERV's Summary can say which project is behind on Bricks",
+  "status": "planned",
+  "acceptance": [
+    "Needed by nerv:F-166-T11 (the Bricks column says \"not served yet\" until then); found by NERV queue 1 on 2026-12-05",
+    "project_health returns bricksVersion per project (from its package.json dependency on @voidbrain/bricks, null when it has none) and latestBricks (the newest Bricks release tag)",
+    "Tests committed failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}

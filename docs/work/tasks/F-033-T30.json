@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-033-T30",
+  "parent": "F-033",
+  "title": "work_graph: each node carries its category and who is working on it",
+  "goal": "NERV can tell agent work from owner work and show what is in progress",
+  "status": "planned",
+  "acceptance": [
+    "Needed by nerv:F-164-T03 (category, area and in-progress per step; nerv docs/decisions/workshop-v2.md §1 and §4); found by NERV queue 1 on 2026-12-05: nothing serves them",
+    "Each node carries category (from the task, project-harness:F-127; null before a project migrates) and the agent-ready states count only code, docs and research steps; a claim per node (who and since when) from the claims the projects already record (parallel-work claims) where present",
+    "Tests committed failing first on a fixture with each category and a claimed step"
+  ],
+  "dependsOn": [
+    "project-harness:F-127-T01"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}
