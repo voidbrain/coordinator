@@ -256,3 +256,50 @@ test('F-033-T23: a clone build adds the GitHub activities to the health row; a r
     ['security-alerts', 'unknown'],
   ]);
 });
+
+// B-014-T01: the clone holds the history project_health reads, so coverage and backlog freshness answer the same as
+// a local checkout of the same commit; a clone left shallow by an earlier version is deepened once.
+test('B-014-T01: a clone build answers coverage and backlog freshness as the local checkout does', async () => {
+  const { s, bare, commit } = repository('history');
+  const work = s.checkout;
+  commit('Invented feature, later');
+  const first = git(work, 'rev-parse', 'HEAD');
+  mkdirSync(join(work, 'docs/agents'), { recursive: true });
+  writeFileSync(join(work, '.harness.json'), JSON.stringify({ coverage: { summary: 'coverage/summary.json' } }));
+  writeFileSync(join(work, 'docs/agents/coverage.json'), '{}\n');
+  writeFileSync(
+    join(work, 'docs/BACKLOG.md'),
+    `Current work ledger, reviewed 1 January 2026 against main \`${first.slice(0, 7)}\`.\n\n` +
+      readFileSync(join(work, 'docs/BACKLOG.md'), 'utf8'),
+  );
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'Merge pull request #9 from example/coverage');
+  writeFileSync(join(work, 'docs/notes.md'), 'Invented notes.\n');
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'Merge pull request #10 from example/notes');
+  git(work, 'push', '-q', 'origin', 'main');
+  const data = join(root, 'data-history');
+  const dir = clonePath(data, s);
+  mkdirSync(join(data, 'clones'), { recursive: true });
+  execFileSync('git', ['clone', '-q', '--bare', '--depth', '1', `file://${bare}`, dir]);
+  git(dir, 'remote', 'set-url', 'origin', `https://github.com/${s.ownerName}.git`);
+  assert.equal(await syncClone(data, s), git(bare, 'rev-parse', 'main'));
+  assert.equal(git(dir, 'rev-parse', '--is-shallow-repository'), 'false');
+  const gh = fakeGitHub(bare);
+  const health = async (db, from) => {
+    await rebuildOne(db, (file) => buildFromClone(file, s, from, { fetch: gh.fetch }));
+    return answer(db, 'project_health', {})
+      .projects.find((p) => p.repo === 'history')
+      .activities.filter((a) => ['coverage', 'backlog-freshness'].includes(a.kind));
+  };
+  const fromClone = await health(join(data, 'index.sqlite'), dir);
+  const fromCheckout = await health(join(root, 'history-local.sqlite'), work);
+  assert.deepEqual(fromClone, fromCheckout);
+  assert.deepEqual(
+    fromClone.map((a) => [a.kind, a.state === 'unknown']),
+    [
+      ['coverage', false],
+      ['backlog-freshness', false],
+    ],
+  );
+});
