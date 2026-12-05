@@ -1,5 +1,5 @@
 // F-033-T02: the owner view on the live page, computed from the work graph (src/work-graph.mjs) instead of the
-// dashboard file, with the states and runway of harness solution-dashboard-views.md: each open step is Ready (an agent
+// dashboard file, with the states and runway of harness solution-dashboard-views.md (retired in v12.0.0): each open step is Ready (an agent
 // can start it), Owner (the owner's procedure or decision), Waiting (on work that can still move) or Blocked (its chain
 // reaches an owner step, an unknown or unavailable prerequisite, a cycle or a record marked Blocked, named as its
 // block); the agent runway per repository counts Ready and Waiting agent hours, never work behind a block.

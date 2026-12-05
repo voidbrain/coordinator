@@ -1,8 +1,8 @@
-// F-033-T10: the Gap review of SOLUTION-DASHBOARD.md (tools/solution.mjs, F-097-T03), served from the live index cache.
+// F-033-T10: the Gap review of the retired SOLUTION-DASHBOARD.md (F-033-T06; template F-097-T03), served from the live index cache.
 // Proposals only, each naming the repository that would own the fix; the index never writes a record. F-033-T14: the
 // three kinds that read record text (record prose, a step's page and prerequisites met elsewhere) take it from
-// `texts`, read from the index's local clones (read-tools recordTexts); the dashboard's rules are copied here because
-// tools/solution.mjs, a copied harness tool, does not export them.
+// `texts`, read from the index's local clones (read-tools recordTexts); the rules were copied here from the template's
+// tools/solution.mjs, which dropped them in v12.0.0 (F-122).
 const NEED =
   /\b(?:wait|waits|waiting|request|requests|requested|need|needs|needed|depend|depends|dependency|requires|required|blocked|tracked|recorded in|from that repository)\b/i;
 const OWNER_HUMAN = new Set(['Procedure', 'Decision', 'Both']);

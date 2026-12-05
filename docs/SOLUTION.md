@@ -1,6 +1,6 @@
 # voidbrain solution
 
-This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The [dashboard](SOLUTION-DASHBOARD.md) is generated evidence, not an editable second ledger. The generated dashboard files are interim: GitHub runs their scheduled refresh about once or twice a day, and the target is the live index alone (owner, 2026-12-02, coordinator:B-006: "final solution will only have live index").
+This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The views across repositories are the live index alone (owner, 2026-12-02, coordinator:B-006: "final solution will only have live index"): derived evidence, not an editable second ledger; the generated dashboard file was retired in F-033-T06.
 
 ## The triple loop
 
@@ -347,9 +347,9 @@ Component CI is evidence for its own scope. The solution may wait for component 
 
 Use ordinary B-/F- IDs in this repository's backlog. A solution record's Issue, next action and closure describe coordination, contracts or integration owned here. Add `| Components | nerv:F-120, grover:F-008 |` to its metadata table to link implementation work, with exact manifest IDs. A component may link back using a `Solution` metadata field; do not copy statuses or histories between ledgers.
 
-The owner steers across repositories with the [solution order](solution-order.json). A component step that needs another repository's step names it as `repo:ID` in its Depends on (owner decision 2026-11-24: every project uses step-level dependencies); in this repository a step's `dependsOn` takes `repo:STEP-ID`; prose such as "waits on repo:ID" is not read. The views are refreshed hourly as a PR (F-008; hourly since the owner decision of 2026-11-25, B-004), and a run that changes only the snapshot time or this repository's own revision opens none. Run `npm run solution:refresh` to regenerate the dashboard from GitHub (it reads each component's `main` at one resolved commit) and drop Done order items. `npm run check:solution` reads local checkouts instead. Commit the views only after reviewing their revisions and problems. A failed source stays Unknown and the command exits non-zero, even when a partial view is written.
+The owner steers across repositories with the [solution order](solution-order.json). A component step that needs another repository's step names it as `repo:ID` in its Depends on (owner decision 2026-11-24: every project uses step-level dependencies); in this repository a step's `dependsOn` takes `repo:STEP-ID`; prose such as "waits on repo:ID" is not read. The views are the live index's read tools, rendered by 𖣂 nerv's Workshop; the generated dashboard and its hourly refresh PR were retired in F-033-T06. `npm run check:solution` checks the manifest, the order and the component sources on GitHub. A failed source stays Unknown, never empty.
 
-The coordinator-only procedures (copied only here since harness 10.24.2): [solution refresh](agents/solution-refresh.md) (refresh, verification, adoption in CI), [solution dashboard](agents/solution-dashboard.md) (how the dashboard reads each backlog) and [solution gaps](agents/solution-gaps.md) (the gap review).
+The coordinator-only procedures (copied only here since harness 10.24.2): [solution refresh](agents/solution-refresh.md) (verification, how each backlog is read, adoption in CI). The gap review is the live index's `gap_review` tool ([gap review](agents/gap-review.md)).
 
 ## MCP and execution environments
 

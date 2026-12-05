@@ -1,5 +1,5 @@
 // F-033-T02: the owner view on the live page, from the cache: each open step's state (Ready, Owner, Waiting, Blocked)
-// with the block it reaches, and the agent runway per repository, as harness solution-dashboard-views.md defines them.
+// with the block it reaches, and the agent runway per repository, as harness solution-dashboard-views.md (retired in v12.0.0) defines them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildWorkGraph } from '../src/work-graph.mjs';
