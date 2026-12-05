@@ -74,7 +74,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -601,7 +601,10 @@ export function answer(db, name, args, now = new Date()) {
     }
     // F-032-T01: a node's rank is its own place in the order, else its record's, else null.
     const rank = new Map(c.order.filter((o) => o.rank !== null).map((o) => [o.ref, o.rank]));
-    const graph = buildWorkGraph(c, want);
+    // F-033-T29: the steps closed in the last 7 days (today and the 6 before, in the index host's time zone)
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    const doneSince = new Date(local.getTime() - 6 * 86400000).toISOString().slice(0, 10);
+    const graph = buildWorkGraph(c, { ...want, doneSince });
     for (const n of graph.nodes ?? [])
       n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
     // F-035-T02: a node's area is its first tag (misc when untagged), ranked by the solution's area order.
