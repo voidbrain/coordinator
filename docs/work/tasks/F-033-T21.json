@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "project_health activities: coverage and estimate calibration",
   "goal": "project_health activities: coverage and estimate calibration",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Planned 2026-12-05 in F-033-T19 (its first part): From project-harness:F-105 design (its archive, 2026-11-26 column groups), T03: coverage (with browser coverage where adopted) and estimate calibration (work-items calibrate: steps closed since workItems.estimation.since, whether a re-estimation is due)",
     "Each activity is one entry {kind, last, next, state (fine, due, overdue, never run, unknown), evidence (path or URL)}, the shape F-033-T20 sets; missing or unreadable evidence reads unknown, never fine; tests on fixture repositories committed failing first; docs/SOLUTION.md names the fields",
-    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here"
+    "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here",
+    "2026-12-05, implemented in #236. Both entries are in the F-033-T20 shape. coverage appears when .harness.json sets coverage.summary: trigger event, `last` is the day docs/agents/coverage.json last changed at the indexed commit (git log), evidence is that file. estimate-calibration appears when workItems.estimation is set: `last` is estimation.since, the last re-estimation day. `state` is due when the copied tools/work-items.mjs calibrate() says so on the step files (read in one git cat-file --batch), with its `reasons`; otherwise fine. A reader that cannot date a file or read many at once (the remote reader) leaves both unknown, never fine. Browser coverage is left out because no project adopts it yet (no browserCoverage setting). Checked on the four local checkouts: NERV (coverage 2026-12-02, calibration fine since 2026-11-26), 🦺 Harness, 🚦 Coordinator and FPVBuddy; at most 0.7 s per repository. Test: test/health.test.mjs, committed failing first"
   ],
   "dependsOn": [
     "F-033-T20"
@@ -50,6 +51,10 @@
     {
       "pr": 229,
       "note": "plan"
+    },
+    {
+      "pr": 236,
+      "note": "implemented"
     }
   ]
 }

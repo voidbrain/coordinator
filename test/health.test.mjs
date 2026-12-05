@@ -259,3 +259,68 @@ test('F-033-T20: healthOf serves the rule review and the behaviour checks as eve
   const none = await healthOf({ read: read({}), list: async () => [], today: '2026-12-04' });
   assert.deepEqual(JSON.parse(none.activities), []);
 });
+
+// F-033-T21: coverage and estimate calibration, in the shape F-033-T20 set. Coverage is event-driven: `last` is the day
+// the committed coverage table last changed. Estimate calibration: `last` is the last re-estimation day
+// (workItems.estimation.since), and it is due when `work-items calibrate` would say so on the closed steps.
+test('F-033-T21: healthOf serves coverage and estimate calibration', async () => {
+  const step = (id, baseline, actual, reviewed) => ({
+    id,
+    parent: id.slice(0, 5),
+    status: 'closed',
+    effort: { size: 'small', baselineAgentHours: baseline, actualAgentHours: actual, actualSource: 'stated', reviewed },
+  });
+  const tasks = {
+    'docs/work/tasks/F-001-T01.json': step('F-001-T01', 1, 4, '2026-11-28'),
+    'docs/work/tasks/F-001-T02.json': step('F-001-T02', 1, 1, '2026-11-29'),
+    'docs/work/tasks/F-001-T03.json': { id: 'F-001-T03', parent: 'F-001', status: 'ready', effort: {} },
+  };
+  const files = {
+    '.harness.json': JSON.stringify({
+      coverage: { summary: 'coverage/coverage-summary.json' },
+      workItems: { enabled: true, tasks: 'docs/work/tasks', estimation: { since: '2026-11-26', minSamples: 1 } },
+    }),
+    'docs/agents/coverage.json': '{}',
+    ...Object.fromEntries(Object.entries(tasks).map(([k, v]) => [k, JSON.stringify(v)])),
+  };
+  const reader = {
+    read: async (p) => files[p] ?? null,
+    readAll: async (paths) => paths.map((p) => files[p] ?? null),
+    list: async (d) => (d === 'docs/work/tasks' ? Object.keys(tasks).map((p) => p.split('/').pop()) : []),
+    changed: async (p) => (p === 'docs/agents/coverage.json' ? '2026-12-01' : null),
+    today: '2026-12-04',
+  };
+  const pick = async (r) =>
+    JSON.parse((await healthOf(r)).activities).filter((a) => ['coverage', 'estimate-calibration'].includes(a.kind));
+  assert.deepEqual(await pick(reader), [
+    {
+      kind: 'coverage',
+      trigger: 'event',
+      last: '2026-12-01',
+      next: null,
+      state: 'fine',
+      evidence: 'docs/agents/coverage.json',
+    },
+    {
+      kind: 'estimate-calibration',
+      trigger: 'event',
+      last: '2026-11-26',
+      next: null,
+      state: 'due',
+      evidence: '.harness.json',
+      reasons: [
+        'median actual/baseline 2.5 over 2 closed steps is outside 0.67–1.5',
+        'F-001-T01 took 4x its baseline (outlier threshold 3x)',
+      ],
+    },
+  ]);
+  // a reader that cannot date a file or read many at once: unknown, never fine
+  const { changed: _c, readAll: _r, ...plain } = reader;
+  assert.deepEqual(
+    (await pick(plain)).map((a) => [a.kind, a.state, a.evidence]),
+    [
+      ['coverage', 'unknown', null],
+      ['estimate-calibration', 'unknown', null],
+    ],
+  );
+});

@@ -4,13 +4,16 @@
 // while its commit is the source's, and anything missing reads as unknown (null), never as current.
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
+import { calibrate, estimationDefaults } from '../tools/work-items.mjs';
 
 const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit', 'template', 'reviews', 'activities'];
 const SHA = /^[a-f0-9]{40}$/;
 
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
 // future. `read(path)` answers a file's text or null; `list(dir)` its entry names ([] when absent).
-export async function healthOf({ read, list, today = new Date().toISOString().slice(0, 10) }) {
+// F-033-T21: `changed(path)` answers the day a file last changed at the commit and `readAll(paths)` many files at once;
+// a reader without them leaves coverage and calibration unknown.
+export async function healthOf({ read, list, changed, readAll, today = new Date().toISOString().slice(0, 10) }) {
   let harness = null;
   try {
     harness = JSON.parse((await read('.harness.json')) ?? 'null');
@@ -79,6 +82,42 @@ export async function healthOf({ read, list, today = new Date().toISOString().sl
         ...(text(harness.behaviour?.runner) ? [event('behaviour-checks', null, null)] : []),
       ]
     : [];
+  // F-033-T21: coverage, when the project measures it: the day its committed coverage table last changed.
+  if (harness?.coverage?.summary) {
+    const table = 'docs/agents/coverage.json';
+    const day = changed && (await read(table)) !== null ? await changed(table) : null;
+    activities.push(event('coverage', day && day <= today ? day : null, table));
+  }
+  // Estimate calibration, when steps are estimated: the last re-estimation day, and due when calibrate says so.
+  const estimation = harness?.workItems?.enabled ? harness.workItems.estimation : undefined;
+  if (estimation && typeof estimation === 'object') {
+    let found = null;
+    try {
+      const dir = harness.workItems.tasks ?? 'docs/work/tasks';
+      const names = (await list(dir)).filter((f) => f.endsWith('.json'));
+      const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
+      if (texts) {
+        const c = calibrate(
+          texts.filter(Boolean).map((t) => JSON.parse(t)),
+          { ...estimationDefaults, ...estimation },
+        );
+        found = { since: c.since, due: c.due, reasons: c.reasons };
+      }
+    } catch {
+      // unreadable settings or steps: unknown
+    }
+    const last = found?.since && found.since <= today ? found.since : null;
+    activities.push(
+      found
+        ? {
+            ...event('estimate-calibration', last, '.harness.json'),
+            state: found.due ? 'due' : last ? 'fine' : 'unknown',
+            evidence: '.harness.json',
+            reasons: found.reasons,
+          }
+        : event('estimate-calibration', null, null),
+    );
+  }
   return {
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
@@ -100,6 +139,26 @@ const missing = (fn) => {
 
 export const localReader = (checkout, sha) => ({
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
+  changed: async (path) => missing(() => git(checkout, 'log', '-1', '--format=%cs', sha, '--', path).trim()) || null,
+  // every file in one `git cat-file --batch`; a path not there is null
+  readAll: async (paths) =>
+    missing(() => {
+      const out = execFileSync('git', ['-C', checkout, 'cat-file', '--batch'], {
+        input: paths.map((p) => `${sha}:${p}\n`).join(''),
+        stdio: ['pipe', 'pipe', 'ignore'],
+        maxBuffer: 256 * 1024 * 1024,
+      });
+      let at = 0;
+      return paths.map(() => {
+        const end = out.indexOf(10, at);
+        const size = / blob (\d+)$/.exec(out.subarray(at, end).toString())?.[1];
+        at = end + 1;
+        if (size === undefined) return null;
+        const text = out.subarray(at, at + Number(size)).toString('utf8');
+        at += Number(size) + 1;
+        return text;
+      });
+    }),
   list: async (dir) =>
     missing(() =>
       git(checkout, 'ls-tree', '--name-only', sha, `${dir}/`)
