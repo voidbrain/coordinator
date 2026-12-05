@@ -43,5 +43,10 @@
     "Hand-off from 𖣂 nerv:F-166-T02 (2026-12-05): each `reviews` entry of `project_health` gains `result`, the repository path of the document its last run wrote (the audit report, the review page), or null when none is known; read at the indexed commit; tests on fixture repositories",
     "docs/SOLUTION.md names the field; NERV reads it with a fallback when absent (nerv:F-166-T06)"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 218,
+      "note": "planned"
+    }
+  ]
 }
