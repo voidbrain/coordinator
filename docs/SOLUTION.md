@@ -226,8 +226,26 @@ NERV's rules, which bind every producer alike:
 | `repeat` | never | absent on the first reminder; `{n: 1, at}` at 21:00 five days later; then `n` + 1 at 21:00 each day |
 | Clear | the hub deletes the row when the condition clears | the battery is stored or retired: the key disappears |
 | `announceClear` | `true` | `false` (the owner stored it) |
+| Heartbeat (`lastReadAt`) | the hub stores the time of the last `grover_alerts` call | the MCP service stores the time of the last call of its alerts tool |
 
 A battery stored and later left charged again gets a new `since`: a new episode, after the old one cleared.
+
+### Heartbeat and producer fallback
+
+Nothing outside NERV tells the owner that NERV has stopped delivering (practices transfer report, C3 and X1; coordinator:F-018-T04). This part lets a producer notice it and reach the owner itself. It is additive under [Versioning](#versioning): no field and no tool is added, so `alerts/1` and the schema stay as they are.
+
+- **What the producer observes**: every successful call of its alerts tool by the consumer is the heartbeat. The producer stores the time of the last one (`lastReadAt`) durably, so a producer restart does not restart the count. A read proves that NERV's poller runs and reaches the producer; whether NERV then delivered is NERV's own check (its inbox always records the alert, and a second base watching the main one is nerv:F-135). An explicit acknowledgement tool is not added: it would be a second write path into a read-only tool surface for a case the read already covers.
+- **Interval**: NERV polls every `pollSeconds`, 60 by default and at most 600 (nerv:F-122's design). The producer never assumes a shorter interval.
+- **N = 30 minutes**: "NERV has not acknowledged" means no read for 30 minutes. Justified by: three polls at the longest allowed interval (3 × 600 s), so a slow but working poller never trips it; twice NERV's own 15-minute unreachable window, so a short network outage that NERV already reports does not make both sides speak at once; short enough that a serious night alert (a pH or EC out of range, a stopped feed) still reaches the owner within the hour.
+- **Never dropped**: an alert NERV has not read stays open in the producer's snapshot; it is not removed, rotated out or marked handed over because nobody read it. When reads return, NERV's first-poll listing delivers what is still open.
+- **Fallback, after N minutes without a read**: the producer tells the owner through its own path, once per outage, and once more when reads return ("NERV reads alerts again"). The night classes above apply: during quiet hours (22:00 to 07:00) the outage notice goes out at once only if a serious alert is open, otherwise it waits until 07:00; an alert raised during the outage follows the same rule. While the outage lasts, a new serious alert gets its own notice; minor ones do not.
+
+| Producer | Its own owner notice path | What it does after N minutes |
+|---|---|---|
+| grover | none today; to build (proposal, coordinator:F-018-T05): a notice from Grover's own client (for example a browser push) and a banner in it | one notice "NERV has not read Grover's alerts since <time>", listing the open serious alerts; a banner in the client while the outage lasts; one notice when reads return |
+| fpvbuddy | none today; to build (proposal, coordinator:F-018-T05): a notice from the FPVBuddy app itself | its storage reminders are minor: no outage notice at night; at the next 21:00 the app shows the open storage reminders itself while NERV is not reading; one line when reads return |
+
+The fallback is the producer's; it never sends through NERV's channels (Telegram, NERV's push), which may be the very thing that is down.
 
 ### Versioning
 
