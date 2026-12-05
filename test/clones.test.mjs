@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { rebuild, rebuildOne } from '../src/live-index.mjs';
 import { askpass, buildFromClone, clonePath, syncClone } from '../src/clones.mjs';
 import { answer } from '../src/read-tools.mjs';
+import { DatabaseSync } from 'node:sqlite';
 
 const root = mkdtempSync(join(tmpdir(), 'clones '));
 test.after(() => rmSync(root, { recursive: true, force: true }));
@@ -302,4 +303,20 @@ test('B-014-T01: a clone build answers coverage and backlog freshness as the loc
       ['backlog-freshness', false],
     ],
   );
+});
+
+// F-033-T31: the clone fetches the release tags, so the health row knows the newest one.
+test('F-033-T31: a clone build records the newest release tag', async () => {
+  const { s, bare } = repository('tagged');
+  for (const tag of ['v0.9.2', 'v0.10.0']) git(bare, 'tag', tag, 'main');
+  const data = join(root, 'data-tags');
+  const db = join(data, 'index.sqlite');
+  await syncClone(data, s);
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: fakeGitHub(bare).fetch }));
+  const d = new DatabaseSync(db, { readOnly: true });
+  try {
+    assert.equal(d.prepare('SELECT release_tag FROM health WHERE repo = ?').get('tagged').release_tag, 'v0.10.0');
+  } finally {
+    d.close();
+  }
 });
