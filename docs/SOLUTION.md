@@ -102,6 +102,7 @@ Contracts are owned by the component that publishes them; this table links, it d
 | Every component | project-harness release | `version` in its `.harness.json` (all nine on 10.21.4 on 2026-11-26: nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks and this repository; read from the dashboard) |
 | nerv | Grover hub MCP tools | Grover's MCP tool names and `PROTOCOL_VERSION` (MQTT, inside Grover) |
 | nerv (nerv:F-147), agents on the base | coordinator live index MCP tools | the tool names and `version` 1 in the [live index contract](#live-index-contract) (coordinator:F-024-T04) |
+| Every UI component (nerv, grover `apps/client`, fpvbuddy, hobo, openbando) and bricks | Angular 22, the one major for the solution (coordinator:F-012-T01) | `@angular/core` in each `package.json` on `main`, read 2026-12-05: nerv `22.3.2` (root `package.json`, which builds `web/src`), grover `apps/client` `^22.3.0`, fpvbuddy `^22.3.0` (upgraded from 21 in fpvbuddy:F-007, [voidbrain/FPVBuddy#15](https://github.com/voidbrain/FPVBuddy/pull/15); its owner phone check fpvbuddy:F-007-T04 is open), hobo `^22.3.0`, openbando `^22.3.0`, bricks `^22.3.0`. A new major moves every UI component together, as a coordination record here |
 | nerv | gauntlet-protocol | the vendored package `@voidbrain/gauntlet-protocol` in nerv's `package.json` (0.11.1 on 2026-11-26, `vendor/voidbrain-gauntlet-protocol-0.11.1.tgz`), used by `tools/gauntlet.mjs` |
 
 The pinned values above are a dated reading, not live status; the owning repositories are authoritative.
