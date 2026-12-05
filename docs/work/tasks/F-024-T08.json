@@ -39,7 +39,12 @@
   "validation": [
     "npm run check:fast; final applicable CI"
   ],
-  "prs": [],
+  "prs": [
+    {
+      "pr": 241,
+      "note": "not before 2026-12-15"
+    }
+  ],
   "areas": [
     "live-index-migration"
   ]
