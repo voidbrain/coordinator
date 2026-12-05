@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "B-013-T01",
+  "parent": "B-013",
+  "title": "The refresh workflow updates its PR's branch when main moved",
+  "goal": "A green refresh PR merges itself without anyone updating it",
+  "status": "planned",
+  "acceptance": [
+    "Failing check first: a test of the workflow step (or the script it calls) showing a PR behind main is updated (`gh pr update-branch`) before auto-merge is enabled, and on every run that finds the PR open",
+    "Or, if F-033-T06 retires the dashboard refresh first, close this record with it"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/positions.mjs",
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/**",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 232,
+      "note": "plan"
+    }
+  ]
+}
