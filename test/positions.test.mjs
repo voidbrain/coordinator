@@ -1,6 +1,7 @@
 // F-035-T06 (option B, owner 2026-12-04): Now pins and per-area positions live in the coordinator-owned
 // docs/solution-positions.json. The reorder job validates and rewrites it; the live index ranks work-graph nodes:
-// Now in order, then area by area (each area's positions, then its unpositioned work by ID), then the rest by ID.
+// Now in order, then area by area (each area's positions, then its unpositioned work), then the rest; unpositioned work
+// by priority (B-012: rank, dependencies, then ID; this fixture ranks nothing, so by ID).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
