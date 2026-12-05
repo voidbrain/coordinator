@@ -27,6 +27,17 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # SBOM for every stack (template docs/apply/write-ci.md, "SBOM"; coordinator:F-023-T01). npm sbom needs package.json's version.
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Upload CycloneDX SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Format (Prettier) and lint (ESLint) the project's own tools and tests
         run: npm run format:check && npm run lint
       - name: Overview readers and gap review on the fixtures

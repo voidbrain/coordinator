@@ -4,7 +4,7 @@
   "parent": "F-023",
   "title": "SBOM step in the coordinator CI",
   "goal": "CI attaches a CycloneDX SBOM from the lock file",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "`ci.yml` generates the SBOM from the lock file and uploads it as an artifact, action pinned by SHA",
     "The workflow run shows the artifact"
@@ -38,6 +38,10 @@
     {
       "pr": 92,
       "note": "plan"
+    },
+    {
+      "pr": 246,
+      "note": "SBOM step in ci.yml; package.json gets version 0.0.0 (npm sbom needs it)"
     }
   ],
   "areas": [
