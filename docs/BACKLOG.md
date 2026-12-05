@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 93.25 h agent + 2.5 h owner across 65 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 96.25 h agent + 2.5 h owner across 67 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -118,6 +118,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-014-T01: [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded; [PR #242](https://github.com/voidbrain/coordinator/pull/242) fix and test failing first. Recorded in #238; fix #242 |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---
+### <a id="b-015"></a>[🐞 B-015](#top)
+
+**Search matches a word inside another word: "fixed wing" finds a step that says "fixed" and "showing"**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written (Planned).
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV owner 2026-12-05 in chat: searching "fixed wing" (or fixed+wing) lists "Re-measure gemma4:12b on the fixed pack and record it" (gauntlet:B-006-T03). `search` tests each word with `text.includes(w)` (src/read-tools.mjs), so "wing" matches inside "showing". |
+| **Reproduce** | `search` with query "fixed wing": gauntlet:B-006-T03 is a hit. |
+| **Check** | B-015-T01: a word matches only at the start of a word in the text ("wing" finds "wing" and "wings", never "showing"); a quoted query matches the words next to each other; test committed failing first. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written | 1 h | 0 h | 1 h | Planned | live-index-migration |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-015.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Owner report in the NERV chat 2026-12-05; [#269](https://github.com/voidbrain/coordinator/pull/269) |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
@@ -882,7 +920,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 5.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-036-T01 — search: text across every repository's open records and steps (Implemented; verification pending).
 
@@ -898,7 +936,8 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-036-t01"></a>F-036-T01 — search: text across every repository's open records and steps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented |
 | 🟡 Medium | <a id="f-036-t02"></a>F-036-T02 — search: every word matches on its own, punctuation ignored, with area, hours and state on each hit | 2 h | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented |
-| 🟡 Medium | **Total** | 3.5 h | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | |
+| 🟡 Medium | <a id="f-036-t03"></a>F-036-T03 — search: ideas too (docs/ideas), with the evaluation they link | 2 h | 0 h | 2 h | Planned | live-index-migration | — |
+| 🔴 Large | **Total** | 5.5 h | 0 h (0 of 3 steps recorded) | 5.5 h | 0 of 3 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -907,7 +946,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented · F-036-T02: [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217) |
+| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented · F-036-T02: [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217); [#269](https://github.com/voidbrain/coordinator/pull/269) |
 | Opened | 2026-12-04 |
 | Verification | Pending |
 | Reviewed | 2026-12-04 |
