@@ -18,6 +18,8 @@ const COLUMNS = [
   'reviews',
   'activities',
   'solution',
+  'bricks_version',
+  'release_tag',
 ];
 const SHA = /^[a-f0-9]{40}$/;
 
@@ -35,6 +37,7 @@ export async function healthOf({
   lastJob,
   landed,
   descends,
+  tags,
   names = [],
   today = new Date().toISOString().slice(0, 10),
 }) {
@@ -191,7 +194,23 @@ export async function healthOf({
       event('cross-project-audit', audit.last, audit.result),
     ];
   }
+  // F-033-T31: the package.json dependency on Bricks, and the newest vX.Y.Z tag (pre-releases left out)
+  let pkg = null;
+  try {
+    pkg = JSON.parse((await read('package.json')) ?? 'null');
+  } catch {
+    // not valid JSON: unknown
+  }
+  const bricks = pkg?.dependencies?.['@voidbrain/bricks'] ?? pkg?.devDependencies?.['@voidbrain/bricks'];
+  const semver = (t) => /^v(\d+)\.(\d+)\.(\d+)$/.exec(t)?.slice(1).map(Number);
+  const releases = (tags ? await tags() : []).filter(semver);
+  const newer = (a, b) => {
+    const [x, y] = [semver(a), semver(b)];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  };
   return {
+    bricks_version: text(bricks),
+    release_tag: releases.sort(newer).at(-1) ?? null,
     solution: solution && JSON.stringify(solution),
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
@@ -483,6 +502,8 @@ export const localReader = (checkout, sha, store = STORE) => ({
     }),
   descends: (child, parent) => missing(() => git(checkout, 'merge-base', '--is-ancestor', parent, child)) !== null,
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
+  // F-033-T31: the checkout's or clone's v* tags
+  tags: async () => (missing(() => git(checkout, 'tag', '--list', 'v*')) ?? '').split('\n').filter(Boolean),
   // F-033-T25: a shallow clone has no history to date a file by: null, never the tip's day
   changed: async (path) =>
     missing(() => git(checkout, 'rev-parse', '--is-shallow-repository').trim()) === 'false'
@@ -558,6 +579,8 @@ export async function addHealth(db, repo, readerFor, github) {
       reviews: null,
       activities: null,
       solution: null,
+      bricks_version: null,
+      release_tag: null,
     };
     try {
       if (sha) {
@@ -582,6 +605,8 @@ export async function addHealth(db, repo, readerFor, github) {
       found.reviews,
       found.activities,
       found.solution,
+      found.bricks_version,
+      found.release_tag,
     );
   } finally {
     d.close();
