@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog ([dashboard](SOLUTION-DASHBOARD.md)). [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 91.25 h agent + 3.25 h owner across 68 open steps of 18 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 92.25 h agent + 3.25 h owner across 69 open steps of 18 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -80,6 +80,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-012-T01: [PR #223](https://github.com/voidbrain/coordinator/pull/223) implemented. [#223](https://github.com/voidbrain/coordinator/pull/223) |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---
+### <a id="b-013"></a>[🐞 B-013](#top)
+
+**A refresh PR waits forever once main moves: auto-merge needs it up to date and nothing updates it**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-013-T01 — The refresh workflow updates its PR's branch when main moved (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-05 by the agent after the owner asked "why coordinator has pr#219 6h ago?": the scheduled refresh PR #219 (opened 01:51 UTC, checks green, auto-merge on) was 38 commits behind main. Branch protection requires an up-to-date branch, so GitHub's auto-merge never fires, and the workflow, which runs only a few times a day although scheduled hourly, does not update the branch. |
+| **Reproduce** | Let the refresh workflow open its PR, then merge any other PR to main: the refresh PR stays open, green, with auto-merge on, until someone updates its branch (`node tools/merge-when-green.mjs 219` did). |
+| **Check** | A refresh PR behind main is brought up to date and merges on green without a person or an agent; or, if the dashboard file retires first (F-033-T06), the workflow and this record close with it. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-013-t01"></a>B-013-T01 — The refresh workflow updates its PR's branch when main moved | 1 h | 0 h | 1 h | Planned | live-index-migration | [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-013.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-013-T01: [PR #232](https://github.com/voidbrain/coordinator/pull/232) plan. Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232) |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
