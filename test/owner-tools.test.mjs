@@ -187,7 +187,7 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     evidence: null,
     gaps,
   });
-  // the snapshot is the oldest read in the cache (2026-11-27T09:00Z), 27 hours before: overdue past a day
+  // the answer's snapshot (the newest read, 2026-11-27T09:05Z), 26 hours before: overdue past a day
   assert.deepEqual(kind('snapshot-age'), {
     kind: 'snapshot-age',
     trigger: 'event',
@@ -195,7 +195,7 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     next: null,
     state: 'overdue',
     evidence: null,
-    hours: 27,
+    hours: 26,
   });
   // no coordinator row: the stored entries are unknown, never fine
   const d2 = new DatabaseSync(db);

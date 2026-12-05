@@ -9,7 +9,16 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { calibrate, estimationDefaults } from '../tools/work-items.mjs';
 
-const COLUMNS = ['repo', 'commit_sha', 'harness_version', 'last_audit', 'template', 'reviews', 'activities'];
+const COLUMNS = [
+  'repo',
+  'commit_sha',
+  'harness_version',
+  'last_audit',
+  'template',
+  'reviews',
+  'activities',
+  'solution',
+];
 const SHA = /^[a-f0-9]{40}$/;
 
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
@@ -38,8 +47,8 @@ export async function healthOf({
   const text = (v) => (typeof v === 'string' && v ? v : null);
   // F-033-T16: the newest dated entry of a folder, none in the future, with its path (on a day with several, a
   // Markdown report before a manifest).
-  const newestFile = async (dir) => {
-    const dated = (await list(dir))
+  const newestFile = async (dir, names) => {
+    const dated = (names ?? (await list(dir)))
       .map((f) => ({ f, d: /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1] }))
       .filter(({ d }) => d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today)
       .sort(
@@ -151,7 +160,39 @@ export async function healthOf({
   if (harness && (ledger !== null || harness.workItems?.enabled)) {
     activities.push(await backlogFreshness({ harness, ledger, read, list, landed, descends, today }));
   }
+  // F-033-T25: the solution row's stored part, for the coordinator only: when the order and SOLUTION.md last changed,
+  // SOLUTION.md's version compatibility table, and the newest cross-project audit report in docs/audits.
+  let solution = null;
+  if (harness?.solution?.role === 'coordinator') {
+    const day = async (path) => {
+      const d = changed && (await read(path)) !== null ? await changed(path) : null;
+      return d && d <= today ? d : null;
+    };
+    const md = (await read('docs/SOLUTION.md')) ?? '';
+    const table = /^### Version compatibility\n\n((?:\|.*\n?)+)/m.exec(md)?.[1];
+    const contracts = (table ?? '')
+      .split('\n')
+      .slice(2)
+      .filter((l) => l.startsWith('|'))
+      .map((l) => l.slice(1, l.trimEnd().endsWith('|') ? l.trimEnd().length - 1 : undefined).split('|'))
+      .map(([consumer, dependsOn, pinnedBy]) => ({
+        consumer: consumer?.trim(),
+        dependsOn: dependsOn?.trim(),
+        pinnedBy: pinnedBy?.trim(),
+      }));
+    const audits = (await list('docs/audits')).filter((f) => /cross-project/.test(f));
+    const audit = await newestFile('docs/audits', audits);
+    const contractDay = table ? await day('docs/SOLUTION.md') : null;
+    solution = [
+      event('order-age', await day('docs/solution-order.json'), 'docs/solution-order.json'),
+      table && contractDay
+        ? { ...event('contract-versions', contractDay, 'docs/SOLUTION.md'), contracts }
+        : event('contract-versions', null, null),
+      event('cross-project-audit', audit.last, audit.result),
+    ];
+  }
   return {
+    solution: solution && JSON.stringify(solution),
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
@@ -442,7 +483,11 @@ export const localReader = (checkout, sha, store = STORE) => ({
     }),
   descends: (child, parent) => missing(() => git(checkout, 'merge-base', '--is-ancestor', parent, child)) !== null,
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
-  changed: async (path) => missing(() => git(checkout, 'log', '-1', '--format=%cs', sha, '--', path).trim()) || null,
+  // F-033-T25: a shallow clone has no history to date a file by: null, never the tip's day
+  changed: async (path) =>
+    missing(() => git(checkout, 'rev-parse', '--is-shallow-repository').trim()) === 'false'
+      ? missing(() => git(checkout, 'log', '-1', '--format=%cs', sha, '--', path).trim()) || null
+      : null,
   // every file in one `git cat-file --batch`; a path not there is null
   readAll: async (paths) =>
     missing(() => {
@@ -506,7 +551,14 @@ export async function addHealth(db, repo, readerFor, github) {
     for (const c of COLUMNS) if (!have.has(c)) d.exec(`ALTER TABLE health ADD COLUMN ${c}`);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     const sha = SHA.test(s?.commit_sha ?? '') ? s.commit_sha : null;
-    let found = { harness_version: null, last_audit: null, template: null, reviews: null, activities: null };
+    let found = {
+      harness_version: null,
+      last_audit: null,
+      template: null,
+      reviews: null,
+      activities: null,
+      solution: null,
+    };
     try {
       if (sha) {
         const reader = readerFor(sha, s.owner_name);
@@ -529,6 +581,7 @@ export async function addHealth(db, repo, readerFor, github) {
       found.template,
       found.reviews,
       found.activities,
+      found.solution,
     );
   } finally {
     d.close();

@@ -639,7 +639,49 @@ export function answer(db, name, args, now = new Date()) {
       nothingToDo: view.nothingToDo,
     };
   }
-  if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now, ownerTurn()) };
+  if (name === 'project_health') {
+    const projects = healthOfProjects(c, now, ownerTurn());
+    // F-033-T25: one solution row: the coordinator's stored entries, the gap review's count and the snapshot's age
+    const today = now.toISOString().slice(0, 10);
+    const entry = (kind, last, state, more = {}) => ({
+      kind,
+      trigger: 'event',
+      last,
+      next: null,
+      state,
+      evidence: null,
+      ...more,
+    });
+    const row = c.health.find((h) => {
+      const s = c.sources.find((x) => x.repo === h.repo);
+      return h.solution && s?.commit_sha && h.commit_sha === s.commit_sha;
+    });
+    let stored = null;
+    try {
+      stored = JSON.parse(row?.solution ?? 'null');
+    } catch {
+      // unreadable: unknown
+    }
+    const days = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
+    const gaps = gapReview(c, buildWorkGraph(c), projects, done, recordTexts(db, c)).length;
+    const hours = head.snapshot ? Math.floor((now - Date.parse(head.snapshot)) / 3600000) : null;
+    return {
+      ...head,
+      projects,
+      solution: {
+        repo: Array.isArray(stored) ? row.repo : null,
+        activities: [
+          ...(Array.isArray(stored)
+            ? stored.map((a) => (a.kind === 'order-age' && a.last ? { ...a, days: days(a.last) } : a))
+            : ['order-age', 'contract-versions', 'cross-project-audit'].map((k) => entry(k, null, 'unknown'))),
+          entry('gap-review', today, gaps ? 'due' : 'fine', { gaps }),
+          hours === null
+            ? entry('snapshot-age', null, 'unknown')
+            : entry('snapshot-age', head.snapshot.slice(0, 10), hours < 24 ? 'fine' : 'overdue', { hours }),
+        ],
+      },
+    };
+  }
   if (name === 'gap_review') {
     const texts = recordTexts(db, c);
     return {
