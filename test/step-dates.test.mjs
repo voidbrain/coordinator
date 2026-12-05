@@ -134,3 +134,71 @@ test('a history git cannot read is a problem row, never a throw', async (t) => {
   assert.equal((await addStepDates(db, 'alpha', work)).size, 0);
   assert.match(answer(db, 'work_graph', {}).sourceProblems.at(-1).message, /^step days could not be read/);
 });
+
+// F-033-T29: the steps closed in the last 7 days are done nodes even when nothing depends on them; an archived one
+// keeps the title its task file had. They add no edges and no hours.
+test('F-033-T29: work_graph serves the steps closed in the last 7 days as done nodes', async (t) => {
+  const work = mkdtempSync(join(tmpdir(), 'recent done '));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  mkdirSync(join(work, 'docs/work/tasks'), { recursive: true });
+  git(work, ['init', '-q', '-b', 'main']);
+  const day = (when, files) => {
+    for (const [id, status] of Object.entries(files)) {
+      const file = join(work, 'docs/work/tasks', `${id}.json`);
+      if (status === null) rmSync(file);
+      else writeFileSync(file, task(id, status));
+    }
+    git(work, ['add', '-A']);
+    git(work, ['commit', '-qm', when], { GIT_AUTHOR_DATE: when, GIT_COMMITTER_DATE: when });
+  };
+  day('2026-11-20T10:00:00Z', {
+    'F-001-T06': 'planned',
+    'F-001-T07': 'planned',
+    'F-001-T08': 'planned',
+    'F-001-T09': 'planned',
+  });
+  day('2026-11-26T10:00:00Z', { 'F-001-T07': 'closed' });
+  day('2026-12-03T10:00:00Z', { 'F-001-T06': 'closed', 'F-001-T08': 'closed' });
+  day('2026-12-04T10:00:00Z', { 'F-001-T08': null });
+  const sha = git(work, ['rev-parse', 'HEAD']);
+  const db = join(work, 'index.sqlite');
+  write(
+    db,
+    'alpha',
+    {
+      repo: 'alpha',
+      owner_name: 'example/alpha',
+      ref: 'main',
+      commit_sha: sha,
+      read_at: '2026-12-05T09:00:00.000Z',
+      layout: 'source-owned',
+    },
+    {
+      records: [],
+      steps: [step('F-001-T06', 'closed'), step('F-001-T07', 'closed'), step('F-001-T09', 'planned')],
+      depends_on: [],
+      prs: [],
+      problems: [],
+    },
+  );
+  process.env.TZ = 'Europe/Rome';
+  const now = new Date('2026-12-05T12:00:00Z');
+  const before = answer(db, 'work_graph', {}, now);
+  await addStepDates(db, 'alpha', work);
+  const g = answer(db, 'work_graph', {}, now);
+  const nodes = new Map(g.nodes.map((n) => [n.id, n]));
+  assert.equal(nodes.get('alpha:F-001-T06')?.state, 'done', 'closed 2 days ago, nothing depends on it');
+  assert.equal(nodes.get('alpha:F-001-T06').closedOn, '2026-12-03');
+  assert.equal(nodes.get('alpha:F-001-T07'), undefined, 'closed 9 days ago');
+  assert.equal(nodes.get('alpha:F-001-T08')?.state, 'done', 'archived yesterday');
+  assert.equal(nodes.get('alpha:F-001-T08').title, 'Invented F-001-T08');
+  assert.deepEqual(g.edges, before.edges);
+  assert.equal(g.totalHours, before.totalHours);
+  assert.deepEqual(g.criticalPath, before.criticalPath);
+  // filters apply to them as to other nodes
+  assert.equal(
+    answer(db, 'work_graph', { lane: 'owner' }, now).nodes.some((n) => n.state === 'done'),
+    false,
+  );
+  assert.ok(answer(db, 'work_graph', { repo: 'alpha' }, now).nodes.some((n) => n.id === 'alpha:F-001-T08'));
+});
