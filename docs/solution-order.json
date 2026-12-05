@@ -70,6 +70,15 @@
     {
       "ref": "grover:F-003",
       "note": "hardware bring-up on the Pi (P1, needs the device)"
+    },
+    {
+      "ref": "bricks:B-002"
+    },
+    {
+      "ref": "bricks:B-003"
+    },
+    {
+      "ref": "bricks:B-004"
     }
   ]
 }
