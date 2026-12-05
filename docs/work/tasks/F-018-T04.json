@@ -4,7 +4,7 @@
   "parent": "F-018",
   "title": "Add a heartbeat and the producer fallback to the alert contract",
   "goal": "The contract says how a producer learns that NERV has stopped acknowledging, and what it does then",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "[SOLUTION, \"Alert contract\"](docs/SOLUTION.md#alert-contract) gains a heartbeat: what the producer can observe about the consumer (the last time its snapshot was read, or an explicit acknowledgement), its interval, and what counts as \"NERV has not acknowledged for N minutes\" with N stated and justified",
     "The fallback is written per producer table: what grover and fpvbuddy do when N minutes pass without an acknowledgement (their own owner notice path, quiet-hour rules, how often, and the clear when acknowledgement returns); a producer never silently drops an alert it could not hand over",
@@ -34,7 +34,7 @@
     "estimate": "2 h agent",
     "basis": "The report's 2 h for the coordinator side: one contract section, two producer rows and the schema. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
@@ -42,6 +42,10 @@
     {
       "pr": 92,
       "note": "plan"
+    },
+    {
+      "pr": 250,
+      "note": "SOLUTION Heartbeat and producer fallback; no schema change"
     }
   ],
   "areas": [
