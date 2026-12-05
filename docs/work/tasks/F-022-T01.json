@@ -4,7 +4,7 @@
   "parent": "F-022",
   "title": "Write the baseline and the cross-project audit check",
   "goal": "A baseline in SOLUTION, a per-repository check in the audit and a page of copy-paste commands for the owner",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "SOLUTION has the baseline table; the cross-project audit page or tool reads each repository's settings with `gh api` and lists the gaps, an unreadable setting as unknown",
     "A page `docs/reviews/2026-11-security-baseline.md` has, per repository, the exact `gh api` commands to turn each missing setting on and the expected read-back",
@@ -35,7 +35,7 @@
     "estimate": "1 h agent",
     "basis": "The report's 1 h for the agent side. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
     "reviewed": "2026-11-26",
-    "agentHours": 1,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
@@ -43,6 +43,10 @@
     {
       "pr": 92,
       "note": "plan"
+    },
+    {
+      "pr": 248,
+      "note": "baseline in SOLUTION, audit check 6, owner command page"
     }
   ],
   "areas": [
