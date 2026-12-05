@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "work_graph: each node carries the day it was implemented and the day it was closed",
   "goal": "NERV can show what finished recently and when a prerequisite closed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Needed by nerv:F-164-T66 (Done in the side column: steps finished in the last 7 days, each with its day) and nerv:F-164-T71 (a closed prerequisite shows its date); found by nerv queue 1 on 2026-12-05: work_graph serves no such day",
     "The cache records, per step, the first commit on the default branch where its task file reads implemented and where it reads closed (or an archive move), as a date in the solution time zone; work_graph nodes carry implementedOn and closedOn (null when unknown or not yet); existing nodes are backfilled from git history on the next refresh",
-    "Tests committed failing first: a fixture repository with a step moved planned, implemented, closed on three days; the node reads those days; a step closed straight from planned has implementedOn null"
+    "Tests committed failing first: a fixture repository with a step moved planned, implemented, closed on three days; the node reads those days; a step closed straight from planned has implementedOn null",
+    "2026-12-05, implemented (queue 2 batch 8): src/step-dates.mjs reads each repository's task-folder history at the cached commit (git log --first-parent, so a PR counts on its merge day) into a step_dates table on every rebuild from a clone or local checkout; work_graph nodes carry implementedOn and closedOn (YYYY-MM-DD in the index host's time zone, which is the assumption for \"the solution time zone\": the service runs on the owner's machine; null for a record node, a remote read, or unknown). A deleted task file (archive move) counts as closed. Tests in test/step-dates.test.mjs (failing first). Note: work_graph serves a closed step only as a prerequisite or target node, so nerv:F-164-T66 reads closed steps it needs from those nodes or asks for a closed-steps list"
   ],
   "dependsOn": [],
   "resources": [

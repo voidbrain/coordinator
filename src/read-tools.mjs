@@ -74,7 +74,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -322,6 +322,13 @@ export function load(db) {
         }
       })(),
       health: loadHealth(d),
+      stepDates: (() => {
+        try {
+          return all('SELECT * FROM step_dates');
+        } catch {
+          return []; // a cache from before F-033-T28 has no table yet
+        }
+      })(),
       merged: (() => {
         try {
           return all('SELECT * FROM merged_prs ORDER BY repo, merged_at');
@@ -612,7 +619,11 @@ export function answer(db, name, args, now = new Date()) {
     );
     // F-033-T08: each node's state and block, from the whole graph so a filter never hides a block's cause.
     const view = ownerView(buildWorkGraph(c));
+    // F-033-T28: the day a step first read implemented and closed on the default branch (null when unknown or not yet).
+    const days = new Map(c.stepDates.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
+      n.implementedOn = days.get(n.id)?.implemented_on ?? null;
+      n.closedOn = days.get(n.id)?.closed_on ?? null;
       const s = view.states.get(n.id);
       n.ownerState = s?.state ?? (n.state === 'done' ? 'Done' : null);
       n.block = s?.block ?? null;

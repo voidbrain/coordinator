@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-033-T29",
+  "parent": "F-033",
+  "title": "work_graph: serve steps closed in the last 7 days as done nodes",
+  "goal": "NERV's Done list (nerv:F-164-T66) sees every recently closed step, not only those something depends on",
+  "status": "planned",
+  "acceptance": [
+    "Found 2026-12-05 in F-033-T28 (queue 2 batch 8): work_graph serves a closed step only as a prerequisite or a target node, so a closed step nothing depends on never reaches nerv:F-164-T66's Done list even though its closedOn is now known",
+    "work_graph adds, as state done nodes, the steps whose closedOn is within the last 7 days (in the index host's time zone) and that are still in a tasks folder or archived; filters (repo, lane, area) apply to them as to other nodes; they add no edges and no hours",
+    "Tests committed failing first: a closed step with no dependants closed 2 days ago is a done node; one closed 9 days ago is not; totals and critical path are unchanged"
+  ],
+  "dependsOn": [
+    "F-033-T28"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "src/work-graph.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 1,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}

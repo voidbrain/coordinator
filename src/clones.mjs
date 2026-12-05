@@ -11,6 +11,7 @@ import { buildLocal } from '../tools/backlog-index.mjs';
 import { addHealth, localReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
+import { addStepDates } from './step-dates.mjs';
 
 const run = promisify(execFile);
 const ASKPASS =
@@ -146,6 +147,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addHealth(file, s.repo, (sha) => localReader(dir, sha), { branch: s.ref, token, fetch });
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
+  await addStepDates(file, s.repo, dir);
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }
 

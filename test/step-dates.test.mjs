@@ -13,7 +13,6 @@ import { addStepDates } from '../src/step-dates.mjs';
 
 const env = {
   ...process.env,
-  TZ: 'Europe/Rome',
   GIT_CONFIG_GLOBAL: '/dev/null',
   GIT_CONFIG_NOSYSTEM: '1',
   GIT_AUTHOR_NAME: 'Fixture',
@@ -23,7 +22,8 @@ const env = {
 };
 const git = (dir, args, extra = {}) =>
   execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', env: { ...env, ...extra } }).trim();
-const task = (id, status) => JSON.stringify({ version: 1, id, parent: 'F-001', title: `Invented ${id}`, status }, null, 2);
+const task = (id, status) =>
+  JSON.stringify({ version: 1, id, parent: 'F-001', title: `Invented ${id}`, status }, null, 2);
 
 // One commit per day; 23:30 UTC is already the next day in the solution's time zone (Europe/Rome in the fixture).
 function history(t) {
@@ -125,4 +125,12 @@ test('a cache with no step dates answers null days', (t) => {
   const { work, sha } = history(t);
   const db = cache(t, work, sha);
   for (const n of answer(db, 'work_graph', {}).nodes) assert.deepEqual([n.implementedOn, n.closedOn], [null, null]);
+});
+
+test('a history git cannot read is a problem row, never a throw', async (t) => {
+  const { work, sha } = history(t);
+  const db = cache(t, work, sha);
+  rmSync(join(work, '.git'), { recursive: true, force: true });
+  assert.equal((await addStepDates(db, 'alpha', work)).size, 0);
+  assert.match(answer(db, 'work_graph', {}).sourceProblems.at(-1).message, /^step days could not be read/);
 });
