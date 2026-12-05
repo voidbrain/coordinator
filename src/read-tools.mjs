@@ -11,7 +11,7 @@ import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
-import { gapReview, NOT_SERVED } from './gap-review.mjs';
+import { gapReview } from './gap-review.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -130,7 +130,7 @@ export const TOOLS = [
   {
     name: 'gap_review',
     description:
-      "The dashboard's gap review (F-033-T10): proposals only, each with kind, where, evidence and the repository that would own the fix: a prerequisite missing or in an unreadable source, an open record with no next step, steps without an estimate, an order item not in its backlog, a project behind its template's latest release; notServed names the kinds that need record text the index does not cache.",
+      "The dashboard's gap review (F-033-T10): proposals only, each with kind, where, evidence and the repository that would own the fix: a prerequisite missing or in an unreadable source, an open record with no next step, steps without an estimate, an order item not in its backlog, a project behind its template's latest release, and (F-033-T14, from the local clones) a cross-repository need with no counterpart, a step that waits on done work and the owner's turn without a page; notServed names the repositories whose record text could not be read.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -190,6 +190,61 @@ function parse(name, args) {
 }
 
 // Every row the tools read, in one pass over the small cache.
+// F-033-T14: files of one clone at one commit, by path, in one `git cat-file --batch`; a path not there is left out.
+function filesAt(clone, commit, paths) {
+  const out = execFileSync('git', ['-C', clone, 'cat-file', '--batch'], {
+    input: paths.map((p) => `${commit}:${p}\n`).join(''),
+    stdio: ['pipe', 'pipe', 'ignore'],
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  const files = new Map();
+  let at = 0;
+  for (const p of paths) {
+    const end = out.indexOf(10, at);
+    const size = / blob (\d+)$/.exec(out.subarray(at, end).toString())?.[1];
+    at = end + 1;
+    if (size === undefined) continue;
+    files.set(p, out.subarray(at, at + Number(size)).toString('utf8'));
+    at += Number(size) + 1;
+  }
+  return files;
+}
+
+// F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
+// record's Markdown and its open steps' JSON. A repository without a clone or with an authored ledger is named in
+// notServed, never read as having no gaps; an unreadable one is already in the answer's unknown.
+function recordTexts(db, c) {
+  const read = new Set(),
+    prose = new Map(),
+    tasks = new Map(),
+    notServed = [];
+  for (const s of c.sources.filter((x) => x.layout !== 'unreadable')) {
+    const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+    if (s.layout !== 'source-owned' || !s.commit_sha || !existsSync(clone)) {
+      notServed.push(
+        `${s.repo}: ${s.layout === 'source-owned' ? 'no local clone' : `${s.layout} ledger`}, so the kinds that read record text skip it`,
+      );
+      continue;
+    }
+    const records = c.records.filter(
+      (r) => r.repo === s.repo && r.archived !== 1 && !['Closed', 'Verified'].includes(r.status),
+    );
+    const parents = new Set(records.map((r) => r.id));
+    const steps = c.steps.filter(
+      (x) => x.repo === s.repo && parents.has(x.parent) && !DONE_STEPS.has(x.status.toLowerCase()),
+    );
+    const files = filesAt(
+      clone,
+      s.commit_sha,
+      [...records, ...steps].map((x) => x.file),
+    );
+    for (const r of records) prose.set(`${s.repo}:${r.id}`, files.get(r.file) ?? '');
+    for (const x of steps) if (files.has(x.file)) tasks.set(`${s.repo}:${x.id}`, JSON.parse(files.get(x.file)));
+    read.add(s.repo);
+  }
+  return { read, prose, tasks, notServed };
+}
+
 export function load(db) {
   if (!existsSync(db)) throw Error('the live index has no cache yet: it is still building, or serve has not started');
   const d = new DatabaseSync(db, { readOnly: true });
@@ -513,8 +568,14 @@ export function answer(db, name, args, now = new Date()) {
     };
   }
   if (name === 'project_health') return { ...head, projects: healthOfProjects(c, now) };
-  if (name === 'gap_review')
-    return { ...head, gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done), notServed: NOT_SERVED };
+  if (name === 'gap_review') {
+    const texts = recordTexts(db, c);
+    return {
+      ...head,
+      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now), done, texts),
+      notServed: texts.notServed,
+    };
+  }
   if (name === 'solution_order') {
     const listed = c.order.filter((o) => o.rank !== null);
     const bad = c.order.find((o) => o.rank === null);

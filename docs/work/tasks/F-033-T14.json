@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "gap_review: the three kinds that need record text (cross-repository need, waits on done work, owner's turn without a page)",
   "goal": "The live gap review matches the dashboard file before it is removed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "F-033-T10 (2026-12-04) serves five of the eight gap kinds; the other three read record prose, a step's Who links and its ⏳ mark, which the cache does not hold",
     "gap_review answers them too (from the index's local clones at the cached commit, or from new cache columns); notServed is empty; tests committed failing first",
-    "docs/SOLUTION.md's live index contract also lists runway and project_health (found missing 2026-12-04)"
+    "docs/SOLUTION.md's live index contract also lists runway and project_health (found missing 2026-12-04)",
+    "2026-12-05, implemented: gap_review reads each open record's Markdown and its open steps' JSON from the index's local clones at the cached commit (one git cat-file --batch per repository) and answers the three kinds with the dashboard's rules: a cross-repository need with no counterpart, a planned or ready step whose prerequisites outside externalMet are all done, an owner step with no ownerLink and a record without steps waiting on the owner with no link or command. notServed now names the repositories whose text could not be read (none on the live cache); docs/SOLUTION.md lists runway and the new gap_review answer. Tests committed failing first: test/gap-review-text.test.mjs (invented clones) and the deliberate notServed change in test/gap-review.test.mjs. On the live cache 2026-12-05: 6 Waits on work that is done, matching the dashboard's except nerv:F-147-T01, implemented since its snapshot; 0.7 s"
   ],
   "dependsOn": [
     "F-033-T10"
@@ -50,6 +51,10 @@
     {
       "pr": 212,
       "note": "recorded"
+    },
+    {
+      "pr": 226,
+      "note": "implemented"
     }
   ]
 }
