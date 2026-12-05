@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 91.25 h agent + 2.5 h owner across 64 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 93.25 h agent + 2.5 h owner across 65 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -692,7 +692,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 39.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01`, `project-harness:F-127-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 41.75 h | [F-032-T02](#f-032-t02), `nerv:F-164-T31`, `nerv:F-166-T02`, `nerv:F-166-T05`, `project-harness:F-126-T01`, `project-harness:F-127-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T01 — Map each dashboard section to the live index: served, or missing (Implemented; verification pending).
 
@@ -749,10 +749,11 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | 🟡 Medium | <a id="f-033-t25"></a>F-033-T25 — project&#95;health: the solution row | 2 h | 0 h | 2 h | Implemented; verification pending | [F-033-T20](#f-033-t20) | — | live-index-migration | 🤖 | [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #240](https://github.com/voidbrain/coordinator/pull/240) implemented |
 | 🟡 Medium | <a id="f-033-t28"></a>F-033-T28 — work&#95;graph: each node carries the day it was implemented and the day it was closed | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-033-T29](#f-033-t29) | live-index-migration | 🤖 | [PR #260](https://github.com/voidbrain/coordinator/pull/260) implemented |
 | 🟢 Small | <a id="f-033-t31"></a>F-033-T31 — project&#95;health: each project's Bricks version and the newest Bricks release | 1 h | 0 h | 1 h | Planned | — | — | live-index-migration | 🤖 | — |
+| 🟡 Medium | <a id="f-033-t32"></a>F-033-T32 — Serve per-run review measures: tokens per session, skills used, findings still open | 2 h | 0 h | 2 h | Planned | — | — | live-index-migration | 🤖 | — |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
 | 🟢 Small | <a id="f-033-t29"></a>F-033-T29 — work&#95;graph: serve steps closed in the last 7 days as done nodes | 1 h | 0 h | 1 h | Planned | [F-033-T28](#f-033-t28) | — | live-index-migration | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-033-t30"></a>F-033-T30 — work&#95;graph: each node carries its category and who is working on it | 2 h | 0 h | 2 h | Planned | `project-harness:F-127-T01` | — | live-index-migration | ⏳ 🤖 | — |
-| 🟣 Very large | **Total** | 45.75 h (29 of 31 steps) | 0 h (0 of 31 steps recorded) | 39.75 h | 5 of 31 completed | | | | | |
+| 🟣 Very large | **Total** | 47.75 h (30 of 32 steps) | 0 h (0 of 32 steps recorded) | 41.75 h | 5 of 32 completed | | | | | |
 
 <details><summary>Done steps (5)</summary>
 
