@@ -1,6 +1,10 @@
 {
   "items": [
     {
+      "ref": "fpvbuddy:F-012",
+      "note": "owner 2026-12-05: \"three FPVBuddy fixes ok\" first (F-012-T03 spares in and out, T04 buzzer and compatible models, T05 add a drone like another; with nerv F-012 write tools so Misato can add parts and Butter)"
+    },
+    {
       "ref": "coordinator:F-032",
       "note": "live index serves the order (owner: high priority)"
     },
