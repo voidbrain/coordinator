@@ -8,5 +8,4 @@ tools/*
 *.json
 *.yml
 *.yaml
-!tools/refresh-branch.mjs
 !tools/with-gh-token.mjs

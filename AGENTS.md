@@ -39,7 +39,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 ```bash
 npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
 npm run check:fast        # format, lint, tests, backlog, rules, tooling, maintenance, order, manifest and links <!-- project -->
-npm test                  # the refresh branch preparation and the auto-merge guard <!-- project -->
+npm test                  # the live index, the reorder job and the project's own tools <!-- project -->
 npm run check:backlog     # active record layout and lifecycle cues
 npm run check:solution    # manifest, component sources on GitHub and Components links <!-- project -->
 npm run format:check      # Prettier on the project's own tools and tests; `npm run format` fixes it <!-- project -->
