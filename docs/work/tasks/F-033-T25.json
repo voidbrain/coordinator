@@ -9,7 +9,7 @@
     "Planned 2026-12-05 in F-033-T19 (its first part): From project-harness:F-105 design (its archive, 2026-11-26 column groups), T06: one solution entry with gap review (count, from gap_review), cross-project audit, order age and snapshot age, contract versions (docs/SOLUTION.md); shared-asset adoption comes with F-033-T17",
     "Each activity is one entry {kind, last, next, state (fine, due, overdue, never run, unknown), evidence (path or URL)}, the shape F-033-T20 sets; missing or unreadable evidence reads unknown, never fine; tests on fixture repositories committed failing first; docs/SOLUTION.md names the fields",
     "𖣂 NERV shows the new entries on its Summary tab: a NERV step, recorded in NERV's backlog, not here",
-    "2026-12-05, implemented in #PR. project_health answers one `solution` row: {repo, activities} in the F-033-T20 shape. Stored in the coordinator's health row (new `solution` column, only when .harness.json solution.role is coordinator): order-age (day docs/solution-order.json last changed; `days` added at answer time), contract-versions (the Version compatibility table of docs/SOLUTION.md as {consumer, dependsOn, pinnedBy}, `last` the day SOLUTION.md changed) and cross-project-audit (the newest dated docs/audits report whose name has cross-project). Computed when asked: gap-review (the gap_review count, which adds about 0.7 s to the answer) and snapshot-age (hours since the answer's snapshot; overdue from 24). When the coordinator's row is unknown, the stored three read unknown. Shared-asset adoption is already in gap_review (F-033-T17), so it is counted there. localReader.changed now answers null on a shallow clone instead of the tip's day, so the live service reads unknown for coverage and order age until coordinator:B-014 keeps history. Checked on the local checkout: order 2026-12-03, contracts 4 rows, cross-project audit 2026-11-26. Tests: test/health.test.mjs and test/owner-tools.test.mjs, committed failing first; the snapshot-age expectation was corrected from 27 to 26 hours because the answer's snapshot is the newest read, not the oldest"
+    "2026-12-05, implemented in #240. project_health answers one `solution` row: {repo, activities} in the F-033-T20 shape. Stored in the coordinator's health row (new `solution` column, only when .harness.json solution.role is coordinator): order-age (day docs/solution-order.json last changed; `days` added at answer time), contract-versions (the Version compatibility table of docs/SOLUTION.md as {consumer, dependsOn, pinnedBy}, `last` the day SOLUTION.md changed) and cross-project-audit (the newest dated docs/audits report whose name has cross-project). Computed when asked: gap-review (the gap_review count, which adds about 0.7 s to the answer) and snapshot-age (hours since the answer's snapshot; overdue from 24). When the coordinator's row is unknown, the stored three read unknown. Shared-asset adoption is already in gap_review (F-033-T17), so it is counted there. localReader.changed now answers null on a shallow clone instead of the tip's day, so the live service reads unknown for coverage and order age until coordinator:B-014 keeps history. Checked on the local checkout: order 2026-12-03, contracts 4 rows, cross-project audit 2026-11-26. Tests: test/health.test.mjs and test/owner-tools.test.mjs, committed failing first; the snapshot-age expectation was corrected from 27 to 26 hours because the answer's snapshot is the newest read, not the oldest"
   ],
   "dependsOn": [
     "F-033-T20"
@@ -51,6 +51,10 @@
     {
       "pr": 229,
       "note": "plan"
+    },
+    {
+      "pr": 240,
+      "note": "implemented"
     }
   ]
 }
