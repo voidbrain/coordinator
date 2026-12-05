@@ -149,3 +149,68 @@ test('F-033-T24: project_health adds the owner queue to each project with activi
     undated: 0,
   });
 });
+
+// F-033-T25: project_health's solution row: the coordinator's stored entries (order age with its days), the gap
+// review's count and the snapshot's age, computed when asked.
+test('F-033-T25: project_health answers one solution row', (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.exec(
+    'CREATE TABLE health (repo, commit_sha, harness_version, last_audit, template, reviews, activities, solution)',
+  );
+  const stored = [
+    { kind: 'order-age', trigger: 'event', last: '2026-11-25', next: null, state: 'fine', evidence: 'o.json' },
+  ];
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(
+    'alpha',
+    A,
+    null,
+    null,
+    null,
+    '[]',
+    '[]',
+    JSON.stringify(stored),
+  );
+  d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run('beta', B, null, null, null, '[]', '[]', null);
+  d.close();
+  const h = answer(db, 'project_health', {}, new Date('2026-11-28T12:00:00Z'));
+  const gaps = answer(db, 'gap_review', {}, new Date('2026-11-28T12:00:00Z')).gaps.length;
+  assert.equal(h.solution.repo, 'alpha');
+  const kind = (k) => h.solution.activities.find((a) => a.kind === k);
+  assert.deepEqual(kind('order-age'), { ...stored[0], days: 3 });
+  assert.deepEqual(kind('gap-review'), {
+    kind: 'gap-review',
+    trigger: 'event',
+    last: '2026-11-28',
+    next: null,
+    state: gaps ? 'due' : 'fine',
+    evidence: null,
+    gaps,
+  });
+  // the answer's snapshot (the newest read, 2026-11-27T09:05Z), 26 hours before: overdue past a day
+  assert.deepEqual(kind('snapshot-age'), {
+    kind: 'snapshot-age',
+    trigger: 'event',
+    last: '2026-11-27',
+    next: null,
+    state: 'overdue',
+    evidence: null,
+    hours: 26,
+  });
+  // no coordinator row: the stored entries are unknown, never fine
+  const d2 = new DatabaseSync(db);
+  d2.prepare("UPDATE health SET commit_sha = 'stale' WHERE repo = 'alpha'").run();
+  d2.close();
+  const later = answer(db, 'project_health', {}, new Date('2026-11-28T12:00:00Z'));
+  assert.equal(later.solution.repo, null);
+  assert.deepEqual(
+    later.solution.activities
+      .filter((a) => !['gap-review', 'snapshot-age'].includes(a.kind))
+      .map((a) => [a.kind, a.state, a.last]),
+    [
+      ['order-age', 'unknown', null],
+      ['contract-versions', 'unknown', null],
+      ['cross-project-audit', 'unknown', null],
+    ],
+  );
+});
