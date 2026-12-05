@@ -437,3 +437,70 @@ test('F-033-T22: healthOf serves backlog freshness from the PRs merged since the
   });
   assert.equal(JSON.parse(none.activities).find((a) => a.kind === 'backlog-freshness').state, 'unknown');
 });
+
+// F-033-T25: the solution row's stored part, in the coordinator's health row (harness solution.role "coordinator"):
+// the order's and SOLUTION.md's last change and its version compatibility table, and the newest cross-project audit
+// report in docs/audits; and a shallow clone cannot date a file, so it reads unknown instead of the tip's day.
+test('F-033-T25: healthOf serves the solution row entries for the coordinator', async () => {
+  const solutionMd =
+    '# Solution\n\n### Version compatibility\n\n| Consumer | Depends on | Pinned by |\n|---|---|---|\n' +
+    '| Every component | the template release | `version` in `.harness.json` |\n| alpha | beta tools | `version` 1 |\n\n## Next\n';
+  const files = {
+    '.harness.json': JSON.stringify({ solution: { role: 'coordinator' } }),
+    'docs/SOLUTION.md': solutionMd,
+    'docs/solution-order.json': '{"items":[]}',
+  };
+  const reader = {
+    read: async (p) => files[p] ?? null,
+    list: async (d) => (d === 'docs/audits' ? ['2026-11-20-cross-project.md', '2026-12-01-full.md'] : []),
+    changed: async (p) => ({ 'docs/SOLUTION.md': '2026-11-30', 'docs/solution-order.json': '2026-12-02' })[p] ?? null,
+    today: '2026-12-05',
+  };
+  assert.deepEqual(JSON.parse((await healthOf(reader)).solution), [
+    {
+      kind: 'order-age',
+      trigger: 'event',
+      last: '2026-12-02',
+      next: null,
+      state: 'fine',
+      evidence: 'docs/solution-order.json',
+    },
+    {
+      kind: 'contract-versions',
+      trigger: 'event',
+      last: '2026-11-30',
+      next: null,
+      state: 'fine',
+      evidence: 'docs/SOLUTION.md',
+      contracts: [
+        { consumer: 'Every component', dependsOn: 'the template release', pinnedBy: '`version` in `.harness.json`' },
+        { consumer: 'alpha', dependsOn: 'beta tools', pinnedBy: '`version` 1' },
+      ],
+    },
+    {
+      kind: 'cross-project-audit',
+      trigger: 'event',
+      last: '2026-11-20',
+      next: null,
+      state: 'fine',
+      evidence: 'docs/audits/2026-11-20-cross-project.md',
+    },
+  ]);
+  // a component: no solution entries
+  assert.equal((await healthOf({ ...reader, read: async () => '{}' })).solution, null);
+});
+
+test('F-033-T25: a shallow clone dates no file', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'shallow '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, 'alpha');
+  repository(dir, 'alpha', { 'docs/a.md': '1' });
+  put(dir, 'docs/b.md', '2');
+  git(dir, 'add', '.');
+  git(dir, 'commit', '-qm', 'second');
+  const thin = join(root, 'thin');
+  execFileSync('git', ['clone', '-q', '--depth', '1', `file://${dir}`, thin]);
+  const full = localReader(dir, git(dir, 'rev-parse', 'HEAD'));
+  assert.match((await full.changed('docs/a.md')) ?? '', /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(await localReader(thin, git(thin, 'rev-parse', 'HEAD')).changed('docs/a.md'), null);
+});
