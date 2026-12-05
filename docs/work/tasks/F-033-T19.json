@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "project_health: every periodic activity per project and for the solution, with last, next, state and evidence",
   "goal": "One place for the owner's cadence and evidence table, served by the live index and shown on NERV's Summary tab",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [
     "F-033-T16"
   ],
@@ -31,12 +31,12 @@
   ],
   "effort": {
     "size": "large",
-    "estimate": "12 h",
-    "basis": "Estimated 2026-12-05 from project-harness:F-105's plan (about 18 h there), less what project_health already serves (audits, reviews, maintenance, result documents). Not a measurement.",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-05 from project-harness:F-105's plan (about 18 h there), less what project_health already serves (audits, reviews, maintenance, result documents). Not a measurement. Re-estimated 2026-12-05: the building moved to F-033-T20 to T25 (12 h); this step is the plan.",
     "reviewed": "2026-12-05",
-    "agentHours": 12,
+    "agentHours": 0.25,
     "baselineAgentHours": 12,
-    "estimateAgentHours": 12
+    "estimateAgentHours": 0.25
   },
   "areas": [
     "live-index-migration"
@@ -46,12 +46,17 @@
     "project_health adds, per project, the periodic activities beyond audits and reviews (rule review, behaviour checks, coverage, estimate calibration, work-usage measurement, CI health, security alerts, dependency currency, housekeeping, backlog freshness, owner queue), each with last, next, state (fine, due, overdue, never run, unknown) and a link to its evidence, read one way at the indexed commit or from GitHub; and a solution row (gap review, cross-project audit, order and snapshot age, contract versions)",
     "Overdue and never run are flagged and never read as fine; missing or unreadable evidence reads unknown",
     "Plan the columns as steps of about 2 h before building (the first step of this one); 𖣂 nerv shows them on the Summary tab (a nerv step, recorded there)",
-    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md names the fields"
+    "Tests on fixture repositories, committed failing first; docs/SOLUTION.md names the fields",
+    "2026-12-05, implemented (the plan, its first part): the columns are planned as F-033-T20 to F-033-T25, about 2 h each (12 h in all), from project-harness:F-105 design (its archive, 2026-11-26 column groups) less what project_health already serves (audit, maintenance and the .harness.json reviews with their result documents); building them is those steps"
   ],
   "prs": [
     {
       "pr": 228,
       "note": "plan"
+    },
+    {
+      "pr": 229,
+      "note": "implemented"
     }
   ]
 }
