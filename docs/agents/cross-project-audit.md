@@ -8,10 +8,10 @@ Each component audits itself ([audit](audit.md)), and the gap review finds steps
 
 1. Refresh the views and run the gap review first: `GH_TOKEN=$(gh auth token) npm run solution:refresh`, then [gap review](gap-review.md), "Run it".
 2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
-3. Run the six checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI.
+3. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
 4. Record the run on the current cross-project audit record (`coordinator:F-017` for the first run): the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
 
-## The six checks
+## The seven checks
 
 ### 1. Cross-references
 
@@ -66,6 +66,15 @@ Checks that exist but do not run, or cannot fail. First run: [dormant checks 202
 - **CI that does not run**: workflows disabled (`gh workflow list --all`), and scheduled workflows whose last scheduled run is missing, cancelled or older than their cron.
 
 The proposal is a setting to enable, a CI step to add, a new `B-` record in the owning repository, or a false positive with its reason.
+
+### 7. Backups and credentials
+
+Read [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md) and report, as a finding for the repository that holds the store or the credential:
+
+- each durable store whose last restore drill is "never";
+- each credential whose last rotation is "unknown".
+
+A row that names an owning record already open there is reported with that record, not as a new one; a row with no owning record ("none yet") is a proposal for a record in the holder's repository. A row that no longer matches the holder's `main` (a store moved, a credential retired) is a correction to this repository's page, made here.
 
 ## Turn findings into proposals
 
