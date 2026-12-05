@@ -78,7 +78,8 @@ function fakeGitHub(bare) {
 }
 
 // F-033-T23: the project_health reads beside the PR reads
-const HEALTH = /^(actions\/runs|code-scanning\/alerts|dependabot\/alerts)\?/;
+// and (F-033-T24) the open and closed PR lists and the branches
+const HEALTH = /^(actions\/runs|code-scanning\/alerts|dependabot\/alerts|pulls|branches)\?/;
 
 const TOOLS = [
   ['record_lookup', { ref: 'hub:F-002' }],
@@ -244,7 +245,11 @@ test('F-033-T23: a clone build adds the GitHub activities to the health row; a r
   await syncClone(data, s);
   await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch }));
   const { projects } = answer(db, 'project_health', {});
-  const kinds = projects.find((p) => p.repo === 'gamma').activities.map((a) => [a.kind, a.state]);
+  // F-033-T24 added more kinds (deliberate); this test keeps checking its own
+  const kinds = projects
+    .find((p) => p.repo === 'gamma')
+    .activities.filter((a) => ['ci', 'flaky-tests', 'security-alerts'].includes(a.kind))
+    .map((a) => [a.kind, a.state]);
   assert.deepEqual(kinds, [
     ['ci', 'fine'],
     ['flaky-tests', 'unknown'],

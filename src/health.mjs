@@ -339,6 +339,54 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
       { codeScanning, dependabot },
     ),
   );
+  // F-033-T24: dependency currency, the open Dependabot PRs (the record GitHub keeps of an outdated direct dependency;
+  // no project configures another), and housekeeping, merged PR branches still on the remote at the merged commit.
+  const today_ = (v) => (v === null ? null : today);
+  const open = await api('pulls?state=open&per_page=100');
+  const bots = Array.isArray(open) ? open.filter((p) => /^dependabot(\[bot\])?$/.test(p?.user?.login ?? '')) : null;
+  const oldest =
+    bots
+      ?.map((p) => String(p.created_at ?? '').slice(0, 10))
+      .filter(Boolean)
+      .sort()[0] ?? null;
+  out.push(
+    bots
+      ? entry(
+          'dependency-currency',
+          today_(bots),
+          bots.length ? 'due' : 'fine',
+          `https://github.com/${ownerName}/pulls/app%2Fdependabot`,
+          {
+            openPrs: bots.length,
+            oldest,
+          },
+        )
+      : unknown('dependency-currency'),
+  );
+  const closed = await api('pulls?state=closed&per_page=100');
+  const branches = await api('branches?per_page=100');
+  if (!Array.isArray(closed) || !Array.isArray(branches)) out.push(unknown('housekeeping'));
+  else {
+    const at = new Map(branches.map((b) => [b.name, b.commit?.sha]));
+    const left = [
+      ...new Set(
+        closed
+          .filter(
+            (p) =>
+              p.merged_at &&
+              p.head?.repo?.full_name === ownerName &&
+              p.head.ref !== branch &&
+              at.get(p.head.ref) === p.head.sha,
+          )
+          .map((p) => p.head.ref),
+      ),
+    ].sort();
+    out.push(
+      entry('housekeeping', today, left.length ? 'due' : 'fine', `https://github.com/${ownerName}/branches`, {
+        branches: left,
+      }),
+    );
+  }
   return out;
 }
 

@@ -26,7 +26,14 @@ function github(answers) {
     asked.push(path);
     const a =
       answers[
-        path.split('?')[0] + (path.includes('event=schedule') ? '#schedule' : path.includes('branch=') ? '#main' : '')
+        path.split('?')[0] +
+          (path.includes('event=schedule')
+            ? '#schedule'
+            : path.includes('branch=')
+              ? '#main'
+              : path.includes('state=closed')
+                ? '#closed'
+                : '')
       ];
     if (a === undefined) throw Error('unreachable');
     return typeof a === 'number' ? new Response('{}', { status: a }) : new Response(JSON.stringify(a), { status: 200 });
@@ -42,6 +49,8 @@ const reader = {
   read: async (p) => files[p] ?? null,
   list: async (d) => (d === '.github/workflows' ? ['ci.yml', 'nightly.yml', 'weekly.yml'] : []),
 };
+// F-033-T24 added dependency-currency and housekeeping (deliberate); the F-033-T23 tests check their own kinds
+const T23 = ['ci', 'flaky-tests', 'scheduled-workflows', 'security-alerts'];
 const ask = (answers) =>
   githubActivities({
     ...reader,
@@ -76,55 +85,58 @@ test('F-033-T23: CI, reruns, scheduled workflows and alert counts from GitHub', 
     'code-scanning/alerts': [{ number: 1 }, { number: 2 }],
     'dependabot/alerts': [],
   });
-  assert.deepEqual(entries, [
-    {
-      kind: 'ci',
-      trigger: 'event',
-      last: '2026-12-04',
-      next: null,
-      state: 'overdue',
-      evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-1',
-      failing: ['CI'],
-    },
-    {
-      kind: 'flaky-tests',
-      trigger: 'event',
-      last: '2026-12-04',
-      next: null,
-      state: 'due',
-      evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-2',
-      reruns: 1,
-      runs: 2,
-    },
-    {
-      kind: 'scheduled-workflows',
-      trigger: 'event',
-      last: '2026-11-20',
-      next: null,
-      state: 'overdue',
-      evidence: 'https://github.com/example/alpha/actions',
-      workflows: [
-        { path: NIGHTLY, days: 1, last: '2026-12-05', conclusion: 'success', state: 'fine' },
-        { path: WEEKLY, days: 7, last: '2026-11-20', conclusion: 'success', state: 'overdue' },
-      ],
-    },
-    {
-      kind: 'security-alerts',
-      trigger: 'event',
-      last: '2026-12-05',
-      next: null,
-      state: 'due',
-      evidence: 'https://github.com/example/alpha/security',
-      codeScanning: 2,
-      dependabot: 0,
-    },
-  ]);
+  assert.deepEqual(
+    entries.filter((e) => T23.includes(e.kind)),
+    [
+      {
+        kind: 'ci',
+        trigger: 'event',
+        last: '2026-12-04',
+        next: null,
+        state: 'overdue',
+        evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-1',
+        failing: ['CI'],
+      },
+      {
+        kind: 'flaky-tests',
+        trigger: 'event',
+        last: '2026-12-04',
+        next: null,
+        state: 'due',
+        evidence: 'https://github.com/example/alpha/actions/runs/CI-2026-12-04-2',
+        reruns: 1,
+        runs: 2,
+      },
+      {
+        kind: 'scheduled-workflows',
+        trigger: 'event',
+        last: '2026-11-20',
+        next: null,
+        state: 'overdue',
+        evidence: 'https://github.com/example/alpha/actions',
+        workflows: [
+          { path: NIGHTLY, days: 1, last: '2026-12-05', conclusion: 'success', state: 'fine' },
+          { path: WEEKLY, days: 7, last: '2026-11-20', conclusion: 'success', state: 'overdue' },
+        ],
+      },
+      {
+        kind: 'security-alerts',
+        trigger: 'event',
+        last: '2026-12-05',
+        next: null,
+        state: 'due',
+        evidence: 'https://github.com/example/alpha/security',
+        codeScanning: 2,
+        dependabot: 0,
+      },
+    ],
+  );
 });
 
 test('F-033-T23: a refused or unreachable API reads unknown, never fine', async () => {
   const entries = await ask({ 'actions/runs#main': 403, 'code-scanning/alerts': 404, 'dependabot/alerts': [] });
   assert.deepEqual(
-    entries.map((e) => [e.kind, e.state, e.last]),
+    entries.filter((e) => T23.includes(e.kind)).map((e) => [e.kind, e.state, e.last]),
     [
       ['ci', 'unknown', null],
       ['flaky-tests', 'unknown', null],
@@ -133,7 +145,8 @@ test('F-033-T23: a refused or unreachable API reads unknown, never fine', async 
     ],
   );
   assert.deepEqual(
-    entries.at(-1).codeScanning === null && entries.at(-1).dependabot,
+    entries.find((e) => e.kind === 'security-alerts').codeScanning === null &&
+      entries.find((e) => e.kind === 'security-alerts').dependabot,
     0,
     'a count that was read is kept beside the unread one',
   );
@@ -153,11 +166,70 @@ test('F-033-T23: a refused or unreachable API reads unknown, never fine', async 
     today: '2026-12-05',
   });
   assert.deepEqual(
-    quiet.map((e) => [e.kind, e.state]),
+    quiet.filter((e) => T23.includes(e.kind)).map((e) => [e.kind, e.state]),
     [
       ['ci', 'never run'],
       ['flaky-tests', 'never run'],
       ['security-alerts', 'fine'],
+    ],
+  );
+});
+
+// F-033-T24: dependency currency (open Dependabot PRs, the record GitHub keeps of an outdated dependency) and
+// housekeeping (merged PR branches still on the remote at the merged commit).
+test('F-033-T24: open Dependabot PRs and merged branches left on the remote', async () => {
+  const pr = (number, login, ref, sha, created, merged = null) => ({
+    number,
+    user: { login },
+    created_at: `${created}T08:00:00Z`,
+    merged_at: merged,
+    head: { ref, sha, repo: { full_name: 'example/alpha' } },
+  });
+  const entries = await ask({
+    pulls: [
+      pr(4, 'dependabot[bot]', 'dependabot/npm/x', 'a1', '2026-11-28'),
+      pr(5, 'someone', 'feat/y', 'b1', '2026-12-01'),
+    ],
+    'pulls#closed': [
+      pr(2, 'someone', 'feat/left', 'c1', '2026-11-20', '2026-11-21T10:00:00Z'),
+      pr(3, 'someone', 'feat/moved-on', 'd1', '2026-11-20', '2026-11-21T10:00:00Z'),
+      pr(6, 'someone', 'feat/gone', 'e1', '2026-11-20', '2026-11-21T10:00:00Z'),
+      pr(7, 'someone', 'feat/closed', 'f1', '2026-11-20'),
+    ],
+    branches: [
+      { name: 'main', commit: { sha: 'm1' } },
+      { name: 'feat/left', commit: { sha: 'c1' } },
+      { name: 'feat/moved-on', commit: { sha: 'd2' } },
+      { name: 'feat/closed', commit: { sha: 'f1' } },
+    ],
+  });
+  const pick = (kind) => entries.find((e) => e.kind === kind);
+  assert.deepEqual(pick('dependency-currency'), {
+    kind: 'dependency-currency',
+    trigger: 'event',
+    last: '2026-12-05',
+    next: null,
+    state: 'due',
+    evidence: 'https://github.com/example/alpha/pulls/app%2Fdependabot',
+    openPrs: 1,
+    oldest: '2026-11-28',
+  });
+  assert.deepEqual(pick('housekeeping'), {
+    kind: 'housekeeping',
+    trigger: 'event',
+    last: '2026-12-05',
+    next: null,
+    state: 'due',
+    evidence: 'https://github.com/example/alpha/branches',
+    branches: ['feat/left'],
+  });
+  // unreadable: unknown, never fine
+  const none = await ask({});
+  assert.deepEqual(
+    none.filter((e) => ['dependency-currency', 'housekeeping'].includes(e.kind)).map((e) => [e.kind, e.state]),
+    [
+      ['dependency-currency', 'unknown'],
+      ['housekeeping', 'unknown'],
     ],
   );
 });

@@ -95,6 +95,57 @@ test("F-033-T20: project_health passes each project's activities through; an old
   d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?)').run('beta', B, '11.0.0', null, null, '[]', null);
   d.close();
   const h = answer(db, 'project_health', {}, new Date('2026-12-04T12:00:00Z')).projects;
-  assert.deepEqual(h.find((x) => x.repo === 'alpha').activities, activities);
+  // F-033-T24 appends the owner queue (deliberate); the stored activities pass through unchanged before it
+  assert.deepEqual(
+    h.find((x) => x.repo === 'alpha').activities.filter((a) => a.kind !== 'owner-queue'),
+    activities,
+  );
   assert.equal(h.find((x) => x.repo === 'beta').activities, undefined);
+});
+
+// F-033-T24: the owner queue, at answer time from the cache: the owner steps waiting (waiting_on_me's steps) per
+// repository, and the oldest one's age from the first merged PR that names it; one no merged PR names is undated.
+test('F-033-T24: project_health adds the owner queue to each project with activities', (t) => {
+  const db = cache(t);
+  const d = new DatabaseSync(db);
+  d.exec('CREATE TABLE health (repo, commit_sha, harness_version, last_audit, template, reviews, activities)');
+  for (const [repo, sha] of [
+    ['alpha', A],
+    ['beta', B],
+  ])
+    d.prepare('INSERT INTO health VALUES (?, ?, ?, ?, ?, ?, ?)').run(repo, sha, null, null, null, '[]', '[]');
+  d.prepare('INSERT INTO prs VALUES (?, ?, ?, ?, ?, ?, ?)').run(
+    'alpha',
+    'F-001-T02',
+    9,
+    'merged',
+    '2026-11-20T10:00:00Z',
+    'success',
+    'docs/work/tasks/F-001-T02.json',
+  );
+  d.close();
+  const h = answer(db, 'project_health', {}, new Date('2026-12-04T12:00:00Z')).projects;
+  const queue = (repo) => h.find((x) => x.repo === repo).activities.find((a) => a.kind === 'owner-queue');
+  assert.deepEqual(queue('alpha'), {
+    kind: 'owner-queue',
+    trigger: 'event',
+    last: '2026-11-20',
+    next: null,
+    state: 'due',
+    evidence: 'docs/work/tasks/F-001-T02.json',
+    waiting: 1,
+    oldestDays: 14,
+    undated: 0,
+  });
+  assert.deepEqual(queue('beta'), {
+    kind: 'owner-queue',
+    trigger: 'event',
+    last: null,
+    next: null,
+    state: 'fine',
+    evidence: null,
+    waiting: 0,
+    oldestDays: null,
+    undated: 0,
+  });
 });
