@@ -4,12 +4,13 @@
   "parent": "F-033",
   "title": "work_graph nodes carry their earliest start: the unfinished hours on the longest chain of prerequisites",
   "goal": "nerv shows \"Starts after XX h\" on each card from the live index, counted on the whole graph",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Asked for by 𖣂 nerv:F-164-T35 (owner 2026-12-03: \"slack hours is useful.. but what about XX hours before this?\", then \"yes\"); the critical path pass already computes it, so the index serves it rather than nerv recomputing it on a filtered graph",
     "Each open node carries `earliestStart` (hours; 0 when it can start now; null when done or in a cycle) and `earliestStartAtLeast` (a prerequisite on its chain has no estimate); filters apply after, so the hours count the whole graph",
     "A committed failing test first; documented in docs/SOLUTION.md",
-    "2026-12-04, implemented: computeCpm returns its earliest starts; buildWorkGraph sets both fields. test/work-graph.test.mjs committed failing first"
+    "2026-12-04, implemented: computeCpm returns its earliest starts; buildWorkGraph sets both fields. test/work-graph.test.mjs committed failing first",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#208), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-033-T08"
@@ -39,7 +40,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
     "reviewed": "2026-12-04",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },

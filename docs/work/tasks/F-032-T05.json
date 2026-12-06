@@ -4,11 +4,12 @@
   "parent": "F-032",
   "title": "solution_order serves the reorder base",
   "goal": "NERV proposes a reorder from the order the live index served",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "solution_order answers base: the hash tools/reorder.mjs checks a proposal against (null for a malformed order); one function computes it for both",
     "A test asserts the served base equals the job's orderBase of the same file (the join with the reorder job)",
-    "For nerv:F-164-T15 (owner 2026-12-03: \"start NERV:F-164-T15\")"
+    "For nerv:F-164-T15 (owner 2026-12-03: \"start NERV:F-164-T15\")",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#190), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-032-T01"
@@ -39,7 +40,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },

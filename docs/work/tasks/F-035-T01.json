@@ -4,10 +4,11 @@
   "parent": "F-035",
   "title": "Reconcile the six projects below harness 10.27.0 (one-time owner exception)",
   "goal": "Every project accepts the step areas field",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "𖣂 NERV, 🤖 Gauntlet, 🧱 Bricks (10.26.0), 🪴 Grover, 🗺️ Hobo, 🏚️ OpenBando (10.24.2) reconciled to 10.27.0, one PR each, recorded in each project's own backlog",
-    "Owner exception 2026-12-03 (\"yes yes\"): reconcile although the harness backlog is not empty; only to 10.27.0, not 11.0.0"
+    "Owner exception 2026-12-03 (\"yes yes\"): reconcile although the harness backlog is not empty; only to 10.27.0, not 11.0.0",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged, green main CI run 47689363084."
   ],
   "dependsOn": [],
   "resources": [
@@ -30,7 +31,7 @@
     "estimate": "0 h remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 3.5,
+    "agentHours": 0,
     "baselineAgentHours": 3.5,
     "estimateAgentHours": 3.5
   },

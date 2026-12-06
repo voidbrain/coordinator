@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "project_health: each review's result document",
   "goal": "NERV's Summary tab can open the result of each audit and periodic review (nerv:F-166 hand-off)",
-  "status": "implemented",
+  "status": "closed",
   "dependsOn": [],
   "resources": [
     "src/read-tools.mjs",
@@ -32,7 +32,7 @@
     "estimate": "1.5 h",
     "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
     "reviewed": "2026-12-05",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
@@ -42,7 +42,8 @@
   "acceptance": [
     "Hand-off from 𖣂 nerv:F-166-T02 (2026-12-05): each `reviews` entry of `project_health` gains `result`, the repository path of the document its last run wrote (the audit report, the review page), or null when none is known; read at the indexed commit; tests on fixture repositories",
     "docs/SOLUTION.md names the field; NERV reads it with a fallback when absent (nerv:F-166-T06)",
-    "2026-12-05, implemented: src/health.mjs gives each review `result`: the newest dated entry of docs/audits (a Markdown report before a manifest of the same day, none in the future), docs/agents/maintenance-review.json when its date is known, docs/reviews/<kind>/<file>; null when none. read-tools passes it through; the tool description and docs/SOLUTION.md name it (the description change suspends 𖣂 NERV's project_health grant: grant it again). Test: test/health.test.mjs, committed failing first; the older reviews test drops `result` from its comparison (deliberate)"
+    "2026-12-05, implemented: src/health.mjs gives each review `result`: the newest dated entry of docs/audits (a Markdown report before a manifest of the same day, none in the future), docs/agents/maintenance-review.json when its date is known, docs/reviews/<kind>/<file>; null when none. read-tools passes it through; the tool description and docs/SOLUTION.md name it (the description change suspends 𖣂 NERV's project_health grant: grant it again). Test: test/health.test.mjs, committed failing first; the older reviews test drops `result` from its comparison (deliberate)",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#220), green main CI run 47689363084."
   ],
   "prs": [
     {
