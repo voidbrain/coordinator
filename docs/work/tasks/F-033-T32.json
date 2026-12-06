@@ -9,7 +9,8 @@
     "Needed by nerv:F-166-T12, which is blocked without it; found by NERV queue 1 on 2026-12-05",
     "The live index returns, for each review or maintenance run of a project, its date, tokens per session, the skills it used and how many findings are still open; null when a value was not recorded",
     "Tests committed failing first",
-    "2026-12-05, not started (NERV queue 1 batch 6): no source records these measures in git: token counts live in each machine's private work-usage store outside the checkout (kept private by the harness rule), and review results carry no fixed block for skills used or open findings. 🧑 Owner decision needed: where per-run measures come from (a small measures block in each review result, written by the reviewing agent; or NERV reading its local usage store with the coordinator serving only skills and open findings; or no token measure)"
+    "2026-12-05, not started (NERV queue 1 batch 6): no source records these measures in git: token counts live in each machine's private work-usage store outside the checkout (kept private by the harness rule), and review results carry no fixed block for skills used or open findings. 🧑 Owner decision needed: where per-run measures come from (a small measures block in each review result, written by the reviewing agent; or NERV reading its local usage store with the coordinator serving only skills and open findings; or no token measure)",
+    "Owner 2026-12-06 in chat chose (b): NERV reads tokens per session from its own private usage store on the machine (never in git); the coordinator serves, per review or maintenance run, its date, the skills used and the findings still open, from the records; tokens are not served here"
   ],
   "dependsOn": [],
   "resources": [
