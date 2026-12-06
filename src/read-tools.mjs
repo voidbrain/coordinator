@@ -44,13 +44,18 @@ export const TOOLS = [
   {
     name: 'search',
     description:
-      'Search, ignoring case and punctuation, over every indexed repository\'s open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order, each at the start of a word of its text, and every "quoted phrase" as written (F-036-T02, B-015). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Optional kinds (records, steps, areas) and fields (id, title, description) narrow it; limit defaults to 50.',
+      'Search, ignoring case and punctuation, over every indexed repository\'s open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order, each at the start of a word of its text, and every "quoted phrase" as written (F-036-T02, B-015). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Ideas too: every docs/ideas/*.md but its README, as kind idea with the records it names (F-036-T03). Optional kinds (records, steps, areas, ideas) and fields (id, title, description) narrow it; limit defaults to 50.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', minLength: 2, maxLength: 200 },
         limit: { type: 'integer', minimum: 1, maximum: 200 },
-        kinds: { type: 'array', items: { enum: ['records', 'steps', 'areas'] }, minItems: 1, uniqueItems: true },
+        kinds: {
+          type: 'array',
+          items: { enum: ['records', 'steps', 'areas', 'ideas'] },
+          minItems: 1,
+          uniqueItems: true,
+        },
         fields: { type: 'array', items: { enum: ['id', 'title', 'description'] }, minItems: 1, uniqueItems: true },
       },
       required: ['query'],
@@ -188,7 +193,7 @@ function parse(name, args) {
     return {
       query,
       limit,
-      kinds: list('kinds', ['records', 'steps', 'areas']),
+      kinds: list('kinds', ['records', 'steps', 'areas', 'ideas']),
       fields: list('fields', ['id', 'title', 'description']),
     };
   }
@@ -222,6 +227,17 @@ function filesAt(clone, commit, paths) {
     at += Number(size) + 1;
   }
   return files;
+}
+
+// F-036-T03: the ideas of one clone at one commit (docs/ideas/*.md, not its README), by path.
+function ideaFiles(clone, commit) {
+  const names = execFileSync('git', ['-C', clone, 'ls-tree', '--name-only', commit, 'docs/ideas/'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  })
+    .split('\n')
+    .filter((n) => n.endsWith('.md') && n !== 'docs/ideas/README.md');
+  return filesAt(clone, commit, names);
 }
 
 // F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
@@ -560,11 +576,13 @@ export function answer(db, name, args, now = new Date()) {
       const rows = [...(kinds.includes('records') ? c.records : []), ...(kinds.includes('steps') ? c.steps : [])]
         .filter((r) => r.repo === s.repo && !r.archived && !/^closed$/i.test(r.status ?? ''))
         .sort((a, b) => a.file.localeCompare(b.file) || a.id.localeCompare(b.id));
-      let files;
+      let files, ideas;
       try {
         files = fields.includes('description')
           ? filesAt(clone, s.commit_sha, [...new Set(rows.map((r) => r.file))])
           : new Map();
+        // F-036-T03: every docs/ideas/*.md but the folder's README, read whole: its title is the first heading
+        ideas = kinds.includes('ideas') ? ideaFiles(clone, s.commit_sha) : new Map();
       } catch {
         skipped.push(s.repo); // a git error: unread, never no hits
         continue;
@@ -582,6 +600,35 @@ export function answer(db, name, args, now = new Date()) {
         const lines = text.split('\n');
         const any = (l) => split(l).some((x) => words.some((w) => x.startsWith(w)));
         hits.push(hit(row, lines.find(holds) ?? lines.find(any) ?? row.title));
+      }
+      for (const [file, text] of ideas) {
+        const ref = `${s.repo}:ideas/${file.slice('docs/ideas/'.length)}`;
+        const lines = text.split('\n');
+        const title = (lines.find((l) => /^#\s/.test(l)) ?? file).replace(/^#\s+/, '').trim();
+        const hay = [
+          fields.includes('id') ? ref : '',
+          fields.includes('title') ? title : '',
+          fields.includes('description') ? text : '',
+        ].join('\n');
+        if (!holds(hay)) continue;
+        const any = (l) => split(l).some((x) => words.some((w) => x.startsWith(w)));
+        const body = fields.includes('description') ? lines : [];
+        hits.push({
+          ref,
+          kind: 'idea',
+          title,
+          snippet: (
+            body.find((l) => !/^#\s/.test(l) && holds(l)) ??
+            body.find((l) => !/^#\s/.test(l) && any(l)) ??
+            title
+          )
+            .trim()
+            .slice(0, 200),
+          records: [...new Set(text.match(/(?:\b[a-z][a-z0-9-]*:)?\b[BF]-\d+(?:-T\d+)?\b/g) ?? [])],
+          area: null,
+          remainingHours: null,
+          state: null,
+        });
       }
       if (kinds.includes('areas'))
         for (const a of c.areas.filter((x) => x.repo === s.repo)) {
