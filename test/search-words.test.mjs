@@ -33,6 +33,9 @@ function fixture(t) {
     'docs/work/records/F-012.md':
       '### F-012\n\n**Invented fixed pack**\n\nRe-measure the fixed pack, showing the results.\n',
     'docs/work/records/F-013.md': '### F-013\n\n**Invented glider**\n\nA fixed wing with a wing-span of two metres.\n',
+    'docs/ideas/README.md': '# Ideas\n\n- solar-glider.md, a kite\n',
+    'docs/ideas/solar-glider.md':
+      '# Invented solar glider\n\n**Added:** 2026-11-29. Evaluation: F-010-T02; see beta:F-020.\n\nA sailplane that rides on sunlight.\n',
     'docs/work/tasks/F-010-T01.json': task('F-010-T01', 'Write the draft', 'An order-draft in JSON'),
     'docs/work/tasks/F-010-T02.json': task('F-010-T02', 'Read the draft', 'Reads the order JSON back'),
     'docs/work/tasks/F-010-T03.json': task('F-010-T03', 'Publish it', 'Publishes the order as JSON'),
@@ -189,4 +192,28 @@ test('a quoted phrase matches its words next to each other, in that order', (t) 
   assert.deepEqual(refs(answer(db, 'search', { query: '"wing fixed"' })), []);
   assert.deepEqual(refs(answer(db, 'search', { query: '"fixed pack" results' })), ['alpha:F-012']);
   assert.deepEqual(refs(answer(db, 'search', { query: '"the fixed" "wing span"' })), []);
+});
+
+// F-036-T03 (𖣂 NERV owner 2026-12-05: "fixed wing is one idea in coordinator ... evaluation was run on it"): search
+// reads every indexed repository's docs/ideas/*.md as kind idea, with the records it names; kinds accepts ideas.
+test('search finds ideas in docs/ideas, with the records they name', (t) => {
+  const db = fixture(t);
+  assert.deepEqual(answer(db, 'search', { query: 'sailplane' }).hits, [
+    {
+      ref: 'alpha:ideas/solar-glider.md',
+      kind: 'idea',
+      title: 'Invented solar glider',
+      snippet: 'A sailplane that rides on sunlight.',
+      records: ['F-010-T02', 'beta:F-020'],
+      area: null,
+      remainingHours: null,
+      state: null,
+    },
+  ]);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'sailplane', kinds: ['ideas'] })), [
+    'alpha:ideas/solar-glider.md',
+  ]);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'sailplane', kinds: ['records', 'steps'] })), []);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'solar', fields: ['title'] })), ['alpha:ideas/solar-glider.md']);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'kite' })), [], 'the folder index is not an idea');
 });
