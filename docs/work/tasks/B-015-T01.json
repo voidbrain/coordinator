@@ -4,12 +4,13 @@
   "parent": "B-015",
   "title": "search: a word matches at the start of a word, and a quoted phrase matches as written",
   "goal": "\"fixed wing\" no longer finds \"fixed ... showing\"",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "acceptance": [
     "𖣂 NERV owner 2026-12-05 in chat: searching \"fixed wing\" or fixed+wing lists \"Re-measure gemma4:12b on the fixed pack and record it\" (gauntlet:B-006-T03, which says \"showing\")",
     "Each query word matches only where a word of the text starts (\"wing\" matches wing, wings, wing-span; never showing); punctuation still ignored; a query in double quotes matches those words next to each other in that order",
-    "Tests committed failing first (test/search-words.test.mjs); docs/SOLUTION.md says it"
+    "Tests committed failing first (test/search-words.test.mjs); docs/SOLUTION.md says it",
+    "2026-12-06, implemented: search splits the query into words and \"quoted phrases\"; an item matches when every word starts a word of its text (\"wing\" finds wing and wing-span, never showing; punctuation still ignored) and every phrase's words stand next to each other in that order; the snippet line follows the same rule (src/read-tools.mjs). test/search-words.test.mjs committed failing first; docs/SOLUTION.md and the tool's description say it"
   ],
   "prs": [],
   "resources": [
