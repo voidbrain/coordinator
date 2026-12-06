@@ -30,6 +30,9 @@ function fixture(t) {
   const files = {
     'docs/work/records/F-010.md': '### F-010\n\n**Invented export**\n\nIt writes the order.json file.\n',
     'docs/work/records/F-011.md': '### F-011\n\n**Invented order view**\n\nOnly the order, as a table.\n',
+    'docs/work/records/F-012.md':
+      '### F-012\n\n**Invented fixed pack**\n\nRe-measure the fixed pack, showing the results.\n',
+    'docs/work/records/F-013.md': '### F-013\n\n**Invented glider**\n\nA fixed wing with a wing-span of two metres.\n',
     'docs/work/tasks/F-010-T01.json': task('F-010-T01', 'Write the draft', 'An order-draft in JSON'),
     'docs/work/tasks/F-010-T02.json': task('F-010-T02', 'Read the draft', 'Reads the order JSON back'),
     'docs/work/tasks/F-010-T03.json': task('F-010-T03', 'Publish it', 'Publishes the order as JSON'),
@@ -84,7 +87,12 @@ function fixture(t) {
       layout: 'source-owned',
     },
     {
-      records: [record('F-010', 'Invented export'), record('F-011', 'Invented order view')],
+      records: [
+        record('F-010', 'Invented export'),
+        record('F-011', 'Invented order view'),
+        record('F-012', 'Invented fixed pack'),
+        record('F-013', 'Invented glider'),
+      ],
       steps: [
         step('F-010-T01', 'Write the draft', 'planned', 1.5),
         step('F-010-T02', 'Read the draft', 'implemented', 1),
@@ -162,4 +170,23 @@ test('a query of IDs separated by spaces, commas or semicolons lists each item i
   const r = answer(fixture(t), 'search', { query: 'F-010-T03, alpha:F-011; F-010' });
   assert.deepEqual(refs(r), ['alpha:F-010-T03', 'alpha:F-011', 'alpha:F-010']);
   assert.equal(r.hits[0].state, 'waiting');
+});
+
+// B-015 (𖣂 NERV owner 2026-12-05: "fixed wing" listed a step that only says "showing"): a query word matches where a
+// word of the text starts; a quoted phrase matches its words next to each other, in that order.
+test('a word matches only at the start of a word of the text', (t) => {
+  const db = fixture(t);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'fixed wing' })), ['alpha:F-013']);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'wing' })), ['alpha:F-013']);
+  assert.deepEqual(refs(answer(db, 'search', { query: 'span' })), ['alpha:F-013'], 'wing-span: punctuation ignored');
+  assert.deepEqual(refs(answer(db, 'search', { query: 'show' })), ['alpha:F-012'], 'the start of a longer word');
+  assert.match(answer(db, 'search', { query: 'fixed wing' }).hits[0].snippet, /^A fixed wing/);
+});
+
+test('a quoted phrase matches its words next to each other, in that order', (t) => {
+  const db = fixture(t);
+  assert.deepEqual(refs(answer(db, 'search', { query: '"fixed wing"' })), ['alpha:F-013']);
+  assert.deepEqual(refs(answer(db, 'search', { query: '"wing fixed"' })), []);
+  assert.deepEqual(refs(answer(db, 'search', { query: '"fixed pack" results' })), ['alpha:F-012']);
+  assert.deepEqual(refs(answer(db, 'search', { query: '"the fixed" "wing span"' })), []);
 });
