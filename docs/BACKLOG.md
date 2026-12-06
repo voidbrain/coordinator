@@ -936,7 +936,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="f-036-t01"></a>F-036-T01 — search: text across every repository's open records and steps | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented |
 | 🟡 Medium | <a id="f-036-t02"></a>F-036-T02 — search: every word matches on its own, punctuation ignored, with area, hours and state on each hit | 2 h | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented |
-| 🟡 Medium | <a id="f-036-t03"></a>F-036-T03 — search: ideas too (docs/ideas), with the evaluation they link | 2 h | 0 h | 2 h | Planned | live-index-migration | — |
+| 🟡 Medium | <a id="f-036-t03"></a>F-036-T03 — search: ideas too (docs/ideas), with the evaluation they link | 2 h | 0 h | 2 h | Implemented; verification pending | live-index-migration | — |
 | 🔴 Large | **Total** | 5.5 h | 0 h (0 of 3 steps recorded) | 5.5 h | 0 of 3 completed | | |
 
 <details>
