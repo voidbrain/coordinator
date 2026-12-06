@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 96.25 h agent + 2.5 h owner across 67 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 96.75 h agent + 2.75 h owner across 68 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -349,9 +349,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h agent + 0.5 h owner | — | — | 🤖 | — | 🤔 |
 
-🧑 **→** Next: [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) F-018-T03 — Owner: decide which side moves for each alert-contract proposal (Planned).
+💻 **→** Next: F-018-T06 — Night class for Grover timer: alerts (Planned).
 
 | | |
 |---|---|
@@ -364,7 +364,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-018-t03"></a>F-018-T03 — Owner: decide which side moves for each alert-contract proposal | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | grover-alerts | [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) | [PR #85](https://github.com/voidbrain/coordinator/pull/85) split |
-| 🟢 Small | **Total** | 4.5 h | 0 h (0 of 5 steps recorded) | 0.25 h owner | 4 of 5 completed | | | |
+| 🟢 Small | <a id="f-018-t06"></a>F-018-T06 — Night class for Grover timer: alerts | 0.5 h | 0 h | 0.5 h agent + 0.25 h owner | Planned | grover-alerts | 🤖 [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) | — |
+| 🟢 Small | **Total** | 5 h | 0 h (0 of 6 steps recorded) | 0.5 h agent + 0.5 h owner | 4 of 6 completed | | | |
 
 <details><summary>Done steps (4)</summary>
 
