@@ -45,11 +45,11 @@ Without this file, `serve` stops at once with `no GitHub token in …/github-tok
 On NERV-01, in Terminal. The service runs from the coordinator's primary checkout, which stays on `main`; it needs Node 24 or newer and no `npm install` (Node's built-in modules only).
 
 ```bash
-git -C ~/Projects/coordinator switch main && git -C ~/Projects/coordinator pull --ff-only
+git -C ~/Projects/NERV/coordinator switch main && git -C ~/Projects/NERV/coordinator pull --ff-only
 node --version
 mkdir -p ~/.coordinator-index/logs
-sed -e "s|@NODE@|$(command -v node)|" -e "s|@CHECKOUT@|$HOME/Projects/coordinator|g" -e "s|@DATA@|$HOME/.coordinator-index|g" \
-  ~/Projects/coordinator/service/io.voidbrain.coordinator-index.plist > ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist
+sed -e "s|@NODE@|$(command -v node)|" -e "s|@CHECKOUT@|$HOME/Projects/NERV/coordinator|g" -e "s|@DATA@|$HOME/.coordinator-index|g" \
+  ~/Projects/NERV/coordinator/service/io.voidbrain.coordinator-index.plist > ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist
 sleep 120; tail -n 3 ~/.coordinator-index/logs/index.log
 ```
@@ -73,5 +73,5 @@ Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minute
 
 ## Update, stop, remove
 
-- After a merge that changes `src/` here: `git -C ~/Projects/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from local clones` once the first poll ends; a repository git cannot fetch logs `<repo>: git fetch failed: <reason>` and keeps its last good rows; a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.
+- After a merge that changes `src/` here: `git -C ~/Projects/NERV/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from local clones` once the first poll ends; a repository git cannot fetch logs `<repo>: git fetch failed: <reason>` and keeps its last good rows; a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.
 - Stop it: `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index`. Remove it: stop it, then `rm ~/Library/LaunchAgents/io.voidbrain.coordinator-index.plist`. The cache in `~/.coordinator-index` is disposable; keep `github-token` if you reinstall.
