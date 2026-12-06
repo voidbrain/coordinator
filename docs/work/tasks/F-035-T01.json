@@ -6,7 +6,7 @@
   "goal": "Every project accepts the step areas field",
   "status": "implemented",
   "acceptance": [
-    "𖣂 NERV, 🤖 Gauntlet, 🧱 Bricks (10.26.0), 🪴 Grover, 🗺️ Hobo, 🏚️ Openbando (10.24.2) reconciled to 10.27.0, one PR each, recorded in each project's own backlog",
+    "𖣂 NERV, 🤖 Gauntlet, 🧱 Bricks (10.26.0), 🪴 Grover, 🗺️ Hobo, 🏚️ OpenBando (10.24.2) reconciled to 10.27.0, one PR each, recorded in each project's own backlog",
     "Owner exception 2026-12-03 (\"yes yes\"): reconcile although the harness backlog is not empty; only to 10.27.0, not 11.0.0"
   ],
   "dependsOn": [],
