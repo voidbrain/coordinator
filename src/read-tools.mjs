@@ -44,7 +44,7 @@ export const TOOLS = [
   {
     name: 'search',
     description:
-      "Search, ignoring case and punctuation, over every indexed repository's open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order (F-036-T02). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Optional kinds (records, steps, areas) and fields (id, title, description) narrow it; limit defaults to 50.",
+      'Search, ignoring case and punctuation, over every indexed repository\'s open records and steps (docs/work/records and docs/work/tasks) at the commit the index read, and its areas by title: an item matches when it holds every word of the query, in any order, each at the start of a word of its text, and every "quoted phrase" as written (F-036-T02, B-015). A query of IDs only (F-033-T14, nerv:F-169; spaces, commas or semicolons between) lists each item in that order. Each hit gives repo:ID, kind, title, the first matching line, and the area, remaining hours and state (ready, to verify, waiting, blocked, done) as work_graph gives them. Optional kinds (records, steps, areas) and fields (id, title, description) narrow it; limit defaults to 50.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -534,12 +534,23 @@ export function answer(db, name, args, now = new Date()) {
       }
       return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
     }
-    const words = query
-      .toLowerCase()
-      .split(/[^\p{L}\p{N}]+/u)
-      .filter(Boolean);
+    // B-015: each word matches where a word of the text starts; a "quoted phrase" matches its words next to each
+    // other, in that order. A lone word is a phrase of one.
+    const split = (text) =>
+      text
+        .toLowerCase()
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+    const phrases = [...query.matchAll(/"([^"]*)"|[^"]+/g)]
+      .flatMap((m) => (m[1] !== undefined ? [split(m[1])] : split(m[0]).map((w) => [w])))
+      .filter((p) => p.length);
+    const words = phrases.flat();
     if (!words.length) throw Error('search needs a word: letters or digits');
-    const holds = (text) => words.every((w) => text.includes(w));
+    const at = (ws, p, i) => p.every((w, j) => ws[i + j]?.startsWith(w));
+    const holds = (text) => {
+      const ws = split(text);
+      return phrases.every((p) => ws.some((_, i) => at(ws, p, i)));
+    };
     for (const s of c.sources) {
       const clone = join(dirname(db), 'clones', `${s.repo}.git`);
       if (!s.commit_sha || !existsSync(clone)) {
@@ -569,8 +580,8 @@ export function answer(db, name, args, now = new Date()) {
           .toLowerCase();
         if (!holds(hay)) continue;
         const lines = text.split('\n');
-        const any = (l) => words.some((w) => l.toLowerCase().includes(w));
-        hits.push(hit(row, lines.find((l) => holds(l.toLowerCase())) ?? lines.find(any) ?? row.title));
+        const any = (l) => split(l).some((x) => words.some((w) => x.startsWith(w)));
+        hits.push(hit(row, lines.find(holds) ?? lines.find(any) ?? row.title));
       }
       if (kinds.includes('areas'))
         for (const a of c.areas.filter((x) => x.repo === s.repo)) {

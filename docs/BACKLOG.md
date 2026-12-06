@@ -133,7 +133,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written (Planned).
+💻 **→** Next: B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -145,7 +145,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written | 1 h | 0 h | 1 h | Planned | live-index-migration |
+| 🟢 Small | <a id="b-015-t01"></a>B-015-T01 — search: a word matches at the start of a word, and a quoted phrase matches as written | 1 h | 0 h | 1 h | Implemented; verification pending | live-index-migration |
 | 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
 
 <details>
