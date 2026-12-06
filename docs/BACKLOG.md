@@ -155,7 +155,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Owner report in the NERV chat 2026-12-05; [#269](https://github.com/voidbrain/coordinator/pull/269) |
+| PR / evidence | Owner report in the NERV chat 2026-12-05; [#269](https://github.com/voidbrain/coordinator/pull/269); [#270](https://github.com/voidbrain/coordinator/pull/270) |
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
