@@ -4,13 +4,14 @@
   "parent": "F-033",
   "title": "Remove SOLUTION-DASHBOARD.md, its refresh and this repository's dashboard procedures",
   "goal": "One view: the live page",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Deleted: docs/SOLUTION-DASHBOARD.md, the scheduled refresh workflow, the solution:refresh script; coordinator copies of solution-dashboard.md, solution-dashboard-views.md, solution-gaps.md and the dashboard part of solution-refresh.md, as project-harness:F-122 releases them",
     "Every link (README, SOLUTION.md, BACKLOG layout, solution-order rules) points to the live page; coordinator:B-006 closed as superseded; check:fast and CI green",
     "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the screen HTML added for F-033-T02 goes with the dashboard file; the page is not extended further",
     "2026-12-05 (owner: \"fine, if will be not needed\"): deleting the refresh workflow also closes coordinator:B-013 as superseded; B-013-T01 is not built",
-    "2026-12-05, implemented (queue 2 batch 6): every prerequisite done (F-033-T05 map; F-033-T10 and F-033-T14 gap_review; 𖣂 nerv:F-164-T31, F-166-T02 and F-166-T05 implemented on NERV main). Deleted docs/SOLUTION-DASHBOARD.md, the Refresh solution views workflow with tools/refresh-branch.mjs, refresh-guard.mjs, views-changed.mjs and their tests, the solution:refresh and solution:dashboard scripts, the dashboard key of .solution.json, and the screen parts F-033-T02 added (src/screen.mjs keeps its earlier sections; src/owner-view.mjs stays for the runway tool). The F-122 part of harness v12.0.0 taken as its upgrade notes say: tools/solution.mjs, tools/backlog-index.mjs, solution-refresh.md, procedures.md and solution-profile.md copied from v12.0.0, solution-dashboard.md and solution-gaps.md deleted and dropped from copied, ownership.md's sentence copied; .harness.json version stays 11.0.0 until the full reconcile. Links in AGENTS, README, SOLUTION, areas, gap review, cross-project audit, the reorder acceptance and the impact map point to the live index and 𖣂 NERV's Workshop; decisions/live-index.md records the retirement. coordinator:B-006 was already closed (#166); coordinator:B-013 closes as superseded. The repository secret REFRESH_TOKEN is now unused: removing it is the owner's (repository settings; docs/CREDENTIALS.md says so). Review: design-reviewer subagent in a fresh context, no blockers; its four should-fix items (a stale npm test comment, a .prettierignore line, the REFRESH_TOKEN row, F-025-T04's owner check naming the retired file) fixed in this PR"
+    "2026-12-05, implemented (queue 2 batch 6): every prerequisite done (F-033-T05 map; F-033-T10 and F-033-T14 gap_review; 𖣂 nerv:F-164-T31, F-166-T02 and F-166-T05 implemented on NERV main). Deleted docs/SOLUTION-DASHBOARD.md, the Refresh solution views workflow with tools/refresh-branch.mjs, refresh-guard.mjs, views-changed.mjs and their tests, the solution:refresh and solution:dashboard scripts, the dashboard key of .solution.json, and the screen parts F-033-T02 added (src/screen.mjs keeps its earlier sections; src/owner-view.mjs stays for the runway tool). The F-122 part of harness v12.0.0 taken as its upgrade notes say: tools/solution.mjs, tools/backlog-index.mjs, solution-refresh.md, procedures.md and solution-profile.md copied from v12.0.0, solution-dashboard.md and solution-gaps.md deleted and dropped from copied, ownership.md's sentence copied; .harness.json version stays 11.0.0 until the full reconcile. Links in AGENTS, README, SOLUTION, areas, gap review, cross-project audit, the reorder acceptance and the impact map point to the live index and 𖣂 NERV's Workshop; decisions/live-index.md records the retirement. coordinator:B-006 was already closed (#166); coordinator:B-013 closes as superseded. The repository secret REFRESH_TOKEN is now unused: removing it is the owner's (repository settings; docs/CREDENTIALS.md says so). Review: design-reviewer subagent in a fresh context, no blockers; its four should-fix items (a stale npm test comment, a .prettierignore line, the REFRESH_TOKEN row, F-025-T04's owner check naming the retired file) fixed in this PR",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#195), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-033-T05",
@@ -45,7 +46,7 @@
     "estimate": "1.5 h",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },

@@ -4,11 +4,12 @@
   "parent": "F-032",
   "title": "The solution order as JSON: docs/solution-order.json, the Markdown file removed",
   "goal": "The order is data the live index and NERV read and write without pattern matching",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "docs/solution-order.json holds the items in rank order ({ref, note}), validated by the project-harness:F-124 reader (harness 11.0.0); docs/solution-order.md is removed: its rules are already the harness solution profile's (\"Solution order\"), so none are copied into Markdown (owner 2026-12-03, \"filling md again?\"); the one project convention, \"pending:\" notes, is a project line in AGENTS.md",
     "tools/reorder.mjs, tools/refresh-guard.mjs, the refresh workflow and .solution.json read and write the JSON; the order history keeps one commit per reorder; tests committed failing first",
-    "Owner decision 2026-12-03 (nerv session, \"yes\"): data in JSON, prose in Markdown"
+    "Owner decision 2026-12-03 (nerv session, \"yes\"): data in JSON, prose in Markdown",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#178), green main CI run 47689363084."
   ],
   "dependsOn": [
     "project-harness:F-124-T02"
@@ -40,7 +41,7 @@
     "estimate": "1.5 h",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 1.5,
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },

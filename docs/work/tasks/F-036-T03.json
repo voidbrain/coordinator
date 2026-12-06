@@ -4,13 +4,14 @@
   "parent": "F-036",
   "title": "search: ideas too (docs/ideas), with the evaluation they link",
   "goal": "An idea such as the solar patrol wing is found by its words",
-  "status": "implemented",
+  "status": "closed",
   "dependsOn": [],
   "acceptance": [
     "𖣂 NERV owner 2026-12-05 in chat: \"fixed wing is one idea in coordinator, future project in Blueprint. evaluation was run on it.\" (docs/ideas/solar-patrol-wing.md, evaluated in F-027-T02); search finds only open records and steps, so the idea never shows",
     "search also reads every indexed repository's docs/ideas/*.md as kind ideas (ref repo:ideas/<file>, title from the first heading, the first matching line as snippet, and the records it names, such as F-027-T02); kinds accepts ideas; when Blueprints exists its ideas are read the same way",
     "Tests on fixture repositories, committed failing first; docs/SOLUTION.md says it; 𖣂 NERV shows the kind (nerv:F-169-T11)",
-    "2026-12-06, implemented: search reads each indexed repository's docs/ideas/*.md (not the folder's README) at the indexed commit as kind idea: ref repo:ideas/<file>, title from the first heading, the first matching line as snippet, records the IDs it names (bare or repo-qualified, as written), no area, hours or state; kinds accepts ideas and includes them by default; fields apply (id is the ref). A repository without docs/ideas has none. test/search-words.test.mjs on fixture repositories committed failing first; docs/SOLUTION.md and the tool description say it. Blueprints, once indexed, is read the same way; 𖣂 NERV shows the kind in nerv:F-169-T11"
+    "2026-12-06, implemented: search reads each indexed repository's docs/ideas/*.md (not the folder's README) at the indexed commit as kind idea: ref repo:ideas/<file>, title from the first heading, the first matching line as snippet, records the IDs it names (bare or repo-qualified, as written), no area, hours or state; kinds accepts ideas and includes them by default; fields apply (id is the ref). A repository without docs/ideas has none. test/search-words.test.mjs on fixture repositories committed failing first; docs/SOLUTION.md and the tool description say it. Blueprints, once indexed, is read the same way; 𖣂 NERV shows the kind in nerv:F-169-T11",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged, green main CI run 47689363084."
   ],
   "prs": [],
   "resources": [
@@ -39,7 +40,7 @@
     "estimate": "2 h",
     "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
     "reviewed": "2026-12-05",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

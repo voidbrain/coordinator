@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Roadmaps become areas: 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet",
   "goal": "One roadmap source: the area lists",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Each milestone's title, scope and acceptance move into the project's areas.json; prose sections move to decisions or the README; ROADMAP.md and links to it removed; NERV's roadmap status table retired",
     "🦺 Harness:F-107-T03, 🚁 FPVBuddy:F-021 and 🤖 Gauntlet:F-030 closed as superseded in their own backlogs",
-    "Evidence in other repositories (B-011-T01 moved them out of prs, which name this repository's PRs only): [nerv#974](https://github.com/voidbrain/nerv/pull/974): roadmap archived, milestones into docs/areas.json; [FPVBuddy#63](https://github.com/voidbrain/FPVBuddy/pull/63): roadmap archived; F-021 closed; [gauntlet-protocol#156](https://github.com/voidbrain/gauntlet-protocol/pull/156): roadmap archived; F-030 closed; [project-harness#350](https://github.com/voidbrain/project-harness/pull/350): F-107-T03 closed; F-107-T05 for the copied docs"
+    "Evidence in other repositories (B-011-T01 moved them out of prs, which name this repository's PRs only): [nerv#974](https://github.com/voidbrain/nerv/pull/974): roadmap archived, milestones into docs/areas.json; [FPVBuddy#63](https://github.com/voidbrain/FPVBuddy/pull/63): roadmap archived; F-021 closed; [gauntlet-protocol#156](https://github.com/voidbrain/gauntlet-protocol/pull/156): roadmap archived; F-030 closed; [project-harness#350](https://github.com/voidbrain/project-harness/pull/350): F-107-T03 closed; F-107-T05 for the copied docs",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#188), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-035-T03"
@@ -34,7 +35,7 @@
     "estimate": "2 h",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },

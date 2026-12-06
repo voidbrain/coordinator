@@ -4,11 +4,12 @@
   "parent": "F-035",
   "title": "Area-edit job: rename, add, remove an area; move a step to another area",
   "goal": "Areas change through reviewed PRs, never by hand",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A job, run by NERV behind its Orange card like the reorder job, edits the owning project's docs/areas.json, retags its steps and updates docs/solution-areas.json here; refuses removing an area that still holds open steps unless they move; one PR per repository touched",
     "Owner 2026-12-03 (\"ok\"): option B with a Now lane (nerv:F-164-T26): positions are kept inside each area and travel with it; Now pins keep their home area",
-    "Tests committed failing first"
+    "Tests committed failing first",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#186, #201), green main CI run 47689363084."
   ],
   "dependsOn": [],
   "resources": [
@@ -37,7 +38,7 @@
     "estimate": "3 h",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 3,
+    "agentHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
   },
