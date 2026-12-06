@@ -946,7 +946,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented · F-036-T02: [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217); [#269](https://github.com/voidbrain/coordinator/pull/269) |
+| PR / evidence | Steps: F-036-T01: [PR #217](https://github.com/voidbrain/coordinator/pull/217) implemented · F-036-T02: [PR #227](https://github.com/voidbrain/coordinator/pull/227) plan; [PR #230](https://github.com/voidbrain/coordinator/pull/230) implemented. T01: [#217](https://github.com/voidbrain/coordinator/pull/217); [#269](https://github.com/voidbrain/coordinator/pull/269); [#271](https://github.com/voidbrain/coordinator/pull/271) |
 | Opened | 2026-12-04 |
 | Verification | Pending |
 | Reviewed | 2026-12-04 |
