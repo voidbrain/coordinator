@@ -175,9 +175,10 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  // F-033-T16 added `result` to each review (deliberate); its own test checks it, this one its other fields.
+  // F-033-T16 added `result` and F-033-T32 `runs` to each review (deliberate); their own tests check them, this one
+  // the other fields.
   assert.deepEqual(
-    JSON.parse(h.reviews).map(({ result: _, ...r }) => r),
+    JSON.parse(h.reviews).map(({ result: _, runs: __, ...r }) => r),
     [
       { kind: 'audit', last: '2026-11-25', days: 7 },
       { kind: 'maintenance', last: '2026-11-30', days: 7 },
@@ -215,6 +216,67 @@ test('F-033-T16: each review names the document its last run wrote, or null', as
       ['skills', null],
     ],
   );
+});
+
+// F-033-T32 (owner 2026-12-06 chose (b), coordinator#272): each review lists its runs, oldest first, with the date, the
+// skills the run recorded (a `skills` list in its manifest or receipt, else null) and how many active records still
+// name its document (null when the records cannot be read); tokens are never served here.
+test('F-033-T32: each review serves its runs: date, skills used and findings still open', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      audit: { days: 7 },
+      maintenance: { reviewDays: 7 },
+      reviews: { token: { days: 30 } },
+    }),
+    'docs/agents/maintenance-review.json': JSON.stringify({
+      reviewed: '2026-11-30T10:00:00.000Z',
+      skills: ['rule-review'],
+    }),
+    'docs/audits/2026-11-25-full.audit.json': JSON.stringify({ skills: ['security-scan', 'coverage'] }),
+    'docs/work/records/B-001.md': 'Found in docs/audits/2026-11-25-full.md, finding 2.',
+    'docs/work/records/F-002.md': 'From docs/audits/2026-11-25-full.md and docs/reviews/token/2026-11-01.md.',
+    'docs/work/records/F-003.md': 'Unrelated.',
+  };
+  const dirs = {
+    'docs/audits': ['2026-11-20.md', '2026-11-25-full.audit.json', '2026-11-25-full.md', '2099-01-01.md'],
+    'docs/reviews/token': ['2026-11-01.md'],
+    'docs/work/records': ['B-001.md', 'F-002.md', 'F-003.md'],
+  };
+  const read = async (p) => files[p] ?? null;
+  const list = async (d) => dirs[d] ?? [];
+  const h = await healthOf({ read, list, readAll: async (ps) => ps.map((p) => files[p] ?? null), today: '2026-12-04' });
+  assert.deepEqual(
+    JSON.parse(h.reviews).map((r) => [r.kind, r.runs]),
+    [
+      [
+        'audit',
+        [
+          { date: '2026-11-20', result: 'docs/audits/2026-11-20.md', skills: null, openFindings: 0 },
+          {
+            date: '2026-11-25',
+            result: 'docs/audits/2026-11-25-full.md',
+            skills: ['security-scan', 'coverage'],
+            openFindings: 2,
+          },
+        ],
+      ],
+      [
+        'maintenance',
+        [
+          {
+            date: '2026-11-30',
+            result: 'docs/agents/maintenance-review.json',
+            skills: ['rule-review'],
+            openFindings: 0,
+          },
+        ],
+      ],
+      ['token', [{ date: '2026-11-01', result: 'docs/reviews/token/2026-11-01.md', skills: null, openFindings: 1 }]],
+    ],
+  );
+  // without a way to read the records, open findings are unknown, never zero
+  const blind = await healthOf({ read, list, today: '2026-12-04' });
+  assert.equal(JSON.parse(blind.reviews)[2].runs[0].openFindings, null);
 });
 
 // F-033-T20 (owner 2026-12-05: "t20 event"): the rule review and the behaviour checks have no interval in the template,

@@ -63,10 +63,46 @@ export async function healthOf({
   };
   const audit = await newestFile('docs/audits');
   const lastAudit = audit.last;
+  // F-033-T32 (owner 2026-12-06 chose (b)): each run of a review, oldest first: its date, its document, the skills it
+  // recorded (a `skills` list in its JSON manifest or receipt, else null) and how many active records still name its
+  // document (null when the records cannot be read). Tokens are never served here: NERV reads its own private store.
+  const recordNames = (await list('docs/work/records')).filter((f) => f.endsWith('.md'));
+  const recordTexts = readAll ? await readAll(recordNames.map((f) => `docs/work/records/${f}`)) : null;
+  const skillsOf = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : null);
+  const json = async (path) => {
+    try {
+      return JSON.parse((await read(path)) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  const run = (date, result, skills) => ({
+    date,
+    result,
+    skills: skillsOf(skills),
+    openFindings: recordTexts ? recordTexts.filter((t) => typeof t === 'string' && t.includes(result)).length : null,
+  });
+  const runsOf = async (dir) => {
+    const names = await list(dir);
+    const dated = names.filter((f) => {
+      const d = /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1];
+      return d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today;
+    });
+    const stem = (f) => f.replace(/(\.[a-z]+)?\.(md|json)$/, '');
+    const runs = [];
+    for (const f of dated.filter(
+      (f) => f.endsWith('.md') || !dated.some((m) => m.endsWith('.md') && stem(m) === stem(f)),
+    )) {
+      const manifest = f.endsWith('.json') ? f : dated.find((m) => m.endsWith('.json') && stem(m) === stem(f));
+      runs.push(run(f.slice(0, 10), `${dir}/${f}`, manifest ? (await json(`${dir}/${manifest}`))?.skills : null));
+    }
+    return runs.sort((a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result));
+  };
   // F-033-T09: each periodic review with its newest dated evidence and its interval from .harness.json.
   const days = (v) => (Number.isInteger(v) && v > 0 ? v : null);
   const reviews = [];
-  if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', ...audit, days: harness.audit.days });
+  if (days(harness?.audit?.days))
+    reviews.push({ kind: 'audit', ...audit, days: harness.audit.days, runs: await runsOf('docs/audits') });
   let receipt = null;
   try {
     receipt = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null');
@@ -83,11 +119,17 @@ export async function healthOf({
       last,
       result: last ? 'docs/agents/maintenance-review.json' : null,
       days: harness.maintenance.reviewDays,
+      runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt.skills)] : [],
     });
   }
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
     if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
-      reviews.push({ kind, ...(await newestFile(`docs/reviews/${kind}`)), days: r.days });
+      reviews.push({
+        kind,
+        ...(await newestFile(`docs/reviews/${kind}`)),
+        days: r.days,
+        runs: await runsOf(`docs/reviews/${kind}`),
+      });
   // F-033-T20 (owner 2026-12-05, "t20 event"): the template gives the rule review and the behaviour checks no interval,
   // so they are event-driven: `last` from evidence the project keeps (a rule outcome in its maintenance receipt), else
   // unknown, never fine; no `next`. The behaviour checks are listed when a runner is set; their runs are local only.
