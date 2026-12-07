@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-07T18:10:00.000Z",
+  "baseline": "2b081636a0c58fe3dedbc370c9291ca14c8be665",
+  "report": "docs/audits/2026-12-07-cross-project.md",
+  "areas": {
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-07-cross-project.md: the gap review's 21 findings checked against task and record files of the nine repositories at their origin/main revisions; dependencies, audit manifests, .harness.json audit, reviews and workItems settings per repository; 22 proposals",
+      "limits": "Text heuristics; the index reads no project-harness or openbando steps (C1, O5) and read nerv a few merges behind; check 6 tests and security settings not run."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-07-cross-project.md: BACKUPS.md and CREDENTIALS.md row by row (one correction made), solution order (one closed item removed), DOMAINS decisions of 2026-12-07 against open plans",
+      "limits": "Only the solution-level pages."
+    }
+  }
+}

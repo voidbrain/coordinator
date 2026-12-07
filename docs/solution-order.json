@@ -24,10 +24,6 @@
       "ref": "nerv:F-170"
     },
     {
-      "ref": "project-harness:F-119",
-      "note": "templates and generators instead of format prose"
-    },
-    {
       "ref": "nerv:F-016",
       "note": "relocate the coordinator without split brain (after B-124)"
     },

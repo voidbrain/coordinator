@@ -42,5 +42,8 @@
   },
   "areas": [
     "live-index-migration"
+  ],
+  "externalMet": [
+    "project-harness:F-123-T03"
   ]
 }
