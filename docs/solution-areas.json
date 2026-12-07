@@ -1,5 +1,9 @@
 {
   "items": [
+    { "ref": "project-harness:one-version", "note": "owner 2026-12-07: \"prioritize backlogs and code reordering\"; one version of each thing first" },
+    { "ref": "coordinator:one-version" },
+    { "ref": "bricks:one-version" },
+    { "ref": "nerv:one-version" },
     { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: first, the Coordinator migration" },
     { "ref": "project-harness:live-index-migration" },
     { "ref": "project-harness:agent-speed", "note": "owner 2026-12-03: token and speed gains first; releases reconciled at once" },
