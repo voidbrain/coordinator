@@ -1,6 +1,6 @@
 # Cross-project audit
 
-Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same day.
+Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same day, every 7 days: `reviews.cross-project` in `.harness.json` makes `check:freshness` report it due from the latest `docs/audits/<date>-cross-project.md`.
 
 Each component audits itself ([audit](audit.md)), and the gap review finds steps missing between components (the live index's `gap_review`). Neither checks that the repositories agree with each other: a plan written before a later decision, a step waiting on work another repository already delivered, a producer and a consumer that expect different things. This audit does. Like the gap review, it reads and proposes; the coordinator edits no component.
 

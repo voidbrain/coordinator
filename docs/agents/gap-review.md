@@ -1,6 +1,6 @@
 # Gap review
 
-Project procedure (not from the harness template). Read before you run a gap review or turn its findings into proposals.
+Project procedure (not from the harness template). Read before you run a gap review or turn its findings into proposals. It runs every 7 days, with the [cross-project audit](cross-project-audit.md): `reviews.gap-review` in `.harness.json` makes `check:freshness` report it due from the latest `docs/audits/<date>-gap-review.md`.
 
 The coordinator reads every component's backlog, so it can see steps that are missing between them. A gap review lists them with evidence and **proposes** the missing record or step in the repository that would own it. It never creates them: the coordinator never edits a component, and the owner decides which proposals are created.
 
