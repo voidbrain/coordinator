@@ -35,7 +35,6 @@
   },
   "areas": {
     "coordinator:grover-alerts": "domain-hardware",
-    "coordinator:live-index-migration": "index-planning",
     "coordinator:security-baseline": "ops-security",
     "fpvbuddy:bricks-adoption": "ui-bricks",
     "grover:bricks-adoption": "ui-bricks",

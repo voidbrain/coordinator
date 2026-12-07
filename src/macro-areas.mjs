@@ -41,4 +41,7 @@ export function parseMacroAreas(text) {
 }
 
 /** The macro-area of a repository's area: its own entry, else the repository's, else null. */
-export const macroAreaOf = (map, repo, area) => map?.areas[`${repo}:${area}`] ?? map?.repositories[repo] ?? null;
+export const macroAreaOf = (map, repo, area) => {
+  const own = (o, k) => (o && Object.hasOwn(o, k) ? o[k] : null);
+  return own(map?.areas, `${repo}:${area}`) ?? own(map?.repositories, repo);
+};
