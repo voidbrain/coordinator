@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 29 h agent + 2.75 h owner across 29 open steps of 14 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 27.5 h agent + 2.75 h owner across 29 open steps of 14 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1079,9 +1079,9 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes (Planned).
+💻 **→** Next: F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1093,8 +1093,8 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | — | 0 h | 1.5 h | Planned | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | 1.5 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285) |
+| 🟢 Small | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1103,7 +1103,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283). [#282](https://github.com/voidbrain/coordinator/pull/282) |
+| PR / evidence | Steps: F-038-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285). [#282](https://github.com/voidbrain/coordinator/pull/282) |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |

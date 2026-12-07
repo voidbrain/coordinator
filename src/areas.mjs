@@ -3,6 +3,7 @@
 // cached commit with the same reader as the order; a malformed file and a step tagged with an area its project does not
 // list become problem rows. This never throws.
 import { createHash } from 'node:crypto';
+import { MACRO_AREAS_FILE, parseMacroAreas } from './macro-areas.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { POSITIONS_FILE, parsePositions } from './positions.mjs';
 
@@ -126,7 +127,15 @@ export async function addAreas(db, repo, readerFor) {
     d.exec('CREATE TABLE IF NOT EXISTS area_problems (repo, file, message)');
     d.exec('CREATE TABLE IF NOT EXISTS solution_positions (repo, file, content)');
     d.exec('CREATE TABLE IF NOT EXISTS solution_repos (repo, rank, id, emoji, label)');
-    for (const t of ['areas', 'solution_areas', 'area_problems', 'solution_positions', 'solution_repos'])
+    d.exec('CREATE TABLE IF NOT EXISTS solution_macro_areas (repo, file, content)');
+    for (const t of [
+      'areas',
+      'solution_areas',
+      'area_problems',
+      'solution_positions',
+      'solution_repos',
+      'solution_macro_areas',
+    ])
       d.prepare(`DELETE FROM ${t} WHERE repo = ?`).run(repo);
     const s = d.prepare('SELECT owner_name, commit_sha FROM sources WHERE repo = ?').get(repo);
     if (!SHA.test(s?.commit_sha ?? '')) return;
@@ -220,6 +229,23 @@ export async function addAreas(db, repo, readerFor) {
         d.prepare('INSERT INTO solution_positions (repo, file, content) VALUES (?, ?, ?)').run(
           repo,
           POSITIONS_FILE,
+          JSON.stringify(parsed),
+        );
+    }
+
+    // F-038-T01: the solution's macro-areas, beside its area order. A missing file leaves every node's macroArea null.
+    const macro = await text(MACRO_AREAS_FILE);
+    if (macro.error)
+      problem(MACRO_AREAS_FILE, `${MACRO_AREAS_FILE}: ${macro.error}`, `${MACRO_AREAS_FILE}: ${macro.error}`);
+    else if (typeof macro.text === 'string') {
+      const parsed = parseMacroAreas(macro.text);
+      if (parsed.problem) {
+        const message = `${MACRO_AREAS_FILE}: ${parsed.problem}`;
+        problem(MACRO_AREAS_FILE, message, message);
+      } else
+        d.prepare('INSERT INTO solution_macro_areas (repo, file, content) VALUES (?, ?, ?)').run(
+          repo,
+          MACRO_AREAS_FILE,
           JSON.stringify(parsed),
         );
     }
