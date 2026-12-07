@@ -12,6 +12,7 @@ import { addHealth, localReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
 import { addStepDates } from './step-dates.mjs';
+import { addClaims, CLAIMS_REF } from './claims.mjs';
 
 const run = promisify(execFile);
 const ASKPASS =
@@ -67,6 +68,12 @@ export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) 
           .split('\n')
           .pop() || e.message;
     throw Error(`git fetch failed: ${why.slice(0, 200)}`);
+  }
+  // F-033-T30: the project's claims branch, when it has one; gone upstream, it goes here too.
+  try {
+    await git('-c', 'credential.helper=', 'fetch', '-q', '--no-tags', 'origin', `+${CLAIMS_REF}:${CLAIMS_REF}`);
+  } catch {
+    await git('update-ref', '-d', CLAIMS_REF).catch(() => {});
   }
   return git('rev-parse', '--verify', `${branch}^{commit}`);
 }
@@ -159,6 +166,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addStepDates(file, s.repo, dir);
+  await addClaims(file, s.repo, dir);
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }
 

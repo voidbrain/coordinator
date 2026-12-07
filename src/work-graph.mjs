@@ -4,6 +4,9 @@
 // Explicitly no calendar dates and no three-point (PERT) estimates (docs/decisions/work-graph.md).
 
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
+// F-033-T30: the step categories (project-harness F-127) a coding agent runs; the owner's own categories.
+const AGENT_CATEGORIES = new Set(['code', 'docs', 'research']);
+export const OWNER_CATEGORIES = new Set(['owner-check', 'purchase', 'hardware']);
 
 const roundHours = (n) => Math.round(n * 10000) / 10000;
 
@@ -34,6 +37,7 @@ function isOwnerStep(s) {
 
 function laneOfStep(s) {
   if (s.runner) return s.runner;
+  if (OWNER_CATEGORIES.has(s.category)) return 'owner';
   return isOwnerStep(s) ? 'owner' : 'agent';
 }
 
@@ -222,6 +226,12 @@ export function buildWorkGraph(cache, options = {}) {
   const steps = cache.steps ?? [];
   const depends = cache.depends ?? [];
   const sourceProblems = cache.problems ?? [];
+  // F-033-T30: the active claim on a step (src/claims.mjs), null when none.
+  const claims = new Map((cache.claims ?? []).map((c) => [`${c.repo}:${c.task}`, c]));
+  const claimOf = (s) => {
+    const c = claims.get(`${s.repo}:${s.id}`);
+    return c ? { owner: c.owner, branch: c.branch ?? null, since: c.since ?? null, expires: c.expires } : null;
+  };
 
   const sourceMap = new Map(sources.map((s) => [s.repo, s]));
   const unreadableRepos = new Map(
@@ -273,6 +283,8 @@ export function buildWorkGraph(cache, options = {}) {
       lane: laneOfStep(s),
       runner: s.runner ?? null,
       areas,
+      category: s.category ?? null,
+      claim: claimOf(s),
       ownerKind: s.owner_kind ?? null,
       remainingHours: remaining,
       agentHours: typeof s.agent_hours === 'number' ? s.agent_hours : null,
@@ -305,6 +317,8 @@ export function buildWorkGraph(cache, options = {}) {
       stepId: r.id,
       parent: null,
       kind: 'record',
+      category: null,
+      claim: null,
       title: r.title,
       lane: r.human_action === 'Yes' ? 'owner' : 'agent',
       runner: null,
@@ -344,6 +358,8 @@ export function buildWorkGraph(cache, options = {}) {
       lane: laneOfStep(s),
       runner: s.runner ?? null,
       areas: parseAreas(s.areas),
+      category: s.category ?? null,
+      claim: null,
       ownerKind: s.owner_kind ?? null,
       remainingHours: 0,
       agentHours: typeof s.agent_hours === 'number' ? s.agent_hours : null,
@@ -541,6 +557,7 @@ export function buildWorkGraph(cache, options = {}) {
     node.earliestStart = node.state === 'done' ? null : (es.get(node.id) ?? null);
     node.earliestStartAtLeast =
       node.state !== 'done' && node.mustFollow.some((p) => openIds.has(p) && nodesById.get(p)?.estimateMissing);
+    node.agentReady = false;
     if (node.state === 'done') {
       node.slack = null;
       node.onCriticalPath = false;
@@ -558,6 +575,12 @@ export function buildWorkGraph(cache, options = {}) {
     } else {
       node.state = 'locked';
     }
+    // F-033-T30: an agent can start it now: available, not the owner's, and code, docs or research (any, unset).
+    node.agentReady =
+      node.state === 'available' &&
+      node.lane !== 'owner' &&
+      !node.ownerKind &&
+      (node.category === null || AGENT_CATEGORIES.has(node.category));
   }
 
   const allNodes = [...nodesById.values()].sort((a, b) => a.id.localeCompare(b.id));
