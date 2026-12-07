@@ -3,6 +3,8 @@
 // (`mustFollow`, `mustPrecede`), flagged gaps, problems, and Workshop filters (`repo`, `lane`, `area`, `target`).
 // Explicitly no calendar dates and no three-point (PERT) estimates (docs/decisions/work-graph.md).
 
+import { macroAreaOf } from './macro-areas.mjs';
+
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 // F-033-T30: the step categories (project-harness F-127) a coding agent runs; the owner's own categories.
 const AGENT_CATEGORIES = new Set(['code', 'docs', 'research']);
@@ -582,6 +584,21 @@ export function buildWorkGraph(cache, options = {}) {
       !node.ownerKind &&
       (node.category === null || AGENT_CATEGORIES.has(node.category));
   }
+
+  // F-038-T01: each node's solution macro-area from its first area (misc without one); with the file loaded, an area that
+  // maps to none is reported once.
+  const noMacro = new Set();
+  for (const node of nodesById.values()) {
+    const area = node.areas[0] ?? 'misc';
+    node.macroArea = macroAreaOf(cache.macroAreas, node.repo, area);
+    if (cache.macroAreas && node.macroArea === null) noMacro.add(`${node.repo}:${area}`);
+  }
+  for (const ref of [...noMacro].sort())
+    problems.push({
+      kind: 'no-macro-area',
+      repo: ref.slice(0, ref.indexOf(':')),
+      message: `${ref} has no macro-area in docs/macro-areas.json (an entry, or one for its repository)`,
+    });
 
   const allNodes = [...nodesById.values()].sort((a, b) => a.id.localeCompare(b.id));
   edges.sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
