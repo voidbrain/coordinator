@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "F-039-T01",
+  "parent": "F-039",
+  "title": "The cross-project audit and gap review have an interval and come due",
+  "goal": "They cannot go quiet again",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-07: \"schedule procedures too\", \"all projects\"",
+    "Declared with the harness's existing periodic reviews (reviews.crossProject: days 7, its dir and doc, as maintenance.md \"reviews.<name>.days\" says), no new mechanism: check:freshness and project_health then give its last run, next date, due or overdue like token, architecture and skills; the gap review is declared the same way",
+    "cross-project-audit.md and gap-review.md name the interval"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "docs/agents/cross-project-audit.md",
+    "docs/agents/gap-review.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 0.5
+  },
+  "prs": []
+}
