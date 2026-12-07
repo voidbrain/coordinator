@@ -187,6 +187,38 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     ],
   );
 });
+// F-039-T01: a review with its own "dir" is read where check:freshness reads it: <dir>/<kind>/<date>.md and the flat
+// <dir>/<date>-<kind>.md; other reports in that folder are not its runs.
+test('F-039-T01: a review with a dir reads its flat dated reports there, as check:freshness does', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      reviews: { 'cross-project': { days: 7, dir: 'docs/audits/' }, 'gap-review': { days: 7, dir: 'docs/audits' } },
+    }),
+  };
+  const dirs = {
+    'docs/audits': [
+      '2026-11-26-cross-project.md',
+      '2026-11-26-dormant-checks.md',
+      '2026-12-03-full.md',
+      '2099-01-01-cross-project.md',
+    ],
+    'docs/audits/cross-project': ['2026-11-19.md'],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-07',
+  });
+  const byKind = Object.fromEntries(JSON.parse(h.reviews).map((r) => [r.kind, r]));
+  assert.equal(byKind['cross-project'].last, '2026-11-26');
+  assert.equal(byKind['cross-project'].result, 'docs/audits/2026-11-26-cross-project.md');
+  assert.deepEqual(
+    byKind['cross-project'].runs.map((r) => r.result),
+    ['docs/audits/cross-project/2026-11-19.md', 'docs/audits/2026-11-26-cross-project.md'],
+  );
+  assert.equal(byKind['gap-review'].last, null, "another review's report is not its run");
+  assert.deepEqual(byKind['gap-review'].runs, []);
+});
 test('F-033-T16: each review names the document its last run wrote, or null', async () => {
   const files = {
     '.harness.json': JSON.stringify({

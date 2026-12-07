@@ -257,6 +257,16 @@
     },
     "skills": {
       "days": 30
+    },
+    "cross-project": {
+      "days": 7,
+      "dir": "docs/audits",
+      "doc": "docs/agents/cross-project-audit.md"
+    },
+    "gap-review": {
+      "days": 7,
+      "dir": "docs/audits",
+      "doc": "docs/agents/gap-review.md"
     }
   }
 }

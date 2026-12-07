@@ -82,8 +82,8 @@ export async function healthOf({
     skills: skillsOf(skills),
     openFindings: recordTexts ? recordTexts.filter((t) => typeof t === 'string' && t.includes(result)).length : null,
   });
-  const runsOf = async (dir) => {
-    const names = await list(dir);
+  const runsOf = async (dir, only) => {
+    const names = only ?? (await list(dir));
     const dated = names.filter((f) => {
       const d = /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1];
       return d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today;
@@ -122,14 +122,19 @@ export async function healthOf({
       runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt.skills)] : [],
     });
   }
+  // F-039-T01: as check:freshness reads them: <dir>/<kind>/<date>.md and the flat <dir>/<date>-<kind>.md (dir defaults
+  // to docs/reviews; a dir that is not a plain relative path is ignored).
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
-    if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
-      reviews.push({
-        kind,
-        ...(await newestFile(`docs/reviews/${kind}`)),
-        days: r.days,
-        runs: await runsOf(`docs/reviews/${kind}`),
-      });
+    if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days)) {
+      const given = typeof r.dir === 'string' ? r.dir.replace(/\/+$/, '') : '';
+      const dir = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*$/i.test(given) ? given : 'docs/reviews';
+      const flat = (await list(dir)).filter((f) => f.endsWith('.md') && f.slice(10) === `-${kind}.md`);
+      const runs = [...(await runsOf(`${dir}/${kind}`)), ...(await runsOf(dir, flat))].sort(
+        (a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result),
+      );
+      const top = runs.at(-1);
+      reviews.push({ kind, last: top?.date ?? null, result: top?.result ?? null, days: r.days, runs });
+    }
   // F-033-T20 (owner 2026-12-05, "t20 event"): the template gives the rule review and the behaviour checks no interval,
   // so they are event-driven: `last` from evidence the project keeps (a rule outcome in its maintenance receipt), else
   // unknown, never fine; no `next`. The behaviour checks are listed when a runner is set; their runs are local only.
