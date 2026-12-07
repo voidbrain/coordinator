@@ -4,7 +4,7 @@
   "parent": "B-017",
   "title": "Adopt harness 12.2.0 so the live index reads project-harness steps again",
   "goal": "work_graph and gap_review see every project-harness step",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "acceptance": [
     "The copied work-items.mjs and backlog-index.mjs come from harness 12.2.0, which accepts category and relates",

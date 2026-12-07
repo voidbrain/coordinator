@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "11.0.0",
+  "version": "12.2.1",
   "stacks": [
     "core",
     "solution"
@@ -71,7 +71,16 @@
     "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
     "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
     "tools/solution.mjs": "core/tools/solution.mjs",
-    "tools/backlog-index.mjs": "core/tools/backlog-index.mjs"
+    "tools/backlog-index.mjs": "core/tools/backlog-index.mjs",
+    "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
+    "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
+    "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
+    "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
+    "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/overlap.mjs": "core/tools/overlap.mjs",
+    "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
+    "tools/new.mjs": "core/tools/new.mjs",
+    ".github/dependabot.yml": "core/.github/dependabot.yml"
   },
   "forked": {},
   "freshness": {
@@ -151,7 +160,8 @@
     ".github/workflows/ci.yml": "solution/.github/workflows/ci.yml",
     "eslint.config.mjs": "core/eslint.config.mjs",
     ".prettierignore": "core/prettierignore.txt",
-    ".prettierrc.json": "core/.prettierrc.json"
+    ".prettierrc.json": "core/.prettierrc.json",
+    "docs/decisions/README.md": "core/docs/decisions/README.md"
   },
   "ciStatus": {
     "workflow": "CI",

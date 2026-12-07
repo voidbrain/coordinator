@@ -57,6 +57,14 @@ jobs:
           retention-days: 30
       - name: Coordinator backlog and archive integrity
         run: node tools/check-backlog.mjs
+      - name: No merge conflict markers in tracked files
+        run: node tools/check-conflict-markers.mjs
+      - name: The PR names itself in a record (skips pushes and bots)
+        run: node tools/check-pr-record.mjs
+      - name: Steps added or reworded are not near-copies of open steps (F-129)
+        run: npm run check:overlap
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
       - name: Optional MCP recommendation metadata
         run: node tools/mcp.mjs check
       - name: Required maintenance evidence
