@@ -1,4 +1,12 @@
 {
-  "now": [],
+  "now": [
+    "project-harness:F-127-T01",
+    "coordinator:F-033-T30",
+    "nerv:F-164-T03",
+    "nerv:F-164-T04",
+    "nerv:F-164-T12",
+    "nerv:F-181-T01",
+    "nerv:F-181-T03"
+  ],
   "areas": {}
 }
