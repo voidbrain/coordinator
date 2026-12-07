@@ -79,7 +79,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -338,6 +338,13 @@ export function load(db) {
         }
       })(),
       health: loadHealth(d),
+      claims: (() => {
+        try {
+          return all('SELECT * FROM claims ORDER BY repo, task');
+        } catch {
+          return []; // a cache from before F-033-T30 has no table yet
+        }
+      })(),
       stepDates: (() => {
         try {
           return all('SELECT * FROM step_dates');

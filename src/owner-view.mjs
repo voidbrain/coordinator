@@ -13,6 +13,10 @@ const BLOCK_WORDS = {
 };
 
 const isOwner = (n) => n.lane === 'owner' || Boolean(n.ownerKind);
+// F-033-T30: a night run or an evaluation is neither the owner's nor a coding agent's: it can start, but no agent runs
+// it and the runway leaves it out.
+const NOT_AGENT = new Set(['night-run', 'evaluation']);
+const isAgent = (n) => !isOwner(n) && !NOT_AGENT.has(n.category);
 
 export function ownerView(graph) {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
@@ -53,6 +57,7 @@ export function ownerView(graph) {
   const states = new Map();
   for (const n of open) {
     if (isOwner(n)) states.set(n.id, { state: 'Owner', block: null });
+    else if (!isAgent(n)) states.set(n.id, { state: 'Not agent', block: blockOf(n.id) });
     else {
       const block = blockOf(n.id);
       states.set(n.id, {
@@ -67,7 +72,7 @@ export function ownerView(graph) {
   const nothingToDo = [];
   for (const repo of repos) {
     const mine = open.filter((n) => n.repo === repo);
-    const agent = mine.filter((n) => !isOwner(n));
+    const agent = mine.filter(isAgent);
     const runnable = agent.filter((n) => states.get(n.id).state !== 'Blocked');
     const hours = runnable.filter((n) => !n.estimateMissing).reduce((h, n) => h + (n.remainingHours ?? 0), 0);
     const seen = new Set();
