@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23 h agent + 2.75 h owner across 24 open steps of 11 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 25 h agent + 2.75 h owner across 26 open steps of 12 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -187,6 +187,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-05 |
 | Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. |
 | Reviewed | 2026-12-06 |
+
+</details>
+
+---
+### <a id="b-016"></a>[🐞 B-016](#top)
+
+**check:archive-recap fails on main, and CI does not run it**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-016-T01 — Regenerate the archive recap and run its check in CI (Planned).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07, seen while checking F-033-T30: `npm run check:archive-recap` reports "Archive recaps differ in 1 file(s)" on main; no workflow runs it, so main stays green. |
+| **Reproduce** | On main: `npm run check:archive-recap`. |
+| **Check** | B-016-T01: the recap is regenerated with `node tools/archive-recap.mjs`, the check passes, and CI runs it so drift fails a PR. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | — | 0 h | 0.5 h | Planned |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-016.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 
@@ -993,6 +1031,44 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Opened | 2026-12-04 |
 | Verification | Automated CI · 2026-12-06 · Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. |
 | Reviewed | 2026-12-06 |
+
+</details>
+
+---
+### <a id="f-037"></a>[✨ F-037](#top)
+
+**Reconcile with project-harness 12.1.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes (Planned).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07: the coordinator is on harness 11.0.0. 12.0.0 (major: the solution dashboard retires, unpinned actions fail check:tooling) and 12.1.0 (step category, JSON records, batches rules) are out. F-033-T30 copied only `tools/backlog-index.mjs` from 12.1.0, for the `steps.category` column. |
+| **Reproduce** | `.harness.json` reads `"version": "11.0.0"`; `npm run check:freshness` names the newer release. |
+| **Check** | F-037-T01: every 12.0.0 and 12.1.0 upgrade note done (CHANGELOG), `.harness.json` at 12.1.0, all checks and tests pass. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-037-t01"></a>F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes | — | 0 h | 1.5 h | Planned |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-037.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 
