@@ -243,7 +243,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|
 | **Issue** | 2026-12-07 cross-project audit (proposal C1): the copied reader (harness 11.0.0 `work-items.mjs`) refuses `F-127-T04.json` for the `category` field harness 12.1.0 added, and the whole repository then indexes with no steps (problem row "Invalid task identity/status"). The dashboard shows no harness work and three gap findings were false. |
 | **Reproduce** | On a copy of the index cache: `SELECT count(*) FROM steps WHERE repo='project-harness'` is 0 while harness main has 295 step files. |
-| **Check** | B-017-T01: after adopting harness 12.2.0, `work_graph` has project-harness steps and no such problem row. |
+| **Check** | B-017-T01: after adopting harness 12.2.1, `work_graph` has project-harness steps and no such problem row. |
 
 **Steps**
 
@@ -285,10 +285,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local | — | 0 h | 1 h | Planned | [PR #287](https://github.com/voidbrain/coordinator/pull/287) |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local | — | 0 h | 1 h | Planned |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -297,7 +297,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-018-T01: [PR #287](https://github.com/voidbrain/coordinator/pull/287). — |
+| PR / evidence | — |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
