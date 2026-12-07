@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-038-T01",
+  "parent": "F-038",
+  "title": "Macro-areas in one solution file, carried by work_graph nodes",
+  "goal": "NERV stops guessing macro-areas",
+  "status": "planned",
+  "acceptance": [
+    "docs/macro-areas.json: the five macro-areas with their names, and each component area mapped (repo:area, with a per-repository fallback)",
+    "work_graph nodes carry macroArea; a test fails when an area in the index has no macro-area; docs/SOLUTION.md names the file"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/macro-areas.json",
+    "src/work-graph.mjs",
+    "test/**",
+    "docs/SOLUTION.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 282
+    }
+  ]
+}

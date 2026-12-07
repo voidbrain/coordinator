@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-039-T02",
+  "parent": "F-039",
+  "title": "Run the cross-project audit and gap review now",
+  "goal": "The drift of the last eleven days is found by the procedure that exists for it",
+  "status": "planned",
+  "acceptance": [
+    "Both run as their pages say, at each component's main SHA; the 2026-12-07 findings already known are confirmed or rejected there: 𖣂 NERV step cards repeating bricks (nerv docs/entities.json), queue steps overlapping across NERV records, macro-areas guessed in NERV",
+    "Each finding is a proposal to its owning repository; the dated report and manifest are written"
+  ],
+  "dependsOn": [
+    "F-039-T01"
+  ],
+  "resources": [
+    "docs/audits/**",
+    "docs/work/**"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 2.5
+  },
+  "prs": [
+    {
+      "pr": 282
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 25 h agent + 2.75 h owner across 26 open steps of 12 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 29.5 h agent + 2.75 h owner across 29 open steps of 14 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1066,6 +1066,83 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-037-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281). — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
+
+</details>
+
+---
+### <a id="f-038"></a>[✨ F-038](#top)
+
+**Each component area names its solution macro-area, served by work_graph**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes (Planned).
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV's Summary groups areas into the five owner-approved macro-areas (UI & Bricks, Ops & Security, Domain & Hardware, Index & Planning, Agents & Models; nerv F-164-T95) by guessing from area names with keyword patterns. The solution owns that vocabulary; nerv F-184-T06 (owner "approve all", 2026-12-07) reads it from here instead. |
+| **Reproduce** | See Issue. |
+| **Check** | `F-038-T01`: `docs/macro-areas.json` lists the five and maps each component area (`repo:area`, a fallback per repository); work_graph nodes carry `macroArea`; a test fails on an area with no macro-area. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | — | 0 h | 1.5 h | Planned | [PR #282](https://github.com/voidbrain/coordinator/pull/282) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-038.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-038-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282). [#282](https://github.com/voidbrain/coordinator/pull/282) |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
+
+</details>
+
+---
+### <a id="f-039"></a>[✨ F-039](#top)
+
+**The cross-project audit and gap review run on a cadence, come due like the other reviews, and run now**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-039-T01 — The cross-project audit and gap review have an interval and come due (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-07 (𖣂 NERV session): "schedule procedures too". The cross-project audit and gap review (docs/agents/cross-project-audit.md, gap-review.md) last ran 2026-11-26 and have no interval, so nothing makes them due; in those eleven days 𖣂 NERV grew 13 step-card templates and twelve overlapping queue steps (nerv docs/entities.json). nerv docs/periodic-procedures.md lists them as "Periodic" with a wrong path (solution-gaps.md). |
+| **Reproduce** | See Issue. |
+| **Check** | `F-039-T01`: declared as a harness periodic review (`reviews.crossProject.days`, 7), so `check:freshness` and `project_health` report it due like the other reviews; `F-039-T02`: a run now, recorded with its findings as proposals to their owning repositories. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — The cross-project audit and gap review have an interval and come due | — | 0 h | 0.5 h | Planned | — | [F-039-T02](#f-039-t02) | [PR #282](https://github.com/voidbrain/coordinator/pull/282) |
+| 🟡 Medium | <a id="f-039-t02"></a>F-039-T02 — Run the cross-project audit and gap review now | — | 0 h | 2.5 h | Planned | [F-039-T01](#f-039-t01) | — | [PR #282](https://github.com/voidbrain/coordinator/pull/282) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-039.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-039-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282) · F-039-T02: [PR #282](https://github.com/voidbrain/coordinator/pull/282). [#282](https://github.com/voidbrain/coordinator/pull/282) |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
