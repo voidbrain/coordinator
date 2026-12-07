@@ -1093,7 +1093,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | 1.5 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283) |
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | 1.5 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285) |
 | 🟢 Small | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
@@ -1103,7 +1103,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-038-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283). [#282](https://github.com/voidbrain/coordinator/pull/282) |
+| PR / evidence | Steps: F-038-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285). [#282](https://github.com/voidbrain/coordinator/pull/282) |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
