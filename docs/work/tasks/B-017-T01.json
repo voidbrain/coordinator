@@ -4,11 +4,11 @@
   "parent": "B-017",
   "title": "Adopt harness 12.2.0 so the live index reads project-harness steps again",
   "goal": "work_graph and gap_review see every project-harness step",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "acceptance": [
-    "The copied work-items.mjs and backlog-index.mjs come from harness 12.2.0, which accepts category and relates",
-    "A regression test indexes an invented repository whose step has category and relates, and its steps are read",
+    "The copied work-items.mjs and backlog-index.mjs come from harness 12.2.1, which accepts category and relates",
+    "A regression test indexes an invented repository whose step has category and relates, and its steps are read (test/harness-step-fields.test.mjs; fails on the 11.0.0 reader with \"Invalid task identity/status\")",
     "After a refresh, work_graph has project-harness steps and the index has no \"Invalid task identity/status\" problem for it"
   ],
   "resources": [
@@ -37,5 +37,10 @@
     "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
     "reviewed": "2026-12-07",
     "agentHours": 1.5
-  }
+  },
+  "prs": [
+    {
+      "pr": 287
+    }
+  ]
 }

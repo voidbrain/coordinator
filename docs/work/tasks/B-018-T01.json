@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "B-018-T01",
+  "parent": "B-018",
+  "title": "Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local",
+  "goal": "Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local",
+  "status": "planned",
+  "acceptance": [
+    "B-018-T01: a test with a fixed clock just after local midnight fails first; both days come from one clock; the test passes in any time zone"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 1
+  }
+}

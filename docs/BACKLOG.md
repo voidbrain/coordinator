@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 29 h agent + 2.75 h owner across 30 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 30 h agent + 2.75 h owner across 31 open steps of 14 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -237,25 +237,63 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-017-T01 — Adopt harness 12.2.0 so the live index reads project-harness steps again (Planned).
+💻 **→** Next: B-017-T01 — Adopt harness 12.2.0 so the live index reads project-harness steps again (Implemented; verification pending).
 
 | | |
 |---|---|
 | **Issue** | 2026-12-07 cross-project audit (proposal C1): the copied reader (harness 11.0.0 `work-items.mjs`) refuses `F-127-T04.json` for the `category` field harness 12.1.0 added, and the whole repository then indexes with no steps (problem row "Invalid task identity/status"). The dashboard shows no harness work and three gap findings were false. |
 | **Reproduce** | On a copy of the index cache: `SELECT count(*) FROM steps WHERE repo='project-harness'` is 0 while harness main has 295 step files. |
-| **Check** | B-017-T01: after adopting harness 12.2.0, `work_graph` has project-harness steps and no such problem row. |
+| **Check** | B-017-T01: after adopting harness 12.2.1, `work_graph` has project-harness steps and no such problem row. |
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-017-t01"></a>B-017-T01 — Adopt harness 12.2.0 so the live index reads project-harness steps again | — | 0 h | 1.5 h | Planned |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-017-t01"></a>B-017-T01 — Adopt harness 12.2.0 so the live index reads project-harness steps again | — | 0 h | 1.5 h | Implemented; verification pending | [PR #287](https://github.com/voidbrain/coordinator/pull/287) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 [Full notes & evidence](work/records/B-017.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-017-T01: [PR #287](https://github.com/voidbrain/coordinator/pull/287). — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
+
+</details>
+
+---
+### <a id="b-018"></a>[🐞 B-018](#top)
+
+**Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local (Planned).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-08 00:20 CET, found reconciling harness 12.2.1 (B-017): test/clones.test.mjs B-014-T01 fails on a clean main with the machine clock in Europe/Rome and passes with TZ=UTC. src/health.mjs sets today from new Date().toISOString() (UTC) while the commit days it compares come from git in local time, so for the hour after local midnight project_health answers backlog-freshness unknown. The live service runs in CET. |
+| **Reproduce** | Between 00:00 and 01:00 CET: node --test --test-name-pattern=B-014-T01 test/clones.test.mjs fails; TZ=UTC passes |
+| **Check** | B-018-T01: a test with a fixed clock just after local midnight fails first; both days come from one clock; the test passes in any time zone |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local | — | 0 h | 1 h | Planned |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-018.md)
 
 | Field | Value |
 |---|---|
