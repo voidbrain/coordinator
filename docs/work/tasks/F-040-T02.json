@@ -4,9 +4,10 @@
   "parent": "F-040",
   "title": "The order check takes queues and parked: harness template change, then adopt",
   "goal": "The order check takes queues and parked: harness template change, then adopt",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "F-040-T02: node tools/solution.mjs check accepts the optional queues and parked that F-040-T01's reader takes (today it refuses any key but items, so the order file cannot carry them yet); the change lands in the project-harness template (core/tools/solution.mjs and the solution profile's Solution order section) and is adopted here; a reorder of a file with queues passes the check"
+    "F-040-T02: node tools/solution.mjs check accepts the optional queues and parked that F-040-T01's reader takes (today it refuses any key but items, so the order file cannot carry them yet); the change lands in the project-harness template (core/tools/solution.mjs and the solution profile's Solution order section) and is adopted here; a reorder of a file with queues passes the check",
+    "2026-12-08, closed without work: superseded by F-040-T03 (owner choice A in NERV chat: queues and parked move to docs/solution-positions.json, so the old order file's harness check need not take them)"
   ],
   "dependsOn": [
     "F-040-T01"
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
     "reviewed": "2026-12-08",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": []
