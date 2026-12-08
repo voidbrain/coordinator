@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 26 h agent + 2.75 h owner across 30 open steps of 14 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 27 h agent + 2.75 h owner across 31 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1198,6 +1198,44 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+### <a id="f-040"></a>[✨ F-040](#top)
+
+**Queues and Parked in the solution order file**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served (Planned).
+
+| | |
+|---|---|
+| **Issue** | NERV F-185-T02 (owner adopted 2026-12-08, from nerv F-164-T12): queue membership and the Parked container are part of the order the reorder job writes (nerv docs/decisions/workshop-v2.md 5c); docs/solution-order.json has items only. |
+| **Reproduce** | docs/solution-order.json: no queues, no parked section; solution_order and work_graph serve neither |
+| **Check** | F-040-T01: the file takes optional queues (each a list of refs) and parked (refs); the reader validates both (a ref in two queues, or queued and parked, is refused); solution_order and work_graph nodes carry queue and parked; tests failing first |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-040-t01"></a>F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served | — | 0 h | 1 h | Planned | live-index-migration |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-040.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-08 |
+| Verification | Pending |
+| Reviewed | 2026-12-08 |
 
 </details>
 
