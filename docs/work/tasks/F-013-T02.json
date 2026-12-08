@@ -19,7 +19,8 @@
   "acceptance": [
     "The review lists each shared domain whose Has column names two projects as an extraction candidate (Telemetry and Blackbox today: openbando and nerv), with the owning repository, or says why not",
     "Corrections to the page found on the review are made in the same PR",
-    "F-013 closes when the review is recorded"
+    "F-013 closes when the review is recorded",
+    "Owner 2026-12-08 in chat (\"ok move\"): moved from solution-planning into one-version, so the review of each repository against the domain map (what belongs in Harness, Bricks, NERV…) closes with the \"back to solid\" reset"
   ],
   "resources": [
     "docs/DOMAINS.md",
@@ -40,6 +41,6 @@
     "estimateAgentHours": 0.5
   },
   "areas": [
-    "solution-planning"
+    "one-version"
   ]
 }
