@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 28.5 h agent + 2.75 h owner across 33 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 31.5 h agent + 2.75 h owner across 35 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -263,6 +263,45 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+### <a id="b-019"></a>[🐞 B-019](#top)
+
+**One record that fails the record check drops every step of its repository from the index**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-019-T01 — Adopt harness 12.4.0 so the Harness records read again (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-08 from the owner's Workshop (NERV F-187): the index holds 0 Harness steps. Its only problem row is project-harness docs/work/records 'F-125.md: prose holds a status line or <details>' from tools/work-items.mjs (harness 12.3.0), which flags `<details>` inside inline code; harness main fixed that check in F-125-T04 (unreleased). Because the whole repository is dropped, every step depending on a Harness step reports an unknown reference (coordinator:F-033-T15 on project-harness:F-126-T01, coordinator:F-034-T05 on project-harness:F-123-T03). |
+| **Reproduce** | Copy ~/.coordinator-index/index.sqlite; select repo, count(*) from steps group by repo: no project-harness rows; problems holds the F-125.md line |
+| **Check** | B-019-T01: adopt harness 12.4.0 (its record check ignores <details> as inline code) so the Harness steps return; B-019-T02: a test where one record fails the check fails first; the index then keeps every other record and step of that repository and reports the failing record as the problem; work_graph reports the repository's unreadable record once, not one unknown reference per dependent |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Adopt harness 12.4.0 so the Harness records read again | — | 0 h | 1 h | Planned | — | [B-019-T02](#b-019-t02) |
+| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01) | — |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-019.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-08 |
+| Verification | Pending |
+| Reviewed | 2026-12-08 |
 
 </details>
 

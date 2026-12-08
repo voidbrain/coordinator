@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "B-019-T02",
+  "parent": "B-019",
+  "title": "One failing record no longer drops its repository",
+  "goal": "One failing record no longer drops its repository",
+  "status": "planned",
+  "acceptance": [
+    "A test where one record of a repository fails the record check fails first; the index keeps the other records and steps of that repository and lists the failing record (file and reason) as a problem; work_graph reports it once instead of one unknown reference per dependent step"
+  ],
+  "dependsOn": [
+    "B-019-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-08",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": []
+}
