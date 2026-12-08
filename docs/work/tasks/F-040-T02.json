@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "F-040-T02",
+  "parent": "F-040",
+  "title": "The order check takes queues and parked: harness template change, then adopt",
+  "goal": "The order check takes queues and parked: harness template change, then adopt",
+  "status": "planned",
+  "acceptance": [
+    "F-040-T02: node tools/solution.mjs check accepts the optional queues and parked that F-040-T01's reader takes (today it refuses any key but items, so the order file cannot carry them yet); the change lands in the project-harness template (core/tools/solution.mjs and the solution profile's Solution order section) and is adopted here; a reorder of a file with queues passes the check"
+  ],
+  "dependsOn": [
+    "F-040-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-08",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": []
+}

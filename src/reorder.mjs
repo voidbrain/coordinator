@@ -26,12 +26,40 @@ export function parseOrder(content) {
     const [repo, id] = item.ref.split(':');
     items.push({ ref: item.ref, repo, id, note: item.note ?? '' });
   }
-  return { items };
+  // F-040-T01: optional queues (each a list of refs) and parked (refs); a ref sits in one queue or parked, never both.
+  const { queues = [], parked = [] } = data;
+  const refs = (v) => Array.isArray(v) && v.every((r) => typeof r === 'string');
+  if (!Array.isArray(queues) || !queues.every(refs))
+    return { problem: 'order: queues must be a list of lists of references' };
+  if (!refs(parked)) return { problem: 'order: parked must be a list of references' };
+  const queued = new Set();
+  for (const ref of queues.flat()) {
+    if (!REF.test(ref)) return { problem: `order: ${ref}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
+    if (queued.has(ref)) return { problem: `order: ${ref}: in two queues` };
+    queued.add(ref);
+  }
+  const held = new Set();
+  for (const ref of parked) {
+    if (!REF.test(ref)) return { problem: `order: ${ref}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
+    if (queued.has(ref)) return { problem: `order: ${ref}: both queued and parked` };
+    if (held.has(ref)) return { problem: `order: ${ref}: parked twice` };
+    held.add(ref);
+  }
+  return { items, queues, parked };
 }
 
 // The file as the job writes it; the base hashes this form, so formatting alone never makes a list stale.
-const serialize = (items) =>
-  JSON.stringify({ items: items.map(({ ref, note }) => (note ? { ref, note } : { ref })) }, null, 2) + '\n';
+// F-040-T01: a rewrite keeps the file's queues and parked; the base still hashes the items alone.
+const serialize = (items, { queues = [], parked = [] } = {}) =>
+  JSON.stringify(
+    {
+      items: items.map(({ ref, note }) => (note ? { ref, note } : { ref })),
+      ...(queues.length ? { queues } : {}),
+      ...(parked.length ? { parked } : {}),
+    },
+    null,
+    2,
+  ) + '\n';
 
 /** The base of an order's items ({ref, note}); the live index serves it with solution_order (F-032-T05). */
 export function itemsBase(items) {
@@ -85,7 +113,10 @@ export function proposeReorder({ content, refs, base, repos, dependsOn, added = 
       const after = Math.sign(pos.get(a) - pos.get(b));
       if (before !== 0 && after !== 0 && before !== after) return { ok: false, message: `${a} depends on ${b}` };
     }
-  const next = serialize(refs.map((ref) => ({ ref, note: current.get(ref)?.note })));
+  const next = serialize(
+    refs.map((ref) => ({ ref, note: current.get(ref)?.note })),
+    p,
+  );
   const moves = refs
     .map((ref, i) => ({ ref, from: current.has(ref) ? p.items.findIndex((x) => x.ref === ref) + 1 : null, to: i + 1 }))
     .filter((m) => m.from !== m.to);
