@@ -842,7 +842,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | `project-harness:F-126-T01`, `project-harness:F-127-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | `project-harness:F-126-T01` | — | ⏳ | — | — |
 
 💻 **→** Next: F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available (Planned).
 
@@ -876,11 +876,10 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-033-t30"></a>F-033-T30 — work&#95;graph: each node carries its category and who is working on it | 2 h | 0 h | 0 h | Implemented; verification pending | `project-harness:F-127-T01` | — | live-index-migration | 🤖 | [PR #281](https://github.com/voidbrain/coordinator/pull/281) |
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 1 h | Planned | `project-harness:F-126-T01` | — | live-index-migration | ⏳ 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded |
-| 🟢 Small | **Total** | 47.75 h (30 of 32 steps) | 0 h (0 of 32 steps recorded) | 1 h | 30 of 32 completed | | | | | |
+| 🟢 Small | **Total** | 47.75 h (30 of 32 steps) | 0 h (0 of 32 steps recorded) | 1 h | 31 of 32 completed | | | | | |
 
-<details><summary>Done steps (30)</summary>
+<details><summary>Done steps (31)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -912,6 +911,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | — | <a id="f-033-t27"></a>F-033-T27 — Owner: let the live index's token read code-scanning and Dependabot alerts (for F-033-T23) | — | 0 h | Completed | [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded |
 | — | <a id="f-033-t28"></a>F-033-T28 — work&#95;graph: each node carries the day it was implemented and the day it was closed | 2 h | 0 h | Completed | [PR #260](https://github.com/voidbrain/coordinator/pull/260) implemented |
 | — | <a id="f-033-t29"></a>F-033-T29 — work&#95;graph: serve steps closed in the last 7 days as done nodes | 1 h | 0 h | Completed | — |
+| 🟢 Small | <a id="f-033-t30"></a>F-033-T30 — work&#95;graph: each node carries its category and who is working on it | 2 h | 0 h | Verified | [PR #281](https://github.com/voidbrain/coordinator/pull/281) |
 | — | <a id="f-033-t31"></a>F-033-T31 — project&#95;health: each project's Bricks version and the newest Bricks release | 1 h | 0 h | Completed | — |
 | — | <a id="f-033-t32"></a>F-033-T32 — Serve per-run review measures: tokens per session, skills used, findings still open | 2 h | 0 h | Completed | — |
 
@@ -1117,9 +1117,9 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -1129,10 +1129,17 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | 1.5 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285) |
-| 🟢 Small | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟢 Small | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-038-t01"></a>F-038-T01 — Macro-areas in one solution file, carried by work&#95;graph nodes | 1.5 h | 0 h | Verified | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #285](https://github.com/voidbrain/coordinator/pull/285) |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1157,7 +1164,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔺 P1 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-039-T01 — The cross-project audit and gap review have an interval and come due (Implemented; verification pending).
+💻 **→** Next: F-039-T02 — Run the cross-project audit and gap review now (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1167,11 +1174,18 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — The cross-project audit and gap review have an interval and come due | 0.5 h | 0 h | 0 h | Implemented; verification pending | — | [F-039-T02](#f-039-t02) | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284) |
-| 🟡 Medium | <a id="f-039-t02"></a>F-039-T02 — Run the cross-project audit and gap review now | — | 0 h | 2.5 h | Implemented; verification pending | [F-039-T01](#f-039-t01) | — | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286) |
-| 🟡 Medium | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-039-t02"></a>F-039-T02 — Run the cross-project audit and gap review now | — | 0 h | 2.5 h | Implemented; verification pending | one-version | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286) |
+| 🟡 Medium | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2.5 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — The cross-project audit and gap review have an interval and come due | 0.5 h | 0 h | Verified | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284) |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
