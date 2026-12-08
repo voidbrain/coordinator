@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 26 h agent + 2.75 h owner across 31 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 26 h agent + 2.75 h owner across 32 open steps of 15 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1210,7 +1210,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served (Planned).
+💻 **→** Next: F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1220,10 +1220,11 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-040-t01"></a>F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served | — | 0 h | 1 h | Planned | live-index-migration | [PR #292](https://github.com/voidbrain/coordinator/pull/292) |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-040-t01"></a>F-040-T01 — Optional queues and parked in docs/solution-order.json, validated and served | — | 0 h | 0 h | Implemented; verification pending | — | [F-040-T02](#f-040-t02) | live-index-migration | [PR #292](https://github.com/voidbrain/coordinator/pull/292); [PR #294](https://github.com/voidbrain/coordinator/pull/294) |
+| 🟢 Small | <a id="f-040-t02"></a>F-040-T02 — The order check takes queues and parked: harness template change, then adopt | — | 0 h | 1 h | Planned | [F-040-T01](#f-040-t01) | — | — | — |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1232,7 +1233,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-040-T01: [PR #292](https://github.com/voidbrain/coordinator/pull/292). — |
+| PR / evidence | Steps: F-040-T01: [PR #292](https://github.com/voidbrain/coordinator/pull/292); [PR #294](https://github.com/voidbrain/coordinator/pull/294). — |
 | Opened | 2026-12-08 |
 | Verification | Pending |
 | Reviewed | 2026-12-08 |
