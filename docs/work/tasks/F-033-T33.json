@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "F-033-T33",
+  "parent": "F-033",
+  "title": "project_health serves each review's findings as items (id, text, evidence)",
+  "goal": "project_health serves each review's findings as items (id, text, evidence)",
+  "status": "planned",
+  "acceptance": [
+    "F-033-T33: for 𖣂 nerv:F-166-T18 (decisions per finding): project_health serves, for each review's last run, its findings as separate items, each with a stable id, its text and its evidence (a repository path or URL); null when the run's result names none. Today a run carries only openFindings (a count) and the audit manifests (docs/audits/*.audit.json) hold no findings list, so the review result first needs a findings list the harness defines (a 🦺 project-harness step, recorded there before this one starts); tests with invented data, failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-08",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": []
+}
