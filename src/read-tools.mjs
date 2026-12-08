@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { buildWorkGraph } from './work-graph.mjs';
+import { buildWorkGraph, localDay } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
@@ -516,7 +516,7 @@ export function answer(db, name, args, now = new Date()) {
     const { query, limit, kinds, fields } = want;
     const hits = [],
       skipped = [];
-    const graph = buildWorkGraph(c);
+    const graph = buildWorkGraph(c, { today: localDay(now) });
     const nodes = new Map((graph.nodes ?? []).map((n) => [n.id, n]));
     const STATES = ['ready', 'to verify', 'waiting', 'blocked', 'done'];
     const stateOf = (n) =>
@@ -676,7 +676,7 @@ export function answer(db, name, args, now = new Date()) {
     // F-033-T29: the steps closed in the last 7 days (today and the 6 before, in the index host's time zone)
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
     const doneSince = new Date(local.getTime() - 6 * 86400000).toISOString().slice(0, 10);
-    const graph = buildWorkGraph(c, { ...want, doneSince });
+    const graph = buildWorkGraph(c, { ...want, doneSince, today: localDay(now) });
     for (const n of graph.nodes ?? [])
       n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
     // F-035-T02: a node's area is its first tag (misc when untagged), ranked by the solution's area order.
@@ -693,7 +693,7 @@ export function answer(db, name, args, now = new Date()) {
       c.solutionAreas.filter((o) => o.rank !== null).map((o) => o.ref),
     );
     // F-033-T08: each node's state and block, from the whole graph so a filter never hides a block's cause.
-    const view = ownerView(buildWorkGraph(c));
+    const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     // F-033-T28: the day a step first read implemented and closed on the default branch (null when unknown or not yet).
     const days = new Map(c.stepDates.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
@@ -711,7 +711,7 @@ export function answer(db, name, args, now = new Date()) {
     return { ...head, ...graph, sourceProblems, repos };
   }
   if (name === 'runway') {
-    const view = ownerView(buildWorkGraph(c));
+    const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     return {
       ...head,
       runway: [...view.runway].map(([repo, w]) => ({
@@ -749,7 +749,7 @@ export function answer(db, name, args, now = new Date()) {
       // unreadable: unknown
     }
     const days = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
-    const gaps = gapReview(c, buildWorkGraph(c), projects, done, recordTexts(db, c)).length;
+    const gaps = gapReview(c, buildWorkGraph(c, { today: localDay(now) }), projects, done, recordTexts(db, c)).length;
     const hours = head.snapshot ? Math.floor((now - Date.parse(head.snapshot)) / 3600000) : null;
     // F-033-T31: the newest Bricks release, from the bricks source's row at its cached commit
     const bricks = c.health.find((h) => {
@@ -778,7 +778,13 @@ export function answer(db, name, args, now = new Date()) {
     const texts = recordTexts(db, c);
     return {
       ...head,
-      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now, ownerTurn()), done, texts),
+      gaps: gapReview(
+        c,
+        buildWorkGraph(c, { today: localDay(now) }),
+        healthOfProjects(c, now, ownerTurn()),
+        done,
+        texts,
+      ),
       notServed: texts.notServed,
     };
   }

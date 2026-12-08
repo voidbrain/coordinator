@@ -222,7 +222,16 @@ function computeCpm(openIds, nodesById, predsMap, succsMap, cycleBlockedSet) {
   return { totalHours, criticalPath, slackMap, criticalSet, es };
 }
 
+// F-033-T15: a step's notBefore (harness 12.3.0), a YYYY-MM-DD date; any other value is no date.
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const dateOf = (v) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
+/** F-033-T15: the local calendar day of `now`, as YYYY-MM-DD. */
+export const localDay = (now = new Date()) =>
+  new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
 export function buildWorkGraph(cache, options = {}) {
+  // F-033-T15: the day a notBefore date is compared with.
+  const today = options.today ?? localDay();
   const sources = cache.sources ?? [];
   const records = cache.records ?? [];
   const steps = cache.steps ?? [];
@@ -286,6 +295,7 @@ export function buildWorkGraph(cache, options = {}) {
       runner: s.runner ?? null,
       areas,
       category: s.category ?? null,
+      notBefore: dateOf(s.not_before),
       claim: claimOf(s),
       ownerKind: s.owner_kind ?? null,
       remainingHours: remaining,
@@ -557,6 +567,14 @@ export function buildWorkGraph(cache, options = {}) {
     // F-033-T12: the hours of unfinished work on the longest chain of prerequisites (null when done or in a cycle);
     // a floor when a prerequisite has no estimate.
     node.earliestStart = node.state === 'done' ? null : (es.get(node.id) ?? null);
+    // F-033-T15: no earlier than the hours until its own date or a prerequisite's, while that date is ahead.
+    if (node.earliestStart !== null) {
+      for (const id of [node.id, ...node.mustFollow]) {
+        const date = nodesById.get(id)?.notBefore;
+        if (date && date > today)
+          node.earliestStart = Math.max(node.earliestStart, (Date.parse(date) - Date.parse(today)) / 3_600_000);
+      }
+    }
     node.earliestStartAtLeast =
       node.state !== 'done' && node.mustFollow.some((p) => openIds.has(p) && nodesById.get(p)?.estimateMissing);
     node.agentReady = false;
@@ -580,6 +598,7 @@ export function buildWorkGraph(cache, options = {}) {
     // F-033-T30: an agent can start it now: available, not the owner's, and code, docs or research (any, unset).
     node.agentReady =
       node.state === 'available' &&
+      !(node.notBefore && node.notBefore > today) &&
       node.lane !== 'owner' &&
       !node.ownerKind &&
       (node.category === null || AGENT_CATEGORIES.has(node.category));
