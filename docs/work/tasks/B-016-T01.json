@@ -8,7 +8,8 @@
   "dependsOn": [],
   "acceptance": [
     "node tools/archive-recap.mjs regenerates the recap; npm run check:archive-recap passes",
-    "The CI workflow runs check:archive-recap"
+    "The CI workflow runs check:archive-recap",
+    "Owner 2026-12-09 in chat (\"archive check dunno, for all?\", then \"questions ok both\"): for every project: the template first (🦺 project-harness F-135), then the Coordinator adds the check to its CI on the reconcile"
   ],
   "resources": [
     "docs/archive",
@@ -38,6 +39,9 @@
   "prs": [
     {
       "pr": 281
+    },
+    {
+      "pr": 308
     }
   ]
 }
