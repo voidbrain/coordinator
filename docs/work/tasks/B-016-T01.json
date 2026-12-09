@@ -4,7 +4,7 @@
   "parent": "B-016",
   "title": "Regenerate the archive recap and run its check in CI",
   "goal": "Archive recap drift fails a PR instead of going unnoticed",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "acceptance": [
     "node tools/archive-recap.mjs regenerates the recap; npm run check:archive-recap passes",
@@ -42,6 +42,10 @@
     },
     {
       "pr": 308
+    },
+    {
+      "pr": 319,
+      "note": "batch 9"
     }
   ],
   "areas": [

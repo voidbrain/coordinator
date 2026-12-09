@@ -199,7 +199,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-016-T01 — Regenerate the archive recap and run its check in CI (Planned).
+💻 **→** Next: B-016-T01 — Regenerate the archive recap and run its check in CI (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -211,7 +211,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | — | 0 h | 0.5 h | Planned | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308) |
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | — | 0 h | 0.5 h | Implemented; verification pending | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9 |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -221,7 +221,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-016-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308). — |
+| PR / evidence | Steps: B-016-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9. — |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
@@ -273,7 +273,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | `project-harness:B-151-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: B-019-T01 — Adopt harness 12.4.0 so the Harness records read again (Implemented; verification pending).
 
@@ -288,7 +288,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Adopt harness 12.4.0 so the Harness records read again | — | 0 h | 1 h | Implemented; verification pending | — | [B-019-T02](#b-019-t02) | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) |
-| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01) | — | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298) |
+| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01), `project-harness:B-151-T01` | — | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
 
 <details>
@@ -298,7 +298,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) · B-019-T02: [PR #298](https://github.com/voidbrain/coordinator/pull/298). — |
+| PR / evidence | Steps: B-019-T01: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) · B-019-T02: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9. — |
 | Opened | 2026-12-08 |
 | Verification | Pending |
 | Reviewed | 2026-12-08 |
@@ -1159,7 +1159,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes (Planned).
+💻 **→** Next: F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1171,7 +1171,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-037-t01"></a>F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes | — | 0 h | 1.5 h | Planned | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281) |
+| 🟡 Medium | <a id="f-037-t01"></a>F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes | — | 0 h | 1.5 h | Implemented; verification pending | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -1181,7 +1181,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-037-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281). — |
+| PR / evidence | Steps: F-037-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9. — |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
@@ -1347,7 +1347,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose | — | 0 h | 2 h | Planned | live-index-migration | [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded |
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose | — | 0 h | 2 h | Planned | live-index-migration | [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded; [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -1357,7 +1357,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-041-T01: [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded. — |
+| PR / evidence | Steps: F-041-T01: [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded; [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9. — |
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |

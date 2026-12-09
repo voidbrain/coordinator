@@ -2,6 +2,19 @@
 
 Closed records of the [backlog](../BACKLOG.md), in closing-date order. History, not current status.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 0 | 1 |
+| [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
+<!-- archive-recap:end -->
+
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-24
 
 ### F-005
@@ -674,6 +687,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 ---
 
+<a id="archive-week-2026-11-30"></a>
 ## Closed 2026-12-02
 
 ### B-006
@@ -1092,6 +1106,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 ---
 
+<a id="archive-week-2026-12-07"></a>
 ## Closed 2026-12-08
 
 ### B-017
