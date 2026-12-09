@@ -326,7 +326,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | PRs |
 |---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Implemented; verification pending | [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins |
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Implemented; verification pending | [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins; [PR #312](https://github.com/voidbrain/coordinator/pull/312) batch 6 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
 
 <details>
@@ -336,7 +336,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-020-T01: [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins. — |
+| PR / evidence | Steps: B-020-T01: [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins; [PR #312](https://github.com/voidbrain/coordinator/pull/312) batch 6. — |
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
