@@ -103,9 +103,9 @@ test('work_graph nodes carry a placement: Now, then area by area, then the rest 
     .filter((n) => n.placement !== null)
     .sort((x, y) => x.placement - y.placement)
     .map((n) => n.id);
-  // Now first (its home area keeps it in the positions list); beta:core comes first among the areas; within alpha:core
-  // the positioned F-001-T02, then the unpositioned F-001-T01 by ID; then every other node by ID.
-  assert.deepEqual(placed.slice(0, 4), ['alpha:F-001-T03', 'beta:F-003-T02', 'alpha:F-001-T02', 'alpha:F-001-T01']);
+  // Now first (its home area keeps it in the positions list), after its open blocker F-001-T02 (B-020); beta:core comes
+  // first among the areas; within alpha:core the unpositioned F-001-T01 by ID; then every other node by ID.
+  assert.deepEqual(placed.slice(0, 4), ['alpha:F-001-T02', 'alpha:F-001-T03', 'beta:F-003-T02', 'alpha:F-001-T01']);
   assert.equal(placed.length, g.nodes.length, 'every node has a placement');
   const rest = placed.slice(4);
   assert.deepEqual(rest, [...rest].sort());

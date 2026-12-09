@@ -314,7 +314,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔺 P1 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it (Planned).
+💻 **→** Next: B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -326,7 +326,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | PRs |
 |---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Planned | [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins |
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Implemented; verification pending | [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
 
 <details>
