@@ -237,7 +237,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local (Planned).
+💻 **→** Next: B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -247,10 +247,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local | — | 0 h | 1 h | Planned |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local | — | 0 h | 1 h | Implemented; verification pending | [PR #305](https://github.com/voidbrain/coordinator/pull/305) |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -259,7 +259,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-018-T01: [PR #305](https://github.com/voidbrain/coordinator/pull/305). — |
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |

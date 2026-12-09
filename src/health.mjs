@@ -8,6 +8,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { calibrate, estimationDefaults } from '../tools/work-items.mjs';
+import { localDay } from './work-graph.mjs';
 
 const COLUMNS = [
   'repo',
@@ -39,7 +40,8 @@ export async function healthOf({
   descends,
   tags,
   names = [],
-  today = new Date().toISOString().slice(0, 10),
+  // B-018-T01: the local day, as the backlog header and git's commit days (%cs) are; never the UTC day.
+  today = localDay(),
 }) {
   let harness = null;
   try {
