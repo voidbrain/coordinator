@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-043-T03",
+  "parent": "F-043",
+  "title": "Audit results over time: per repository and audit, its kind, areas and findings by class",
+  "goal": "Audit results over time: per repository and audit, its kind, areas and findings by class",
+  "status": "planned",
+  "acceptance": [
+    "trend_stats (or a sibling field) lists each repository's audits from docs/audits/*.audit.json: date, full or scoped, the areas checked, blocked or not applicable, and the findings counted by class (confirmed bug, incomplete agreed work, drift, documentation, annotation), and each time an enforced audit went due before a report landed (as Bricks on 2026-12-09)",
+    "Findings are read from the manifest's findings list once project-harness F-134 ships it; until then from the report's findings table, said in the answer",
+    "Tests committed failing first on fixture audits"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ]
+}
