@@ -881,9 +881,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | `project-harness:F-126-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) (Planned).
+💻 **→** Next: F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -916,7 +916,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 0 h | Implemented; verification pending | `project-harness:F-126-T01` | — | live-index-migration | 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) |
-| 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Planned | — | — | — | 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295) |
+| 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Planned | `project-harness:F-134-T01` | — | — | ⏳ 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295) |
 | 🟡 Medium | **Total** | 47.75 h (30 of 33 steps) | 0 h (0 of 33 steps recorded) | 2 h | 31 of 33 completed | | | | | |
 
 <details><summary>Done steps (31)</summary>
