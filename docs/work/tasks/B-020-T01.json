@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-020-T01",
+  "parent": "B-020",
+  "title": "work_graph: an open blocker is placed before everything that waits on it",
+  "goal": "work_graph: an open blocker is placed before everything that waits on it",
+  "status": "planned",
+  "acceptance": [
+    "B-020-T01: a failing test first; every open blocker gets a placement before every step that waits on it (it takes the earliest place of what waits on it, keeping the order inside its group); Now pins and dragged positions keep their order otherwise; no open step comes before an open blocker in the 2026-12-09 fixture. Measured with 𖣂 NERV's forecast on that graph: area ends move 0 to 3 days later than today's (which ignore those blockers), and agent work ends a day sooner (27 Feb against 28 Feb)."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 311,
+      "note": "recorded, Now pins"
+    }
+  ]
+}
