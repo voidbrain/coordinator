@@ -42,5 +42,10 @@
   },
   "areas": [
     "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 306
+    }
   ]
 }
