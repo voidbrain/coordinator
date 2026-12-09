@@ -1,9 +1,25 @@
 {
   "now": [
     "coordinator:B-020-T01",
+    "project-harness:F-136-T01",
+    "project-harness:F-136-T02",
+    "bricks:F-038-T01",
+    "nerv:F-194-T01",
     "nerv:B-282-T01",
     "nerv:B-283-T01",
-    "nerv:F-181-T03"
+    "nerv:F-181-T03",
+    "nerv:F-181-T05",
+    "bricks:F-033-T04",
+    "bricks:F-029-T08",
+    "bricks:F-029-T11",
+    "bricks:F-029-T10",
+    "nerv:F-170-T16",
+    "nerv:F-170-T21",
+    "nerv:F-170-T15",
+    "nerv:F-170-T10",
+    "nerv:F-196-T01",
+    "nerv:F-196-T02",
+    "nerv:F-196-T03"
   ],
   "areas": {}
 }
