@@ -16,8 +16,7 @@
   "acceptance": [
     "🧑 the owner accepts or rejects each proposal of F-018-T02 and F-018-T05 (the heartbeat and producer fallback) and decides which side moves; the decision and its date are recorded on F-018",
     "accepted proposals are created by sessions in their own repositories; nothing is edited in a component from this repository",
-    "2026-12-09, the questions in plain words (owner: \"where are they?\"). All 12 proposals are on [the proposals page](https://github.com/voidbrain/coordinator/blob/main/docs/proposals/alert-contract-side-changes.md#summary-for-the-decision). Answer yes or no to each: (a) 𖣂 NERV reads alerts from any producer, not only 🪴 Grover: proposals 1, 2, 3, 6, 7 and 12, one step 𖣂 NERV:F-122-T04; recommended yes. (b) Tell you once when an alert gets worse (warn to bad): proposal 4, 𖣂 NERV:F-122-T05; your choice. (c) Keep clears quiet (inbox only, no push) when you caused them, such as storing a battery: proposal 5, 𖣂 NERV:F-122-T06; your choice, recommended yes for 🚁 FPVBuddy. (d) 🪴 Grover changes its alert shape: proposals 1 and 8; recommended no, not now. (e) 🚁 FPVBuddy changes its storage alerts to the shared shape: proposal 9, 🚁 FPVBuddy:F-013-T04; recommended yes (the other option changes the contract instead). (f) 🪴 Grover warns you itself when 𖣂 NERV stops reading its alerts for 30 minutes: proposal 10, a new 🪴 Grover:F-008 step; recommended yes. (g) 🚁 FPVBuddy shows its storage reminders itself when 𖣂 NERV stops reading them: proposal 11, 🚁 FPVBuddy:F-013-T05; recommended yes.",
-    "Questions recorded in PR #309"
+    "2026-12-09, the questions in plain words (owner: \"where are they?\"). All 12 proposals are on [the proposals page](https://github.com/voidbrain/coordinator/blob/main/docs/proposals/alert-contract-side-changes.md#summary-for-the-decision). Answer yes or no to each: (a) 𖣂 NERV reads alerts from any producer, not only 🪴 Grover: proposals 1, 2, 3, 6, 7 and 12, one step 𖣂 NERV:F-122-T04; recommended yes. (b) Tell you once when an alert gets worse (warn to bad): proposal 4, 𖣂 NERV:F-122-T05; your choice. (c) Keep clears quiet (inbox only, no push) when you caused them, such as storing a battery: proposal 5, 𖣂 NERV:F-122-T06; your choice, recommended yes for 🚁 FPVBuddy. (d) 🪴 Grover changes its alert shape: proposals 1 and 8; recommended no, not now. (e) 🚁 FPVBuddy changes its storage alerts to the shared shape: proposal 9, 🚁 FPVBuddy:F-013-T04; recommended yes (the other option changes the contract instead). (f) 🪴 Grover warns you itself when 𖣂 NERV stops reading its alerts for 30 minutes: proposal 10, a new 🪴 Grover:F-008 step; recommended yes. (g) 🚁 FPVBuddy shows its storage reminders itself when 𖣂 NERV stops reading them: proposal 11, 🚁 FPVBuddy:F-013-T05; recommended yes."
   ],
   "dependsOn": [
     "F-018-T02",
@@ -45,6 +44,10 @@
     {
       "pr": 85,
       "note": "split"
+    },
+    {
+      "pr": 309,
+      "note": "recorded"
     }
   ],
   "areas": [
