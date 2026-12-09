@@ -33,7 +33,12 @@
     "agentHours": 3
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 316,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "solution-planning"
   ]
