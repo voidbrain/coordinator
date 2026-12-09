@@ -613,3 +613,31 @@ test('F-033-T31: healthOf reads the Bricks dependency and the newest release tag
   assert.equal(tagged.release_tag, 'v0.10.0');
   assert.equal((await of({})).release_tag, null);
 });
+
+// B-018-T01: the backlog header and its commits carry local days; healthOf's own today is the local day too, so in
+// the hour after local midnight (still yesterday in UTC) a header written today is not "in the future".
+test('B-018-T01: just after local midnight, a backlog header reviewed today is not unknown', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'midnight '));
+  const zone = process.env.TZ;
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+  const dir = join(root, 'alpha');
+  repository(dir, 'alpha', { '.harness.json': { workItems: { enabled: true } }, 'src/a.txt': '1' });
+  const base = git(dir, 'rev-parse', 'HEAD');
+  put(
+    dir,
+    'docs/BACKLOG.md',
+    `# Invented backlog\n\nCurrent work ledger, reviewed 9 December 2026 against main \`${base.slice(0, 7)}\`. Fixture.\n`,
+  );
+  git(dir, 'commit', '-qam', 'reconcile');
+  const head = git(dir, 'rev-parse', 'HEAD');
+  process.env.TZ = 'Europe/Rome';
+  // 00:20 on 9 December in Rome is 23:20 on 8 December in UTC.
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-08T23:20:00Z') });
+  const health = await healthOf({ ...localReader(dir, head) });
+  const freshness = JSON.parse(health.activities).find((a) => a.kind === 'backlog-freshness');
+  assert.deepEqual([freshness.state, freshness.last], ['fine', '2026-12-09']);
+});
