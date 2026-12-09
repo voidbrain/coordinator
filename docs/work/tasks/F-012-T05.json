@@ -4,10 +4,11 @@
   "parent": "F-012",
   "title": "Add voidbrain/bricks to the solution and propose its adoption",
   "goal": "voidbrain/bricks is a component of the solution, with its contract and first release in docs/SOLUTION.md, and adoption is proposed to each UI project",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "`.solution.json` lists the `bricks` component (repository voidbrain/bricks, emoji 🧱; added 2026-11-25); docs/SOLUTION.md names what it owns and its contract (added 2026-11-25) and the @voidbrain/bricks release each project pins (after bricks:F-004 publishes)",
-    "Adoption is planned in each project's backlog (2026-11-25): nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-008 (after fpvbuddy:F-007); the library's own build is planned in its own backlog"
+    "Adoption is planned in each project's backlog (2026-11-25): nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-008 (after fpvbuddy:F-007); the library's own build is planned in its own backlog",
+    "2026-12-09, implemented (Queue A, batch 4): docs/SOLUTION.md \"Version compatibility\" names the @voidbrain/bricks release each project pins, read from each package.json on main: nerv ^0.16.0, grover apps/client 0.5.0; hobo, fpvbuddy, openbando and gauntlet-protocol do not depend on it yet; latest published 0.17.0 (npm view). The component, its contract and the adoption plans were already in place (2026-11-25)"
   ],
   "dependsOn": [
     "F-012-T04"
@@ -41,5 +42,10 @@
   },
   "areas": [
     "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 306
+    }
   ]
 }
