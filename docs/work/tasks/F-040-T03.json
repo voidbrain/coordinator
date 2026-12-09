@@ -44,5 +44,8 @@
       "kind": "supersedes",
       "why": "Owner choice A: queues and parked leave the old order file, so its harness check need not take them"
     }
+  ],
+  "areas": [
+    "solution-planning"
   ]
 }

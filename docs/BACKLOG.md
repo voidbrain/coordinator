@@ -209,10 +209,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | — | 0 h | 0.5 h | Planned | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308) |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | — | 0 h | 0.5 h | Planned | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308) |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -285,11 +285,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Adopt harness 12.4.0 so the Harness records read again | — | 0 h | 1 h | Implemented; verification pending | — | [B-019-T02](#b-019-t02) | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) |
-| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01) | — | [PR #298](https://github.com/voidbrain/coordinator/pull/298) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Adopt harness 12.4.0 so the Harness records read again | — | 0 h | 1 h | Implemented; verification pending | — | [B-019-T02](#b-019-t02) | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) |
+| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01) | — | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -790,7 +790,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | solution-planning | [🤔](ideas/README.md) | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan |
-| 🟡 Medium | <a id="f-027-t05"></a>F-027-T05 — Evaluate 🏗️ Blueprints: one place for designs, builds and ideas | 2 h | 0 h | 2 h | Planned | — | 🤖 | [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan |
+| 🟡 Medium | <a id="f-027-t05"></a>F-027-T05 — Evaluate 🏗️ Blueprints: one place for designs, builds and ideas | 2 h | 0 h | 2 h | Planned | solution-planning | 🤖 | [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan |
 | 🟡 Medium | **Total** | 6.75 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 2 h agent + 0.25 h owner | 3 of 5 completed | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -954,7 +954,7 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 0 h | Implemented; verification pending | `project-harness:F-126-T01` | — | live-index-migration | 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) |
-| 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Planned | `project-harness:F-134-T01` | — | — | ⏳ 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295) |
+| 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Planned | `project-harness:F-134-T01` | — | live-index-migration | ⏳ 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295) |
 | 🟡 Medium | **Total** | 47.75 h (30 of 33 steps) | 0 h (0 of 33 steps recorded) | 2 h | 31 of 33 completed | | | | | |
 
 <details><summary>Done steps (31)</summary>
@@ -1169,10 +1169,10 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-037-t01"></a>F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes | — | 0 h | 1.5 h | Planned | [PR #281](https://github.com/voidbrain/coordinator/pull/281) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-037-t01"></a>F-037-T01 — Apply the 12.0.0 and 12.1.0 upgrade notes | — | 0 h | 1.5 h | Planned | one-version | [PR #281](https://github.com/voidbrain/coordinator/pull/281) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1298,10 +1298,10 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-040-t03"></a>F-040-T03 — Queues and parked move to docs/solution-positions.json | — | 0 h | 1.5 h | Planned | [PR #297](https://github.com/voidbrain/coordinator/pull/297) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.5 h | 2 of 3 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-040-t03"></a>F-040-T03 — Queues and parked move to docs/solution-positions.json | — | 0 h | 1.5 h | Planned | solution-planning | [PR #297](https://github.com/voidbrain/coordinator/pull/297) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.5 h | 2 of 3 completed | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -1345,10 +1345,10 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose | — | 0 h | 2 h | Planned | [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose | — | 0 h | 2 h | Planned | live-index-migration | [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1383,10 +1383,10 @@ The screen also has Areas and Critical path, which the dashboard does not.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Read the proposals blocks into the index and serve them per step | — | 0 h | 3 h | Planned | `project-harness:F-137-T01` | — | [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Read the proposals blocks into the index and serve them per step | — | 0 h | 3 h | Planned | `project-harness:F-137-T01` | — | live-index-migration | [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
