@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 35 h agent + 2.75 h owner across 36 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 38 h agent + 2.75 h owner across 37 open steps of 16 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1358,6 +1358,44 @@ The screen also has Areas and Critical path, which the dashboard does not.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-041-T01: [PR #310](https://github.com/voidbrain/coordinator/pull/310) recorded. — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
+
+</details>
+
+---
+### <a id="f-042"></a>[✨ F-042](#top)
+
+**Serve each step's open proposals to NERV**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-137-T01` | — | ⏳ | — | — |
+
+💻 **→** Next: F-042-T01 — Read the proposals blocks into the index and serve them per step (Planned).
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV docs/decisions/workshop-v2.md §7 (decided): proposals live in a ```proposals block in a record or document (🦺 project-harness:F-137), then the coordinator serves the open proposals per step, then 𖣂 NERV:F-164-T11 shows them in the task panel with Accept, Decline, Postpone and Inspect more. No coordinator step reads the blocks. |
+| **Reproduce** | work_graph and the read tools return no proposals for any step. |
+| **Check** | The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Read the proposals blocks into the index and serve them per step | — | 0 h | 3 h | Planned | `project-harness:F-137-T01` | — | [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-042.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-042-T01: [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded. — |
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
