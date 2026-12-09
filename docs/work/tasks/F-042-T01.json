@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "F-042-T01",
+  "parent": "F-042",
+  "title": "Read the proposals blocks into the index and serve them per step",
+  "goal": "Read the proposals blocks into the index and serve them per step",
+  "status": "planned",
+  "acceptance": [
+    "The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first"
+  ],
+  "dependsOn": [
+    "project-harness:F-137-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": []
+}
