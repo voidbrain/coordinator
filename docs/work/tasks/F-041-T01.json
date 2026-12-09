@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "F-041-T01",
+  "parent": "F-041",
+  "title": "Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose",
+  "goal": "Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose",
+  "status": "planned",
+  "acceptance": [
+    "F-041-T01: harness at 12.5.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": []
+}
