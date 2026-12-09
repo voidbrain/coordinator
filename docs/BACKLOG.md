@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 33 h agent + 2.75 h owner across 35 open steps of 15 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 35 h agent + 2.75 h owner across 36 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -302,6 +302,44 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-08 |
 | Verification | Pending |
 | Reviewed | 2026-12-08 |
+
+</details>
+
+---
+### <a id="b-020"></a>[🐞 B-020](#top)
+
+**A blocker in another area stays far down the order: pull it before what waits on it**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it (Planned).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-09, found answering the 𖣂 NERV owner ("are we sure about the tasks dispositions, opening / closing dates and blockers are correct?"): placeNodes (src/positions.mjs) orders each area by rank, then dependency depth, so a blocker comes before what waits on it only inside the same area. In the 2026-12-09 graph 46 open steps come before a blocker placed later, for example coordinator:F-033-T15 (#72) needs project-harness:F-126-T01 (#1404) and nerv:F-164-T48 needs nerv:B-210-T01 (#1293, area misc). Owner 2026-12-09: pulling blockers forward "should be the default order". |
+| **Reproduce** | work_graph on the 2026-12-09 index: coordinator:F-033-T15 placement 72, its prerequisite project-harness:F-126-T01 placement 1404. |
+| **Check** | B-020-T01: a failing test first; every open blocker gets a placement before every step that waits on it (it takes the earliest place of what waits on it, keeping the order inside its group); Now pins and dragged positions keep their order otherwise; no open step comes before an open blocker in the 2026-12-09 fixture. Measured with 𖣂 NERV's forecast on that graph: area ends move 0 to 3 days later than today's (which ignore those blockers), and agent work ends a day sooner (27 Feb against 28 Feb). |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Planned |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-020.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
 
 </details>
 
