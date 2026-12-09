@@ -324,10 +324,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Planned |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-020-t01"></a>B-020-T01 — work&#95;graph: an open blocker is placed before everything that waits on it | — | 0 h | 2 h | Planned | [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -336,7 +336,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-020-T01: [PR #311](https://github.com/voidbrain/coordinator/pull/311) recorded, Now pins. — |
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |

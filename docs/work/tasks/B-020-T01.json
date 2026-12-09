@@ -30,5 +30,10 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": []
+  "prs": [
+    {
+      "pr": 311,
+      "note": "recorded, Now pins"
+    }
+  ]
 }
