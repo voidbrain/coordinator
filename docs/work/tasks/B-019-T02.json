@@ -9,7 +9,8 @@
     "A test where one record of a repository fails the record check fails first; the index keeps the other records and steps of that repository and lists the failing record (file and reason) as a problem; work_graph reports it once instead of one unknown reference per dependent step"
   ],
   "dependsOn": [
-    "B-019-T01"
+    "B-019-T01",
+    "project-harness:B-151-T01"
   ],
   "resources": [
     "AGENTS.md"
