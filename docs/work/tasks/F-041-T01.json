@@ -6,8 +6,7 @@
   "goal": "Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose",
   "status": "planned",
   "acceptance": [
-    "F-041-T01: harness at 12.5.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed.",
-    "Recorded in PR #310"
+    "F-041-T01: harness at 12.5.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed."
   ],
   "dependsOn": [],
   "resources": [
@@ -31,5 +30,10 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": []
+  "prs": [
+    {
+      "pr": 310,
+      "note": "recorded"
+    }
+  ]
 }
