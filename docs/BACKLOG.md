@@ -467,7 +467,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-013-t01"></a>F-013-T01 — Add openbando to the solution and write the domain map | 1 h | 0 h | Completed | [PR #46](https://github.com/voidbrain/coordinator/pull/46) |
-| — | <a id="f-013-t02"></a>F-013-T02 — First gap review against the domain map | 0.5 h | 0 h | Completed | [PR #300](https://github.com/voidbrain/coordinator/pull/300); [PR #301](https://github.com/voidbrain/coordinator/pull/301); [PR #302](https://github.com/voidbrain/coordinator/pull/302) |
+| — | <a id="f-013-t02"></a>F-013-T02 — First gap review against the domain map | 0.5 h | 0 h | Completed | [PR #300](https://github.com/voidbrain/coordinator/pull/300); [PR #301](https://github.com/voidbrain/coordinator/pull/301); [PR #302](https://github.com/voidbrain/coordinator/pull/302); [PR #303](https://github.com/voidbrain/coordinator/pull/303) closed |
 
 </details>
 
@@ -478,7 +478,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-013-T01: [PR #46](https://github.com/voidbrain/coordinator/pull/46) · F-013-T02: [PR #300](https://github.com/voidbrain/coordinator/pull/300); [PR #301](https://github.com/voidbrain/coordinator/pull/301); [PR #302](https://github.com/voidbrain/coordinator/pull/302). [#46](https://github.com/voidbrain/coordinator/pull/46); owner request and approval 2026-11-25. No review: documentation only, a few lines in adapted files (`.solution.json`, AGENTS.md, docs/SOLUTION.md), no behaviour |
+| PR / evidence | Steps: F-013-T01: [PR #46](https://github.com/voidbrain/coordinator/pull/46) · F-013-T02: [PR #300](https://github.com/voidbrain/coordinator/pull/300); [PR #301](https://github.com/voidbrain/coordinator/pull/301); [PR #302](https://github.com/voidbrain/coordinator/pull/302); [PR #303](https://github.com/voidbrain/coordinator/pull/303) closed. [#46](https://github.com/voidbrain/coordinator/pull/46); owner request and approval 2026-11-25. No review: documentation only, a few lines in adapted files (`.solution.json`, AGENTS.md, docs/SOLUTION.md), no behaviour |
 | Opened | 2026-11-25 |
 | Verification | Green CI on #301 |
 | Reviewed | 2026-11-25 |
