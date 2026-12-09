@@ -35,5 +35,8 @@
       "pr": 310,
       "note": "recorded"
     }
+  ],
+  "areas": [
+    "live-index-migration"
   ]
 }

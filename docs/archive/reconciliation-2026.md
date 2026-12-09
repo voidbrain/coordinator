@@ -151,3 +151,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-09 — owner reorder
 
 [#314](https://github.com/voidbrain/coordinator/pull/314): the owner's reorder of 2026-12-09 ("ok reorder", "mono before river", "old priority is fine"). Now pins merge trains (project-harness:F-136), mono (bricks:F-038, nerv:F-194), the forecast fixes (nerv:B-282, B-283), the batch river (nerv:F-181, bricks:F-033-T04), the calendar (bricks:F-029-T08, T11, T10; nerv:F-170-T16, T21, T15, T10) and nerv:F-196; everything else keeps its order.
+
+## 2026-12-09 — areas pass
+
+[#315](https://github.com/voidbrain/coordinator/pull/315): each open step without an area takes the area of its record (owner 2026-12-09, NERV chat); the lasting fix is project-harness:B-150.

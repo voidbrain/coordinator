@@ -36,5 +36,8 @@
     {
       "pr": 295
     }
+  ],
+  "areas": [
+    "live-index-migration"
   ]
 }
