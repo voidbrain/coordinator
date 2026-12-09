@@ -8,7 +8,8 @@
   "acceptance": [
     "docs/solution-events.json, one entry per event: date, repository or all, kind (rule, format, process, release, tool), a short title and a link; seeded from what the records and the reconciliation logs date, for example the JSON records migration, queues and closed batches, economy mode (2026-12-06), merge trains (2026-12-09)",
     "Harness releases come in by themselves: each project-harness tag, and each project's adoption of it (the commit that changed its .harness.json version), with no hand entry",
-    "trend_stats returns the events in its window; a check validates the file (dates, kinds, known repositories); tests committed failing first"
+    "trend_stats returns the events in its window; a check validates the file (dates, kinds, known repositories); tests committed failing first",
+    "Owner 2026-12-09 (\"ok all\"): events also come from steps that carry project-harness F-138's marks field, dated the day the step closed; past rule and format changes are back-filled from the records and the reconciliation logs, each entry naming its source"
   ],
   "dependsOn": [
     "F-043-T01"
@@ -37,6 +38,10 @@
   "prs": [
     {
       "pr": 316,
+      "note": "recorded"
+    },
+    {
+      "pr": 317,
       "note": "recorded"
     }
   ],
