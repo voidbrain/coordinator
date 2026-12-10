@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-10T08:20:45.250Z",
+  "reviewed": "2026-12-10T08:30:03.180Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
     "AGENTS.md": "852847f4bb0c3f008184df8307b94de1c4c21b895e47e18bf6211a0941eee4a4",
@@ -104,7 +104,7 @@
       "kind": "tool",
       "disposition": "backlog",
       "target": "B-019",
-      "evidence": "Found in this reconcile: with 12.8.0 a step that waits on a failing record's step in the same repository fails the repository again (its dependency no longer resolves after the record is dropped); noted on B-019-T02 and in the batch report for a Harness record."
+      "evidence": "Found in this reconcile and confirmed by the fresh-context review: with 12.8.0 a step that waits on a failing record's step in the same repository fails the repository again; B-019-T02 stays open and depends on 🦺 project-harness:B-155-T01 (recorded in the batch's Harness PR)."
     }
   ]
 }

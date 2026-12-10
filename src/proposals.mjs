@@ -1,7 +1,8 @@
 // F-042-T01: proposals blocks (🦺 Harness 12.8.0, F-137): a record's fenced proposals block and the document a step's
 // `proposals` field names (<path>.md#<anchor>), read at the cached commit into a `proposals` table: one row per
 // proposal, keyed by the record (its block) or the step (its document). They are checked as the harness check:backlog
-// checks them; a malformed block is a problem row and serves nothing. Rebuilt whole on every refresh.
+// checks them; a malformed block is a problem row (its file + '#proposals', so work_graph never reads it as an
+// unreadable record) and serves nothing. Rebuilt whole on every refresh.
 import { DatabaseSync } from 'node:sqlite';
 
 const SHA = /^[a-f0-9]{40}$/;
@@ -105,7 +106,7 @@ export async function addProposals(db, repo, readerFor) {
       const { proposals, problems } = parseProposals(text ?? '');
       if (problems.length && !reported.has(file)) {
         reported.add(file);
-        problem.run(repo, file, `${file}: ${problems.join('; ')}`);
+        problem.run(repo, `${file}#proposals`, `${file}: ${problems.join('; ')}`);
       }
       for (const p of proposals)
         add.run(repo, item, file, p.id, p.title, p.detail, p.doc, p.status, p.decided, p.until, p.evidence);

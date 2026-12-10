@@ -738,7 +738,7 @@ export function answer(db, name, args, now = new Date()) {
     // F-033-T11: each repository's icon and label from the manifest.
     const repos = c.repoNames.map((r) => ({ id: r.id, emoji: r.emoji ?? null, label: r.label }));
     // F-033-T34: each unarchived record of the repositories answered for, for a project's backlog by priority.
-    const finished = new Set(['implemented', 'verified', 'closed']);
+    const finished = new Set(['implemented', 'verified', 'closed', 'completed']);
     const records = c.records
       .filter((r) => r.archived !== 1 && (!want.repo || r.repo === want.repo))
       .map((r) => {
@@ -752,7 +752,7 @@ export function answer(db, name, args, now = new Date()) {
           priority: r.priority ?? null,
           status: r.status,
           steps: own.length,
-          stepsDone: own.filter((s) => finished.has(s.status)).length,
+          stepsDone: own.filter((s) => finished.has(String(s.status).toLowerCase())).length,
         };
       });
     return { ...head, ...graph, sourceProblems, repos, records };
