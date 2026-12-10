@@ -10,6 +10,17 @@ const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 // B-010: a DNS-rebinding page reaches 127.0.0.1 under its own host name; only a loopback Host is answered.
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
+// B-022: past this size an answer is sent once, in structuredContent, and its text says so: sent twice, the
+// whole-solution work_graph (about 2.1 MB of JSON on 2026-12-10) went over NERV's 4 MiB reply cap (nerv:B-189).
+const TEXT_MAX = 256 * 1024;
+
+export function toolReply(a) {
+  const json = JSON.stringify(a);
+  const text =
+    json.length > TEXT_MAX ? `The answer is ${json.length} bytes of JSON, sent once, in structuredContent.` : json;
+  return { content: [{ type: 'text', text }], structuredContent: a };
+}
+
 function handle(db, m) {
   const { method, params } = m;
   if (method === 'initialize')
@@ -26,8 +37,7 @@ function handle(db, m) {
     if (!TOOLS.some((t) => t.name === params?.name))
       return { error: { code: -32602, message: `unknown tool ${params?.name}` } };
     try {
-      const a = answer(db, params.name, params.arguments ?? {});
-      return { result: { content: [{ type: 'text', text: JSON.stringify(a) }], structuredContent: a } };
+      return { result: toolReply(answer(db, params.name, params.arguments ?? {})) };
     } catch (e) {
       return { result: { content: [{ type: 'text', text: e.message }], isError: true } };
     }

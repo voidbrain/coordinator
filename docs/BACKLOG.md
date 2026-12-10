@@ -230,9 +230,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-022-T01 — Send a large tool answer once, in structuredContent (Planned).
+💻 **→** Next: B-022-T01 — Send a large tool answer once, in structuredContent (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -244,7 +244,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Send a large tool answer once, in structuredContent | — | 0 h | 0.5 h | Planned | live-index-migration |
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Send a large tool answer once, in structuredContent | — | 0 h | 0.5 h | Implemented; verification pending | live-index-migration |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
 
 <details>
