@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { dump } from '../tools/backlog-index.mjs';
 import { rebuild, sources } from '../src/live-index.mjs';
+import { answer } from '../src/read-tools.mjs';
 
 const cli = resolve('src/cli.mjs');
 const env = {
@@ -156,4 +157,86 @@ test('cli refuses an unknown command or option with its usage', () => {
     assert.equal(r.status, 2, args.join(' '));
     assert.match(r.stderr, /^Usage: /);
   }
+});
+
+// B-019-T02: one record that fails the record check costs only that record (🦺 Harness 12.8.0, B-151): the index keeps
+// the repository's other records and steps, lists the failing record as a problem, and work_graph names it once, not
+// one unknown reference per step that waits on it. Each source passes the manifest's other repositories as `others`.
+const task = (id, fields = {}) => ({
+  version: 1,
+  id,
+  parent: id.slice(0, 5),
+  title: `Invented ${id}`,
+  goal: 'An invented outcome',
+  status: 'planned',
+  acceptance: ['Observable result'],
+  dependsOn: [],
+  resources: ['src/a.txt'],
+  capabilities: ['bounded-edit'],
+  privacy: 'Invented fixture',
+  validation: ['node --test'],
+  escalation: ['Stop on ambiguity'],
+  effort: { size: 'small', estimate: '1 h', basis: 'Fixture', reviewed: '2026-11-26', agentHours: 1 },
+  ...fields,
+});
+const recordSource = (id, title) =>
+  `### ${id}\n\n**${title}**\n\n| Signal | Priority | Status | Effort |\n|---|---|---|---|\n| 🔴 | 🔶 P2 | Open | 🟢 Small |\n\n` +
+  `💻 **→ Human action required: No**<br />Next: from tasks.\n\n| | |\n|---|---|\n| **Issue** | An issue. |\n| **Reproduce** | Steps. |\n| **Check** | A check. |\n\n` +
+  `<details>\n<summary>Evidence</summary>\n\n| Field | Value |\n|---|---|\n| PR / evidence | — |\n| Opened | 2026-11-26 |\n\n</details>\n\n---\n\n`;
+
+test('B-019-T02: one failing record is one problem; the repository keeps its other records and steps', async (t) => {
+  const { root, hub } = solution(t);
+  rmSync(join(root, 'alpha'), { recursive: true, force: true });
+  repository(join(root, 'alpha'), 'alpha', {
+    '.harness.json': {
+      workItems: {
+        enabled: true,
+        layout: 'docs/work/layout.json',
+        records: 'docs/work/records',
+        tasks: 'docs/work/tasks',
+        profiles: 'docs/agents/model-profiles.json',
+        featurePlans: true,
+      },
+    },
+    'docs/work/layout.json': { version: 1, segments: [{ text: '# Alpha\n\n## Work items\n\n' }, { records: 'all' }] },
+    'docs/agents/model-profiles.json': {
+      version: 1,
+      profiles: [
+        { id: 'fixture', model: 'invented', status: 'candidate', capabilities: ['bounded-edit'], evidence: [] },
+      ],
+    },
+    'docs/work/records/F-001.md': recordSource('F-001', 'Invented feature'),
+    'docs/work/records/B-003.md': '### B-003\n\n**Invented broken record**\n\nNo summary table.\n',
+    'docs/work/tasks/F-001-T01.json': task('F-001-T01', { dependsOn: ['B-003-T01'] }),
+    'docs/work/tasks/F-001-T02.json': task('F-001-T02', { dependsOn: ['B-003-T01'] }),
+    'docs/work/tasks/B-003-T01.json': task('B-003-T01'),
+  });
+  const db = join(root, 'data', 'index.sqlite');
+  await rebuild(db, sources(hub));
+  const { tables } = JSON.parse(dump(db));
+  assert.deepEqual(
+    tables.steps.filter((s) => s.repo === 'alpha').map((s) => s.id),
+    ['F-001-T01', 'F-001-T02'],
+  );
+  assert.deepEqual(
+    tables.problems.filter((p) => p.repo === 'alpha').map((p) => p.file),
+    ['docs/work/records/B-003.md'],
+  );
+  const problems = answer(db, 'work_graph', {}).problems.filter((p) => p.repo === 'alpha');
+  assert.deepEqual(
+    problems.map((p) => [p.kind, p.target]),
+    [['unreadable-record', 'alpha:B-003']],
+  );
+});
+
+test('B-019-T02: each source names the manifest other repositories, by id and repository name', (t) => {
+  const { hub } = solution(t);
+  assert.deepEqual(
+    sources(hub).map((s) => [s.repo, s.others]),
+    [
+      ['hub', ['alpha', 'beta']],
+      ['alpha', ['hub', 'beta']],
+      ['beta', ['hub', 'alpha']],
+    ],
+  );
 });
