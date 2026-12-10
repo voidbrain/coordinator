@@ -35,3 +35,18 @@ Codename J. F. Sebastian Army". An idea, not evaluated; nothing moves in the que
    geofence, a stop), and which bot comes first.
 6. Where it lives: a new repository, or Blueprints, FPVBuddy and NERV each taking their part.
 7. What already exists in the solution: Grover's hardware, FPVBuddy's fleet, NERV's pilots and Gauntlet's packs.
+
+## Owner answers so far (2026-12-10)
+
+- **Simulators (question 1):** the owner asked for a suggestion. Proposed: MuJoCo for the ground robots (fast on
+  Apple Silicon, made for legs, wheels and learned control), Gazebo with ArduPilot's software-in-the-loop for the
+  flying wing and the drones, and Gazebo's buoyancy and hydrodynamics for underwater; two simulators, not one per bot.
+  The evaluation confirms or changes it.
+- **Terrain and surroundings (question 3):** "can create simple scenarios to begin": a flat floor, a ramp, a few
+  stairs, an obstacle course, a pool; real places later.
+- **Training (question 4):** "mac": training runs on the Mac (M3 Pro, 36 GiB); rented GPU time is not assumed.
+- **Control and safety (question 5):** the owner asked what the question means; the evaluation proposes the gates
+  (the owner's yes before a real bot moves, a geofence, a stop on the radio and in software, simulation passed
+  first) for the owner to choose.
+- **Where it lives (question 6):** which repository (a new project, or Blueprints, FPVBuddy and NERV each taking
+  their part), not which machine: it runs on the Mac (question 4).
