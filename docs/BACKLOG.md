@@ -242,10 +242,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Send a large tool answer once, in structuredContent | — | 0 h | 0.5 h | Implemented; verification pending | live-index-migration |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Send a large tool answer once, in structuredContent | — | 0 h | 0.5 h | Implemented; verification pending | live-index-migration | [PR #325](https://github.com/voidbrain/coordinator/pull/325) fix |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -254,7 +254,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-022-T01: [PR #325](https://github.com/voidbrain/coordinator/pull/325) fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
