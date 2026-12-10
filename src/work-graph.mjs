@@ -44,11 +44,11 @@ function laneOfStep(s) {
 }
 
 // F-033-T18: an implemented step is finished and only waits for verification and closing.
-function isImplementedStep(s) {
+export function isImplementedStep(s) {
   return String(s.status ?? '').toLowerCase() === 'implemented';
 }
 
-function remainingOfStep(s) {
+export function remainingOfStep(s) {
   if (isImplementedStep(s)) return 0;
   if (isOwnerStep(s)) return typeof s.owner_hours === 'number' ? s.owner_hours : null;
   return typeof s.agent_hours === 'number' ? s.agent_hours : null;

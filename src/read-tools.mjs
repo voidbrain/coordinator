@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { buildWorkGraph, localDay } from './work-graph.mjs';
+import { buildWorkGraph, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
@@ -130,7 +130,7 @@ export const TOOLS = [
   {
     name: 'solution_areas',
     description:
-      "Areas across repositories (F-035): each project's ordered area list (docs/areas.json) in the solution's area order (docs/solution-areas.json), with scope, acceptance and progress (steps done, open, hours left); unordered lists areas missing from the order; problems names wrong tags, unknown or unordered areas and malformed files.",
+      "Areas across repositories (F-035): each project's ordered area list (docs/areas.json) in the solution's area order (docs/solution-areas.json), with scope, acceptance and progress (steps done, implemented and waiting for verification, open, and hours left as work_graph counts them: none for an implemented step); unordered lists areas missing from the order; problems names wrong tags, unknown or unordered areas and malformed files.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -884,9 +884,16 @@ export function answer(db, name, args, now = new Date()) {
     const progress = (ref) => {
       const [repo, id] = ref.split(':');
       const mine = c.steps.filter((s) => s.repo === repo && tags(s).includes(id));
-      const open = mine.filter((s) => !done(`${s.repo}:${s.id}`));
-      const hours = open.reduce((h, s) => h + (s.agent_hours ?? 0) + (s.owner_hours ?? 0), 0);
-      return { done: mine.length - open.length, open: open.length, hoursLeft: Math.round(hours * 100) / 100 };
+      const left = mine.filter((s) => !done(`${s.repo}:${s.id}`));
+      // B-021-T01: work_graph's remaining hours (an implemented step has none left), implemented steps apart.
+      const implemented = left.filter(isImplementedStep).length;
+      const hours = left.reduce((h, s) => h + (remainingOfStep(s) ?? 0), 0);
+      return {
+        done: mine.length - left.length,
+        implemented,
+        open: left.length - implemented,
+        hoursLeft: Math.round(hours * 100) / 100,
+      };
     };
     const area = (ref, a) => ({
       ref,

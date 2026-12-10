@@ -189,9 +189,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart (Planned).
+💻 **→** Next: B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -203,7 +203,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-021-t01"></a>B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart | — | 0 h | 1.5 h | Planned | live-index-migration | [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded |
+| 🟡 Medium | <a id="b-021-t01"></a>B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart | — | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded; [PR #324](https://github.com/voidbrain/coordinator/pull/324) batch 3 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -213,7 +213,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-021-T01: [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded. — |
+| PR / evidence | Steps: B-021-T01: [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded; [PR #324](https://github.com/voidbrain/coordinator/pull/324) batch 3. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
