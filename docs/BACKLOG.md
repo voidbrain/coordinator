@@ -201,10 +201,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-021-t01"></a>B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart | — | 0 h | 1.5 h | Planned | live-index-migration |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-021-t01"></a>B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart | — | 0 h | 1.5 h | Planned | live-index-migration | [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -213,7 +213,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-021-T01: [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
