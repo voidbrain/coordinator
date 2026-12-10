@@ -178,3 +178,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — Clay joins the solution
 
 [#332](https://github.com/voidbrain/coordinator/pull/332): 🗿 Clay (voidbrain/Clay) added to .solution.json, its areas at the end of the order (owner: "plan but dont change priority"), macro-area UI & Bricks.
+
+## 2026-12-10 — Blueprints joins the solution
+
+[#334](https://github.com/voidbrain/coordinator/pull/334): 🏗️ Blueprints (voidbrain/Blueprints) added to .solution.json, its areas after nerv:models-and-pilots (owner: "Blueprints earlier"), macro-area Domain & Hardware.
