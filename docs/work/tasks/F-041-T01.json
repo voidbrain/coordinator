@@ -2,11 +2,13 @@
   "version": 1,
   "id": "F-041-T01",
   "parent": "F-041",
-  "title": "Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose",
+  "title": "Reconcile to 🦺 Harness 12.7.0 or later and migrate the records to JSON and prose",
   "goal": "Reconcile to 🦺 Harness 12.5.0 and migrate the records to JSON and prose",
   "status": "planned",
   "acceptance": [
-    "F-041-T01: harness at 12.5.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed."
+    "F-041-T01: harness at 12.7.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed.",
+    "Built backlog views (project-harness:F-140-T01, owner 2026-12-10 \"yes\" to built views in every project): workItems.views is \"built\" and docs/BACKLOG.md is generated, once that release is out; if it is not out yet, a follow-up step names it",
+    "The lander lands in trains by default (project-harness:B-152, 12.7.0): the project's landing script and docs name trains, --one for exceptions"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,6 +40,10 @@
     {
       "pr": 319,
       "note": "batch 9"
+    },
+    {
+      "pr": 320,
+      "note": "recorded"
     }
   ],
   "areas": [
