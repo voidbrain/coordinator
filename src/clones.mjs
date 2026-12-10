@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { buildLocal } from '../tools/backlog-index.mjs';
+import { addProposals } from './proposals.mjs';
 import { addHealth, localReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
@@ -154,7 +155,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   } catch {
     // no cache yet, or one without the prs table: every PR is asked
   }
-  await buildLocal(file, s.repo, dir);
+  await buildLocal(file, s.repo, dir, s.others);
   // The manifest's owner/name, as the remote read records it (not parsed back from the clone's URL).
   const d = new DatabaseSync(file);
   try {
@@ -166,6 +167,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addStepDates(file, s.repo, dir);
+  await addProposals(file, s.repo, (sha) => localReader(dir, sha));
   await addClaims(file, s.repo, dir);
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }

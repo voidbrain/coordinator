@@ -30,7 +30,7 @@ export const TOOLS = [
   {
     name: 'record_lookup',
     description:
-      'A record or step by repo:ID: title, status, prerequisites, PRs (a record also lists its steps), with the file and commit it was read from.',
+      "A record or step by repo:ID: title, status, prerequisites, PRs (a record also lists its steps), with the file and commit it was read from, and (F-042-T01) its proposals: a step's from the document its proposals field names, else its record's block, each with id, title, detail, doc, status, decided, until, evidence and the file it came from (read from local checkouts and clones; a malformed block is a problem row and serves none).",
     inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -79,7 +79,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the order file's queues; null when none) and parked (true when the order parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems (B-019-T02: a record the index could not read is one unreadable-record problem, its waiting steps broken chains), each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the order file's queues; null when none) and parked (true when the order parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, each repository's icon and label (repos), and (F-033-T34) records: each unarchived record of the repositories answered for, with id, repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (its steps implemented, verified or closed). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -359,6 +359,13 @@ export function load(db) {
           return []; // a cache from before F-033-T30 has no table yet
         }
       })(),
+      proposals: (() => {
+        try {
+          return all('SELECT * FROM proposals ORDER BY rowid');
+        } catch {
+          return []; // a cache from before F-042-T01 has no table yet
+        }
+      })(),
       stepDates: (() => {
         try {
           return all('SELECT * FROM step_dates');
@@ -468,6 +475,10 @@ export function answer(db, name, args, now = new Date()) {
     if (bad) throw Error(`${want.repo} is unknown: ${bad.message}`);
     const k = `${want.repo}:${want.id}`;
     const item = steps.has(k) ? stepOut(steps.get(k)) : records.has(k) ? recordOut(records.get(k)) : null;
+    // F-042-T01: a step's proposals are its own document's, else its record's; a record's are its block's.
+    const of = (id) =>
+      c.proposals.filter((p) => p.repo === want.repo && p.item === id).map(({ repo: _repo, item: _item, ...p }) => p);
+    if (item) item.proposals = item.kind === 'step' && of(item.id).length ? of(item.id) : of(item.parent ?? item.id);
     const children =
       item?.kind === 'record' ? c.steps.filter((x) => x.repo === want.repo && x.parent === want.id).map(stepOut) : [];
     return { ...head, ref: k, item, steps: children };
@@ -726,7 +737,25 @@ export function answer(db, name, args, now = new Date()) {
     const sourceProblems = c.problems.map((p) => ({ repo: p.repo, message: p.message }));
     // F-033-T11: each repository's icon and label from the manifest.
     const repos = c.repoNames.map((r) => ({ id: r.id, emoji: r.emoji ?? null, label: r.label }));
-    return { ...head, ...graph, sourceProblems, repos };
+    // F-033-T34: each unarchived record of the repositories answered for, for a project's backlog by priority.
+    const finished = new Set(['implemented', 'verified', 'closed', 'completed']);
+    const records = c.records
+      .filter((r) => r.archived !== 1 && (!want.repo || r.repo === want.repo))
+      .map((r) => {
+        const own = c.steps.filter((s) => s.repo === r.repo && s.parent === r.id);
+        return {
+          id: `${r.repo}:${r.id}`,
+          repo: r.repo,
+          recordId: r.id,
+          title: r.title,
+          kind: r.id[0],
+          priority: r.priority ?? null,
+          status: r.status,
+          steps: own.length,
+          stepsDone: own.filter((s) => finished.has(String(s.status).toLowerCase())).length,
+        };
+      });
+    return { ...head, ...graph, sourceProblems, repos, records };
   }
   if (name === 'runway') {
     const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));

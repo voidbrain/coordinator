@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 44.5 h agent + 2.75 h owner across 41 open steps of 17 features and 4 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 45 h agent + 2.75 h owner across 42 open steps of 17 features and 4 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -99,7 +99,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | `project-harness:B-151-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | `project-harness:B-151-T01`, `project-harness:B-155-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: B-019-T01 — Adopt harness 12.4.0 so the Harness records read again (Implemented; verification pending).
 
@@ -114,7 +114,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="b-019-t01"></a>B-019-T01 — Adopt harness 12.4.0 so the Harness records read again | — | 0 h | 1 h | Implemented; verification pending | — | [B-019-T02](#b-019-t02) | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) |
-| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01), `project-harness:B-151-T01` | — | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3 |
+| 🟡 Medium | <a id="b-019-t02"></a>B-019-T02 — One failing record no longer drops its repository | — | 0 h | 2 h | Planned | [B-019-T01](#b-019-t01), `project-harness:B-151-T01`, `project-harness:B-155-T01` | — | live-index-migration | [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3; [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3 h | 0 of 2 completed | | | | |
 
 <details>
@@ -124,7 +124,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-019-T01: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) · B-019-T02: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3. — |
+| PR / evidence | Steps: B-019-T01: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #299](https://github.com/voidbrain/coordinator/pull/299) · B-019-T02: [PR #298](https://github.com/voidbrain/coordinator/pull/298); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3; [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-08 |
@@ -630,9 +630,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2.5 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available (Implemented; verification pending).
+💻 **→** Next: F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status, step counts (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -646,7 +646,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 0 h | Implemented; verification pending | `project-harness:F-126-T01` | — | live-index-migration | 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) |
 | 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Implemented; verification pending | `project-harness:F-134-T01` | — | live-index-migration | 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3 |
-| 🟡 Medium | **Total** | 47.75 h (30 of 33 steps) | 0 h (0 of 33 steps recorded) | 2 h | 31 of 33 completed | | | | | |
+| 🟢 Small | <a id="f-033-t34"></a>F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status, step counts | — | 0 h | 0.5 h | Implemented; verification pending | — | — | live-index-migration | 🤖 | [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2 |
+| 🟡 Medium | **Total** | 47.75 h (30 of 34 steps) | 0 h (0 of 34 steps recorded) | 2.5 h | 31 of 34 completed | | | | | |
 
 <details><summary>Done steps (31)</summary>
 
@@ -693,7 +694,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T03: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T04: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T05: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping · F-033-T06: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T08: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented · F-033-T09: [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented · F-033-T10: [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented · F-033-T11: [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels · F-033-T12: [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start · F-033-T13: [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes · F-033-T14: [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded; [PR #226](https://github.com/voidbrain/coordinator/pull/226) implemented · F-033-T15: [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) · F-033-T16: [PR #220](https://github.com/voidbrain/coordinator/pull/220) implemented · F-033-T17: [PR #222](https://github.com/voidbrain/coordinator/pull/222) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) decision asked; [PR #234](https://github.com/voidbrain/coordinator/pull/234) implemented · F-033-T18: [PR #224](https://github.com/voidbrain/coordinator/pull/224) plan; [PR #225](https://github.com/voidbrain/coordinator/pull/225) implemented · F-033-T19: [PR #228](https://github.com/voidbrain/coordinator/pull/228) plan; [PR #229](https://github.com/voidbrain/coordinator/pull/229) implemented · F-033-T20: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note; [PR #235](https://github.com/voidbrain/coordinator/pull/235) implemented · F-033-T21: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #236](https://github.com/voidbrain/coordinator/pull/236) implemented · F-033-T22: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #237](https://github.com/voidbrain/coordinator/pull/237) implemented · F-033-T23: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #238](https://github.com/voidbrain/coordinator/pull/238) implemented · F-033-T24: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #239](https://github.com/voidbrain/coordinator/pull/239) implemented · F-033-T25: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #240](https://github.com/voidbrain/coordinator/pull/240) implemented · F-033-T26: [PR #231](https://github.com/voidbrain/coordinator/pull/231) plan; [PR #234](https://github.com/voidbrain/coordinator/pull/234) decision recorded · F-033-T27: [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded · F-033-T28: [PR #260](https://github.com/voidbrain/coordinator/pull/260) implemented · F-033-T30: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #290](https://github.com/voidbrain/coordinator/pull/290) · F-033-T33: [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3. — |
+| PR / evidence | Steps: F-033-T01: [PR #193](https://github.com/voidbrain/coordinator/pull/193) implemented · F-033-T02: [PR #194](https://github.com/voidbrain/coordinator/pull/194) implemented · F-033-T03: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T04: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T05: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #203](https://github.com/voidbrain/coordinator/pull/203) owner answers 2026-12-04; [PR #204](https://github.com/voidbrain/coordinator/pull/204) section mapping · F-033-T06: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T07: [PR #193](https://github.com/voidbrain/coordinator/pull/193) planned; [PR #194](https://github.com/voidbrain/coordinator/pull/194) scope from T02; [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope · F-033-T08: [PR #195](https://github.com/voidbrain/coordinator/pull/195) re-scope; [PR #198](https://github.com/voidbrain/coordinator/pull/198) implemented · F-033-T09: [PR #198](https://github.com/voidbrain/coordinator/pull/198) split from T08; [PR #199](https://github.com/voidbrain/coordinator/pull/199) implemented · F-033-T10: [PR #204](https://github.com/voidbrain/coordinator/pull/204) recorded; [PR #212](https://github.com/voidbrain/coordinator/pull/212) implemented · F-033-T11: [PR #207](https://github.com/voidbrain/coordinator/pull/207) Repository icons and labels · F-033-T12: [PR #208](https://github.com/voidbrain/coordinator/pull/208) Earliest start · F-033-T13: [PR #209](https://github.com/voidbrain/coordinator/pull/209) PRs on nodes · F-033-T14: [PR #212](https://github.com/voidbrain/coordinator/pull/212) recorded; [PR #226](https://github.com/voidbrain/coordinator/pull/226) implemented · F-033-T15: [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) · F-033-T16: [PR #220](https://github.com/voidbrain/coordinator/pull/220) implemented · F-033-T17: [PR #222](https://github.com/voidbrain/coordinator/pull/222) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) decision asked; [PR #234](https://github.com/voidbrain/coordinator/pull/234) implemented · F-033-T18: [PR #224](https://github.com/voidbrain/coordinator/pull/224) plan; [PR #225](https://github.com/voidbrain/coordinator/pull/225) implemented · F-033-T19: [PR #228](https://github.com/voidbrain/coordinator/pull/228) plan; [PR #229](https://github.com/voidbrain/coordinator/pull/229) implemented · F-033-T20: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #231](https://github.com/voidbrain/coordinator/pull/231) note; [PR #235](https://github.com/voidbrain/coordinator/pull/235) implemented · F-033-T21: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #236](https://github.com/voidbrain/coordinator/pull/236) implemented · F-033-T22: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #237](https://github.com/voidbrain/coordinator/pull/237) implemented · F-033-T23: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #238](https://github.com/voidbrain/coordinator/pull/238) implemented · F-033-T24: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #239](https://github.com/voidbrain/coordinator/pull/239) implemented · F-033-T25: [PR #229](https://github.com/voidbrain/coordinator/pull/229) plan; [PR #240](https://github.com/voidbrain/coordinator/pull/240) implemented · F-033-T26: [PR #231](https://github.com/voidbrain/coordinator/pull/231) plan; [PR #234](https://github.com/voidbrain/coordinator/pull/234) decision recorded · F-033-T27: [PR #238](https://github.com/voidbrain/coordinator/pull/238) recorded · F-033-T28: [PR #260](https://github.com/voidbrain/coordinator/pull/260) implemented · F-033-T30: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #290](https://github.com/voidbrain/coordinator/pull/290) · F-033-T33: [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3 · F-033-T34: [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |
@@ -985,9 +986,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-137-T01` | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | `project-harness:F-137-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-042-T01 — Read the proposals blocks into the index and serve them per step (Planned).
+💻 **→** Next: F-042-T01 — Read the proposals blocks into the index and serve them per step (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -999,7 +1000,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Read the proposals blocks into the index and serve them per step | — | 0 h | 3 h | Planned | `project-harness:F-137-T01` | — | live-index-migration | [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded |
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Read the proposals blocks into the index and serve them per step | — | 0 h | 3 h | Implemented; verification pending | `project-harness:F-137-T01` | — | live-index-migration | [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded; [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | | | |
 
 <details>
@@ -1009,7 +1010,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-042-T01: [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded. — |
+| PR / evidence | Steps: F-042-T01: [PR #313](https://github.com/voidbrain/coordinator/pull/313) recorded; [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |

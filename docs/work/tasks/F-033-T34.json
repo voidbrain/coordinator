@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-033-T34",
+  "parent": "F-033",
+  "title": "work_graph serves each unarchived record: title, kind, priority, status, step counts",
+  "goal": "work_graph serves each unarchived record: title, kind, priority, status, step counts",
+  "status": "implemented",
+  "acceptance": [
+    "F-033-T34: for 𖣂 nerv:F-200-T01 (a project's records by priority in the Workshop): the work_graph answer gains records, one per unarchived record of the repositories it answers for (the repo filter applies): id (repo:ID), repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (implemented, verified or closed), as the index read them; a test with invented data, failing first. Live once the owner fast-forwards the service checkout; nothing deployed.",
+    "2026-12-10 (NERV Queue B batch 4): src/read-tools.mjs adds records (with step counts) to the work_graph answer and the tool description names it; the read-tools test failed first. Live once the owner fast-forwards the service checkout; nothing deployed."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    "src/read-tools.mjs",
+    "test/read-tools.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 323,
+      "note": "batch 2"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
