@@ -27,9 +27,13 @@
   "effort": {
     "size": "medium",
     "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-09",
-    "agentHours": 2
+    "basis": "Estimated 2026-12-09 at agent speed (2 h); done in #312 (queue batch 6) and verified live 2026-12-10. Actual stated, not measured.",
+    "reviewed": "2026-12-10",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "estimateAgentHours": 2,
+    "actualAgentHours": 1.5,
+    "actualSource": "stated"
   },
   "category": "code",
   "prs": [
@@ -40,6 +44,10 @@
     {
       "pr": 312,
       "note": "batch 6"
+    },
+    {
+      "pr": 320,
+      "note": "recorded"
     }
   ]
 }
