@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-019",
+  "kind": "bug",
+  "title": "One record that fails the record check drops every step of its repository from the index",
+  "priority": "P1",
+  "opened": "2026-12-08",
+  "reviewed": "2026-12-08"
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "F-012",
+  "kind": "feature",
+  "title": "Bricks 🧱: shared UI library for the voidbrain projects",
+  "priority": "P3",
+  "opened": "2026-11-25",
+  "reviewed": "2026-11-25",
+  "components": [
+    "nerv:F-130",
+    "hobo:F-010",
+    "grover:F-020",
+    "fpvbuddy:F-007",
+    "fpvbuddy:F-008",
+    "bricks:F-001",
+    "bricks:F-002",
+    "bricks:F-004"
+  ]
+}

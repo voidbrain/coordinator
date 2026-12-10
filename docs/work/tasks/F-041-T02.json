@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-041-T02",
+  "parent": "F-041",
+  "title": "Built backlog views",
+  "goal": "docs/BACKLOG.md is built and published on backlog-views, not committed",
+  "status": "planned",
+  "acceptance": [
+    "Built backlog views (project-harness:F-140-T01, owner 2026-12-10 \"yes\" to built views in every project): workItems.views is \"built\" and docs/BACKLOG.md is generated, once that release is out",
+    "Reconciled to the release that ships project-harness:F-140-T01 (APPLY.md, Reconciling and built-views.md)"
+  ],
+  "dependsOn": [
+    "F-041-T01",
+    "project-harness:F-140-T01"
+  ],
+  "resources": [
+    ".harness.json",
+    ".gitignore",
+    "docs/BACKLOG.md",
+    ".github/workflows"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}

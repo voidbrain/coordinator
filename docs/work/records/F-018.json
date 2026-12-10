@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "F-018",
+  "kind": "feature",
+  "title": "Producer-neutral alert contract: one shape for any producer NERV delivers",
+  "priority": "P3",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26",
+  "components": [
+    "nerv:F-122",
+    "nerv:F-101",
+    "fpvbuddy:F-013",
+    "grover:F-008"
+  ]
+}

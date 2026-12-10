@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "F-006",
+  "kind": "feature",
+  "title": "NERV delivers Grover alerts end to end",
+  "priority": "P2",
+  "opened": "2026-11-24",
+  "reviewed": "2026-11-25",
+  "components": [
+    "grover:F-008",
+    "nerv:F-122"
+  ]
+}
