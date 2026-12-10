@@ -30,7 +30,7 @@ export const TOOLS = [
   {
     name: 'record_lookup',
     description:
-      'A record or step by repo:ID: title, status, prerequisites, PRs (a record also lists its steps), with the file and commit it was read from.',
+      "A record or step by repo:ID: title, status, prerequisites, PRs (a record also lists its steps), with the file and commit it was read from, and (F-042-T01) its proposals: a step's from the document its proposals field names, else its record's block, each with id, title, detail, doc, status, decided, until, evidence and the file it came from (read from local checkouts and clones; a malformed block is a problem row and serves none).",
     inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -359,6 +359,13 @@ export function load(db) {
           return []; // a cache from before F-033-T30 has no table yet
         }
       })(),
+      proposals: (() => {
+        try {
+          return all('SELECT * FROM proposals ORDER BY rowid');
+        } catch {
+          return []; // a cache from before F-042-T01 has no table yet
+        }
+      })(),
       stepDates: (() => {
         try {
           return all('SELECT * FROM step_dates');
@@ -468,6 +475,10 @@ export function answer(db, name, args, now = new Date()) {
     if (bad) throw Error(`${want.repo} is unknown: ${bad.message}`);
     const k = `${want.repo}:${want.id}`;
     const item = steps.has(k) ? stepOut(steps.get(k)) : records.has(k) ? recordOut(records.get(k)) : null;
+    // F-042-T01: a step's proposals are its own document's, else its record's; a record's are its block's.
+    const of = (id) =>
+      c.proposals.filter((p) => p.repo === want.repo && p.item === id).map(({ repo: _repo, item: _item, ...p }) => p);
+    if (item) item.proposals = item.kind === 'step' && of(item.id).length ? of(item.id) : of(item.parent ?? item.id);
     const children =
       item?.kind === 'record' ? c.steps.filter((x) => x.repo === want.repo && x.parent === want.id).map(stepOut) : [];
     return { ...head, ref: k, item, steps: children };

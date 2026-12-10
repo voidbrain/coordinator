@@ -4,15 +4,18 @@
   "parent": "F-042",
   "title": "Read the proposals blocks into the index and serve them per step",
   "goal": "Read the proposals blocks into the index and serve them per step",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first"
+    "The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first",
+    "2026-12-10 (NERV Queue B batch 4): src/proposals.mjs reads, at the cached commit, each unarchived record's proposals block and the document each open step's proposals field names (one batched read of the checkout or clone; not in the --remote rebuild, which would cost a request per file) into a proposals table, checked as 🦺 Harness 12.8.0's check:backlog checks them; a malformed block is a problem row and serves nothing. record_lookup serves each item's proposals (a step's document, else its record's block) with id, title, detail, doc, status, decided, until and evidence. A unit test and a join test (checkout, rebuild, dump, record_lookup) failed first. Live once the owner fast-forwards the service checkout; nothing deployed."
   ],
   "dependsOn": [
     "project-harness:F-137-T01"
   ],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "src/proposals.mjs",
+    "src/read-tools.mjs"
   ],
   "capabilities": [
     "bounded-edit"
