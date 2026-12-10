@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 6 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 7 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1485,6 +1485,21 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 ---
 
+### B-025
+
+**Local check:solution fails: the copied solution.mjs (12.8.0) cannot read the ⏳ owner cue that 12.9.0 ledgers write**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: #330 (harness reconcile 12.8.0 to 12.9.2, owner exception 2026-12-10 "update the Coordinator"): npm run check:solution passes (9 sources, 0 problems) and node tools/check-harness.mjs --strict passes on v12.9.2, on the PR head; npm test and the fast checks pass; fresh-context mechanical review, no blockers.
+
+| | |
+|---|---|
+| **Issue** | Found in the scoped audit of 2026-12-10: npm run check:solution (part of check:fast) exits 1 with 'nerv:F-004: unsupported summary' and 'project-harness:B-140: unsupported summary'. 𖣂 NERV (on 🦺 Harness 12.9.1) and the template now mark a record whose owner step waits with ⏳ before the owner face (🦺 project-harness:B-156, 12.9.0); this repository's tools/solution.mjs is the v12.8.0 copy, which does not strip it. CI is not affected (its solution step runs offline and fails only on order problems); the live index reads both records. |
+| **Reproduce** | npm run check:solution in a clean worktree of main 2ab847c: 2 source/link problems, exit 1; git -C <template> diff v12.8.0 v12.9.1 -- core/tools/solution.mjs shows the B-156 line |
+| **Check** | B-025-T01: reconcile to 🦺 Harness 12.9.1 or newer (APPLY.md, Reconciling); npm run check:solution passes; check-harness --strict passes on the new tag |
 ### B-024
 
 **A stale PR and three branches with no PR are left on the remote by retired or failed jobs**
@@ -1504,6 +1519,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <details>
 <summary>Next action, estimates and evidence</summary>
 
+**Next action / closure evidence:** Closed 2026-12-10: #330 (harness reconcile 12.8.0 to 12.9.2, owner exception 2026-12-10 "update the Coordinator"): npm run check:solution passes (9 sources, 0 problems) and node tools/check-harness.mjs --strict passes on v12.9.2, on the PR head; npm test and the fast checks pass; fresh-context mechanical review, no blockers. 2026-12-10: opened; first step B-025-T01. 2026-12-10: B-025-T01 done in [#330](https://github.com/voidbrain/coordinator/pull/330): harness reconciled to 🦺 v12.9.2, as the owner's exception ("update the Coordinator", chat 2026-12-10) to the rule that a reconcile waits until the template backlog is empty. check:solution passes (9 sources, 0 problems); check-harness --strict passes on v12.9.2. PR / evidence: [#330](https://github.com/voidbrain/coordinator/pull/330)
 **Next action / closure evidence:** Closed 2026-12-10: Owner OK 2026-12-10 in chat ("close and delete"): PR #243 closed; branches chore/refresh-solution-views, reorder/1796254352996, reorder/1796254391571 and reorder/1796513018335 deleted on the remote (git ls-remote shows none). 2026-12-10: opened; first step B-024-T01.
 
 **Estimates:** No remaining effort.
