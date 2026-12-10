@@ -170,3 +170,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — stale PR and branches
 
 [#329](https://github.com/voidbrain/coordinator/pull/329): B-024 closed with the owner's OK: #243 closed, four stale branches deleted.
+
+## 2026-12-10 — Blueprints evaluated
+
+[#331](https://github.com/voidbrain/coordinator/pull/331): F-027-T05 closed with the 🏗️ Blueprints evaluation in docs/ideas/blueprints.md (owner 2026-12-10, "evaluate"); F-027-T03 gains the owner's Blueprints questions; F-027 stays open.

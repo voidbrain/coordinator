@@ -6,12 +6,14 @@
   "goal": "Each idea is dropped, kept as an idea, or opened as work in a named repository",
   "status": "planned",
   "acceptance": [
-    "The owner reads the two evaluations and decides per idea; a build becomes records in the repository that will own it (a new repository only with the owner’s yes)"
+    "The owner reads the two evaluations and decides per idea; a build becomes records in the repository that will own it (a new repository only with the owner’s yes)",
+    "2026-12-10: the owner also answers the 🧑 questions Q0 to Q8 on 🏗️ Blueprints in docs/ideas/blueprints.md, \"Owner decisions (F-027-T03)\" (create it or not yet, data store, versions, inventory, graduation, nerv:F-121, files, views, Clay); accepted records are then proposed to each repository"
   ],
   "dependsOn": [
     "F-027-T01",
     "F-027-T02",
-    "F-027-T04"
+    "F-027-T04",
+    "F-027-T05"
   ],
   "resources": [
     "docs/ideas/**",
@@ -31,10 +33,10 @@
   "ownerLink": "docs/ideas/README.md",
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-02",
-    "ownerHours": 0.25,
+    "estimate": "0.5 h owner",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement. 2026-12-10: +0.25 h owner for the eleven Blueprints questions of F-027-T05.",
+    "reviewed": "2026-12-10",
+    "ownerHours": 0.5,
     "ownerKind": "decision"
   },
   "prs": [
@@ -44,6 +46,10 @@
     {
       "pr": 161,
       "note": "plan"
+    },
+    {
+      "pr": 331,
+      "note": "Blueprints decisions"
     }
   ],
   "areas": [
