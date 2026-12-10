@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45 h agent + 2.75 h owner across 42 open steps of 17 features and 4 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 45.5 h agent + 2.75 h owner across 43 open steps of 17 features and 5 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -214,6 +214,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-021-T01: [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded; [PR #324](https://github.com/voidbrain/coordinator/pull/324) batch 3. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="b-022"></a>[🐞 B-022](#top)
+
+**A large tool answer is sent twice, so NERV cannot read the whole-solution work graph**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔺 P1 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-022-T01 — Send a large tool answer once, in structuredContent (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 by the NERV owner, right after the Coordinator fast-forward to 05a656e: NERV says 'The index could not be read: MCP server 127.0.0.1:7380 sent an answer too large to read.' src/mcp.mjs answers every tools/call with the JSON both as text and as structuredContent; the whole-solution work_graph is about 2.1 MB of JSON (1989 KB of nodes, 106 KB of the new records from F-033-T34), so the reply is about 4.3 MB, over NERV's 4 MiB reply cap (nerv:B-189). Before the fast-forward it was about 4.1 MB, at the edge. |
+| **Reproduce** | On the 2026-12-10 index: tools/call work_graph with no repo; the JSON-RPC reply body is over 4 MiB, and NERV's live index card shows the error. |
+| **Check** | B-022-T01: a failing test first: an answer whose JSON is over 256 KiB is sent once, in structuredContent, with a short text naming it; a smaller answer keeps its JSON text; live check: NERV's Workshop reads the index again after the fast-forward |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-022-t01"></a>B-022-T01 — Send a large tool answer once, in structuredContent | — | 0 h | 0.5 h | Implemented; verification pending | live-index-migration | [PR #325](https://github.com/voidbrain/coordinator/pull/325) fix |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-022.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-022-T01: [PR #325](https://github.com/voidbrain/coordinator/pull/325) fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
