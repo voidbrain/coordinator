@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 45.5 h agent + 2.75 h owner across 43 open steps of 17 features and 5 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 48.5 h agent + 2.75 h owner across 44 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -255,6 +255,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-022-T01: [PR #325](https://github.com/voidbrain/coordinator/pull/325) fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="b-023"></a>[🐞 B-023](#top)
+
+**Every Coordinator PR fails CI: the full audit of 2026-12-03 went stale on 2026-12-10**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 by 𖣂 NERV's Queue B on coordinator#326 (🚦 Coordinator:F-040-T03): CI's 'Scope-aware audit evidence' step exits 1 because docs/audits/2026-12-03-coordinator-full.md is stale for code, logic, tests, harness, security and delivery (documentation and backlog are fresh from docs/audits/2026-12-07-cross-project.md). No Coordinator PR can land until a full or scoped audit refreshes those areas. |
+| **Reproduce** | Run the check job on any Coordinator PR (coordinator#326, run 48561362982): 'Audit review due: code, logic, tests, harness, security, delivery' and exit 1. |
+| **Check** | B-023-T01: an audit of the six stale areas per docs/agents/audit.md, its report and manifest in docs/audits/, its findings recorded as records or steps; CI's audit evidence step passes and coordinator#326 can land. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-023-t01"></a>B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) | — | 0 h | 3 h | Planned |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-023.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
