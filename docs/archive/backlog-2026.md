@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 0 | 1 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 5 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1138,6 +1138,348 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+## Closed 2026-12-10
+
+### B-011
+
+**A task's PR on another repository shows as a GitHub 404 source problem**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | The NERV owner saw five Source problems in the Workshop on 2026-12-04, among them Coordinator "#974: GitHub returned HTTP 404" and "#350". `addPrStates` in `src/clones.mjs` checks every number in a task's `prs` as a PR of the task's own repository; F-035-T05 lists NERV #974 and Harness #350 as bare numbers (the repository is only in the note), so GitHub answers 404. |
+| **Reproduce** | Read `solution_areas` or the runway's problems: Coordinator `#974` and `#350` answer HTTP 404; `gh pr view 974 -R voidbrain/coordinator` has no such PR, `-R voidbrain/nerv` does. |
+| **Check** | B-011-T01: a test fails first; the problems list no longer names those numbers. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-04: recorded from the NERV owner's Workshop report; cause read in `src/clones.mjs`. Next: B-011-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in [#210](https://github.com/voidbrain/coordinator/pull/210); [#276](https://github.com/voidbrain/coordinator/pull/276) |
+| Opened | 2026-12-04 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### B-012
+
+**Inside an area, steps without a dragged position are ordered by ID instead of by priority**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-05 in the 𖣂 NERV chat: "why the fuck is order alphabetical if we always talked about priority?!?" and "if task has global priority, area priority can ereditate, no?". The agreed order (nerv's docs/decisions/workshop-v2.md, "One order"): records in solution-order order, then inside a record its steps in dependency order, ties by ID. F-035-T06's `placeNodes` (`src/positions.mjs`) places, inside each area, the steps with no dragged position by ID only, and every node outside the listed areas by ID, so the solution order's record ranks (each node's `rank`) no longer reach the Workshop numbering. The owner's 2026-12-04 "Option 1" chose only where unpositioned work goes (the end of its own area), not ID over priority. |
+| **Reproduce** | `work_graph` on 2026-12-05: in "Live index replaces the files" the placements run B-011-T01, F-024-T08, F-032-T04, … by ID, though F-032 ranks 1 and F-024 is unranked. |
+| **Check** | B-012-T01: a test fails first; inside an area, unpositioned steps follow their rank (own, else their record's; unranked last), then dependency order, then ID; the same for nodes outside the listed areas. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-05: B-012-T01 implemented: unpositioned work follows rank, then dependencies, then ID. 2026-12-05: recorded from the owner's report; cause read in `src/positions.mjs`. Next: B-012-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#223](https://github.com/voidbrain/coordinator/pull/223) |
+| Opened | 2026-12-05 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### B-014
+
+**The live index's clones are shallow: coverage reads the tip's day and backlog freshness reads unknown**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-05 by the agent after F-033-T22 landed (#237): `syncClone` fetches `--depth=1`, so each clone in `~/.coordinator-index/clones` holds one commit. `localReader.changed` (F-033-T21 coverage) then answers the tip's day, not the day `docs/agents/coverage.json` last changed: a false `fine`. `localReader.landed` (F-033-T22 backlog freshness) cannot find the header's commit, so it reads `unknown` for every repository. On local checkouts both are right (NERV coverage 2026-12-02, the live answer 2026-12-04). |
+| **Reproduce** | `git -C ~/.coordinator-index/clones/nerv.git rev-parse --is-shallow-repository` prints `true`; the `project_health` answer shows coverage `last` equal to each repository's newest commit day and backlog-freshness `unknown`. |
+| **Check** | The clones hold the history these activities read (an existing shallow clone is deepened once), and a clone build answers the coverage day and backlog freshness the same as a local checkout of the same commit; test committed failing first. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-05: B-014-T01 implemented in #242 (full-history fetch, a shallow clone deepened once; test failing first); verify on the live index after restart: coverage `last` and backlog freshness no longer unknown. 2026-12-05: since F-033-T25 (#240) a shallow clone dates no file: coverage and order age read unknown, no longer the tip's day; backlog freshness still unknown. 2026-12-05: recorded, unranked, outside the frozen queue batch; B-014-T01 first.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in #238; fix #242 |
+| Opened | 2026-12-05 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### B-015
+
+**Search matches a word inside another word: "fixed wing" finds a step that says "fixed" and "showing"**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV owner 2026-12-05 in chat: searching "fixed wing" (or fixed+wing) lists "Re-measure gemma4:12b on the fixed pack and record it" (gauntlet:B-006-T03). `search` tests each word with `text.includes(w)` (src/read-tools.mjs), so "wing" matches inside "showing". |
+| **Reproduce** | `search` with query "fixed wing": gauntlet:B-006-T03 is a hit. |
+| **Check** | B-015-T01: a word matches only at the start of a word in the text ("wing" finds "wing" and "wings", never "showing"); a quoted query matches the words next to each other; test committed failing first. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-06 B-015-T01 implemented: word starts and quoted phrases; test committed failing first. 2026-12-05: recorded from the 𖣂 NERV owner's chat. Next: B-015-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Owner report in the NERV chat 2026-12-05; [#269](https://github.com/voidbrain/coordinator/pull/269); [#270](https://github.com/voidbrain/coordinator/pull/270) |
+| Opened | 2026-12-05 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-022
+
+**GitHub security settings baseline for the nine repositories**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Secret scanning and push protection are on in five of the nine repositories and missing in project-harness, coordinator, gauntlet-protocol and grover (all public, so free); Dependabot alerts are on in three and security updates in two; CodeQL runs in nerv and openbando only. A pushed token in a public repository, or a known CVE, goes unseen. Repository settings are the owner's to change. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class C item C6; missing practices M1, M2, M7; situation-gap row X2; N3. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 7). |
+| **Reproduce** | `gh api repos/voidbrain/<repo> --jq .security_and_analysis` for each of the nine repositories shows the gaps listed in the report. |
+| **Check** | SOLUTION states one baseline (secret scanning, push protection, Dependabot alerts and security updates, CodeQL default setup where code exists) and the cross-project audit checks it per repository (F-022-T01); the owner applies it with copy-paste commands and the audit shows no gap (F-022-T02). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-05: F-022-T02 closed: CodeQL default setup is on in the seven repositories that lacked it, done by the owner, read back as configured. 2026-12-05: `F-022-T01` closed in [#248](https://github.com/voidbrain/coordinator/pull/248): SOLUTION "Security baseline" states the five settings and how to read each; the cross-project audit's check 6 reads them; [the baseline page](../reviews/2026-11-security-baseline.md) has the 2026-12-05 reading and the owner's commands. Read with `gh api`: secret scanning, push protection, Dependabot alerts and security updates are on in all nine repositories; CodeQL runs only in nerv (workflow) and openbando (default setup). No tool was changed, so no test. Next: the owner turns on CodeQL default setup in the other seven (`F-022-T02`, 🧑). 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Owner decision 2026-11-26 covers the baseline; the owner still applies each setting (repository settings are ask-first). The baseline check reads settings with `gh api`; an unreadable setting reads unknown, never fine. Next: F-022-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26; [#248](https://github.com/voidbrain/coordinator/pull/248); [#253](https://github.com/voidbrain/coordinator/pull/253) |
+| Opened | 2026-11-26 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-023
+
+**SBOM as a CI artifact in the coordinator**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Seven of the nine repositories attach a CycloneDX SBOM generated from the lock file to CI; the coordinator and gauntlet-protocol do not. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class A item A8; missing practice M6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 16). |
+| **Reproduce** | Read `.github/workflows/ci.yml`: no SBOM step. |
+| **Check** | CI generates a CycloneDX SBOM from `package-lock.json` and uploads it as an artifact, the same way as the Angular template step (F-023-T01). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-05: F-023-T01 implemented in [#246](https://github.com/voidbrain/coordinator/pull/246): `ci.yml` generates `sbom.cdx.json` with `npm sbom --sbom-format cyclonedx` after `npm ci` and uploads it as `dependency-sbom` (upload-artifact pinned by SHA), as the template's write-ci "SBOM" says; `package.json` gains `"version": "0.0.0"` because `npm sbom` refuses a root package with no version (EINVALIDPURLTYPE). It changes a harness file (`ci.yml`, `package.json`), so it waits for a fresh-context review before merge; then check the run shows the artifact. The template's solution `ci.yml` has no SBOM step (only `angular/` and the template's own CI do): a gap to propose to project-harness. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. The template wording arrives with project-harness:F-108-T06; this step does not wait for it and reconciles to it later. Next: F-023-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26; [#246](https://github.com/voidbrain/coordinator/pull/246) |
+| Opened | 2026-11-26 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-032
+
+**Live index serves the solution order: rank per item from docs/solution-order.json**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 nerv session: the final solution has only the live index, and serving the order is high priority. Today the order lives only in `docs/solution-order.md`; 𖣂 NERV reads it from a local coordinator checkout and derives its own queue ("the coordinator serves no rank yet"). |
+| **Reproduce** | Ask the live index MCP tools for the solution order: no tool answers it, and work_graph nodes carry no rank. |
+| **Check** | The order becomes data, `docs/solution-order.json` (owner 2026-12-03: data in JSON, prose in Markdown; F-032-T04 after project-harness:F-124); the live index reads it at the cached coordinator commit and serves each item's rank and note (a `solution_order` read tool, and `rank` on work_graph nodes), with the commit and link; an unknown reference is flagged, not dropped; the live screen lists the order; tests on fixture repositories; 𖣂 nerv:F-164-T15 reads it instead of the checkout. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-03: opened on the owner's instruction in a 𖣂 nerv session. F-032-T04 first, after project-harness:F-124. Placed first in the solution order on the same instruction. 2026-12-03: F-032-T04 implemented in [#178](https://github.com/voidbrain/coordinator/pull/178) with the harness 11.0.0 reconcile (owner exception, "1").
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#176](https://github.com/voidbrain/coordinator/pull/176) |
+| Opened | 2026-12-03 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-035
+
+**Areas: each project's ordered area list, and the solution order of areas**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 (in a 𖣂 NERV session): progress should follow ordered areas across every project ("first Coordinator migration, then backlog integrations in NERV, then the old dashboard migration…"), labelled PROJ:area. Only 𖣂 NERV, 🚁 FPVBuddy and 🤖 Gauntlet have a roadmap, kept by hand; six projects have none; the step `areas` field (harness 10.27.0) is used by no step; 𖣂 NERV's Workshop puts the ~290 records missing from the solution order first, sorted by repository name. Owner decisions: each project owns its own ordered list (`docs/areas.json`, which replaces its ROADMAP.md); the coordinator owns only the order across projects (`docs/solution-areas.json`); steps tag `areas` from their project's list; unranked work is placed by area order (option B); a one-time exception reconciles the six projects below 10.27.0 although the harness backlog is not empty. |
+| **Reproduce** | `grep -l '"areas"' */docs/work/tasks/*.json` across the nine repositories finds no step; 𖣂 NERV's Workshop graph starts with 🧱 Bricks:B-002-T01. |
+| **Check** | Every project has `docs/areas.json` and every open step names one of its areas; the coordinator reads them at the indexed commit, checks unknown or missing tags and areas absent from the order as problems, serves area, area rank and progress per node and per area, and shows areas on the live screen; 𖣂 NERV places unranked work by area order; the three roadmaps are areas and their files are gone; the owner confirms the lists. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-06: the display name is OpenBando in this record and in F-035-T01 and B-011-T01 (owner decision; [#276](https://github.com/voidbrain/coordinator/pull/276)); slugs and paths stay openbando. 2026-12-04: F-035-T04 closed on the owner's confirmation ("confirm eventually", after "areas ok" on 2026-12-03). 2026-12-04, T08 (owner "1" in a 𖣂 NERV session): tools/reorder.mjs show-areas / propose-areas rewrite docs/solution-areas.json (every area once, notes kept, base-checked), for 𖣂 NERV:F-164-T26's area drag; tests committed failing first. 2026-12-03: opened on the owner's approval ("yes yes") in a 𖣂 NERV session. Consumer steps live in their own backlogs: 𖣂 NERV places unranked work by area (𖣂 NERV:F-164); each project records its reconcile and its area list. 2026-12-04, T07: src/area-edit.mjs and tools/area-edit.mjs (rename, add, remove with --move-to, move-step; one change set per repository, read-only like tools/reorder.mjs), tests committed failing first; the NERV Orange-card wiring is 𖣂 NERV work. 2026-12-04, T06 (option B): src/positions.mjs reads docs/solution-positions.json ({now, areas}); the live index gives each work_graph node `placement` (Now pins, then area by area: positions, then unpositioned by ID; then the rest by ID; owner chose 2026-12-04 ("Option 1"): unpositioned work sorts by ID inside its area) and `pinned`; tools/reorder.mjs show-positions / propose-positions; area-edit moves positions with a renamed or removed area. Tests committed failing first.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Plan: [#183](https://github.com/voidbrain/coordinator/pull/183); T02: [#184](https://github.com/voidbrain/coordinator/pull/184); T03: [#185](https://github.com/voidbrain/coordinator/pull/185); T07: [#201](https://github.com/voidbrain/coordinator/pull/201); T06: [#202](https://github.com/voidbrain/coordinator/pull/202); T08: [#206](https://github.com/voidbrain/coordinator/pull/206) and one PR per project (𖣂 NERV#969, 🦺 Harness#347, 🪴 Grover#82, 🧱 Bricks#76, 🚁 FPVBuddy#62, 🤖 Gauntlet#155, 🗺️ Hobo#37, 🏚️ OpenBando#310); T01: 𖣂 NERV#968, 🤖 Gauntlet#154, 🧱 Bricks#75, 🪴 Grover#81, 🗺️ Hobo#36, 🏚️ OpenBando#309; [#276](https://github.com/voidbrain/coordinator/pull/276) |
+| Opened | 2026-12-03 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-036
+
+**Search: text across every repository's open records and steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084.
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV:F-169 (owner 2026-12-03 and 2026-12-04 in chat): a search box on NERV's Work across projects section that searches every repository's records and steps. Its step says to choose the smallest change: the live index already holds every repository's clone at the indexed commit (record_document reads it), so it serves the search and NERV only shows the results. |
+| **Reproduce** | The live index has no tool that finds a record or step by its text; NERV can only filter by ID and title. |
+| **Check** | A read-only `search` tool: text, ignoring case, over every indexed repository's open records and steps at the cached commit; hits name repo:ID, kind, title and the matching line; a short query and bad arguments are refused; tests on local fixture repositories. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. Closed 2026-12-06 (Batch #4 verify sweep): all steps closed on green main CI run 47689363084. 2026-12-06 F-036-T03 implemented: search reads docs/ideas as kind idea with the records each names; test committed failing first. 2026-12-05: F-036-T02 implemented: search by every word, with area, hours and state on each hit, kinds and fields filters, and ID lists for 𖣂 NERV:F-169-T05. 2026-12-05: F-036-T02 added (owner): every word matches on its own, punctuation ignored, hits carry area, hours and state. 2026-12-04: opened as 𖣂 NERV:F-169-T01's hand-off; F-036-T01 implemented (src/read-tools.mjs `search`, `git grep` in each clone at the cached commit; tests committed failing first). The NERV search box and its join test are 𖣂 NERV:F-169 work.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | T01: [#217](https://github.com/voidbrain/coordinator/pull/217); [#269](https://github.com/voidbrain/coordinator/pull/269); [#271](https://github.com/voidbrain/coordinator/pull/271) |
+| Opened | 2026-12-04 |
+| Verification | automated-ci |
+| Reviewed | 2026-12-06 |
+
+</details>
+
+---
+
+### F-013
+
+**OpenBando 🏚️ in the solution, and a domain map**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: All steps closed; green CI on #301.
+
+| | |
+|---|---|
+| **Issue** | Owner request 2026-11-25. voidbrain/openbando is not a solution component, so the dashboard does not show its work, and nothing says which domains the projects share (maps and geo, Blackbox telemetry, 3D, UI components, fleet and batteries), so two projects can build the same thing twice or extract a package nobody shares. |
+| **Reproduce** | `.solution.json` on main before this record has no `openbando`; no page lists the projects' domains. |
+| **Check** | `openbando` is in `.solution.json` with emoji 🏚️ and its backlog reads in the dashboard; [docs/DOMAINS.md](../DOMAINS.md) lists every component's modules with code links and the shared domains with who has or needs them, and states that a shared package is extracted only when two projects really share the code; the gap review reads the page (F-013-T02). |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: All steps closed; green CI on #301. Closed 2026-12-09 (Queue A closing sweep): F-013-T02, the first review of the repositories against docs/DOMAINS.md, merged in #301 on green CI (run 48155474254); F-013 closes with it, as its check says. 2026-11-25: openbando added with emoji 🏚️ (an abandoned house: openbando is for FPV pilots who fly abandoned places). It has the harness, version 10.8.1 with work items, so the dashboard reads its backlog and no "apply the harness" record is needed; it is behind the latest release, which the gap review's "Behind the harness" kind proposes to openbando (proposal 15 in the 2026-11-25 refresh). What the dashboard cannot read until openbando reconciles: its backlog has no totals line and no Remaining cells, so its agent and owner hours show as Unknown (21 open records, 9 without hours) and the solution total is "at least". The domain map is [docs/DOMAINS.md](../DOMAINS.md). The template's generated gap review has no domain check, so [gap review](../agents/gap-review.md) tells the reviewer to read the page by hand. Hobo 🗺️ and Bricks 🧱 are listed as planned; each gets its module table when its repository joins the solution. F-013-T02 is the first gap review against the page.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#46](https://github.com/voidbrain/coordinator/pull/46); owner request and approval 2026-11-25. No review: documentation only, a few lines in adapted files (`.solution.json`, AGENTS.md, docs/SOLUTION.md), no behaviour |
+| Opened | 2026-11-25 |
+| Verification | automated-ci |
+| Reviewed | 2026-11-25 |
 
 </details>
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-042",
+  "kind": "feature",
+  "title": "Serve each step's open proposals to NERV",
+  "priority": "P2",
+  "opened": "2026-12-09",
+  "reviewed": "2026-12-09"
+}

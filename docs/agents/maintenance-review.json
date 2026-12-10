@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-08T19:39:53.915Z",
+  "reviewed": "2026-12-10T07:35:36.387Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
-    "AGENTS.md": "5da78d00be3da65e8b4de3bb95933a972871776d3430804b6dda9046b7401ad1",
-    "docs/BACKLOG-RULES.md": "8d3a31f662213205a8f132662c415c8444577a70fcdf1cd79f167d2f3fea09b8",
+    "AGENTS.md": "852847f4bb0c3f008184df8307b94de1c4c21b895e47e18bf6211a0941eee4a4",
+    "docs/BACKLOG-RULES.md": "127d35842e96fef4faa5b27d173ff09ddb5cff3cd6dfe30589381d40ea6df453",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
-    "docs/agents/audit.md": "078f5d00d46626d9ab4008b542dced6cfff1ebb061e559c85b2866f0f52b1d89",
+    "docs/agents/audit.md": "8c070e6d0751f32b6371004552d320e77c82815726a8ad47d7ee26f59c5a0d8e",
     "docs/agents/change-impact.md": "dc1c473e274f76bd70a87ff57bbc53fc75dc75a35d121cf67baf163a2fd2e975",
     "docs/agents/coverage-guide.md": "3d539eb8beedfa101a5e47d9973cdf85dce197436fab2ab096f760e12d208106",
     "docs/agents/maintenance.md": "610dc91d22a60d9f7c0131f0f360101ef75667ae21be7d714ef0a50a6cb0b26b",
     "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
-    "docs/agents/parallel-work.md": "dc2cda40fbd4f8dca9cc11729518745152eb9a95457528459fd0f25cecb99819",
+    "docs/agents/parallel-work.md": "cec9952e7064312361466f838a00090039bb565d695fd79f62fa05246283b6a2",
     "docs/agents/procedures.md": "97bd21552f434c4557de4ac23cda28d9c11d09699e7da93430c2e6dde8b70891",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
-    "docs/agents/rule-review.md": "20edef109354858933477c5284ff91a16179a3aad85346fd1bb44b4e80bdb195",
+    "docs/agents/rule-review.md": "e6e554032dcf934aed5ffc609aa1c1e4bf43a46a9da598562c6c8374bafe09cd",
     "docs/agents/skills-discovery.md": "ad322a2b93f2dc1b8f27d0b052248d57c050ca852077589ba889447577357057",
     "docs/agents/skills.md": "7da9fc43bd0886b06580cc15b9a45e47d097c6fa7fca627bf7ed0f0202a409a1",
     "docs/agents/solution-profile.md": "a817895f48345e60103937226c2702bbbd07aeac08193e45f03d8a9d1e832015",
@@ -33,17 +33,17 @@
     "docs/backlog/ordering.md": "35ec769581d2b76853238f098133b7300ae9260cab518b3915aa5b451cf20c42",
     "docs/backlog/outcomes.md": "c6f1d8e4ac3afd85e6d90ac7cef8ae39fba765b13c821522fb005edd2b5b88e4",
     "docs/backlog/ownership.md": "17680a87035d9324bcbeaf4d8f1fd6292ce2619fd9c791e2e9f7800108ed233a",
-    "docs/backlog/records.md": "311b2779cd8abe76562ce41e89082c859720884f2fc52231a065780c1786b08c",
+    "docs/backlog/records.md": "3865e09fc51fa6fc16dad4f65307b744ccf024242570a2f983cec5026cd33a8d",
     "docs/backlog/review.md": "31e5355b18733bd5b4dac6c3428cc3aceab03026b9ac306f955c29630dba9046",
-    "docs/backlog/steps.md": "908f86b233a701b3d7661eced658019dea3f94f104ab498f76288f1e242548a0",
+    "docs/backlog/steps.md": "0ecbaf2d05aa0e5a42d6404412e0f5b211c0f2913089e217b6ba0d3501a5e4ff",
     "tools/task-claims.mjs": "31ca11a11fbc489fe041f5afb59b330d7855d3519098002707f14628e22715f7",
     "tools/usage-launch.mjs": "51dea30282a89f7efa8fa0291679447d8f25a1b4b2aeb805173db603d093d6f5",
     "tools/work-items.mjs": "e9c67aa1c8156c32f87ac961eef40527f78907a0ae2a545a50d5fdea71df0085",
     "tools/work-usage.mjs": "780c9ca35d2057e6ac86ca1f6168a8e315622919215dc317ae6238e875bcf023"
   },
   "measurements": {
-    "samples": 2,
-    "latestAt": "2026-12-02T11:57:39.896Z",
+    "samples": 3,
+    "latestAt": "2026-12-10T07:35:36.248Z",
     "operations": {
       "adoption": {
         "samples": 1,
@@ -69,48 +69,54 @@
         }
       },
       "reconciliation": {
-        "samples": 1,
+        "samples": 2,
         "durationMs": {
-          "observed": 1,
+          "observed": 2,
           "missing": 0,
-          "median": 249
+          "median": 50432.5
         },
         "conflicts": {
-          "observed": 0,
+          "observed": 1,
           "missing": 1,
-          "median": null
+          "median": 0
         },
         "unnecessaryPrompts": {
-          "observed": 0,
+          "observed": 1,
           "missing": 1,
-          "median": null
+          "median": 0
         },
         "repeatedContextLoads": {
-          "observed": 0,
+          "observed": 1,
           "missing": 1,
-          "median": null
+          "median": 0
         }
       }
     }
   },
   "outcomes": [
     {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "F-033-T15: harness 12.3.0 reconciled from 12.2.1; work-items, task-claims, check-freshness and backlog-index copied from v12.3.0 (each still matched v12.2.1), so a step can name notBefore and the cache carries not_before"
-    },
-    {
       "kind": "rule",
       "disposition": "implemented",
-      "target": "docs/backlog/steps.md",
-      "evidence": "F-033-T15: the 12.3.0 notBefore line merged into the adapted steps.md; work_graph reads it as Waiting until the date"
+      "target": "AGENTS.md",
+      "evidence": "2026-12-10 (F-041-T01, NERV Queue B batch 3 on the owner's queue order): reconcile v12.4.0 -> v12.7.0. 8 copied files updated from the tag (check-freshness, merge-when-green, maintenance, check-audits, new, audit.md, parallel-work.md, rule-review.md); 4 adapted files three-way merged from the v12.4.0 base with no conflict (AGENTS.md now says the lander lands in trains, BACKLOG-RULES, records.md, steps.md). No project landing script to change."
     },
     {
       "kind": "tool",
       "disposition": "implemented",
       "target": "tools/work-items.mjs",
-      "evidence": "B-019-T01: harness 12.4.0 adopted; parallel-work.md, work-items.mjs and new.mjs copied from the tag; test/inline-details.test.mjs fails with the 12.3.0 reader and passes with 12.4.0"
+      "evidence": "Records migrated to JSON and prose (21 records) after archiving 10 closed records and pointing two closed owner steps at the archive; F-033's section map became a list. The backlog index built from the checkout before and after is identical (62 records, 195 steps, 149 dependencies, 545 PR links)."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-041",
+      "evidence": "Built backlog views wait for project-harness:F-140-T01 (planned): F-041-T02."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "",
+      "evidence": "Friction measured with tools/friction.mjs start/finish (wall-clock including waits): 0 conflicts, 0 unnecessary prompts. The migrate refusals (closed records, a table in prose) were the tool working as documented; no rule or tool change justified."
     }
   ]
 }

@@ -10,6 +10,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { healthOf, loadHealth, localReader } from '../src/health.mjs';
 import { rebuild, sources } from '../src/live-index.mjs';
 import { screen } from '../src/screen.mjs';
+import { answer } from '../src/read-tools.mjs';
 
 const env = {
   ...process.env,
@@ -283,11 +284,12 @@ test('F-033-T32: each review serves its runs: date, skills used and findings sti
       [
         'audit',
         [
-          { date: '2026-11-20', result: 'docs/audits/2026-11-20.md', skills: null, openFindings: 0 },
+          { date: '2026-11-20', result: 'docs/audits/2026-11-20.md', skills: null, findings: null, openFindings: 0 },
           {
             date: '2026-11-25',
             result: 'docs/audits/2026-11-25-full.md',
             skills: ['security-scan', 'coverage'],
+            findings: null,
             openFindings: 2,
           },
         ],
@@ -299,16 +301,106 @@ test('F-033-T32: each review serves its runs: date, skills used and findings sti
             date: '2026-11-30',
             result: 'docs/agents/maintenance-review.json',
             skills: ['rule-review'],
+            findings: null,
             openFindings: 0,
           },
         ],
       ],
-      ['token', [{ date: '2026-11-01', result: 'docs/reviews/token/2026-11-01.md', skills: null, openFindings: 1 }]],
+      [
+        'token',
+        [
+          {
+            date: '2026-11-01',
+            result: 'docs/reviews/token/2026-11-01.md',
+            skills: null,
+            findings: null,
+            openFindings: 1,
+          },
+        ],
+      ],
     ],
   );
   // without a way to read the records, open findings are unknown, never zero
   const blind = await healthOf({ read, list, today: '2026-12-04' });
   assert.equal(JSON.parse(blind.reviews)[2].runs[0].openFindings, null);
+});
+
+// F-033-T33 (for 𖣂 nerv:F-166-T18): each run serves the findings its JSON manifest lists (🦺 Harness F-134-T01), each an
+// item with its id, text and evidence; null when the run names none or its list is not one the harness accepts.
+test('F-033-T33: each review run serves its findings as items', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({ audit: { days: 7 } }),
+    'docs/audits/2026-11-20-full.audit.json': JSON.stringify({ findings: [] }),
+    'docs/audits/2026-11-25-full.audit.json': JSON.stringify({
+      findings: [
+        { id: 'a-1', text: 'An invented finding.', evidence: 'src/invented.mjs' },
+        { id: 'a-2', text: 'Another invented finding.', evidence: null },
+      ],
+    }),
+    'docs/audits/2026-11-28-full.audit.json': JSON.stringify({ findings: [{ id: 'a-1', text: '' }] }),
+  };
+  const dirs = {
+    'docs/audits': [
+      '2026-11-18.md',
+      '2026-11-20-full.audit.json',
+      '2026-11-20-full.md',
+      '2026-11-25-full.audit.json',
+      '2026-11-25-full.md',
+      '2026-11-28-full.audit.json',
+      '2026-11-28-full.md',
+    ],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-04',
+  });
+  assert.deepEqual(
+    JSON.parse(h.reviews)[0].runs.map((r) => [r.date, r.findings]),
+    [
+      ['2026-11-18', null],
+      ['2026-11-20', []],
+      [
+        '2026-11-25',
+        [
+          { id: 'a-1', text: 'An invented finding.', evidence: 'src/invented.mjs' },
+          { id: 'a-2', text: 'Another invented finding.', evidence: null },
+        ],
+      ],
+      ['2026-11-28', null],
+    ],
+  );
+});
+
+// F-033-T33, the join: a manifest's findings in a repository reach project_health through the rebuild and the cache.
+test('F-033-T33: project_health serves the findings a committed audit manifest lists', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'health '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  repository(join(root, 'alpha'), 'alpha', {
+    '.harness.json': { version: '12.7.0', audit: { days: 7 } },
+    'docs/audits/2026-11-25-full.md': '# invented audit',
+    'docs/audits/2026-11-25-full.audit.json': {
+      findings: [{ id: 'f-1', text: 'An invented finding.', evidence: 'docs/invented.md' }],
+    },
+  });
+  repository(join(root, 'hub'), 'hub', {
+    '.solution.json': {
+      schemaVersion: 1,
+      id: 'hub',
+      repository: 'example/hub',
+      backlog: 'docs/BACKLOG.md',
+      repositories: [
+        { id: 'alpha', repository: 'example/alpha', path: '../alpha', ref: 'main', backlog: 'docs/BACKLOG.md' },
+      ],
+    },
+  });
+  const db = join(root, 'index.sqlite');
+  await rebuild(db, sources(join(root, 'hub')));
+  const { projects } = answer(db, 'project_health', {}, new Date('2026-12-01T12:00:00Z'));
+  const audit = projects.find((p) => p.repo === 'alpha').reviews.find((r) => r.kind === 'audit');
+  assert.deepEqual(audit.runs.at(-1).findings, [
+    { id: 'f-1', text: 'An invented finding.', evidence: 'docs/invented.md' },
+  ]);
 });
 
 // F-033-T20 (owner 2026-12-05: "t20 event"): the rule review and the behaviour checks have no interval in the template,
