@@ -52,11 +52,9 @@
     { "ref": "hobo:maintenance" },
     { "ref": "openbando:maintenance" },
     { "ref": "hobo:later" },
-    { "ref": "clay:harness", "note": "owner 2026-12-10: \"Clay, capital, 🗿, public\"; \"plan but dont change priority\": at the end of the order" },
-    { "ref": "clay:specs" },
-    { "ref": "clay:mcp" },
-    { "ref": "clay:board" },
-    { "ref": "clay:bricks-mapping" },
-    { "ref": "clay:prompts" }
+    { "ref": "clay:maintenance", "note": "owner 2026-12-10: \"Clay, capital, 🗿, public\"; \"plan but dont change priority\": at the end of the order; areas normalized like the other projects" },
+    { "ref": "clay:mocks-and-mcp" },
+    { "ref": "clay:app" },
+    { "ref": "clay:bricks-adoption" }
   ]
 }

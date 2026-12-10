@@ -1,9 +1,9 @@
-# J. F. Sebastian Army: simulation and control for the bots
+# 👺 J. F. Sebastian Army: simulation and control for the bots
 
 Owner, 2026-12-10, in chat (codename theirs): "so this is related to digital twin. terrain / ambient simulation for
 ground projects too? to test and fix, maybe train (pick this, do the complete the route, go up the stairs)
 underwater.. this probably will be the foundation of a new level, directly controlling (most planned) bots and.
-Codename J. F. Sebastian Army". An idea, not evaluated; nothing moves in the queue. No icon yet: the owner picks one.
+Codename J. F. Sebastian Army". An idea, not evaluated; nothing moves in the queue. Icon 👺 (owner 2026-12-10).
 
 ## The idea
 
@@ -50,3 +50,26 @@ Codename J. F. Sebastian Army". An idea, not evaluated; nothing moves in the que
   first) for the owner to choose.
 - **Where it lives (question 6):** which repository (a new project, or Blueprints, FPVBuddy and NERV each taking
   their part), not which machine: it runs on the Mac (question 4).
+
+## Owner answers, second round (2026-12-10)
+
+The owner answered "ok" to each proposal: a, b, c, e, g, and "f new project ok 👺".
+
+- **Simulators (1):** MuJoCo for the ground robots; Gazebo with ArduPilot's software-in-the-loop for the flying wing
+  and the drones, and Gazebo's buoyancy and hydrodynamics underwater.
+- **From blueprint to simulation (2):** a generator turns the blueprint into the simulator's robot description:
+  parts with mass and size become rigid bodies (from the code-CAD models, blueprints:F-006), motors and servos from
+  the wiring become joints, sensors from the BOM become simulated sensors, the wing's coefficients
+  (blueprints:F-007) its lift and drag; a few values tuned by hand.
+- **Scenarios (3):** simple ones first (floor, ramp, stairs, obstacle course, pool).
+- **Training (4):** on the Mac.
+- **Safety gates (5), all four required:** the owner's yes on an approval card before a real bot moves; a geofence
+  (area and height); a stop on the radio and in software; a task reaches a real bot only after it passed in
+  simulation.
+- **Where it lives (6):** a new standalone project, 👺 J. F. Sebastian Army, not part of Blueprints. It reads bot
+  models from 🏗️ Blueprints and the fleet from 🚁 FPVBuddy; NERV uses it as an MCP server and shows its approval
+  cards. Proposed in three phases, each after the previous works: (1) simulation only, one bot, simple scenarios;
+  (2) one real bot behind the four gates; (3) training, more bots and worlds. Phase 1 needs a bot model, so it
+  follows blueprints:F-006. The repository is created only after the evaluation (F-027-T06), with the owner's yes.
+- **What it reuses (7):** FPVBuddy's fleet and flight logs, NERV's approval cards and pilots, Gauntlet's runner and
+  pass checks, Grover's pattern for talking to hardware on a Raspberry Pi.
