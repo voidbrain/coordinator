@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-025",
+  "kind": "bug",
+  "title": "Local check:solution fails: the copied solution.mjs (12.8.0) cannot read the ⏳ owner cue that 12.9.0 ledgers write",
+  "priority": "P2",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}

@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 48.5 h agent + 2.75 h owner across 44 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 49.5 h agent + 3 h owner across 46 open steps of 17 features and 8 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -271,9 +271,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔺 P1 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) (Planned).
+💻 **→** Next: B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -285,13 +285,95 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status |
 |---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-023-t01"></a>B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) | — | 0 h | 3 h | Planned |
+| 🟡 Medium | <a id="b-023-t01"></a>B-023-T01 — Audit the six stale areas (code, logic, tests, harness, security, delivery) | — | 0 h | 3 h | Implemented; verification pending |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 [Full notes & evidence](work/records/B-023.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="b-024"></a>[🐞 B-024](#top)
+
+**A stale PR and three branches with no PR are left on the remote by retired or failed jobs**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](audits/2026-12-10-coordinator-scoped.md#findings) B-024-T01 — Owner: close #243 and delete chore/refresh-solution-views and the three reorder branches, or keep them (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found in the scoped audit of 2026-12-10: PR #243 'chore: refresh solution views' (opened 2026-12-05 by the refresh workflow F-033-T06 retired the same day) is still open, and its branch chore/refresh-solution-views with it; the branches reorder/1796254352996, reorder/1796254391571 (2026-12-03) and reorder/1796513018335 (2026-12-06) hold reorder commits of 𖣂 NERV's reorder job that never became PRs and are not in main. None was created by an agent session, so closing and deleting them is the owner's call (AGENTS.md, ask first). |
+| **Reproduce** | gh pr list --repo voidbrain/coordinator --state open shows #243; git ls-remote --heads origin 'reorder/*' lists three branches; gh pr list --state all --head <each> is empty |
+| **Check** | B-024-T01: the owner says close #243 and delete the four branches, or keep them with a reason; after it gh pr list shows no #243 and git ls-remote shows none of the four branches |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Who |
+|---|---|---|---|---|---|:---:|
+| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Owner: close #243 and delete chore/refresh-solution-views and the three reorder branches, or keep them | — | 0 h | 0 h agent + 0.25 h owner | Planned | [🤔](audits/2026-12-10-coordinator-scoped.md#findings) |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-024.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="b-025"></a>[🐞 B-025](#top)
+
+**Local check:solution fails: the copied solution.mjs (12.8.0) cannot read the ⏳ owner cue that 12.9.0 ledgers write**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-025-T01 — Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found in the scoped audit of 2026-12-10: npm run check:solution (part of check:fast) exits 1 with 'nerv:F-004: unsupported summary' and 'project-harness:B-140: unsupported summary'. 𖣂 NERV (on 🦺 Harness 12.9.1) and the template now mark a record whose owner step waits with ⏳ before the owner face (🦺 project-harness:B-156, 12.9.0); this repository's tools/solution.mjs is the v12.8.0 copy, which does not strip it. CI is not affected (its solution step runs offline and fails only on order problems); the live index reads both records. |
+| **Reproduce** | npm run check:solution in a clean worktree of main 2ab847c: 2 source/link problems, exit 1; git -C <template> diff v12.8.0 v12.9.1 -- core/tools/solution.mjs shows the B-156 line |
+| **Check** | B-025-T01: reconcile to 🦺 Harness 12.9.1 or newer (APPLY.md, Reconciling); npm run check:solution passes; check-harness --strict passes on the new tag |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-025-t01"></a>B-025-T01 — Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue | — | 0 h | 1 h | Planned |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-025.md)
 
 | Field | Value |
 |---|---|
