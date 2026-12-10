@@ -87,6 +87,16 @@
       "archives": [],
       "emoji": "🧱",
       "label": "Bricks"
+    },
+    {
+      "id": "clay",
+      "repository": "voidbrain/Clay",
+      "path": "../Clay",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🗿",
+      "label": "Clay"
     }
   ],
   "htmlTables": true,
