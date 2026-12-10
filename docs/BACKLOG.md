@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 48.5 h agent + 2.75 h owner across 44 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 46.5 h agent + 3 h owner across 43 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -611,9 +611,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h agent + 0.25 h owner | — | — | 🤖 | — | 🤔 |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h owner | — | — | — | — | 🤔 |
 
-💻 **→** Next: F-027-T05 — Evaluate 🏗️ Blueprints: one place for designs, builds and ideas (Planned).
+🧑 **→** Next: [🤔](ideas/README.md) F-027-T03 — Owner: decide each idea (Planned).
 
 | | |
 |---|---|
@@ -625,17 +625,17 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.25 h owner | Planned | solution-planning | [🤔](ideas/README.md) | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan |
-| 🟡 Medium | <a id="f-027-t05"></a>F-027-T05 — Evaluate 🏗️ Blueprints: one place for designs, builds and ideas | 2 h | 0 h | 2 h | Planned | solution-planning | 🤖 | [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan |
-| 🟡 Medium | **Total** | 6.75 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 2 h agent + 0.25 h owner | 3 of 5 completed | | | |
+| 🟢 Small | <a id="f-027-t03"></a>F-027-T03 — Owner: decide each idea | — | 0 h | 0.5 h owner | Planned | solution-planning | [🤔](ideas/README.md) | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan; [PR #331](https://github.com/voidbrain/coordinator/pull/331) Blueprints decisions |
+| 🟢 Small | **Total** | 6.75 h (4 of 5 steps) | 0 h (0 of 5 steps recorded) | 0.5 h owner | 4 of 5 completed | | | |
 
-<details><summary>Done steps (3)</summary>
+<details><summary>Done steps (4)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-027-t01"></a>F-027-T01 — Evaluate the DIY water drone: buy or build, approach and bill of materials | 1.25 h | 0 h | Completed | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan |
 | — | <a id="f-027-t02"></a>F-027-T02 — Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials | 2.25 h | 0 h | Completed | [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan |
 | — | <a id="f-027-t04"></a>F-027-T04 — Evaluate the small robots: camera robot, wheel-leg robot, robot duck | 1.25 h | 0 h | Completed | [PR #149](https://github.com/voidbrain/coordinator/pull/149); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan |
+| — | <a id="f-027-t05"></a>F-027-T05 — Evaluate 🏗️ Blueprints: one place for designs, builds and ideas | 2 h | 0 h | Completed | [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan; [PR #331](https://github.com/voidbrain/coordinator/pull/331) evaluated |
 
 </details>
 
@@ -646,7 +646,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T04: [PR #149](https://github.com/voidbrain/coordinator/pull/149); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T05: [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan. — |
+| PR / evidence | Steps: F-027-T01: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T02: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T03: [PR #146](https://github.com/voidbrain/coordinator/pull/146); [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan; [PR #331](https://github.com/voidbrain/coordinator/pull/331) Blueprints decisions · F-027-T04: [PR #149](https://github.com/voidbrain/coordinator/pull/149); [PR #157](https://github.com/voidbrain/coordinator/pull/157) evaluated; [PR #161](https://github.com/voidbrain/coordinator/pull/161) plan · F-027-T05: [PR #192](https://github.com/voidbrain/coordinator/pull/192) plan; [PR #196](https://github.com/voidbrain/coordinator/pull/196) Plan; [PR #331](https://github.com/voidbrain/coordinator/pull/331) evaluated. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-29 |
