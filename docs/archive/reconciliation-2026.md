@@ -159,3 +159,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-09 — templates before the dashboard
 
 [#318](https://github.com/voidbrain/coordinator/pull/318): the owner's reorder of 2026-12-09 ("11 before 10"): project-harness:templates-and-rules moves before nerv:old-dashboard-migration in docs/solution-areas.json.
+
+## 2026-12-10 — live index after templates
+
+[#328](https://github.com/voidbrain/coordinator/pull/328): the owner's reorder of 2026-12-10: coordinator:live-index-migration moves after project-harness:templates-and-rules in docs/solution-areas.json (its last open step, F-024-T08, waits until 15 Dec).
