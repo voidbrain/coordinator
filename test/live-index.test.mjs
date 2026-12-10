@@ -302,6 +302,9 @@ test('F-042-T01: record_lookup serves a step proposals from its document or its 
   const { tables } = JSON.parse(dump(db));
   assert.deepEqual(
     tables.problems.filter((p) => p.repo === 'alpha').map((p) => p.file),
-    ['docs/work/records/F-002.md'],
+    ['docs/work/records/F-002.md#proposals'],
   );
+  // A bad proposals block is not an unreadable record: its record and steps stay in the graph.
+  const graph = answer(db, 'work_graph', {});
+  assert.equal(graph.problems.filter((p) => p.kind === 'unreadable-record').length, 0);
 });
