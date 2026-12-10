@@ -159,3 +159,42 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-09 — templates before the dashboard
 
 [#318](https://github.com/voidbrain/coordinator/pull/318): the owner's reorder of 2026-12-09 ("11 before 10"): project-harness:templates-and-rules moves before nerv:old-dashboard-migration in docs/solution-areas.json.
+
+## 2026-12-10 — live index after templates
+
+[#328](https://github.com/voidbrain/coordinator/pull/328): the owner's reorder of 2026-12-10: coordinator:live-index-migration moves after project-harness:templates-and-rules in docs/solution-areas.json (its last open step, F-024-T08, waits until 15 Dec).
+
+## 2026-12-10 — harness v12.9.2
+
+[#330](https://github.com/voidbrain/coordinator/pull/330) reconciles the harness to v12.9.2 (from 12.8.0) and closes B-025 (B-025-T01). The owner decided in chat on 2026-12-10 ("update the Coordinator") to reconcile now, as an exception to the rule that a reconcile waits until the template backlog is empty (16 open records). Eight copied files byte for byte from the tag; `docs/backlog/steps.md` and the ledger footer in `docs/work/layout.json` carry the template's ⏳ owner-cue wording by hand; `check:solution` passes again. Skipped: 12.8.2's `backlog-views.yml` pin bump (workflow not copied here). CI pending at this entry.
+## 2026-12-10 — stale PR and branches
+
+[#329](https://github.com/voidbrain/coordinator/pull/329): B-024 closed with the owner's OK: #243 closed, four stale branches deleted.
+
+## 2026-12-10 — Blueprints evaluated
+
+[#331](https://github.com/voidbrain/coordinator/pull/331): F-027-T05 closed with the 🏗️ Blueprints evaluation in docs/ideas/blueprints.md (owner 2026-12-10, "evaluate"); F-027-T03 gains the owner's Blueprints questions; F-027 stays open.
+
+## 2026-12-10 — Clay joins the solution
+
+[#332](https://github.com/voidbrain/coordinator/pull/332): 🗿 Clay (voidbrain/Clay) added to .solution.json, its areas at the end of the order (owner: "plan but dont change priority"), macro-area UI & Bricks.
+
+## 2026-12-10 — Blueprints joins the solution
+
+[#334](https://github.com/voidbrain/coordinator/pull/334): 🏗️ Blueprints (voidbrain/Blueprints) added to .solution.json, its areas after nerv:models-and-pilots (owner: "Blueprints earlier"), macro-area Domain & Hardware.
+
+## 2026-12-10 — Blueprints CAD and aero areas
+
+[#336](https://github.com/voidbrain/coordinator/pull/336): blueprints:cad and blueprints:aero after blueprints:wiring; first owner answers on the J. F. Sebastian Army idea.
+
+## 2026-12-10 — Blueprints areas normalized
+
+[#337](https://github.com/voidbrain/coordinator/pull/337): Blueprints areas normalized to four (designs-and-mcp, app, cad-and-analysis, maintenance), same place in the order (voidbrain/Blueprints#4); corrects the blueprints:cad and blueprints:aero refs of #336.
+
+## 2026-12-10 — Clay areas normalized; J. F. Sebastian Army answers
+
+[#338](https://github.com/voidbrain/coordinator/pull/338): Clay areas normalized to four (mocks-and-mcp, app, bricks-adoption, maintenance; voidbrain/Clay#4); the owner's answers on 👺 J. F. Sebastian Army recorded in its idea note.
+
+## 2026-12-10 — J. F. Sebastian Army evaluated
+
+[#339](https://github.com/voidbrain/coordinator/pull/339): F-027-T06 implemented with the 👺 J. F. Sebastian Army evaluation in docs/ideas/jf-sebastian-army.md (owner 2026-12-10, "evaluate"); F-027-T03 gains the owner's questions J0 to J6; F-027 stays open.

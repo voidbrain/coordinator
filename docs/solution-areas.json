@@ -4,12 +4,12 @@
     { "ref": "coordinator:one-version" },
     { "ref": "bricks:one-version" },
     { "ref": "nerv:one-version" },
-    { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: first, the Coordinator migration" },
     { "ref": "project-harness:live-index-migration" },
     { "ref": "project-harness:agent-speed", "note": "owner 2026-12-03: token and speed gains first; releases reconciled at once" },
     { "ref": "nerv:backlog-integration", "note": "owner: then the backlog integrations in NERV" },
     { "ref": "nerv:workshop-and-planning" },
     { "ref": "project-harness:templates-and-rules", "note": "owner 2026-12-09: \"11 before 10\": templates, generators and rules before the old dashboard migration" },
+    { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: first, the Coordinator migration; owner 2026-12-10: moved after templates and rules (its S8 step waits until 15 Dec)" },
     { "ref": "nerv:old-dashboard-migration", "note": "owner: then the old dashboard migration" },
     { "ref": "nerv:security" },
     { "ref": "coordinator:security-baseline" },
@@ -17,6 +17,10 @@
     { "ref": "nerv:ci-and-tests" },
     { "ref": "nerv:coding-agents" },
     { "ref": "nerv:models-and-pilots" },
+    { "ref": "blueprints:designs-and-mcp", "note": "owner 2026-12-10: \"Blueprints earlier\"; areas normalized like the other projects" },
+    { "ref": "blueprints:app" },
+    { "ref": "blueprints:cad-and-analysis", "note": "owner 2026-12-10: code CAD and the flying wing's aerodynamics approved" },
+    { "ref": "blueprints:maintenance" },
     { "ref": "grover:hardware" },
     { "ref": "grover:alerts" },
     { "ref": "nerv:grover-alerts" },
@@ -47,6 +51,10 @@
     { "ref": "gauntlet-protocol:maintenance" },
     { "ref": "hobo:maintenance" },
     { "ref": "openbando:maintenance" },
-    { "ref": "hobo:later" }
+    { "ref": "hobo:later" },
+    { "ref": "clay:maintenance", "note": "owner 2026-12-10: \"Clay, capital, 🗿, public\"; \"plan but dont change priority\": at the end of the order; areas normalized like the other projects" },
+    { "ref": "clay:mocks-and-mcp" },
+    { "ref": "clay:app" },
+    { "ref": "clay:bricks-adoption" }
   ]
 }

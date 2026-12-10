@@ -4,7 +4,7 @@
   "parent": "F-027",
   "title": "Evaluate 🏗️ Blueprints: one place for designs, builds and ideas",
   "goal": "docs/ideas/blueprints.md has an evaluation the owner can decide on",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-03 (\"approve\"), not urgent: answers the six questions in docs/ideas/blueprints.md: the data store (synced folder, private repository with large files outside history, or both), folder format and versions, inventory for non-drone parts, what graduation generates and where, the effect on nerv:F-121 and fpvbuddy:F-010, and upload, 3D preview and STEP conversion with effort",
     "A recommendation with steps and hours per repository; nothing is created in another repository before the owner decides",
@@ -29,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-03",
-    "agentHours": 2,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. 2026-12-10: closed; evaluation in docs/ideas/blueprints.md, \"Evaluation (F-027-T05, 2026-12-10)\". No actual: the session did not record when the step started.",
+    "reviewed": "2026-12-10",
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2
   },
@@ -44,6 +44,10 @@
     {
       "pr": 196,
       "note": "Plan"
+    },
+    {
+      "pr": 331,
+      "note": "evaluated"
     }
   ],
   "areas": [

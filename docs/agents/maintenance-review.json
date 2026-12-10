@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-10T08:30:03.180Z",
+  "reviewed": "2026-12-10T15:54:35.764Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
     "AGENTS.md": "852847f4bb0c3f008184df8307b94de1c4c21b895e47e18bf6211a0941eee4a4",
@@ -13,7 +13,7 @@
     "docs/agents/maintenance.md": "610dc91d22a60d9f7c0131f0f360101ef75667ae21be7d714ef0a50a6cb0b26b",
     "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
-    "docs/agents/parallel-work.md": "cec9952e7064312361466f838a00090039bb565d695fd79f62fa05246283b6a2",
+    "docs/agents/parallel-work.md": "7713aa4187a9e240e01980b7dd74759ab917586b41e3b9ea735cd8289c6983ab",
     "docs/agents/procedures.md": "97bd21552f434c4557de4ac23cda28d9c11d09699e7da93430c2e6dde8b70891",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
     "docs/agents/rule-review.md": "e6e554032dcf934aed5ffc609aa1c1e4bf43a46a9da598562c6c8374bafe09cd",
@@ -35,10 +35,10 @@
     "docs/backlog/ownership.md": "17680a87035d9324bcbeaf4d8f1fd6292ce2619fd9c791e2e9f7800108ed233a",
     "docs/backlog/records.md": "011e155b90a3cd80b258447f14dbe627ec85d1cba9f79fceffaed647c4c8ed8a",
     "docs/backlog/review.md": "31e5355b18733bd5b4dac6c3428cc3aceab03026b9ac306f955c29630dba9046",
-    "docs/backlog/steps.md": "be8041f15a3b756db1ab2de240466c318774177afa5758cf85016b999f284aa5",
+    "docs/backlog/steps.md": "e7f97ae5dac9bc509e9e16e55e3a769124d2fb39a3fe023d28b0058c6260ec1a",
     "tools/task-claims.mjs": "31ca11a11fbc489fe041f5afb59b330d7855d3519098002707f14628e22715f7",
     "tools/usage-launch.mjs": "51dea30282a89f7efa8fa0291679447d8f25a1b4b2aeb805173db603d093d6f5",
-    "tools/work-items.mjs": "cd4b10ce6a6d75f2e37ad5e5ff2e300a82029c321290ddc72d37cf3b92447a67",
+    "tools/work-items.mjs": "58e3a1179b6b90f82da6f6ff9bea3bc007eebcf7cfb80f02a7ae1bf6c5688661",
     "tools/work-usage.mjs": "780c9ca35d2057e6ac86ca1f6168a8e315622919215dc317ae6238e875bcf023"
   },
   "measurements": {
@@ -97,14 +97,20 @@
     {
       "kind": "tool",
       "disposition": "implemented",
-      "target": "tools/backlog-index.mjs",
-      "evidence": "2026-12-10 (B-019-T02, NERV Queue B batch 4): reconcile v12.7.0 -> v12.8.0. backlog-index.mjs, check-backlog.mjs and work-items.mjs copied byte for byte from the tag (every other copied file already equal to v12.8.0); the template's v12.7.0..v12.8.0 diff applied without conflict to the adapted docs/backlog/records.md and steps.md. src/live-index.mjs and src/clones.mjs pass the manifest's other repositories as others; a join test (rebuild, dump, work_graph) failed first and passes."
+      "target": "tools/solution.mjs",
+      "evidence": "2026-12-10 (B-025-T01): reconcile v12.8.0 -> v12.9.2, an exception the owner decided in chat on 2026-12-10 (\"update the Coordinator\") although the template backlog has 16 open records. backlog-index, backlog-queue, check-backlog, guard, merge-when-green, solution and work-items .mjs and docs/agents/parallel-work.md copied byte for byte from the tag (check-harness --strict passes); the template's diff carried by hand into the adapted docs/backlog/steps.md (waiting owner step marks ⏳) and the ledger footer in docs/work/layout.json (⏳ cue, plus the decisions-page clause a past reconcile had lost). npm run check:solution now passes (0 source problems; it failed on the ⏳ cue before)."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "docs/backlog/steps.md",
+      "evidence": "The steps.md and parallel-work.md lines are the template's wording of its own tool behaviour (12.9.0 B-156, 12.8.1 B-154), measured in the template's release; no project rule changes, so no project rule edit or behaviour run here."
     },
     {
       "kind": "tool",
       "disposition": "backlog",
       "target": "B-019",
-      "evidence": "Found in this reconcile and confirmed by the fresh-context review: with 12.8.0 a step that waits on a failing record's step in the same repository fails the repository again; B-019-T02 stays open and depends on 🦺 project-harness:B-155-T01 (recorded in the batch's Harness PR)."
+      "evidence": "Carried forward from the 12.8.0 review: B-019-T02 still owes a same-repository test (a step waiting on a failing record's step in the same repository). 12.9.2 brings the template fix (🦺 project-harness:B-155-T01) into tools/backlog-index.mjs here; the test and the step's closure stay with B-019-T02, noted in its acceptance."
     }
   ]
 }
