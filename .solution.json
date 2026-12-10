@@ -97,6 +97,16 @@
       "archives": [],
       "emoji": "🗿",
       "label": "Clay"
+    },
+    {
+      "id": "blueprints",
+      "repository": "voidbrain/Blueprints",
+      "path": "../Blueprints",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🏗️",
+      "label": "Blueprints"
     }
   ],
   "htmlTables": true,
