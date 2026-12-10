@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-027-T06",
+  "parent": "F-027",
+  "title": "Evaluate J. F. Sebastian Army: simulation, training and control for the bots",
+  "goal": "Evaluate J. F. Sebastian Army: simulation, training and control for the bots",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-10 in chat (codename J. F. Sebastian Army; full airflow simulation saved): answers the seven questions in docs/ideas/jf-sebastian-army.md (simulator per world on the Mac, blueprint to simulation model, terrain and surroundings, training and where it runs, control and safety gates, where it lives, what exists); builds on the 🏗️ Blueprints digital twin; a recommendation with steps and hours per repository; nothing created before the owner decides; not urgent, no change to the order"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 3
+  },
+  "category": "research",
+  "prs": [
+    {
+      "pr": 335,
+      "note": "recorded"
+    }
+  ]
+}
