@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 6 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 7 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
