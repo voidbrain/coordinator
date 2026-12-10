@@ -128,3 +128,19 @@ test('a malformed list is a problem, and a cache from before F-035 answers empty
   const g = answer(db, 'work_graph', {}, NOW);
   assert.ok(g.nodes.every((n) => n.area === 'misc' && n.areaRank === null));
 });
+
+test('B-021: an area takes work_graph remaining hours and counts implemented steps apart', async (t) => {
+  const db = await built(t);
+  const d = new DatabaseSync(db);
+  d.prepare("UPDATE steps SET status = 'implemented', agent_hours = 3 WHERE repo = 'beta' AND id = 'F-003-T01'").run();
+  d.prepare("UPDATE steps SET agent_hours = 2 WHERE repo = 'beta' AND id = 'F-003-T02'").run();
+  d.close();
+  tag(db, 'beta', 'F-003-T01', ['core']);
+  const core = answer(db, 'solution_areas', {}, NOW).items.find((i) => i.ref === 'beta:core');
+  assert.deepEqual([core.done, core.implemented, core.open, core.hoursLeft], [0, 1, 1, 2]);
+  const g = answer(db, 'work_graph', {}, NOW);
+  const left = g.nodes
+    .filter((n) => n.repo === 'beta' && n.area === 'core' && n.state !== 'done')
+    .reduce((h, n) => h + n.remainingHours, 0);
+  assert.equal(core.hoursLeft, left);
+});
