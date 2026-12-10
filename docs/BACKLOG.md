@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 49.5 h agent + 3 h owner across 46 open steps of 17 features and 8 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 48.5 h agent + 3 h owner across 45 open steps of 17 features and 7 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -337,47 +337,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-024-T01: [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-10 |
-| Verification | Pending |
-| Reviewed | 2026-12-10 |
-
-</details>
-
----
-
-### <a id="b-025"></a>[🐞 B-025](#top)
-
-**Local check:solution fails: the copied solution.mjs (12.8.0) cannot read the ⏳ owner cue that 12.9.0 ledgers write**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-025-T01 — Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue (Planned).
-
-| | |
-|---|---|
-| **Issue** | Found in the scoped audit of 2026-12-10: npm run check:solution (part of check:fast) exits 1 with 'nerv:F-004: unsupported summary' and 'project-harness:B-140: unsupported summary'. 𖣂 NERV (on 🦺 Harness 12.9.1) and the template now mark a record whose owner step waits with ⏳ before the owner face (🦺 project-harness:B-156, 12.9.0); this repository's tools/solution.mjs is the v12.8.0 copy, which does not strip it. CI is not affected (its solution step runs offline and fails only on order problems); the live index reads both records. |
-| **Reproduce** | npm run check:solution in a clean worktree of main 2ab847c: 2 source/link problems, exit 1; git -C <template> diff v12.8.0 v12.9.1 -- core/tools/solution.mjs shows the B-156 line |
-| **Check** | B-025-T01: reconcile to 🦺 Harness 12.9.1 or newer (APPLY.md, Reconciling); npm run check:solution passes; check-harness --strict passes on the new tag |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-025-t01"></a>B-025-T01 — Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue | — | 0 h | 1 h | Planned | [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-025.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-025-T01: [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |

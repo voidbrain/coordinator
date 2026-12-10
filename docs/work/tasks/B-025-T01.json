@@ -4,7 +4,7 @@
   "parent": "B-025",
   "title": "Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue",
   "goal": "Reconcile to Harness 12.9.1 or newer so check:solution reads the ⏳ cue",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "B-025-T01: reconcile to 🦺 Harness 12.9.1 or newer (APPLY.md, Reconciling); npm run check:solution passes; check-harness --strict passes on the new tag",
     "Owner question (2026-12-10, scoped audit): session start says a reconcile waits until the template backlog is empty (16 open records today); reconcile now as an exception, as on 2026-12-03 for 11.0.0, or wait? Until then a local check:fast fails at check:solution here; run the other checks one by one.",
@@ -26,16 +26,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Closed 2026-12-10.",
     "reviewed": "2026-12-10",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 327,
       "note": "Queue C batch 1: scoped audit"
+    },
+    {
+      "pr": 330,
+      "note": "reconcile 12.8.0 to 12.9.2 (owner exception 2026-12-10)"
     }
   ]
 }
