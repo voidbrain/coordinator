@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 5 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 6 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1480,6 +1480,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-11-25 |
 | Verification | automated-ci |
 | Reviewed | 2026-11-25 |
+
+</details>
+
+---
+
+### B-024
+
+**A stale PR and three branches with no PR are left on the remote by retired or failed jobs**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-10: Owner OK 2026-12-10 in chat ("close and delete"): PR #243 closed; branches chore/refresh-solution-views, reorder/1796254352996, reorder/1796254391571 and reorder/1796513018335 deleted on the remote (git ls-remote shows none).
+
+| | |
+|---|---|
+| **Issue** | Found in the scoped audit of 2026-12-10: PR #243 'chore: refresh solution views' (opened 2026-12-05 by the refresh workflow F-033-T06 retired the same day) is still open, and its branch chore/refresh-solution-views with it; the branches reorder/1796254352996, reorder/1796254391571 (2026-12-03) and reorder/1796513018335 (2026-12-06) hold reorder commits of 𖣂 NERV's reorder job that never became PRs and are not in main. None was created by an agent session, so closing and deleting them is the owner's call (AGENTS.md, ask first). |
+| **Reproduce** | gh pr list --repo voidbrain/coordinator --state open shows #243; git ls-remote --heads origin 'reorder/*' lists three branches; gh pr list --state all --head <each> is empty |
+| **Check** | B-024-T01: the owner says close #243 and delete the four branches, or keep them with a reason; after it gh pr list shows no #243 and git ls-remote shows none of the four branches |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-10: Owner OK 2026-12-10 in chat ("close and delete"): PR #243 closed; branches chore/refresh-solution-views, reorder/1796254352996, reorder/1796254391571 and reorder/1796513018335 deleted on the remote (git ls-remote shows none). 2026-12-10: opened; first step B-024-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
 
 </details>
 
