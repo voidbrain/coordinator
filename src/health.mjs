@@ -78,10 +78,26 @@ export async function healthOf({
       return null;
     }
   };
-  const run = (date, result, skills) => ({
+  // F-033-T33: the findings a run's manifest lists (🦺 Harness F-134-T01: an id, its text, its evidence a path, a URL
+  // or null), as items; null when it lists none or the list is not one check:audits accepts.
+  const findingsOf = (v) =>
+    Array.isArray(v) &&
+    v.every(
+      (f) =>
+        typeof f?.id === 'string' &&
+        f.id &&
+        typeof f.text === 'string' &&
+        f.text &&
+        (f.evidence === null || typeof f.evidence === 'string'),
+    ) &&
+    new Set(v.map((f) => f.id)).size === v.length
+      ? v.map(({ id, text, evidence }) => ({ id, text, evidence }))
+      : null;
+  const run = (date, result, manifest) => ({
     date,
     result,
-    skills: skillsOf(skills),
+    skills: skillsOf(manifest?.skills),
+    findings: findingsOf(manifest?.findings),
     openFindings: recordTexts ? recordTexts.filter((t) => typeof t === 'string' && t.includes(result)).length : null,
   });
   const runsOf = async (dir, only) => {
@@ -96,7 +112,7 @@ export async function healthOf({
       (f) => f.endsWith('.md') || !dated.some((m) => m.endsWith('.md') && stem(m) === stem(f)),
     )) {
       const manifest = f.endsWith('.json') ? f : dated.find((m) => m.endsWith('.json') && stem(m) === stem(f));
-      runs.push(run(f.slice(0, 10), `${dir}/${f}`, manifest ? (await json(`${dir}/${manifest}`))?.skills : null));
+      runs.push(run(f.slice(0, 10), `${dir}/${f}`, manifest ? await json(`${dir}/${manifest}`) : null));
     }
     return runs.sort((a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result));
   };
@@ -121,7 +137,7 @@ export async function healthOf({
       last,
       result: last ? 'docs/agents/maintenance-review.json' : null,
       days: harness.maintenance.reviewDays,
-      runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt.skills)] : [],
+      runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt)] : [],
     });
   }
   // F-039-T01: as check:freshness reads them: <dir>/<kind>/<date>.md and the flat <dir>/<date>-<kind>.md (dir defaults
