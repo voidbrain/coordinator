@@ -184,7 +184,7 @@ test('the snapshot is the newest repository update, with each repository time an
   assert.match(html, /Snapshot <time datetime="2026-11-27T10:00:00.000Z">/);
 });
 
-test('F-033-T34: work_graph serves each unarchived record of the repositories it answers for: title, kind, priority, status', (t) => {
+test('F-033-T34: work_graph serves each unarchived record of the repositories it answers for: title, kind, priority, status, steps', (t) => {
   const db = cache(t);
   assert.deepEqual(answer(db, 'work_graph', {}).records, [
     {
@@ -195,6 +195,8 @@ test('F-033-T34: work_graph serves each unarchived record of the repositories it
       kind: 'F',
       priority: 'P2',
       status: 'Open',
+      steps: 4,
+      stepsDone: 2,
     },
     {
       id: 'beta:F-003',
@@ -204,6 +206,8 @@ test('F-033-T34: work_graph serves each unarchived record of the repositories it
       kind: 'F',
       priority: 'P2',
       status: 'Open',
+      steps: 2,
+      stepsDone: 1,
     },
   ]);
   assert.deepEqual(

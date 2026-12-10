@@ -79,7 +79,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the order file's queues; null when none) and parked (true when the order parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, each repository's icon and label (repos), and (F-033-T34) records: each unarchived record of the repositories answered for, with id, repo, recordId, title, kind (B or F), priority and status. Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the order file's queues; null when none) and parked (true when the order parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, each repository's icon and label (repos), and (F-033-T34) records: each unarchived record of the repositories answered for, with id, repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (its steps implemented, verified or closed). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -727,17 +727,23 @@ export function answer(db, name, args, now = new Date()) {
     // F-033-T11: each repository's icon and label from the manifest.
     const repos = c.repoNames.map((r) => ({ id: r.id, emoji: r.emoji ?? null, label: r.label }));
     // F-033-T34: each unarchived record of the repositories answered for, for a project's backlog by priority.
+    const finished = new Set(['implemented', 'verified', 'closed']);
     const records = c.records
       .filter((r) => r.archived !== 1 && (!want.repo || r.repo === want.repo))
-      .map((r) => ({
-        id: `${r.repo}:${r.id}`,
-        repo: r.repo,
-        recordId: r.id,
-        title: r.title,
-        kind: r.id[0],
-        priority: r.priority ?? null,
-        status: r.status,
-      }));
+      .map((r) => {
+        const own = c.steps.filter((s) => s.repo === r.repo && s.parent === r.id);
+        return {
+          id: `${r.repo}:${r.id}`,
+          repo: r.repo,
+          recordId: r.id,
+          title: r.title,
+          kind: r.id[0],
+          priority: r.priority ?? null,
+          status: r.status,
+          steps: own.length,
+          stepsDone: own.filter((s) => finished.has(s.status)).length,
+        };
+      });
     return { ...head, ...graph, sourceProblems, repos, records };
   }
   if (name === 'runway') {
