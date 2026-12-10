@@ -266,3 +266,42 @@ test('B-019-T02: each source names the manifest other repositories, by id and re
     ],
   );
 });
+
+// F-042-T01: the index reads each record's proposals block and the document a step's proposals field names, and
+// record_lookup serves a step's proposals (its own document's, else its record's) with their status; a malformed
+// block is a problem row and serves nothing.
+test('F-042-T01: record_lookup serves a step proposals from its document or its record; a bad block is a problem', async (t) => {
+  const { root, hub } = solution(t);
+  rmSync(join(root, 'alpha'), { recursive: true, force: true });
+  const fence = (list) => '```proposals\n' + JSON.stringify(list) + '\n```\n\n';
+  const withBlock = (id, title, list) =>
+    recordSource(id, title).replace('<details>', 'Notes:\n\n' + fence(list) + '<details>');
+  repository(
+    join(root, 'alpha'),
+    'alpha',
+    owned({
+      'docs/work/records/F-001.md': withBlock('F-001', 'Invented feature', [
+        { id: 'r1', title: 'Invented record idea', status: 'open' },
+      ]),
+      'docs/work/records/F-002.md': withBlock('F-002', 'Invented other', [{ id: 'x', title: 'Bad', status: 'maybe' }]),
+      'docs/decisions/choices.md':
+        '# Choices\n\n## Picks\n\n' +
+        fence([{ id: 'd1', title: 'Invented choice', status: 'declined', decided: '2026-12-09' }]),
+      'docs/work/tasks/F-001-T01.json': task('F-001-T01'),
+      'docs/work/tasks/F-001-T02.json': task('F-001-T02', { proposals: 'docs/decisions/choices.md#picks' }),
+      'docs/work/tasks/F-002-T01.json': task('F-002-T01'),
+    }),
+  );
+  const db = join(root, 'data', 'index.sqlite');
+  await rebuild(db, sources(hub));
+  const look = (ref) => answer(db, 'record_lookup', { ref }).item.proposals.map((p) => [p.id, p.status]);
+  assert.deepEqual(look('alpha:F-001-T01'), [['r1', 'open']]);
+  assert.deepEqual(look('alpha:F-001-T02'), [['d1', 'declined']]);
+  assert.deepEqual(look('alpha:F-001'), [['r1', 'open']]);
+  assert.deepEqual(look('alpha:F-002-T01'), []);
+  const { tables } = JSON.parse(dump(db));
+  assert.deepEqual(
+    tables.problems.filter((p) => p.repo === 'alpha').map((p) => p.file),
+    ['docs/work/records/F-002.md'],
+  );
+});
