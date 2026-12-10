@@ -31,5 +31,10 @@
     "agentHours": 1
   },
   "category": "code",
-  "prs": []
+  "prs": [
+    {
+      "pr": 327,
+      "note": "Queue C batch 1: scoped audit"
+    }
+  ]
 }

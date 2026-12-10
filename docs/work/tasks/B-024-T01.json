@@ -32,6 +32,11 @@
     "ownerKind": "decision"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 327,
+      "note": "Queue C batch 1: scoped audit"
+    }
+  ],
   "ownerLink": "docs/audits/2026-12-10-coordinator-scoped.md#findings"
 }
