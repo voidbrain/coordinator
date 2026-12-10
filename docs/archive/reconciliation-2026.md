@@ -194,3 +194,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — Clay areas normalized; J. F. Sebastian Army answers
 
 [#338](https://github.com/voidbrain/coordinator/pull/338): Clay areas normalized to four (mocks-and-mcp, app, bricks-adoption, maintenance; voidbrain/Clay#4); the owner's answers on 👺 J. F. Sebastian Army recorded in its idea note.
+
+## 2026-12-10 — J. F. Sebastian Army evaluated
+
+[#339](https://github.com/voidbrain/coordinator/pull/339): F-027-T06 implemented with the 👺 J. F. Sebastian Army evaluation in docs/ideas/jf-sebastian-army.md (owner 2026-12-10, "evaluate"); F-027-T03 gains the owner's questions J0 to J6; F-027 stays open.
