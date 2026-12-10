@@ -4,9 +4,10 @@
   "parent": "F-033",
   "title": "work_graph serves each unarchived record: title, kind, priority, status",
   "goal": "work_graph serves each unarchived record: title, kind, priority, status",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "F-033-T34: for 𖣂 nerv:F-200-T01 (a project's records by priority in the Workshop): the work_graph answer gains records, one per unarchived record of the repositories it answers for (the repo filter applies): id (repo:ID), repo, recordId, title, kind (B or F), priority and status, as the index read them; a test with invented data, failing first. Live once the owner fast-forwards the service checkout; nothing deployed."
+    "F-033-T34: for 𖣂 nerv:F-200-T01 (a project's records by priority in the Workshop): the work_graph answer gains records, one per unarchived record of the repositories it answers for (the repo filter applies): id (repo:ID), repo, recordId, title, kind (B or F), priority and status, as the index read them; a test with invented data, failing first. Live once the owner fast-forwards the service checkout; nothing deployed.",
+    "2026-12-10 (NERV Queue B batch 4): src/read-tools.mjs adds records to the work_graph answer and the tool description names it; the read-tools test failed first. Live once the owner fast-forwards the service checkout; nothing deployed."
   ],
   "dependsOn": [],
   "resources": [

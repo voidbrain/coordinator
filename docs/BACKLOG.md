@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 43 h agent + 2.75 h owner across 40 open steps of 17 features and 3 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 43.5 h agent + 2.75 h owner across 41 open steps of 17 features and 3 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -589,9 +589,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2.5 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available (Implemented; verification pending).
+💻 **→** Next: F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -605,7 +605,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟢 Small | <a id="f-033-t15"></a>F-033-T15 — work&#95;graph: a step whose notBefore date is ahead reads Waiting until that date, not Available | 1 h | 0 h | 0 h | Implemented; verification pending | `project-harness:F-126-T01` | — | live-index-migration | 🤖 | [PR #215](https://github.com/voidbrain/coordinator/pull/215) recorded; [PR #293](https://github.com/voidbrain/coordinator/pull/293) |
 | 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Implemented; verification pending | `project-harness:F-134-T01` | — | live-index-migration | 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3 |
-| 🟡 Medium | **Total** | 47.75 h (30 of 33 steps) | 0 h (0 of 33 steps recorded) | 2 h | 31 of 33 completed | | | | | |
+| 🟢 Small | <a id="f-033-t34"></a>F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status | — | 0 h | 0.5 h | Implemented; verification pending | — | — | live-index-migration | 🤖 | — |
+| 🟡 Medium | **Total** | 47.75 h (30 of 34 steps) | 0 h (0 of 34 steps recorded) | 2.5 h | 31 of 34 completed | | | | | |
 
 <details><summary>Done steps (31)</summary>
 
