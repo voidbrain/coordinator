@@ -22,6 +22,8 @@
     { "ref": "blueprints:files" },
     { "ref": "blueprints:page" },
     { "ref": "blueprints:wiring" },
+    { "ref": "blueprints:cad", "note": "owner 2026-12-10: code CAD and the flying wing's aerodynamics approved" },
+    { "ref": "blueprints:aero" },
     { "ref": "grover:hardware" },
     { "ref": "grover:alerts" },
     { "ref": "nerv:grover-alerts" },
