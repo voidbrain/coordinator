@@ -186,3 +186,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — Blueprints CAD and aero areas
 
 [#336](https://github.com/voidbrain/coordinator/pull/336): blueprints:cad and blueprints:aero after blueprints:wiring; first owner answers on the J. F. Sebastian Army idea.
+
+## 2026-12-10 — Blueprints areas normalized
+
+[#337](https://github.com/voidbrain/coordinator/pull/337): Blueprints areas normalized to four (designs-and-mcp, app, cad-and-analysis, maintenance), same place in the order (voidbrain/Blueprints#4); corrects the blueprints:cad and blueprints:aero refs of #336.
