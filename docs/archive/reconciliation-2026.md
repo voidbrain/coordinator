@@ -202,3 +202,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-11 — River v2, agenda and Summary table pinned
 
 [#342](https://github.com/voidbrain/coordinator/pull/342): owner "ok reorder. river v2, agenda and summary table and their dependecies": nerv:F-181-T12, nerv:F-171-T03, nerv:F-166-T33, bricks:F-044-T01, nerv:F-166-T30, bricks:F-003-T08 and nerv:F-198-T05 pinned at the top of docs/solution-positions.json.
+
+## 2026-12-11 — Calendar pinned after the agenda
+
+[#343](https://github.com/voidbrain/coordinator/pull/343): owner "i told to prioritiza agenda but i meant calendar too": nerv:B-297-T01, F-181-T07, F-181-T10, F-170-T16, F-170-T09, F-170-T10 and F-170-T30 pinned after nerv:F-171-T03; nerv:F-170-T26 after bricks:F-003-T08.
