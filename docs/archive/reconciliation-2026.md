@@ -163,3 +163,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — live index after templates
 
 [#328](https://github.com/voidbrain/coordinator/pull/328): the owner's reorder of 2026-12-10: coordinator:live-index-migration moves after project-harness:templates-and-rules in docs/solution-areas.json (its last open step, F-024-T08, waits until 15 Dec).
+
+## 2026-12-10 — stale PR and branches
+
+[#329](https://github.com/voidbrain/coordinator/pull/329): B-024 closed with the owner's OK: #243 closed, four stale branches deleted.
