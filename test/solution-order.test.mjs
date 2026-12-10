@@ -118,3 +118,38 @@ test('a rebuild replaces the order, and solution_order takes no arguments', asyn
   );
   assert.throws(() => answer(db, 'solution_order', { repo: 'alpha' }, NOW), /takes no arguments/);
 });
+
+// F-040-T01: the order file's optional queues and parked, served by solution_order and on work_graph nodes.
+const queued = (extra) => JSON.stringify({ items: ITEMS, ...extra }, null, 2) + '\n';
+
+test('solution_order serves queues and parked; work_graph nodes carry queue and parked', async (t) => {
+  const db = await built(t, {
+    '.solution.json': manifest,
+    'docs/solution-order.json': queued({ queues: [['alpha:F-001-T02'], ['beta:F-003']], parked: ['alpha:F-001-T03'] }),
+  });
+  const a = answer(db, 'solution_order', {}, NOW);
+  assert.deepEqual(a.queues, [['alpha:F-001-T02'], ['beta:F-003']]);
+  assert.deepEqual(a.parked, ['alpha:F-001-T03']);
+  const g = answer(db, 'work_graph', {}, NOW);
+  const at = (id) => {
+    const n = g.nodes.find((x) => x.id === id);
+    return [n.queue, n.parked];
+  };
+  assert.deepEqual(at('alpha:F-001-T02'), [1, false]);
+  assert.deepEqual(at('beta:F-003-T02'), [2, false]); // its record's queue
+  assert.deepEqual(at('alpha:F-001-T03'), [null, true]);
+});
+
+test('an order without queues serves empty ones; a ref queued and parked is a problem', async (t) => {
+  const plain = await built(t, { '.solution.json': manifest, 'docs/solution-order.json': order(ITEMS) });
+  const a = answer(plain, 'solution_order', {}, NOW);
+  assert.deepEqual([a.queues, a.parked], [[], []]);
+  assert.ok(answer(plain, 'work_graph', {}, NOW).nodes.every((n) => n.queue === null && n.parked === false));
+  const bad = await built(t, {
+    '.solution.json': manifest,
+    'docs/solution-order.json': queued({ queues: [['alpha:F-001-T02']], parked: ['alpha:F-001-T02'] }),
+  });
+  const b = answer(bad, 'solution_order', {}, NOW);
+  assert.match(b.problem, /alpha:F-001-T02: both queued and parked/);
+  assert.deepEqual([b.items, b.queues, b.parked], [[], [], []]);
+});

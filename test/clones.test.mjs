@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { rebuild, rebuildOne } from '../src/live-index.mjs';
 import { askpass, buildFromClone, clonePath, syncClone } from '../src/clones.mjs';
 import { answer } from '../src/read-tools.mjs';
+import { DatabaseSync } from 'node:sqlite';
 
 const root = mkdtempSync(join(tmpdir(), 'clones '));
 test.after(() => rmSync(root, { recursive: true, force: true }));
@@ -302,4 +303,65 @@ test('B-014-T01: a clone build answers coverage and backlog freshness as the loc
       ['backlog-freshness', false],
     ],
   );
+});
+
+// F-033-T31: the clone fetches the release tags, so the health row knows the newest one.
+test('F-033-T31: a clone build records the newest release tag', async () => {
+  const { s, bare } = repository('tagged');
+  for (const tag of ['v0.9.2', 'v0.10.0']) git(bare, 'tag', tag, 'main');
+  const data = join(root, 'data-tags');
+  const db = join(data, 'index.sqlite');
+  await syncClone(data, s);
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: fakeGitHub(bare).fetch }));
+  const d = new DatabaseSync(db, { readOnly: true });
+  try {
+    assert.equal(d.prepare('SELECT release_tag FROM health WHERE repo = ?').get('tagged').release_tag, 'v0.10.0');
+  } finally {
+    d.close();
+  }
+});
+
+// F-033-T30: the clone fetches the project's claims branch when it has one, and the build keeps its active claims.
+test('the claims branch is fetched with the clone and its active claims reach the cache; gone upstream, gone here', async () => {
+  const { s, bare } = repository('claimed');
+  const work = s.checkout;
+  git(work, 'checkout', '-q', '-b', 'harness/claims-v1');
+  const claim = {
+    task: 'F-002-T01',
+    owner: 'agent-a',
+    baseline: git(work, 'rev-parse', 'main'),
+    branch: 'feat/f-002-t01',
+    fence: 1,
+    resources: ['docs/BACKLOG.md'],
+    leaseId: '00000001-0000-4000-8000-000000000000',
+    expires: Date.now() + 3600000,
+    state: 'active',
+    profile: null,
+  };
+  writeFileSync(join(work, '.harness-claims.json'), JSON.stringify({ version: 1, fence: 1, claims: [claim] }));
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'claim');
+  git(work, 'push', '-q', 'origin', 'harness/claims-v1');
+  git(work, 'checkout', '-q', 'main');
+  const gh = fakeGitHub(bare);
+  const data = join(root, 'data-claims');
+  const db = join(data, 'index.sqlite');
+  const claims = () => {
+    const d = new DatabaseSync(db, { readOnly: true });
+    try {
+      return d
+        .prepare('SELECT repo, task, owner, branch FROM claims')
+        .all()
+        .map((r) => ({ ...r }));
+    } finally {
+      d.close();
+    }
+  };
+  await syncClone(data, s);
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  assert.deepEqual(claims(), [{ repo: 'claimed', task: 'F-002-T01', owner: 'agent-a', branch: 'feat/f-002-t01' }]);
+  git(bare, 'branch', '-q', '-D', 'harness/claims-v1');
+  await syncClone(data, s);
+  await rebuildOne(db, (file) => buildFromClone(file, s, clonePath(data, s), { fetch: gh.fetch }));
+  assert.deepEqual(claims(), []);
 });

@@ -3,7 +3,12 @@
 // (`mustFollow`, `mustPrecede`), flagged gaps, problems, and Workshop filters (`repo`, `lane`, `area`, `target`).
 // Explicitly no calendar dates and no three-point (PERT) estimates (docs/decisions/work-graph.md).
 
+import { macroAreaOf } from './macro-areas.mjs';
+
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
+// F-033-T30: the step categories (project-harness F-127) a coding agent runs; the owner's own categories.
+const AGENT_CATEGORIES = new Set(['code', 'docs', 'research']);
+export const OWNER_CATEGORIES = new Set(['owner-check', 'purchase', 'hardware']);
 
 const roundHours = (n) => Math.round(n * 10000) / 10000;
 
@@ -34,6 +39,7 @@ function isOwnerStep(s) {
 
 function laneOfStep(s) {
   if (s.runner) return s.runner;
+  if (OWNER_CATEGORIES.has(s.category)) return 'owner';
   return isOwnerStep(s) ? 'owner' : 'agent';
 }
 
@@ -216,12 +222,27 @@ function computeCpm(openIds, nodesById, predsMap, succsMap, cycleBlockedSet) {
   return { totalHours, criticalPath, slackMap, criticalSet, es };
 }
 
+// F-033-T15: a step's notBefore (harness 12.3.0), a YYYY-MM-DD date; any other value is no date.
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const dateOf = (v) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
+/** F-033-T15: the local calendar day of `now`, as YYYY-MM-DD. */
+export const localDay = (now = new Date()) =>
+  new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
 export function buildWorkGraph(cache, options = {}) {
+  // F-033-T15: the day a notBefore date is compared with.
+  const today = options.today ?? localDay();
   const sources = cache.sources ?? [];
   const records = cache.records ?? [];
   const steps = cache.steps ?? [];
   const depends = cache.depends ?? [];
   const sourceProblems = cache.problems ?? [];
+  // F-033-T30: the active claim on a step (src/claims.mjs), null when none.
+  const claims = new Map((cache.claims ?? []).map((c) => [`${c.repo}:${c.task}`, c]));
+  const claimOf = (s) => {
+    const c = claims.get(`${s.repo}:${s.id}`);
+    return c ? { owner: c.owner, branch: c.branch ?? null, since: c.since ?? null, expires: c.expires } : null;
+  };
 
   const sourceMap = new Map(sources.map((s) => [s.repo, s]));
   const unreadableRepos = new Map(
@@ -273,6 +294,9 @@ export function buildWorkGraph(cache, options = {}) {
       lane: laneOfStep(s),
       runner: s.runner ?? null,
       areas,
+      category: s.category ?? null,
+      notBefore: dateOf(s.not_before),
+      claim: claimOf(s),
       ownerKind: s.owner_kind ?? null,
       remainingHours: remaining,
       agentHours: typeof s.agent_hours === 'number' ? s.agent_hours : null,
@@ -305,6 +329,8 @@ export function buildWorkGraph(cache, options = {}) {
       stepId: r.id,
       parent: null,
       kind: 'record',
+      category: null,
+      claim: null,
       title: r.title,
       lane: r.human_action === 'Yes' ? 'owner' : 'agent',
       runner: null,
@@ -329,9 +355,9 @@ export function buildWorkGraph(cache, options = {}) {
     openIds.add(id);
   }
 
-  function ensureDoneStepNode(stepKey) {
+  function ensureDoneStepNode(stepKey, row) {
     if (nodesById.has(stepKey)) return;
-    const s = stepsByKey.get(stepKey);
+    const s = row ?? stepsByKey.get(stepKey);
     if (!s) return;
     const est = remainingOfStep(s);
     nodesById.set(stepKey, {
@@ -344,6 +370,8 @@ export function buildWorkGraph(cache, options = {}) {
       lane: laneOfStep(s),
       runner: s.runner ?? null,
       areas: parseAreas(s.areas),
+      category: s.category ?? null,
+      claim: null,
       ownerKind: s.owner_kind ?? null,
       remainingHours: 0,
       agentHours: typeof s.agent_hours === 'number' ? s.agent_hours : null,
@@ -367,6 +395,39 @@ export function buildWorkGraph(cache, options = {}) {
   if (options.target && stepsByKey.has(options.target) && !nodesById.has(options.target)) {
     ensureDoneStepNode(options.target);
   }
+
+  // F-033-T29: the steps closed on or after `options.doneSince` (from cache.stepDates) are done nodes too, even when
+  // nothing depends on them; one whose task file left the folder is drawn from the JSON that file last held.
+  if (options.doneSince)
+    for (const d of cache.stepDates ?? []) {
+      if (!d.closed_on || d.closed_on < options.doneSince || unreadableRepos.has(d.repo)) continue;
+      const key = `${d.repo}:${d.id}`;
+      const s = stepsByKey.get(key);
+      if (s) {
+        if (isDoneStep(s)) ensureDoneStepNode(key);
+        continue;
+      }
+      let t = null;
+      try {
+        t = JSON.parse(d.task ?? 'null');
+      } catch {
+        // unreadable: left out
+      }
+      if (t?.id !== d.id || typeof t.title !== 'string') continue;
+      ensureDoneStepNode(key, {
+        repo: d.repo,
+        id: d.id,
+        parent: t.parent ?? null,
+        title: t.title,
+        status: 'closed',
+        owner_kind: t.effort?.ownerKind ?? null,
+        agent_hours: t.effort?.agentHours ?? null,
+        owner_hours: t.effort?.ownerHours ?? null,
+        runner: t.runner ?? null,
+        areas: Array.isArray(t.areas) ? t.areas : [],
+        file: null,
+      });
+    }
 
   // 3. Resolve edges for open nodes (and report unreadable repos / unknown refs as problems).
   const edges = [];
@@ -506,8 +567,17 @@ export function buildWorkGraph(cache, options = {}) {
     // F-033-T12: the hours of unfinished work on the longest chain of prerequisites (null when done or in a cycle);
     // a floor when a prerequisite has no estimate.
     node.earliestStart = node.state === 'done' ? null : (es.get(node.id) ?? null);
+    // F-033-T15: no earlier than the hours until its own date or a prerequisite's, while that date is ahead.
+    if (node.earliestStart !== null) {
+      for (const id of [node.id, ...node.mustFollow]) {
+        const date = nodesById.get(id)?.notBefore;
+        if (date && date > today)
+          node.earliestStart = Math.max(node.earliestStart, (Date.parse(date) - Date.parse(today)) / 3_600_000);
+      }
+    }
     node.earliestStartAtLeast =
       node.state !== 'done' && node.mustFollow.some((p) => openIds.has(p) && nodesById.get(p)?.estimateMissing);
+    node.agentReady = false;
     if (node.state === 'done') {
       node.slack = null;
       node.onCriticalPath = false;
@@ -525,7 +595,29 @@ export function buildWorkGraph(cache, options = {}) {
     } else {
       node.state = 'locked';
     }
+    // F-033-T30: an agent can start it now: available, not the owner's, and code, docs or research (any, unset).
+    node.agentReady =
+      node.state === 'available' &&
+      !(node.notBefore && node.notBefore > today) &&
+      node.lane !== 'owner' &&
+      !node.ownerKind &&
+      (node.category === null || AGENT_CATEGORIES.has(node.category));
   }
+
+  // F-038-T01: each node's solution macro-area from its first area (misc without one); with the file loaded, an area that
+  // maps to none is reported once.
+  const noMacro = new Set();
+  for (const node of nodesById.values()) {
+    const area = node.areas[0] ?? 'misc';
+    node.macroArea = macroAreaOf(cache.macroAreas, node.repo, area);
+    if (cache.macroAreas && node.macroArea === null) noMacro.add(`${node.repo}:${area}`);
+  }
+  for (const ref of [...noMacro].sort())
+    problems.push({
+      kind: 'no-macro-area',
+      repo: ref.slice(0, ref.indexOf(':')),
+      message: `${ref} has no macro-area in docs/macro-areas.json (an entry, or one for its repository)`,
+    });
 
   const allNodes = [...nodesById.values()].sort((a, b) => a.id.localeCompare(b.id));
   edges.sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));

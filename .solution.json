@@ -6,7 +6,6 @@
   "emoji": "🚦",
   "label": "Coordinator",
   "backlog": "docs/BACKLOG.md",
-  "dashboard": "docs/SOLUTION-DASHBOARD.md",
   "order": "docs/solution-order.json",
   "repositories": [
     {

@@ -8,7 +8,7 @@ A shared package (for example `@voidbrain/geo` or a Blackbox log parser) is extr
 
 When extraction is due, it is a coordination record in [this backlog](BACKLOG.md) with `Components` links; the package itself is built in the repository that owns it.
 
-Where shared code goes: UI (tokens, themes, components, genUI surfaces) in 🧱 bricks (`voidbrain/bricks`, `@voidbrain/bricks`); shared domain logic in a separate monorepo, 🧊 blocks (`voidbrain/blocks`, npm workspaces, one package per domain such as `@voidbrain/geo` or `@voidbrain/blackbox`), created only when its first package is really shared (owner decision 2026-11-25). Bricks never holds domain logic, and blocks never holds UI.
+Where shared code goes: UI (tokens, themes, components, genUI surfaces) in 🧱 bricks (`voidbrain/bricks`, `@voidbrain/bricks`); shared domain logic in a separate monorepo, 🧊 blocks (`voidbrain/blocks`, npm workspaces, one package per domain such as `@voidbrain/geo` or `@voidbrain/blackbox`), created only when its first package is really shared (owner decision 2026-11-25). Bricks never holds domain logic, and blocks never holds UI. Agent rules, backlog tools and checks that every project uses live in 🦺 project-harness: a project copies them from a release and lists them in its `.harness.json`; a change for every project goes to the template first (AGENTS.md, "Changing a harness file").
 
 ## The rule for screens
 
@@ -98,7 +98,7 @@ Contracts written as prose or JSON schema between a producer and a consumer, mos
 |---|---|---|
 | Core template | Rules, backlog tools, checks for every stack | [core](https://github.com/voidbrain/project-harness/tree/main/core) |
 | Angular stack | Angular conventions, ESLint, Prettier, CI | [angular](https://github.com/voidbrain/project-harness/tree/main/angular) |
-| Solution profile | Coordinator tools and dashboard | [solution](https://github.com/voidbrain/project-harness/tree/main/solution) |
+| Solution profile | Coordinator tools (the generated dashboard retired in v12.0.0) | [solution](https://github.com/voidbrain/project-harness/tree/main/solution) |
 | Skills | Shared agent skills | [skills](https://github.com/voidbrain/project-harness/tree/main/skills) |
 
 ### 🚁 fpvbuddy
@@ -143,12 +143,13 @@ Contracts written as prose or JSON schema between a producer and a consumer, mos
 
 ### 🧱 bricks
 
-Published on npm as `@voidbrain/bricks` (0.3.0, 2026-11-25, by trusted publishing from its `release.yml`).
+Published on npm as `@voidbrain/bricks` (0.17.0, 2026-12-08, by trusted publishing from its `release.yml`; 𖣂 nerv pins `^0.16.0`).
 
 | Module | Domain | Code |
 |---|---|---|
-| Tokens and themes | Design tokens in three layers; themes base, plain (neutral) and eva (NERV's EVA look) | [styles](https://github.com/voidbrain/bricks/tree/main/projects/bricks/styles), [tokens](https://github.com/voidbrain/bricks/tree/main/projects/bricks/tokens), [themes](https://github.com/voidbrain/bricks/tree/main/projects/bricks/themes) |
-| UI components and genUI surfaces | `bx-card`, `bx-badge`; nerv's four surface cards with the same contract, and `bx-surface` | [components](https://github.com/voidbrain/bricks/tree/main/projects/bricks/components), [surfaces](https://github.com/voidbrain/bricks/tree/main/projects/bricks/surfaces) |
+| Tokens and themes | Design tokens in three layers; themes base, plain (neutral) and eva (NERV's EVA look); a framework-free foundations layer (🚦 coordinator's live page uses it) | [styles](https://github.com/voidbrain/bricks/tree/main/projects/bricks/styles), [tokens](https://github.com/voidbrain/bricks/tree/main/projects/bricks/tokens), [themes](https://github.com/voidbrain/bricks/tree/main/projects/bricks/themes), [foundations](https://github.com/voidbrain/bricks/tree/main/projects/bricks/foundations) |
+| UI components and patterns | Controls, forms, dialogs, charts, the work graph, sortable list, draft bar, batch band and the other `bx-*` components; page patterns | [components](https://github.com/voidbrain/bricks/tree/main/projects/bricks/components), [patterns](https://github.com/voidbrain/bricks/tree/main/projects/bricks/patterns) |
+| genUI surfaces | nerv's four surface cards with the same contract, and `bx-surface` | [surfaces](https://github.com/voidbrain/bricks/tree/main/projects/bricks/surfaces) |
 
 ## Shared domains
 
@@ -160,7 +161,7 @@ Published on npm as `@voidbrain/bricks` (0.3.0, 2026-11-25, by trusted publishin
 | Routing and places | 🗺️ hobo: ORS and OSRM routing, places and trips ([server](https://github.com/voidbrain/hobo/tree/main/server), [src/app/core](https://github.com/voidbrain/hobo/tree/main/src/app/core)) | — | Not yet: one project has code |
 | Telemetry and Blackbox | 🏚️ openbando: log parser, analysis, replay ([core/flight](https://github.com/voidbrain/openbando/tree/main/src/app/core/flight)); 𖣂 nerv FPV pack: vibration analysis ([blackbox.ts](https://github.com/voidbrain/nerv/blob/main/src/blackbox.ts)), which moves to 🚁 fpvbuddy (fpvbuddy:F-014) | 🚁 fpvbuddy: the analyzer in its core (fpvbuddy:F-014-T01, which compares openbando's parser first) | Not yet: two projects read Blackbox logs, but neither imports the other's code ([blocks criterion](#the-blocks-criterion)) |
 | 3D (three.js) | 🏚️ openbando ([src/app/three](https://github.com/voidbrain/openbando/tree/main/src/app/three)) | — | Not yet |
-| UI components and genUI surfaces | 𖣂 nerv: [shared/surface.ts](https://github.com/voidbrain/nerv/blob/main/shared/surface.ts) catalogue (`nerv-status-card`, `nerv-notice-card`, `nerv-checklist-card`, `nerv-recipe-card`), rendered by [web/src/surface-renderer.ts](https://github.com/voidbrain/nerv/blob/main/web/src/surface-renderer.ts); 🧱 bricks: tokens, themes base/plain/eva and the same four surfaces as Angular components ([projects/bricks](https://github.com/voidbrain/bricks/tree/main/projects/bricks), published on npm as 0.3.0); 🏚️ openbando [design-system](https://github.com/voidbrain/openbando/tree/main/design-system) | Consumers nerv (nerv:F-130), hobo, grover and fpvbuddy | 🧱 bricks, started early at the owner's request ([coordinator:F-012](BACKLOG.md#f-012)); components added only on real demand |
+| UI components and genUI surfaces | 𖣂 nerv: [shared/surface.ts](https://github.com/voidbrain/nerv/blob/main/shared/surface.ts) catalogue (`nerv-status-card`, `nerv-notice-card`, `nerv-checklist-card`, `nerv-recipe-card`), rendered by [web/src/surface-renderer.ts](https://github.com/voidbrain/nerv/blob/main/web/src/surface-renderer.ts); 🧱 bricks: tokens, themes base/plain/eva, the components and the same four surfaces as Angular components ([projects/bricks](https://github.com/voidbrain/bricks/tree/main/projects/bricks), published on npm as 0.17.0), used by 𖣂 nerv's dashboard (nerv:F-130); 🏚️ openbando [design-system](https://github.com/voidbrain/openbando/tree/main/design-system) | 𖣂 nerv replaces its own copies of bricks components (nerv:F-130-T20, nerv:F-130-T23, nerv:F-164-T48); consumers hobo, grover and fpvbuddy | 🧱 bricks, started early at the owner's request ([coordinator:F-012](BACKLOG.md#f-012)); components added only on real demand |
 | Fleet, batteries and crashes | 𖣂 nerv FPV pack ([fleet.ts](https://github.com/voidbrain/nerv/blob/main/src/fleet.ts), [batteries.ts](https://github.com/voidbrain/nerv/blob/main/src/batteries.ts)); 🚁 fpvbuddy battery views | Moves from nerv's FPV pack to 🚁 fpvbuddy | A move, not a shared package: the battery core is 🚁 fpvbuddy's own package, its views live in fpvbuddy, and NERV reaches the data over fpvbuddy's MCP server only (nerv:F-101-T08; [blocks criterion](#the-blocks-criterion)); nerv's FPV pack views retire once the data moves (rule for screens above) |
 
 ## Keeping it current

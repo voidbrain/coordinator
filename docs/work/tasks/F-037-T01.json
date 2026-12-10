@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-037-T01",
+  "parent": "F-037",
+  "title": "Apply the 12.0.0 and 12.1.0 upgrade notes",
+  "goal": "The coordinator runs the current harness",
+  "status": "implemented",
+  "dependsOn": [],
+  "acceptance": [
+    "Every upgrade note of 12.0.0 and 12.1.0 (project-harness CHANGELOG) done, including the coordinator-only ones for the retired solution dashboard",
+    ".harness.json version 12.1.0; every check and npm test pass"
+  ],
+  "resources": [
+    ".harness.json",
+    "tools",
+    "docs/agents",
+    "package.json",
+    ".github/workflows"
+  ],
+  "capabilities": [
+    "typescript",
+    "distributed-contracts",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 281
+    },
+    {
+      "pr": 319,
+      "note": "batch 9"
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}

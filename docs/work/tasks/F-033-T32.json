@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "F-033-T32",
+  "parent": "F-033",
+  "title": "Serve per-run review measures: tokens per session, skills used, findings still open",
+  "goal": "NERV can compare a review before and after (nerv:F-166-T12)",
+  "status": "closed",
+  "acceptance": [
+    "Needed by nerv:F-166-T12, which is blocked without it; found by NERV queue 1 on 2026-12-05",
+    "The live index returns, for each review or maintenance run of a project, its date, tokens per session, the skills it used and how many findings are still open; null when a value was not recorded",
+    "Tests committed failing first",
+    "2026-12-05, not started (NERV queue 1 batch 6): no source records these measures in git: token counts live in each machine's private work-usage store outside the checkout (kept private by the harness rule), and review results carry no fixed block for skills used or open findings. 🧑 Owner decision needed: where per-run measures come from (a small measures block in each review result, written by the reviewing agent; or NERV reading its local usage store with the coordinator serving only skills and open findings; or no token measure)",
+    "Owner 2026-12-06 in chat chose (b): NERV reads tokens per session from its own private usage store on the machine (never in git); the coordinator serves, per review or maintenance run, its date, the skills used and the findings still open, from the records; tokens are not served here",
+    "2026-12-06, implemented (Antigravity queue): each project_health review carries `runs`, oldest first: date, result, skills (a `skills` list in the run's JSON manifest or maintenance receipt, else null) and openFindings (active docs/work/records files naming the run's document, null when they cannot be read). Assumption, cheap to undo: no review format records skills yet, so skills read null until a review writes that list",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged, green main CI run 47689363084."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}

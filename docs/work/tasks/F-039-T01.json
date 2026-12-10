@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-039-T01",
+  "parent": "F-039",
+  "title": "The cross-project audit and gap review have an interval and come due",
+  "goal": "They cannot go quiet again",
+  "status": "verified",
+  "acceptance": [
+    "Owner 2026-12-07: \"schedule procedures too\", \"all projects\"",
+    "Declared with the harness's existing periodic reviews (reviews.crossProject: days 7, its dir and doc, as maintenance.md \"reviews.<name>.days\" says), no new mechanism: check:freshness and project_health then give its last run, next date, due or overdue like token, architecture and skills; the gap review is declared the same way",
+    "cross-project-audit.md and gap-review.md name the interval",
+    "2026-12-07, implemented: .harness.json reviews.cross-project and reviews.gap-review (days 7, dir docs/audits, doc the procedure page); cross-project-audit.md and gap-review.md name the interval. check:freshness now reports cross-project 11 days old (2026-11-26) and gap-review missing: both due, run by F-039-T02. project_health read only docs/reviews/<kind>; src/health.mjs now reads the dir and the flat <dir>/<date>-<kind>.md as check:freshness does (test/health.test.mjs committed failing first)",
+    "2026-12-08, verified: with the 2026-12-07 audits present check:freshness is quiet; with them moved aside (scratch worktree) it reports cross-project 12 days old (limit 7) and gap-review missing; main CI green (12ecc45a)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "docs/agents/cross-project-audit.md",
+    "docs/agents/gap-review.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 0,
+    "estimateAgentHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 282
+    },
+    {
+      "pr": 283
+    },
+    {
+      "pr": 284
+    },
+    {
+      "pr": 290
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}

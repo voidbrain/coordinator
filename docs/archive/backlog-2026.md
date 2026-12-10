@@ -2,6 +2,19 @@
 
 Closed records of the [backlog](../BACKLOG.md), in closing-date order. History, not current status.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 0 | 1 |
+| [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
+<!-- archive-recap:end -->
+
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-24
 
 ### F-005
@@ -674,6 +687,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 ---
 
+<a id="archive-week-2026-11-30"></a>
 ## Closed 2026-12-02
 
 ### B-006
@@ -1019,6 +1033,111 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### F-021
+
+**Solution-wide inventories of durable data and of credentials**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-05: #256 merged with green CI: check 7 of the cross-project audit reads BACKUPS and CREDENTIALS; F-021-T01 (#159) and F-021-T02 (#247) delivered both tables; check:fast green.
+
+| | |
+|---|---|
+| **Issue** | Durable data lives in several components with different backup states (nerv F-062: snapshots, off-host copies, owner drill pending; grover F-010: backup command, no schedule, SD card; fpvbuddy data until it moves; the hobo server), and credentials are spread over components (Telegram, APNs, Gmail OAuth, GitHub token, `OPENBANDO_AI_KEY`, hobo routing keys, bricks npm trusted publishing). No page lists them, so the owner cannot see which data has no restore drill or which credential has no revocation path. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), class C items C4 and C5; situation-gap rows X3 and X4; missing practice M8. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 15). |
+| **Reproduce** | Read [SOLUTION](https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION.md): no table of durable data, backup schedule, off-host copy or restore drill, and no list of credentials. |
+| **Check** | SOLUTION has a table of durable data (holder, what, backup schedule, off-host copy, last restore drill with a link or "never") (F-021-T01) and a table of credentials (name, holder component, place, rotation date, how to revoke; never a value) (F-021-T02); each row cites the record that owns the fix; unknown cells say unknown; the tables are linked from DOMAINS and the cross-project audit page reads them. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-05: #256 merged with green CI: check 7 of the cross-project audit reads BACKUPS and CREDENTIALS; F-021-T01 (#159) and F-021-T02 (#247) delivered both tables; check:fast green. 2026-12-05: `F-021-T03` closed: the [cross-project audit](../agents/cross-project-audit.md) gains check 7, which reads BACKUPS and CREDENTIALS and reports each store never drilled and each credential with an unknown rotation as a finding for its holder. Every part of the Check is met. 2026-12-05: `F-021-T02` closed in [#247](https://github.com/voidbrain/coordinator/pull/247): [docs/CREDENTIALS.md](../CREDENTIALS.md) lists eleven credentials (holder, place by name, last rotation or unknown, how to revoke, owning record), linked from SOLUTION and DOMAINS; a scan for token-like strings found none. The Check's last clause, the cross-project audit reading both tables, had no step: added as `F-021-T03`. 2026-12-02: `F-021-T01` completed — added [docs/BACKUPS.md](../BACKUPS.md) (linked from `docs/SOLUTION.md` and `docs/DOMAINS.md`) covering every durable store (`𖣂 nerv` SQLite, `🪴 Grover` hub SQLite on Calvary, `🚁 FPVBuddy` data, `🗺️ hobo` server SQLite + images, `🏚️ openbando` client export, Git) and rebuildable caches (coordinator live index, Hobo leg cache, Gauntlet run caches), plus recorded the missing Hobo backup as `🗺️ hobo:F-019`. Remaining: `F-021-T02` (table of credentials).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#159](https://github.com/voidbrain/coordinator/pull/159) (F-021-T01 backups inventory); [#92](https://github.com/voidbrain/coordinator/pull/92) (plan); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26; [#247](https://github.com/voidbrain/coordinator/pull/247); [#256](https://github.com/voidbrain/coordinator/pull/256) |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### B-013
+
+**A refresh PR waits forever once main moves: auto-merge needs it up to date and nothing updates it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-05: Superseded: F-033-T06 deleted the Refresh solution views workflow (owner 2026-12-05, "fine, if will be not needed"); B-013-T01 not built.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-05 by the agent after the owner asked "why coordinator has pr#219 6h ago?": the scheduled refresh PR #219 (opened 01:51 UTC, checks green, auto-merge on) was 38 commits behind main. Branch protection requires an up-to-date branch, so GitHub's auto-merge never fires, and the workflow, which runs only a few times a day although scheduled hourly, does not update the branch. |
+| **Reproduce** | Let the refresh workflow open its PR, then merge any other PR to main: the refresh PR stays open, green, with auto-merge on, until someone updates its branch (`node tools/merge-when-green.mjs 219` did). |
+| **Check** | A refresh PR behind main is brought up to date and merges on green without a person or an agent; or, if the dashboard file retires first (F-033-T06), the workflow and this record close with it. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-05: Superseded: F-033-T06 deleted the Refresh solution views workflow (owner 2026-12-05, "fine, if will be not needed"); B-013-T01 not built. 2026-12-05: recorded, unranked; #219 landed by hand with the lander. Owner 2026-12-05: not built; F-033-T06 deletes the refresh workflow and closes this record as superseded.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded in [#232](https://github.com/voidbrain/coordinator/pull/232); [#254](https://github.com/voidbrain/coordinator/pull/254) |
+| Opened | 2026-12-05 |
+| Verification | Pending |
+| Reviewed | 2026-12-05 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-07"></a>
+## Closed 2026-12-08
+
+### B-017
+
+**The live index reads no project-harness step**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-08: #287 merged (harness 12.2.1, test/harness-step-fields.test.mjs); after the index service update on 2026-12-08 the live index holds 297 project-harness steps and work_graph reports no problems (the five unknown-reference rows are gone).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07 cross-project audit (proposal C1): the copied reader (harness 11.0.0 `work-items.mjs`) refuses `F-127-T04.json` for the `category` field harness 12.1.0 added, and the whole repository then indexes with no steps (problem row "Invalid task identity/status"). The dashboard shows no harness work and three gap findings were false. |
+| **Reproduce** | On a copy of the index cache: `SELECT count(*) FROM steps WHERE repo='project-harness'` is 0 while harness main has 295 step files. |
+| **Check** | B-017-T01: after adopting harness 12.2.1, `work_graph` has project-harness steps and no such problem row. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-08: #287 merged (harness 12.2.1, test/harness-step-fields.test.mjs); after the index service update on 2026-12-08 the live index holds 297 project-harness steps and work_graph reports no problems (the five unknown-reference rows are gone). 2026-12-07: opened; first step B-016-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 

@@ -4,14 +4,15 @@
   "parent": "F-033",
   "title": "gap_review: shared-asset checks (UI library, shared domain logic, model evaluation cases)",
   "goal": "The gap review finds new work that bypasses a shared asset without a recorded reason",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Moved from project-harness:F-103 (owner decision 2026-12-05 in the NERV chat: close it there, build it in the live index, since solution.mjs retires with the dashboard file, F-033-T06). Design and evidence: project-harness archive, F-103; proposal docs/proposals/shared-asset-checks in this repository",
     "gap_review serves a fourth group of kinds: UI work in a project that names a shared UI library but does not use it, logic that bypasses a shared domain-logic repository, model-facing work with no evaluation case; each with evidence and a proposal naming the owning repository; a recorded skip (with its reason) is not a gap",
     "Where the shared assets are declared is decided first and stated in docs/SOLUTION.md; a material design choice goes to the owner",
     "Tests on fixture repositories, committed failing first; docs/SOLUTION.md names the kinds",
     "2026-12-05, waits for the owner's decision in F-033-T26: where the shared assets and their recorded skips are declared. (A) both in this repository's .solution.json (sharedAssets, with skips per component and reason): no component or template change, built here at once; (B) assets in .solution.json, skips in each component's .harness.json (docs/proposals/shared-asset-checks.md): a 🦺 Harness schema change and release first, then each component records its own skips. The agent proposes A, since F-103 closed in the template and nothing there reads the skips",
-    "2026-12-05, implemented in #234 on option A (F-033-T26). `.solution.json` `sharedAssets` declares 🧱 bricks (ui, @voidbrain/bricks) and 🤖 Gauntlet (evaluation, @voidbrain/gauntlet-protocol), each with `skips` [{ component, reason }]. gap_review reads each component's package.json, web/package.json and .harness.json, and .solution.json, from the local clones at the cached commit (read-tools recordTexts), and serves four kinds. Shared UI library not used: a UI framework dependency without the asset's package. Shared logic bypassed: a dependency on another component's package that is not a shared asset. Model-facing work without an evaluation case: an MCP server dependency and no `evaluations` in .harness.json. Shared-asset declaration invalid: an unknown component or kind, no package, or a skip without a reason. A skip with its reason is not a gap. Skips are per component (scope project): the checks read package files, so there is no per-record check for a record scope to skip; this is narrower than the T26 table. 🧊 blocks has no repository yet, so no logic asset is declared until it is in the manifest. Test: test/gap-review-shared.test.mjs, committed failing first. Docs: docs/SOLUTION.md (gap_review row) and docs/agents/gap-review.md (Shared-asset checks)"
+    "2026-12-05, implemented in #234 on option A (F-033-T26). `.solution.json` `sharedAssets` declares 🧱 bricks (ui, @voidbrain/bricks) and 🤖 Gauntlet (evaluation, @voidbrain/gauntlet-protocol), each with `skips` [{ component, reason }]. gap_review reads each component's package.json, web/package.json and .harness.json, and .solution.json, from the local clones at the cached commit (read-tools recordTexts), and serves four kinds. Shared UI library not used: a UI framework dependency without the asset's package. Shared logic bypassed: a dependency on another component's package that is not a shared asset. Model-facing work without an evaluation case: an MCP server dependency and no `evaluations` in .harness.json. Shared-asset declaration invalid: an unknown component or kind, no package, or a skip without a reason. A skip with its reason is not a gap. Skips are per component (scope project): the checks read package files, so there is no per-record check for a record scope to skip; this is narrower than the T26 table. 🧊 blocks has no repository yet, so no logic asset is declared until it is in the manifest. Test: test/gap-review-shared.test.mjs, committed failing first. Docs: docs/SOLUTION.md (gap_review row) and docs/agents/gap-review.md (Shared-asset checks)",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#222, #231, #234), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-033-T14",
@@ -43,7 +44,7 @@
     "estimate": "4 h agent",
     "basis": "Estimated 2026-12-05 at agent speed from project-harness:F-103's plan (about 13 h there, part of it now served by gap_review's frame). Not a measurement.",
     "reviewed": "2026-12-05",
-    "agentHours": 4,
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },

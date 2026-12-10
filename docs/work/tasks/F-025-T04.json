@@ -6,7 +6,7 @@
   "goal": "The owner confirms a drag in the card ends as the new order on the dashboard",
   "status": "planned",
   "acceptance": [
-    "With nerv:F-150 released, the owner drags one item in NERV's live index card, sees a PR open in voidbrain/coordinator that changes only docs/solution-order.json, merges it, and after npm run solution:refresh sees the new order on SOLUTION-DASHBOARD.md",
+    "With nerv:F-150 released, the owner drags one item in NERV's live index card, sees a PR open in voidbrain/coordinator that changes only docs/solution-order.json, merges it, and within 5 minutes sees the new order on 𖣂 NERV's Workshop Order tab (the dashboard file retired in F-033-T06)",
     "A page with the exact steps is written by T03 and set as ownerLink"
   ],
   "dependsOn": [

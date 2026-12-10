@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "Owner: let the live index's token read code-scanning and Dependabot alerts (for F-033-T23)",
   "goal": "project_health security-alerts reads counts instead of unknown",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "Found 2026-12-05 in F-033-T23: the token in ~/.coordinator-index/github-token answers the alert endpoints with an error, so security-alerts reads unknown for every repository. Only the owner can change the token's permissions.",
     "In GitHub, Settings, Developer settings, Fine-grained tokens, the live index's token: under Repository permissions set Code scanning alerts and Dependabot alerts to Read-only, and save. The token value does not change.",
-    "Check (paste in a terminal): curl -s -o /dev/null -w '%{http_code}\\n' -H \"Authorization: Bearer $(cat ~/.coordinator-index/github-token)\" 'https://api.github.com/repos/voidbrain/nerv/dependabot/alerts?state=open&per_page=1'. Expected: 200. Then, after the next rebuild of a repository, its security-alerts entry shows counts."
+    "Check (paste in a terminal): curl -s -o /dev/null -w '%{http_code}\\n' -H \"Authorization: Bearer $(cat ~/.coordinator-index/github-token)\" 'https://api.github.com/repos/voidbrain/nerv/dependabot/alerts?state=open&per_page=1'. Expected: 200. Then, after the next rebuild of a repository, its security-alerts entry shows counts.",
+    "2026-12-05, done by the owner: the live index token gained Code scanning alerts and Dependabot alerts read (fine-grained token, Repository permissions); read back by the agent: repos/voidbrain/nerv/code-scanning/alerts and /dependabot/alerts both answer 200 (were 403). The token value did not change"
   ],
   "dependsOn": [
     "F-033-T23"
@@ -28,11 +29,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-05. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-05. Not a measurement. Closed 2026-12-05: done by the owner, read back by the agent.",
     "reviewed": "2026-12-05",
-    "ownerHours": 0.25,
-    "ownerKind": "procedure"
+    "ownerHours": 0,
+    "ownerKind": "procedure",
+    "agentHours": 0
   },
   "areas": [
     "live-index-migration"

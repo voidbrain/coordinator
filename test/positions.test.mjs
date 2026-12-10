@@ -103,9 +103,9 @@ test('work_graph nodes carry a placement: Now, then area by area, then the rest 
     .filter((n) => n.placement !== null)
     .sort((x, y) => x.placement - y.placement)
     .map((n) => n.id);
-  // Now first (its home area keeps it in the positions list); beta:core comes first among the areas; within alpha:core
-  // the positioned F-001-T02, then the unpositioned F-001-T01 by ID; then every other node by ID.
-  assert.deepEqual(placed.slice(0, 4), ['alpha:F-001-T03', 'beta:F-003-T02', 'alpha:F-001-T02', 'alpha:F-001-T01']);
+  // Now first (its home area keeps it in the positions list), after its open blocker F-001-T02 (B-020); beta:core comes
+  // first among the areas; within alpha:core the unpositioned F-001-T01 by ID; then every other node by ID.
+  assert.deepEqual(placed.slice(0, 4), ['alpha:F-001-T02', 'alpha:F-001-T03', 'beta:F-003-T02', 'alpha:F-001-T01']);
   assert.equal(placed.length, g.nodes.length, 'every node has a placement');
   const rest = placed.slice(4);
   assert.deepEqual(rest, [...rest].sort());
@@ -170,5 +170,47 @@ test('B-012: inside an area, unpositioned steps follow the priority, then depend
   assert.deepEqual(
     [...nodes].sort((a, b) => a.placement - b.placement).map((n) => n.id.slice(6)),
     ['F-009-T01', 'F-002-T03', 'F-002-T01', 'F-001-T01', 'F-005-T01', 'F-004-T01'],
+  );
+});
+
+test('B-020: an open blocker is placed before every open step that waits on it, across areas', async () => {
+  const { placeNodes } = await import('../src/positions.mjs');
+  const node = (id, area, dependsOn = [], state = 'available') => ({
+    id: `alpha:${id}`,
+    repo: 'alpha',
+    parent: id.slice(0, 5),
+    area,
+    rank: null,
+    state,
+    dependsOn: dependsOn.map((d) => `alpha:${d}`),
+  });
+  // core comes first (F-002-T01 before F-001-T01: fewer dependencies); F-001-T01 waits on F-007-T01 (late), which waits on F-008-T01 (late); F-002-T01 waits on
+  // a done step, which keeps its place; F-003-T01 is pinned and waits on F-009-T01.
+  const nodes = [
+    node('F-001-T01', 'core', ['F-007-T01']),
+    node('F-002-T01', 'core', ['F-006-T01']),
+    node('F-003-T01', 'late', ['F-009-T01']),
+    node('F-005-T01', 'late'),
+    node('F-006-T01', 'late', [], 'done'),
+    node('F-007-T01', 'late', ['F-008-T01']),
+    node('F-008-T01', 'late'),
+    node('F-009-T01', 'late'),
+  ];
+  placeNodes(nodes, { now: ['alpha:F-003-T01'], areas: { 'alpha:late': ['alpha:F-005-T01'] } }, [
+    'alpha:core',
+    'alpha:late',
+  ]);
+  assert.deepEqual(
+    [...nodes].sort((a, b) => a.placement - b.placement).map((n) => [n.id.slice(6), n.pinned]),
+    [
+      ['F-009-T01', false],
+      ['F-003-T01', true],
+      ['F-002-T01', false],
+      ['F-008-T01', false],
+      ['F-007-T01', false],
+      ['F-001-T01', false],
+      ['F-005-T01', false],
+      ['F-006-T01', false],
+    ],
   );
 });

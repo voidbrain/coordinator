@@ -4,10 +4,11 @@
   "parent": "F-032",
   "title": "The live screen shows the solution order",
   "goal": "The full page shows the order with live state per item",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The live index screen lists the order (rank, reference linked to its record, note, live status) from the cache",
-    "Test on the rendered page; no backlog IDs as user prose beyond the references themselves"
+    "Test on the rendered page; no backlog IDs as user prose beyond the references themselves",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#181), green main CI run 47689363084."
   ],
   "dependsOn": [
     "F-032-T01"

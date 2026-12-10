@@ -8,18 +8,18 @@ The project is **Coordinator**, the solution coordinator for the voidbrain proje
 - Components are listed in [.solution.json](.solution.json) (`nerv`, `gauntlet-protocol`, `project-harness`, `fpvbuddy`, `grover`, `openbando`, `hobo`, `bricks`). [docs/SOLUTION.md](docs/SOLUTION.md) owns the contracts and integration acceptance between them; [docs/DOMAINS.md](docs/DOMAINS.md) maps each project's domains and the shared ones.
 - [docs/BACKLOG.md](docs/BACKLOG.md) holds cross-repository work only: contracts, version compatibility, end-to-end acceptance, coordination. Implementation work goes in the component's own backlog. It is generated (`npm run work:build`) from `docs/work/records/<ID>.md` and the step files `docs/work/tasks/<ID>-T*.json`, which carry agent and owner hours; edit those, never the ledger. <!-- project -->
 - The gap review proposes missing records and steps to the repositories that would own them; the owner decides which are created ([gap review](docs/agents/gap-review.md)).
-- The dashboard sums remaining agent and owner hours across all backlogs, the coordinator's included: hours only, never a percentage, labelled as each project's own estimates, and "at least" when a backlog cannot be read. Its agent runway counts agent steps doable before a block, across repositories (`repo:ID` prerequisites). <!-- project -->
-- Generated, never edited by hand: [docs/SOLUTION-DASHBOARD.md](docs/SOLUTION-DASHBOARD.md) (`tools/solution.mjs`, from the template, in the owner's layout since 10.21.0; it also drops Done order items). `npm run solution:refresh` rewrites it from GitHub. The project's own overview was retired in F-004-T05. <!-- project -->
+- The live index sums remaining agent and owner hours across all backlogs, the coordinator's included: hours only, never a percentage, labelled as each project's own estimates, and "at least" when a backlog cannot be read. Its agent runway counts agent steps doable before a block, across repositories (`repo:ID` prerequisites). <!-- project -->
+- The solution views are the live index's read tools, rendered by 𖣂 NERV's Workshop (/workshop): order, runway, blocks, owner steps, project health, gap review, remaining hours and sources. The generated `docs/SOLUTION-DASHBOARD.md`, its hourly refresh workflow and `solution:refresh` were retired in F-033-T06 (owner 2026-12-03); the project's own overview in F-004-T05. <!-- project -->
 
 ### Solution order
 
 - [docs/solution-order.json](docs/solution-order.json) is the owner's order across all repositories: references `repo:ID`, top = next; its rules are in the [solution profile](docs/agents/solution-profile.md), "Solution order". <!-- project -->
 - An item may be ordered before its record merges: its note starts with "pending: <where it is>", and the note goes when the record lands. <!-- project -->
-- Taking the first ready item and changing the order only on the owner's instruction are rules of the [solution profile](docs/agents/solution-profile.md), "Solution order". Here a ready item is marked ▶ in the dashboard; read its record first: Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early. A reorder lands as a small PR that changes only the order, and the order holds references only, no status. <!-- project -->
+- Taking the first ready item and changing the order only on the owner's instruction are rules of the [solution profile](docs/agents/solution-profile.md), "Solution order". Here the live index gives each item's state (`work_graph`, shown on 𖣂 NERV's Workshop Order tab); read its record first: Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early. A reorder lands as a small PR that changes only the order, and the order holds references only, no status. <!-- project -->
 
 ### Adding things
 
-- **A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`, checkout `path`, `ref`, `backlog`), describe its contracts in `docs/SOLUTION.md`, run `npm run solution:refresh` and commit the regenerated views.
+- **A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`, checkout `path`, `ref`, `backlog`), describe its contracts in `docs/SOLUTION.md` and run `npm run check:solution`.
 - **A cross-repository record**: a B-/F- record in `docs/BACKLOG.md` with a `| Components | repo:ID, … |` row in its details; `npm run check:solution` then checks each link exists.
 
 ### Checks before you finish
@@ -30,6 +30,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 **What the agent does on its own, and what it asks first.** These rules load with this file in every session; the procedures below are read when they apply, never in place of these rules.
 - On its own: branch from `main` in a separate `git worktree` (every task, single or parallel: the primary checkout stays on `main` with no edits of its own, because a running service, another session or the owner may rely on it; put worktrees in a sibling directory or under `.claude/worktrees/`; a project names what relies on its primary checkout with a project line), commit, push its branches, open PRs against `main` (then name the PR by its number in the records it touches, and push that before the checks finish), resolve conflicts on its own PRs, land its own PR through the landing queue once every check on it has passed and GitHub can merge it: one lander merges ready PRs one at a time, with at most two in CI ([parallel work](docs/agents/parallel-work.md), "Landing queue"; `node tools/merge-when-green.mjs <PR>…` waits for the checks and stops on any failing check or conflict), delete merged branches and their worktrees, reconcile and close backlog records.
 - Asks first: material changes to an adopted upfront feature plan (BACKLOG-RULES, "Optional upfront feature plans"); a decision or check a record marks 🧑; repository settings (branch protection, required checks, secrets) and dismissing a code-scanning alert; rewriting published history or force-pushing; deleting what it did not create; a harness change it cannot place as project or template ("Changing a harness file").
+- Before it ends a session or removes a worktree, it stops every process it started there (tests, watchers, servers, landers such as `merge-when-green`): a process left running holds the folder, the ports and the machine for the next session.
 - Never: merge with a failing or pending check, or bypass the branch protection. A project narrows this list with a project line.
 - Never, from this repository: edit, push to or open PRs on a component repository or the template, or change a component checkout (reads only). <!-- project -->
 - Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does the same before the command runs). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
@@ -39,10 +40,9 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 ```bash
 npm run check:freshness   # first, at session start: backlog behind main, merged branches, audit age
 npm run check:fast        # format, lint, tests, backlog, rules, tooling, maintenance, order, manifest and links <!-- project -->
-npm test                  # the refresh branch preparation and the auto-merge guard <!-- project -->
+npm test                  # the live index, the reorder job and the project's own tools <!-- project -->
 npm run check:backlog     # active record layout and lifecycle cues
 npm run check:solution    # manifest, component sources on GitHub and Components links <!-- project -->
-npm run solution:refresh  # regenerate the dashboard from GitHub and drop Done order items; commit both <!-- project -->
 npm run format:check      # Prettier on the project's own tools and tests; `npm run format` fixes it <!-- project -->
 npm run lint              # ESLint on the same files (copied harness tools excluded) <!-- project -->
 npm run check:tooling     # a formatter check and a linter exist and run in CI (required for every stack)
@@ -102,7 +102,7 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 
 ### Known pitfalls
 
-- The views are snapshots, refreshed daily by the Refresh solution views workflow as a PR (or by `npm run solution:refresh`); read the snapshot time before acting on a state. <!-- project -->
+- The live index is a cache of each repository's `main`, fetched every 5 minutes; read its snapshot time before acting on a state. <!-- project -->
 - A component's local checkout can be behind GitHub, and the manifest's checkout paths are relative to the primary checkout `~/Projects/coordinator` (a worktree has no siblings there). The npm scripts read GitHub (`--remote`); a plain `node tools/solution.mjs check` reads local checkouts and says "local checkout, not fetched". <!-- project -->
 
 ## Area notes
@@ -111,7 +111,7 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 
 | Area | Covers |
 |---|---|
-| Solution views | `.solution.json`, `docs/solution-order.json`, the generated dashboard, the refresh workflow and its guard |
+| Solution views | `.solution.json`, `docs/solution-order.json`, `tools/solution.mjs check` |
 | Cross-repository backlog | `docs/BACKLOG.md`, `docs/SOLUTION.md`, contracts and integration acceptance |
 
 ## Privacy

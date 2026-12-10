@@ -1,17 +1,17 @@
 # Cross-project audit
 
-Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same refresh.
+Project procedure (not from the harness template). Read before you run a cross-project audit or turn its findings into proposals. It runs together with the [gap review](gap-review.md), on the same day, every 7 days: `reviews.cross-project` in `.harness.json` makes `check:freshness` report it due from the latest `docs/audits/<date>-cross-project.md`.
 
-Each component audits itself ([audit](audit.md)), and the gap review finds steps missing between components ([solution gaps](solution-gaps.md)). Neither checks that the repositories agree with each other: a plan written before a later decision, a step waiting on work another repository already delivered, a producer and a consumer that expect different things. This audit does. Like the gap review, it reads and proposes; the coordinator edits no component.
+Each component audits itself ([audit](audit.md)), and the gap review finds steps missing between components (the live index's `gap_review`). Neither checks that the repositories agree with each other: a plan written before a later decision, a step waiting on work another repository already delivered, a producer and a consumer that expect different things. This audit does. Like the gap review, it reads and proposes; the coordinator edits no component.
 
 ## Run it
 
-1. Refresh the views and run the gap review first: `GH_TOKEN=$(gh auth token) npm run solution:refresh`, then [gap review](gap-review.md), "Run it".
+1. Run the gap review first: [gap review](gap-review.md), "Run it".
 2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
-3. Run the six checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI.
+3. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
 4. Record the run on the current cross-project audit record (`coordinator:F-017` for the first run): the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
 
-## The six checks
+## The seven checks
 
 ### 1. Cross-references
 
@@ -21,7 +21,7 @@ A step or record that depends on another repository's step or record (`repo:ID` 
 - **missing**: not in that backlog, active or archived (a wrong ID). The gap review's "Prerequisite missing or unknown" kind already lists these; confirm them here, do not report them twice.
 - **delivered but still open**: the other repository's PR delivered the work, but its step is still open there. Example (2026-11-26): `fpvbuddy:F-005` waited on `nerv:F-101-T04`, which FPVBuddy#17 had delivered. The proposal goes to the repository that owns the open step.
 
-Read the referenced item's status in its own backlog, not in the dashboard alone: the dashboard is a snapshot.
+Read the referenced item's status in its own backlog, not in the live index alone: the index is a cache.
 
 ### 2. Decisions
 
@@ -46,7 +46,7 @@ Use the [shared-asset checks](gap-review.md#shared-asset-checks) in the gap revi
 
 ### 5. Audit cadence
 
-The cadence rule (interval, default and `enforce`) is owned by [audit](audit.md); the values live in each repository's `.harness.json` `audit` settings. Read the dashboard's audit gaps once project-harness F-104-T03 reports them; until then, apply `audit.md`: for each component, read `docs/audits/*.audit.json` on `main` and its `audit` settings, and list per repository:
+The cadence rule (interval, default and `enforce`) is owned by [audit](audit.md); the values live in each repository's `.harness.json` `audit` settings. The live index's `project_health` tool gives each audit against its interval; check it against `audit.md`: for each component, read `docs/audits/*.audit.json` on `main` and its `audit` settings, and list per repository:
 
 - the date of its last full audit (manifest `kind: full`), and of its last audit of any kind;
 - **overdue**: its last full audit is older than its `days`;
@@ -66,6 +66,15 @@ Checks that exist but do not run, or cannot fail. First run: [dormant checks 202
 - **CI that does not run**: workflows disabled (`gh workflow list --all`), and scheduled workflows whose last scheduled run is missing, cancelled or older than their cron.
 
 The proposal is a setting to enable, a CI step to add, a new `B-` record in the owning repository, or a false positive with its reason.
+
+### 7. Backups and credentials
+
+Read [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md) and report, as a finding for the repository that holds the store or the credential:
+
+- each durable store whose last restore drill is "never";
+- each credential whose last rotation is "unknown".
+
+A row that names an owning record already open there is reported with that record, not as a new one; a row with no owning record ("none yet") is a proposal for a record in the holder's repository. A row that no longer matches the holder's `main` (a store moved, a credential retired) is a correction to this repository's page, made here.
 
 ## Turn findings into proposals
 

@@ -11,6 +11,8 @@ import { buildLocal } from '../tools/backlog-index.mjs';
 import { addHealth, localReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
+import { addStepDates } from './step-dates.mjs';
+import { addClaims, CLAIMS_REF } from './claims.mjs';
 
 const run = promisify(execFile);
 const ASKPASS =
@@ -27,7 +29,8 @@ export function askpass(data) {
   return file;
 }
 
-// Creates the bare clone once, then fetches `s.ref` with its history (no tags) and answers its commit: project_health
+// Creates the bare clone once, then fetches `s.ref` with its history and its v* tags (F-033-T31: the newest release;
+// no other tags) and answers its commit: project_health
 // dates files and reads the commits since the backlog header (B-014). A clone left shallow by an earlier version is
 // deepened once; later fetches stay incremental. A failure
 // throws a short reason and leaves the clone as it was. (Fixtures point github.com elsewhere with git's insteadOf.)
@@ -46,7 +49,17 @@ export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) 
   await git('symbolic-ref', 'HEAD', branch);
   try {
     const deepen = (await git('rev-parse', '--is-shallow-repository')) === 'true' ? ['--unshallow'] : [];
-    await git('-c', 'credential.helper=', 'fetch', '-q', ...deepen, '--no-tags', 'origin', `+${branch}:${branch}`);
+    await git(
+      '-c',
+      'credential.helper=',
+      'fetch',
+      '-q',
+      ...deepen,
+      '--no-tags',
+      'origin',
+      `+${branch}:${branch}`,
+      '+refs/tags/v*:refs/tags/v*',
+    );
   } catch (e) {
     const why = e.killed
       ? `timed out after ${timeout} ms`
@@ -55,6 +68,12 @@ export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) 
           .split('\n')
           .pop() || e.message;
     throw Error(`git fetch failed: ${why.slice(0, 200)}`);
+  }
+  // F-033-T30: the project's claims branch, when it has one; gone upstream, it goes here too.
+  try {
+    await git('-c', 'credential.helper=', 'fetch', '-q', '--no-tags', 'origin', `+${CLAIMS_REF}:${CLAIMS_REF}`);
+  } catch {
+    await git('update-ref', '-d', CLAIMS_REF).catch(() => {});
   }
   return git('rev-parse', '--verify', `${branch}^{commit}`);
 }
@@ -146,6 +165,8 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addHealth(file, s.repo, (sha) => localReader(dir, sha), { branch: s.ref, token, fetch });
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
+  await addStepDates(file, s.repo, dir);
+  await addClaims(file, s.repo, dir);
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });
 }
 

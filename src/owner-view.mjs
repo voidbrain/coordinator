@@ -1,5 +1,5 @@
 // F-033-T02: the owner view on the live page, computed from the work graph (src/work-graph.mjs) instead of the
-// dashboard file, with the states and runway of harness solution-dashboard-views.md: each open step is Ready (an agent
+// dashboard file, with the states and runway of harness solution-dashboard-views.md (retired in v12.0.0): each open step is Ready (an agent
 // can start it), Owner (the owner's procedure or decision), Waiting (on work that can still move) or Blocked (its chain
 // reaches an owner step, an unknown or unavailable prerequisite, a cycle or a record marked Blocked, named as its
 // block); the agent runway per repository counts Ready and Waiting agent hours, never work behind a block.
@@ -10,11 +10,18 @@ const BLOCK_WORDS = {
   unavailable: 'unavailable prerequisite',
   cycle: 'cycle',
   'record-blocked': 'record marked Blocked',
+  date: 'date not reached',
 };
 
 const isOwner = (n) => n.lane === 'owner' || Boolean(n.ownerKind);
+// F-033-T30: a night run or an evaluation is neither the owner's nor a coding agent's: it can start, but no agent runs
+// it and the runway leaves it out.
+const NOT_AGENT = new Set(['night-run', 'evaluation']);
+const isAgent = (n) => !isOwner(n) && !NOT_AGENT.has(n.category);
 
-export function ownerView(graph) {
+// F-033-T15: `today` (YYYY-MM-DD) is the day a step's notBefore is compared with; a date ahead is a block that only
+// waits, so the step and what follows it read Waiting, never Blocked, and the runway leaves them out.
+export function ownerView(graph, today) {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const open = graph.nodes.filter((n) => n.state !== 'done');
   const openIds = new Set(open.map((n) => n.id));
@@ -36,7 +43,9 @@ export function ownerView(graph) {
     if (trail.has(id)) return null;
     trail.add(id);
     const node = byId.get(id);
-    let found = cause.get(id) ?? null;
+    let found =
+      cause.get(id) ??
+      (node?.notBefore && today && node.notBefore > today ? { kind: 'date', id: node.notBefore } : null);
     for (const p of node?.dependsOn ?? []) {
       if (found) break;
       if (!openIds.has(p)) continue;
@@ -53,10 +62,11 @@ export function ownerView(graph) {
   const states = new Map();
   for (const n of open) {
     if (isOwner(n)) states.set(n.id, { state: 'Owner', block: null });
+    else if (!isAgent(n)) states.set(n.id, { state: 'Not agent', block: blockOf(n.id) });
     else {
       const block = blockOf(n.id);
       states.set(n.id, {
-        state: block ? 'Blocked' : n.state === 'available' ? 'Ready' : 'Waiting',
+        state: block?.kind === 'date' ? 'Waiting' : block ? 'Blocked' : n.state === 'available' ? 'Ready' : 'Waiting',
         block,
       });
     }
@@ -67,8 +77,8 @@ export function ownerView(graph) {
   const nothingToDo = [];
   for (const repo of repos) {
     const mine = open.filter((n) => n.repo === repo);
-    const agent = mine.filter((n) => !isOwner(n));
-    const runnable = agent.filter((n) => states.get(n.id).state !== 'Blocked');
+    const agent = mine.filter(isAgent);
+    const runnable = agent.filter((n) => !states.get(n.id).block);
     const hours = runnable.filter((n) => !n.estimateMissing).reduce((h, n) => h + (n.remainingHours ?? 0), 0);
     const seen = new Set();
     const repoBlocks = [];

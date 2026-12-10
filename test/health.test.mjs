@@ -175,9 +175,10 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  // F-033-T16 added `result` to each review (deliberate); its own test checks it, this one its other fields.
+  // F-033-T16 added `result` and F-033-T32 `runs` to each review (deliberate); their own tests check them, this one
+  // the other fields.
   assert.deepEqual(
-    JSON.parse(h.reviews).map(({ result: _, ...r }) => r),
+    JSON.parse(h.reviews).map(({ result: _, runs: __, ...r }) => r),
     [
       { kind: 'audit', last: '2026-11-25', days: 7 },
       { kind: 'maintenance', last: '2026-11-30', days: 7 },
@@ -185,6 +186,38 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
       { kind: 'skills', last: null, days: 30 },
     ],
   );
+});
+// F-039-T01: a review with its own "dir" is read where check:freshness reads it: <dir>/<kind>/<date>.md and the flat
+// <dir>/<date>-<kind>.md; other reports in that folder are not its runs.
+test('F-039-T01: a review with a dir reads its flat dated reports there, as check:freshness does', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      reviews: { 'cross-project': { days: 7, dir: 'docs/audits/' }, 'gap-review': { days: 7, dir: 'docs/audits' } },
+    }),
+  };
+  const dirs = {
+    'docs/audits': [
+      '2026-11-26-cross-project.md',
+      '2026-11-26-dormant-checks.md',
+      '2026-12-03-full.md',
+      '2099-01-01-cross-project.md',
+    ],
+    'docs/audits/cross-project': ['2026-11-19.md'],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-07',
+  });
+  const byKind = Object.fromEntries(JSON.parse(h.reviews).map((r) => [r.kind, r]));
+  assert.equal(byKind['cross-project'].last, '2026-11-26');
+  assert.equal(byKind['cross-project'].result, 'docs/audits/2026-11-26-cross-project.md');
+  assert.deepEqual(
+    byKind['cross-project'].runs.map((r) => r.result),
+    ['docs/audits/cross-project/2026-11-19.md', 'docs/audits/2026-11-26-cross-project.md'],
+  );
+  assert.equal(byKind['gap-review'].last, null, "another review's report is not its run");
+  assert.deepEqual(byKind['gap-review'].runs, []);
 });
 test('F-033-T16: each review names the document its last run wrote, or null', async () => {
   const files = {
@@ -215,6 +248,67 @@ test('F-033-T16: each review names the document its last run wrote, or null', as
       ['skills', null],
     ],
   );
+});
+
+// F-033-T32 (owner 2026-12-06 chose (b), coordinator#272): each review lists its runs, oldest first, with the date, the
+// skills the run recorded (a `skills` list in its manifest or receipt, else null) and how many active records still
+// name its document (null when the records cannot be read); tokens are never served here.
+test('F-033-T32: each review serves its runs: date, skills used and findings still open', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      audit: { days: 7 },
+      maintenance: { reviewDays: 7 },
+      reviews: { token: { days: 30 } },
+    }),
+    'docs/agents/maintenance-review.json': JSON.stringify({
+      reviewed: '2026-11-30T10:00:00.000Z',
+      skills: ['rule-review'],
+    }),
+    'docs/audits/2026-11-25-full.audit.json': JSON.stringify({ skills: ['security-scan', 'coverage'] }),
+    'docs/work/records/B-001.md': 'Found in docs/audits/2026-11-25-full.md, finding 2.',
+    'docs/work/records/F-002.md': 'From docs/audits/2026-11-25-full.md and docs/reviews/token/2026-11-01.md.',
+    'docs/work/records/F-003.md': 'Unrelated.',
+  };
+  const dirs = {
+    'docs/audits': ['2026-11-20.md', '2026-11-25-full.audit.json', '2026-11-25-full.md', '2099-01-01.md'],
+    'docs/reviews/token': ['2026-11-01.md'],
+    'docs/work/records': ['B-001.md', 'F-002.md', 'F-003.md'],
+  };
+  const read = async (p) => files[p] ?? null;
+  const list = async (d) => dirs[d] ?? [];
+  const h = await healthOf({ read, list, readAll: async (ps) => ps.map((p) => files[p] ?? null), today: '2026-12-04' });
+  assert.deepEqual(
+    JSON.parse(h.reviews).map((r) => [r.kind, r.runs]),
+    [
+      [
+        'audit',
+        [
+          { date: '2026-11-20', result: 'docs/audits/2026-11-20.md', skills: null, openFindings: 0 },
+          {
+            date: '2026-11-25',
+            result: 'docs/audits/2026-11-25-full.md',
+            skills: ['security-scan', 'coverage'],
+            openFindings: 2,
+          },
+        ],
+      ],
+      [
+        'maintenance',
+        [
+          {
+            date: '2026-11-30',
+            result: 'docs/agents/maintenance-review.json',
+            skills: ['rule-review'],
+            openFindings: 0,
+          },
+        ],
+      ],
+      ['token', [{ date: '2026-11-01', result: 'docs/reviews/token/2026-11-01.md', skills: null, openFindings: 1 }]],
+    ],
+  );
+  // without a way to read the records, open findings are unknown, never zero
+  const blind = await healthOf({ read, list, today: '2026-12-04' });
+  assert.equal(JSON.parse(blind.reviews)[2].runs[0].openFindings, null);
 });
 
 // F-033-T20 (owner 2026-12-05: "t20 event"): the rule review and the behaviour checks have no interval in the template,
@@ -503,4 +597,47 @@ test('F-033-T25: a shallow clone dates no file', async (t) => {
   const full = localReader(dir, git(dir, 'rev-parse', 'HEAD'));
   assert.match((await full.changed('docs/a.md')) ?? '', /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(await localReader(thin, git(thin, 'rev-parse', 'HEAD')).changed('docs/a.md'), null);
+});
+
+// F-033-T31: the package.json dependency on @voidbrain/bricks, and the newest vX.Y.Z tag the reader knows.
+test('F-033-T31: healthOf reads the Bricks dependency and the newest release tag', async () => {
+  const pkg = (deps) => ({ '.harness.json': '{}', 'package.json': JSON.stringify(deps) });
+  const of = async (files, tags) =>
+    healthOf({ read: async (p) => files[p] ?? null, list: async () => [], tags, today: '2026-12-05' });
+  assert.equal((await of(pkg({ dependencies: { '@voidbrain/bricks': '0.9.2' } }))).bricks_version, '0.9.2');
+  assert.equal((await of(pkg({ devDependencies: { '@voidbrain/bricks': '^0.8.0' } }))).bricks_version, '^0.8.0');
+  assert.equal((await of(pkg({ dependencies: { other: '1.0.0' } }))).bricks_version, null);
+  assert.equal((await of({})).bricks_version, null);
+  assert.equal((await of({ 'package.json': '{ no' })).bricks_version, null);
+  const tagged = await of({}, async () => ['v0.9.2', 'v0.10.0', 'v0.9.10', 'nightly', 'v1.0.0-rc.1']);
+  assert.equal(tagged.release_tag, 'v0.10.0');
+  assert.equal((await of({})).release_tag, null);
+});
+
+// B-018-T01: the backlog header and its commits carry local days; healthOf's own today is the local day too, so in
+// the hour after local midnight (still yesterday in UTC) a header written today is not "in the future".
+test('B-018-T01: just after local midnight, a backlog header reviewed today is not unknown', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'midnight '));
+  const zone = process.env.TZ;
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+  const dir = join(root, 'alpha');
+  repository(dir, 'alpha', { '.harness.json': { workItems: { enabled: true } }, 'src/a.txt': '1' });
+  const base = git(dir, 'rev-parse', 'HEAD');
+  put(
+    dir,
+    'docs/BACKLOG.md',
+    `# Invented backlog\n\nCurrent work ledger, reviewed 9 December 2026 against main \`${base.slice(0, 7)}\`. Fixture.\n`,
+  );
+  git(dir, 'commit', '-qam', 'reconcile');
+  const head = git(dir, 'rev-parse', 'HEAD');
+  process.env.TZ = 'Europe/Rome';
+  // 00:20 on 9 December in Rome is 23:20 on 8 December in UTC.
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-08T23:20:00Z') });
+  const health = await healthOf({ ...localReader(dir, head) });
+  const freshness = JSON.parse(health.activities).find((a) => a.kind === 'backlog-freshness');
+  assert.deepEqual([freshness.state, freshness.last], ['fine', '2026-12-09']);
 });

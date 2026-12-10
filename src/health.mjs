@@ -8,6 +8,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { calibrate, estimationDefaults } from '../tools/work-items.mjs';
+import { localDay } from './work-graph.mjs';
 
 const COLUMNS = [
   'repo',
@@ -18,6 +19,8 @@ const COLUMNS = [
   'reviews',
   'activities',
   'solution',
+  'bricks_version',
+  'release_tag',
 ];
 const SHA = /^[a-f0-9]{40}$/;
 
@@ -35,8 +38,10 @@ export async function healthOf({
   lastJob,
   landed,
   descends,
+  tags,
   names = [],
-  today = new Date().toISOString().slice(0, 10),
+  // B-018-T01: the local day, as the backlog header and git's commit days (%cs) are; never the UTC day.
+  today = localDay(),
 }) {
   let harness = null;
   try {
@@ -60,10 +65,46 @@ export async function healthOf({
   };
   const audit = await newestFile('docs/audits');
   const lastAudit = audit.last;
+  // F-033-T32 (owner 2026-12-06 chose (b)): each run of a review, oldest first: its date, its document, the skills it
+  // recorded (a `skills` list in its JSON manifest or receipt, else null) and how many active records still name its
+  // document (null when the records cannot be read). Tokens are never served here: NERV reads its own private store.
+  const recordNames = (await list('docs/work/records')).filter((f) => f.endsWith('.md'));
+  const recordTexts = readAll ? await readAll(recordNames.map((f) => `docs/work/records/${f}`)) : null;
+  const skillsOf = (v) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? v : null);
+  const json = async (path) => {
+    try {
+      return JSON.parse((await read(path)) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  const run = (date, result, skills) => ({
+    date,
+    result,
+    skills: skillsOf(skills),
+    openFindings: recordTexts ? recordTexts.filter((t) => typeof t === 'string' && t.includes(result)).length : null,
+  });
+  const runsOf = async (dir, only) => {
+    const names = only ?? (await list(dir));
+    const dated = names.filter((f) => {
+      const d = /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1];
+      return d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today;
+    });
+    const stem = (f) => f.replace(/(\.[a-z]+)?\.(md|json)$/, '');
+    const runs = [];
+    for (const f of dated.filter(
+      (f) => f.endsWith('.md') || !dated.some((m) => m.endsWith('.md') && stem(m) === stem(f)),
+    )) {
+      const manifest = f.endsWith('.json') ? f : dated.find((m) => m.endsWith('.json') && stem(m) === stem(f));
+      runs.push(run(f.slice(0, 10), `${dir}/${f}`, manifest ? (await json(`${dir}/${manifest}`))?.skills : null));
+    }
+    return runs.sort((a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result));
+  };
   // F-033-T09: each periodic review with its newest dated evidence and its interval from .harness.json.
   const days = (v) => (Number.isInteger(v) && v > 0 ? v : null);
   const reviews = [];
-  if (days(harness?.audit?.days)) reviews.push({ kind: 'audit', ...audit, days: harness.audit.days });
+  if (days(harness?.audit?.days))
+    reviews.push({ kind: 'audit', ...audit, days: harness.audit.days, runs: await runsOf('docs/audits') });
   let receipt = null;
   try {
     receipt = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null');
@@ -80,11 +121,22 @@ export async function healthOf({
       last,
       result: last ? 'docs/agents/maintenance-review.json' : null,
       days: harness.maintenance.reviewDays,
+      runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt.skills)] : [],
     });
   }
+  // F-039-T01: as check:freshness reads them: <dir>/<kind>/<date>.md and the flat <dir>/<date>-<kind>.md (dir defaults
+  // to docs/reviews; a dir that is not a plain relative path is ignored).
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
-    if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days))
-      reviews.push({ kind, ...(await newestFile(`docs/reviews/${kind}`)), days: r.days });
+    if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days)) {
+      const given = typeof r.dir === 'string' ? r.dir.replace(/\/+$/, '') : '';
+      const dir = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*$/i.test(given) ? given : 'docs/reviews';
+      const flat = (await list(dir)).filter((f) => f.endsWith('.md') && f.slice(10) === `-${kind}.md`);
+      const runs = [...(await runsOf(`${dir}/${kind}`)), ...(await runsOf(dir, flat))].sort(
+        (a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result),
+      );
+      const top = runs.at(-1);
+      reviews.push({ kind, last: top?.date ?? null, result: top?.result ?? null, days: r.days, runs });
+    }
   // F-033-T20 (owner 2026-12-05, "t20 event"): the template gives the rule review and the behaviour checks no interval,
   // so they are event-driven: `last` from evidence the project keeps (a rule outcome in its maintenance receipt), else
   // unknown, never fine; no `next`. The behaviour checks are listed when a runner is set; their runs are local only.
@@ -191,7 +243,23 @@ export async function healthOf({
       event('cross-project-audit', audit.last, audit.result),
     ];
   }
+  // F-033-T31: the package.json dependency on Bricks, and the newest vX.Y.Z tag (pre-releases left out)
+  let pkg = null;
+  try {
+    pkg = JSON.parse((await read('package.json')) ?? 'null');
+  } catch {
+    // not valid JSON: unknown
+  }
+  const bricks = pkg?.dependencies?.['@voidbrain/bricks'] ?? pkg?.devDependencies?.['@voidbrain/bricks'];
+  const semver = (t) => /^v(\d+)\.(\d+)\.(\d+)$/.exec(t)?.slice(1).map(Number);
+  const releases = (tags ? await tags() : []).filter(semver);
+  const newer = (a, b) => {
+    const [x, y] = [semver(a), semver(b)];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  };
   return {
+    bricks_version: text(bricks),
+    release_tag: releases.sort(newer).at(-1) ?? null,
     solution: solution && JSON.stringify(solution),
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
@@ -483,6 +551,8 @@ export const localReader = (checkout, sha, store = STORE) => ({
     }),
   descends: (child, parent) => missing(() => git(checkout, 'merge-base', '--is-ancestor', parent, child)) !== null,
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
+  // F-033-T31: the checkout's or clone's v* tags
+  tags: async () => (missing(() => git(checkout, 'tag', '--list', 'v*')) ?? '').split('\n').filter(Boolean),
   // F-033-T25: a shallow clone has no history to date a file by: null, never the tip's day
   changed: async (path) =>
     missing(() => git(checkout, 'rev-parse', '--is-shallow-repository').trim()) === 'false'
@@ -558,6 +628,8 @@ export async function addHealth(db, repo, readerFor, github) {
       reviews: null,
       activities: null,
       solution: null,
+      bricks_version: null,
+      release_tag: null,
     };
     try {
       if (sha) {
@@ -582,6 +654,8 @@ export async function addHealth(db, repo, readerFor, github) {
       found.reviews,
       found.activities,
       found.solution,
+      found.bricks_version,
+      found.release_tag,
     );
   } finally {
     d.close();

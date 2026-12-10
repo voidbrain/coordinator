@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "parent": "F-018",
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "status": "planned",
+  "id": "F-018-T06",
+  "title": "Night class for Grover timer: alerts",
+  "goal": "A Grover switch-timer alert reaches the owner at the night class the owner chose, not the Serious fallback",
+  "acceptance": [
+    "Found 2026-12-06 by NERV queue 2 batch 9: grover:F-028-T02 (grover#108) adds alerts keyed timer:<actuatorId>; the night-class table has no timer: row, so NERV treats them as Serious (nerv:F-122)",
+    "🧑 the owner chooses the class for timer: alerts (asked in the NERV chat 2026-12-06); the choice and its date are recorded on F-018",
+    "Then the table gains the timer: row with that class; a test reads it; nothing is edited in a component from this repository"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/F-018.md",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "The timer: row exists with the owner's class and a test covers it"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-06 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-06",
+    "agentHours": 0.5,
+    "ownerHours": 0.25,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5,
+    "ownerKind": "decision"
+  },
+  "prs": [],
+  "areas": [
+    "grover-alerts"
+  ],
+  "ownerLink": "docs/proposals/alert-contract-side-changes.md#summary-for-the-decision"
+}

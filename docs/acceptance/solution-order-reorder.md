@@ -12,8 +12,8 @@ Needs 𖣂 nerv:F-150 released (the sortable live index card) and 🚦 coordinat
    order of its items, keeps every note, and is titled
    with the moved items.
 4. Merge the PR yourself (neither NERV nor the coordinator merges it).
-5. In a coordinator checkout: `npm run solution:refresh`, then open `docs/SOLUTION-DASHBOARD.md`
-   and confirm the order matches your drag.
+5. After the merge, within 5 minutes, open 𖣂 NERV's Workshop Order tab and confirm the order
+   matches your drag.
 6. Try one refusal: drag an item across one of its prerequisites (the card reads the work graph).
    Save must show "X depends on Y" and open no PR. Reload the list in another window, change the
    order there, then Save in the first: it must say the order changed since the card loaded it.

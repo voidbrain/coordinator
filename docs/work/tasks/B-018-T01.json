@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "B-018-T01",
+  "parent": "B-018",
+  "title": "Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local",
+  "goal": "Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local",
+  "status": "implemented",
+  "acceptance": [
+    "B-018-T01: a test with a fixed clock just after local midnight fails first; both days come from one clock; the test passes in any time zone",
+    "2026-12-09, implemented (Queue A, batch 4): test first (health.test.mjs: TZ Europe/Rome and a mocked clock at 00:20 local, 23:20 UTC the day before; a header reviewed that local day read unknown); the fix: healthOf's default today is localDay() from work-graph.mjs, the local day the header and git's %cs commit days carry"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-07",
+    "agentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 305
+    }
+  ]
+}
