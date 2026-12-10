@@ -2,6 +2,8 @@
 // docs/solution-positions.json, so no project-harness file changes; docs/solution-order.json keeps its shape.
 // {"now": ["<repo>:<ID>"], "areas": {"<repo>:<area>": ["<repo>:<ID>"]}}: positions are kept inside each area and
 // travel with it; a Now pin keeps its home area. The reorder job validates and rewrites the file here; it never writes git.
+// F-040-T03 (owner choice A, 2026-12-08): optional "queues" (each a list of refs) and "parked" (refs) sit beside them;
+// a ref is in one queue or parked, never both.
 import { createHash } from 'node:crypto';
 
 export const POSITIONS_FILE = 'docs/solution-positions.json';
@@ -11,8 +13,15 @@ const AREA = /^[a-z][a-z0-9-]*:[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const SHAPE = 'write {"now": ["<repo>:<ID>"], "areas": {"<repo>:<area>": ["<repo>:<ID>"]}}';
 const plain = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
+const KEYS = ['now', 'areas', 'queues', 'parked'];
+
 function check(data) {
-  if (!plain(data) || !Array.isArray(data.now) || !plain(data.areas) || Object.keys(data).length !== 2)
+  if (
+    !plain(data) ||
+    !Array.isArray(data.now) ||
+    !plain(data.areas) ||
+    Object.keys(data).some((k) => !KEYS.includes(k))
+  )
     return { problem: SHAPE };
   const refs = (list) => list.find((r) => typeof r !== 'string' || !REF.test(r));
   const badNow = refs(data.now);
@@ -30,7 +39,29 @@ function check(data) {
       home.set(ref, area);
     }
   }
-  return { now: [...data.now], areas: Object.fromEntries(Object.entries(data.areas).map(([k, v]) => [k, [...v]])) };
+  const { queues = [], parked = [] } = data;
+  if (!Array.isArray(queues) || !queues.every(Array.isArray))
+    return { problem: 'queues must be a list of lists of references' };
+  if (!Array.isArray(parked)) return { problem: 'parked must be a list of references' };
+  const bad = refs([...queues.flat(), ...parked]);
+  if (bad !== undefined) return { problem: `${bad}: write <repo>:<B-/F-ID> or <repo>:<STEP-ID>` };
+  const queued = new Set();
+  for (const ref of queues.flat()) {
+    if (queued.has(ref)) return { problem: `${ref} is in two queues` };
+    queued.add(ref);
+  }
+  const held = new Set();
+  for (const ref of parked) {
+    if (queued.has(ref)) return { problem: `${ref} is both queued and parked` };
+    if (held.has(ref)) return { problem: `${ref} is parked twice` };
+    held.add(ref);
+  }
+  return {
+    now: [...data.now],
+    areas: Object.fromEntries(Object.entries(data.areas).map(([k, v]) => [k, [...v]])),
+    queues: queues.map((q) => [...q]),
+    parked: [...parked],
+  };
 }
 
 export function parsePositions(text) {
@@ -41,7 +72,10 @@ export function parsePositions(text) {
   }
 }
 
-const serialize = ({ now, areas }) => JSON.stringify({ now, areas }, null, 2) + '\n';
+// F-040-T03: queues and parked are written only when they hold something, so a file without them keeps its base.
+const serialize = ({ now, areas, queues, parked }) =>
+  JSON.stringify({ now, areas, ...(queues.length ? { queues } : {}), ...(parked.length ? { parked } : {}) }, null, 2) +
+  '\n';
 
 export function positionsBase(text) {
   const p = parsePositions(text);
@@ -55,9 +89,17 @@ export function proposePositions({ content, base, proposal, repos, areaRefs }) {
   if (current.problem) return no(current.problem);
   if (typeof base !== 'string' || base !== positionsBase(content))
     return no('the positions changed since the card loaded it; reload them and try again');
-  const p = check(proposal);
-  if (p.problem) return no(p.problem);
-  for (const ref of [...p.now, ...Object.values(p.areas).flat()]) {
+  const checked = check(proposal);
+  if (checked.problem) return no(checked.problem);
+  // F-040-T03: a reorder that does not name the queues or parked keeps the file's.
+  const p = {
+    ...checked,
+    queues: 'queues' in proposal ? checked.queues : current.queues,
+    parked: 'parked' in proposal ? checked.parked : current.parked,
+  };
+  const again = check(p);
+  if (again.problem) return no(again.problem);
+  for (const ref of [...p.now, ...Object.values(p.areas).flat(), ...p.queues.flat(), ...p.parked]) {
     const repo = ref.slice(0, ref.indexOf(':'));
     if (!repos.includes(repo)) return no(`unknown repository ${repo} in ${ref}`);
   }

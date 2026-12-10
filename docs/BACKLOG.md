@@ -935,9 +935,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-040-T03 — Queues and parked move to docs/solution-positions.json (Planned).
+💻 **→** Next: F-040-T03 — Queues and parked move to docs/solution-positions.json (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -949,7 +949,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-040-t03"></a>F-040-T03 — Queues and parked move to docs/solution-positions.json | — | 0 h | 1.5 h | Planned | solution-planning | [PR #297](https://github.com/voidbrain/coordinator/pull/297) |
+| 🟡 Medium | <a id="f-040-t03"></a>F-040-T03 — Queues and parked move to docs/solution-positions.json | — | 0 h | 1.5 h | Implemented; verification pending | solution-planning | [PR #297](https://github.com/voidbrain/coordinator/pull/297) |
 | 🟡 Medium | **Total** | — | 0 h (0 of 3 steps recorded) | 1.5 h | 2 of 3 completed | | |
 
 <details><summary>Done steps (2)</summary>
