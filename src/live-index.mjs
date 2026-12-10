@@ -12,7 +12,7 @@ import { buildLocal, buildRemote } from '../tools/backlog-index.mjs';
 // The coordinator and every component in its manifest; checkout paths are relative to the coordinator checkout.
 export function sources(checkout) {
   const manifest = JSON.parse(readFileSync(join(checkout, '.solution.json'), 'utf8'));
-  return [
+  const list = [
     { repo: manifest.id, ownerName: manifest.repository, ref: 'main', checkout },
     ...manifest.repositories.map((r) => ({
       repo: r.id,
@@ -21,12 +21,18 @@ export function sources(checkout) {
       checkout: resolve(checkout, r.path),
     })),
   ];
+  // B-019-T02: each source names the others (bare ids and repository names), so the builder (harness 12.8.0, B-135)
+  // does not count "nerv #404" in a record as this repository's PR.
+  return list.map((s) => ({
+    ...s,
+    others: [...new Set(list.filter((o) => o.repo !== s.repo).flatMap((o) => [o.repo, o.ownerName.split('/')[1]]))],
+  }));
 }
 
 // One source's rows and, beside them, its harness release and audit date at the same commit (F-024-T09).
 export async function buildOne(file, s, remote) {
-  if (remote) await buildRemote(file, s.repo, s.ownerName, s.ref);
-  else await buildLocal(file, s.repo, s.checkout);
+  if (remote) await buildRemote(file, s.repo, s.ownerName, s.ref, s.others);
+  else await buildLocal(file, s.repo, s.checkout, s.others);
   const reader = (sha, owner) => (remote ? remoteReader(owner, sha) : localReader(s.checkout, sha));
   await addHealth(file, s.repo, reader);
   await addOrder(file, s.repo, reader);

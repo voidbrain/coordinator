@@ -154,7 +154,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   } catch {
     // no cache yet, or one without the prs table: every PR is asked
   }
-  await buildLocal(file, s.repo, dir);
+  await buildLocal(file, s.repo, dir, s.others);
   // The manifest's owner/name, as the remote read records it (not parsed back from the clone's URL).
   const d = new DatabaseSync(file);
   try {

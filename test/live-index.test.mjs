@@ -65,11 +65,15 @@ function solution(t) {
 
 test('sources lists the coordinator first, then each component checkout from the manifest', (t) => {
   const { root, hub } = solution(t);
-  assert.deepEqual(sources(hub), [
-    { repo: 'hub', ownerName: 'example/hub', ref: 'main', checkout: hub },
-    { repo: 'alpha', ownerName: 'example/alpha', ref: 'main', checkout: join(root, 'alpha') },
-    { repo: 'beta', ownerName: 'example/beta', ref: 'main', checkout: join(root, 'beta') },
-  ]);
+  // B-019-T02: each source also names the others (tested below).
+  assert.deepEqual(
+    sources(hub).map(({ others: _others, ...s }) => s),
+    [
+      { repo: 'hub', ownerName: 'example/hub', ref: 'main', checkout: hub },
+      { repo: 'alpha', ownerName: 'example/alpha', ref: 'main', checkout: join(root, 'alpha') },
+      { repo: 'beta', ownerName: 'example/beta', ref: 'main', checkout: join(root, 'beta') },
+    ],
+  );
 });
 
 test('rebuild reads every checkout into the cache; a missing one is a problem row, never no work', async (t) => {
@@ -184,48 +188,70 @@ const recordSource = (id, title) =>
   `💻 **→ Human action required: No**<br />Next: from tasks.\n\n| | |\n|---|---|\n| **Issue** | An issue. |\n| **Reproduce** | Steps. |\n| **Check** | A check. |\n\n` +
   `<details>\n<summary>Evidence</summary>\n\n| Field | Value |\n|---|---|\n| PR / evidence | — |\n| Opened | 2026-11-26 |\n\n</details>\n\n---\n\n`;
 
+const owned = (files) => ({
+  '.harness.json': {
+    workItems: {
+      enabled: true,
+      layout: 'docs/work/layout.json',
+      records: 'docs/work/records',
+      tasks: 'docs/work/tasks',
+      profiles: 'docs/agents/model-profiles.json',
+      featurePlans: true,
+    },
+  },
+  'docs/work/layout.json': { version: 1, segments: [{ text: '# Invented\n\n## Work items\n\n' }, { records: 'all' }] },
+  'docs/agents/model-profiles.json': {
+    version: 1,
+    profiles: [{ id: 'fixture', model: 'invented', status: 'candidate', capabilities: ['bounded-edit'], evidence: [] }],
+  },
+  ...files,
+});
+
 test('B-019-T02: one failing record is one problem; the repository keeps its other records and steps', async (t) => {
   const { root, hub } = solution(t);
   rmSync(join(root, 'alpha'), { recursive: true, force: true });
-  repository(join(root, 'alpha'), 'alpha', {
-    '.harness.json': {
-      workItems: {
-        enabled: true,
-        layout: 'docs/work/layout.json',
-        records: 'docs/work/records',
-        tasks: 'docs/work/tasks',
-        profiles: 'docs/agents/model-profiles.json',
-        featurePlans: true,
-      },
-    },
-    'docs/work/layout.json': { version: 1, segments: [{ text: '# Alpha\n\n## Work items\n\n' }, { records: 'all' }] },
-    'docs/agents/model-profiles.json': {
-      version: 1,
-      profiles: [
-        { id: 'fixture', model: 'invented', status: 'candidate', capabilities: ['bounded-edit'], evidence: [] },
-      ],
-    },
-    'docs/work/records/F-001.md': recordSource('F-001', 'Invented feature'),
-    'docs/work/records/B-003.md': '### B-003\n\n**Invented broken record**\n\nNo summary table.\n',
-    'docs/work/tasks/F-001-T01.json': task('F-001-T01', { dependsOn: ['B-003-T01'] }),
-    'docs/work/tasks/F-001-T02.json': task('F-001-T02', { dependsOn: ['B-003-T01'] }),
-    'docs/work/tasks/B-003-T01.json': task('B-003-T01'),
-  });
+  repository(
+    join(root, 'alpha'),
+    'alpha',
+    owned({
+      'docs/work/records/F-001.md': recordSource('F-001', 'Invented feature'),
+      'docs/work/records/B-003.md': '### B-003\n\n**Invented broken record**\n\nNo summary table.\n',
+      'docs/work/tasks/F-001-T01.json': task('F-001-T01'),
+      'docs/work/tasks/B-003-T01.json': task('B-003-T01'),
+    }),
+  );
+  // Two steps of another repository wait on the failing record's step.
+  repository(
+    join(root, 'beta'),
+    'beta',
+    owned({
+      'docs/work/records/F-004.md': recordSource('F-004', 'Invented waiting feature'),
+      'docs/work/tasks/F-004-T01.json': task('F-004-T01', { dependsOn: ['alpha:B-003-T01'] }),
+      'docs/work/tasks/F-004-T02.json': task('F-004-T02', { dependsOn: ['alpha:B-003-T01'] }),
+    }),
+  );
   const db = join(root, 'data', 'index.sqlite');
   await rebuild(db, sources(hub));
   const { tables } = JSON.parse(dump(db));
   assert.deepEqual(
     tables.steps.filter((s) => s.repo === 'alpha').map((s) => s.id),
-    ['F-001-T01', 'F-001-T02'],
+    ['F-001-T01'],
   );
   assert.deepEqual(
-    tables.problems.filter((p) => p.repo === 'alpha').map((p) => p.file),
-    ['docs/work/records/B-003.md'],
+    tables.problems.map((p) => [p.repo, p.file]),
+    [['alpha', 'docs/work/records/B-003.md']],
   );
-  const problems = answer(db, 'work_graph', {}).problems.filter((p) => p.repo === 'alpha');
+  const graph = answer(db, 'work_graph', {});
   assert.deepEqual(
-    problems.map((p) => [p.kind, p.target]),
+    graph.problems.filter((p) => p.kind !== 'no-macro-area').map((p) => [p.kind, p.target]),
     [['unreadable-record', 'alpha:B-003']],
+  );
+  assert.deepEqual(
+    graph.gaps.brokenChains.map((b) => [b.from, b.reason]),
+    [
+      ['beta:F-004-T01', 'unreadable-record'],
+      ['beta:F-004-T02', 'unreadable-record'],
+    ],
   );
 });
 

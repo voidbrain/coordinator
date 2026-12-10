@@ -251,6 +251,13 @@ export function buildWorkGraph(cache, options = {}) {
       .map((s) => [s.repo, sourceProblems.find((p) => p.repo === s.repo)?.message ?? 'unreadable']),
   );
 
+  // B-019-T02: a record the index could not read (harness 12.8.0 lists it as a problem and keeps the rest), by repo:ID.
+  const unreadableRecords = new Map(
+    sourceProblems.flatMap((p) => {
+      const m = /(?:^|\/)([BF]-\d{3})\.(?:md|json)$/.exec(p.file ?? '');
+      return m ? [[`${p.repo}:${m[1]}`, p.message]] : [];
+    }),
+  );
   const stepsByKey = new Map(steps.map((s) => [`${s.repo}:${s.id}`, s]));
   const recordsByKey = new Map(records.map((r) => [`${r.repo}:${r.id}`, r]));
   const stepsByParent = new Map();
@@ -483,6 +490,21 @@ export function buildWorkGraph(cache, options = {}) {
           if (nodesById.has(csKey)) addEdge(csKey, fromNodeId);
         }
       }
+      continue;
+    }
+
+    // B-019-T02: a step of a record the index could not read: one problem for the record, not one per dependent.
+    const recordKey = /^(.+:[BF]-\d{3})(?:-T\d+)?$/.exec(targetKey)?.[1];
+    if (recordKey && unreadableRecords.has(recordKey)) {
+      directlyBlocked.add(fromNodeId);
+      gaps.brokenChains.push({ from: fromNodeId, target: targetKey, reason: 'unreadable-record' });
+      if (!problems.some((p) => p.kind === 'unreadable-record' && p.target === recordKey))
+        problems.push({
+          kind: 'unreadable-record',
+          repo: targetRepo,
+          target: recordKey,
+          message: `${recordKey} could not be read: ${unreadableRecords.get(recordKey)}`,
+        });
       continue;
     }
 

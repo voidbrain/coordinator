@@ -4,9 +4,10 @@
   "parent": "B-019",
   "title": "One failing record no longer drops its repository",
   "goal": "One failing record no longer drops its repository",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A test where one record of a repository fails the record check fails first; the index keeps the other records and steps of that repository and lists the failing record (file and reason) as a problem; work_graph reports it once instead of one unknown reference per dependent step"
+    "A test where one record of a repository fails the record check fails first; the index keeps the other records and steps of that repository and lists the failing record (file and reason) as a problem; work_graph reports it once instead of one unknown reference per dependent step",
+    "2026-12-10 (NERV Queue B batch 4): reconciled to 🦺 Harness 12.8.0 (tools/backlog-index.mjs, check-backlog.mjs and work-items.mjs copied byte for byte from the tag; the template's 12.7.0→12.8.0 diff applied to the adapted docs/backlog/records.md and steps.md; version 12.8.0). src/live-index.mjs gives each source `others` (the manifest's other repositories as bare ids and repository names, never labels) and passes it to buildLocal and buildRemote, and src/clones.mjs to buildLocal; work_graph names a step of an unreadable record once, as an unreadable-record problem, and each step waiting on it as a broken chain. A join test (rebuild, dump, work_graph) failed first; the existing sources test now drops the new others field (deliberate: sources gained it). Limit found: in 12.8.0 a step that waits on a failing record's step in the same repository fails that repository again (its dependency no longer resolves), so the test's waiting steps are in another repository. Live once the owner fast-forwards the service checkout; nothing deployed."
   ],
   "dependsOn": [
     "B-019-T01",
