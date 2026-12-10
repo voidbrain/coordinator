@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 43.5 h agent + 2.75 h owner across 41 open steps of 17 features and 3 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 45 h agent + 2.75 h owner across 42 open steps of 17 features and 4 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -178,6 +178,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### <a id="b-021"></a>[🐞 B-021](#top)
+
+**solution_areas counts implemented steps at their full estimate, so an area's hours left and % disagree with work_graph**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 answering the NERV owner ("what inside?" on the areas table): solution_areas (src/read-tools.mjs, progress) counts a step as open until it is closed and adds its agent_hours and owner_hours, its original estimate, while work_graph gives an implemented step 0 remaining hours. nerv:backlog-integration reads 69.75 h left and 5 of 55 done, though 37 of its 50 open steps are implemented and its real remaining work is 20.5 h; the solution reads 1,239 h open against work_graph's 910.5 h (291 implemented and 23 verifying steps). Every area % and forecast end built on it is too late. |
+| **Reproduce** | On the 2026-12-10 09:02 index: answer(db, 'solution_areas') item nerv:backlog-integration has hoursLeft 69.75, done 5, open 50; the sum of work_graph remainingHours over the same steps is 20.5. |
+| **Check** | B-021-T01: a failing test first: an area with one planned step (2 h) and one implemented step (3 h estimate) answers hoursLeft 2 (the same remaining hours as work_graph), and counts the implemented step apart (done, implemented or verifying, open), so % done and the forecast use the same rule as work_graph |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-021-t01"></a>B-021-T01 — solution&#95;areas takes work&#95;graph's remaining hours and counts implemented steps apart | — | 0 h | 1.5 h | Planned | live-index-migration | [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-021-T01: [PR #322](https://github.com/voidbrain/coordinator/pull/322) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
 
 </details>
 
