@@ -13,6 +13,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { cache } from './fixture-cache.mjs';
 import { localReader } from '../src/health.mjs';
 import { addAreas } from '../src/areas.mjs';
+import { addOrder } from '../src/order.mjs';
 import { parsePositions, positionsBase, proposePositions } from '../src/positions.mjs';
 import { answer } from '../src/read-tools.mjs';
 
@@ -213,4 +214,80 @@ test('B-020: an open blocker is placed before every open step that waits on it, 
       ['F-006-T01', false],
     ],
   );
+});
+
+// F-040-T03 (owner choice A, 2026-12-08): queues (each a list of refs) and parked (refs) live in the positions file
+// beside now and areas; F-040-T01's rules moved here from the order file.
+const QUEUED = {
+  ...POSITIONS,
+  queues: [['alpha:F-001-T02'], ['beta:F-003']],
+  parked: ['alpha:F-001-T01'],
+};
+
+test('the positions file takes optional queues and parked, each ref in one place', () => {
+  const p = parsePositions(json(QUEUED));
+  assert.equal(p.problem, undefined);
+  assert.deepEqual([p.queues, p.parked], [QUEUED.queues, QUEUED.parked]);
+  assert.deepEqual([parsePositions(json(POSITIONS)).queues, parsePositions(json(POSITIONS)).parked], [[], []]);
+  const bad = (extra) => parsePositions(json({ now: [], areas: {}, ...extra })).problem;
+  assert.match(bad({ queues: [['a:F-001'], ['a:F-001']] }), /a:F-001 is in two queues/);
+  assert.match(bad({ queues: [['a:F-001', 'a:F-001']] }), /a:F-001 is in two queues/);
+  assert.match(bad({ queues: [['a:F-001']], parked: ['a:F-001'] }), /a:F-001 is both queued and parked/);
+  assert.match(bad({ parked: ['a:F-001', 'a:F-001'] }), /a:F-001 is parked twice/);
+  assert.match(bad({ queues: ['a:F-001'] }), /queues must be a list of lists of references/);
+  assert.match(bad({ parked: 'a:F-001' }), /parked must be a list of references/);
+  assert.match(bad({ parked: ['F-001'] }), /F-001: write <repo>:<B-\/F-ID>/);
+  assert.match(bad({ other: [] }), /write \{"now"/);
+});
+
+test('a positions reorder keeps the queues and parked; a proposal that names them replaces them', () => {
+  const content = json(QUEUED);
+  const base = positionsBase(content);
+  const run = (proposal) => proposePositions({ content, base, proposal, repos: ['alpha', 'beta'], areaRefs: AREAS });
+  const kept = run({ now: [], areas: {} });
+  assert.equal(kept.ok, true, kept.message);
+  assert.deepEqual(JSON.parse(kept.content), { now: [], areas: {}, queues: QUEUED.queues, parked: QUEUED.parked });
+  const moved = run({ now: [], areas: {}, queues: [['beta:F-003']], parked: [] });
+  assert.deepEqual(JSON.parse(moved.content), { now: [], areas: {}, queues: [['beta:F-003']] });
+  const unknown = run({ now: [], areas: {}, parked: ['zeta:F-001'] });
+  assert.equal(unknown.ok, false);
+  assert.match(unknown.message, /unknown repository zeta/);
+  // A file without queues keeps its base: the hash covers only what the file holds.
+  assert.equal(positionsBase(json(POSITIONS)), positionsBase(JSON.stringify(POSITIONS)));
+});
+
+test('solution_order and work_graph serve queue and parked from the positions file, not the order file', async (t) => {
+  const db = cache(t);
+  const a = checkout(t, {
+    '.solution.json': json({ id: 'alpha', order: 'docs/solution-order.json' }),
+    'docs/solution-order.json': json({ items: [{ ref: 'alpha:F-001' }], queues: [['alpha:F-001-T03']] }),
+    'docs/areas.json': json({ areas: [{ id: 'core', title: 'Invented core' }] }),
+    'docs/solution-areas.json': json({ items: AREAS.map((ref) => ({ ref })) }),
+    'docs/solution-positions.json': json(QUEUED),
+  });
+  await addOrder(db, 'alpha', () => localReader(a.dir, a.sha));
+  await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
+  const o = answer(db, 'solution_order', {}, NOW);
+  assert.deepEqual([o.queues, o.parked, o.problem], [QUEUED.queues, QUEUED.parked, null]);
+  const g = answer(db, 'work_graph', {}, NOW);
+  const at = (id) => {
+    const n = g.nodes.find((x) => x.id === id);
+    return [n.queue, n.parked];
+  };
+  assert.deepEqual(at('alpha:F-001-T02'), [1, false]);
+  assert.deepEqual(at('beta:F-003-T02'), [2, false]); // its record's queue
+  assert.deepEqual(at('alpha:F-001-T01'), [null, true]);
+  assert.deepEqual(at('alpha:F-001-T03'), [null, false]); // the order file's queues are not read
+});
+
+test('without queues in the positions file, nodes carry none', async (t) => {
+  const db = cache(t);
+  const a = checkout(t, {
+    '.solution.json': json({ id: 'alpha' }),
+    'docs/solution-positions.json': json(POSITIONS),
+  });
+  await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
+  const o = answer(db, 'solution_order', {}, NOW);
+  assert.deepEqual([o.queues, o.parked], [[], []]);
+  assert.ok(answer(db, 'work_graph', {}, NOW).nodes.every((n) => n.queue === null && n.parked === false));
 });

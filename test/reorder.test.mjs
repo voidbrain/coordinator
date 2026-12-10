@@ -322,7 +322,8 @@ test('the job takes --added, and the rewrite with a new record passes node tools
   check(dir);
 });
 
-// F-040-T01: optional queues (each a list of refs) and parked (refs) in the order file.
+// F-040-T03 (owner choice A, 2026-12-08): queues and parked live in docs/solution-positions.json; the order reader
+// drops them, so a reorder writes items only. (F-040-T01's order-file tests moved to test/positions.test.mjs.)
 const QUEUED = JSON.stringify(
   {
     items: [{ ref: 'coordinator:F-024' }, { ref: 'coordinator:F-025' }],
@@ -333,29 +334,10 @@ const QUEUED = JSON.stringify(
   2,
 );
 
-test('parse reads optional queues and parked', () => {
+test('the order reader drops queues and parked, and a reorder writes items only', () => {
   const p = parseOrder(QUEUED);
   assert.equal(p.problem, undefined);
-  assert.deepEqual(p.queues, [['coordinator:F-024-T01', 'coordinator:F-025'], ['coordinator:F-026-T02']]);
-  assert.deepEqual(p.parked, ['coordinator:F-027']);
-  assert.deepEqual([parseOrder(CONTENT).queues, parseOrder(CONTENT).parked], [[], []]);
-});
-
-test('a ref in two queues, queued and parked, or malformed queues are refused', () => {
-  const with_ = (extra) => parseOrder(JSON.stringify({ items: [], ...extra }));
-  assert.match(with_({ queues: [['coordinator:F-024'], ['coordinator:F-024']] }).problem, /F-024: in two queues/);
-  assert.match(with_({ queues: [['coordinator:F-024', 'coordinator:F-024']] }).problem, /F-024: in two queues/);
-  assert.match(
-    with_({ queues: [['coordinator:F-024']], parked: ['coordinator:F-024'] }).problem,
-    /F-024: both queued and parked/,
-  );
-  assert.match(with_({ parked: ['coordinator:F-024', 'coordinator:F-024'] }).problem, /F-024: parked twice/);
-  assert.match(with_({ queues: ['coordinator:F-024'] }).problem, /queues must be a list of lists of references/);
-  assert.match(with_({ parked: 'coordinator:F-024' }).problem, /parked must be a list of references/);
-  assert.match(with_({ parked: ['F-024'] }).problem, /F-024: write <repo>:<B-\/F-ID>/);
-});
-
-test('a reorder keeps the queues and parked of the file it rewrites', () => {
+  assert.deepEqual(Object.keys(p), ['items']);
   const r = proposeReorder({
     content: QUEUED,
     refs: ['coordinator:F-025', 'coordinator:F-024'],
@@ -363,7 +345,5 @@ test('a reorder keeps the queues and parked of the file it rewrites', () => {
     repos: REPOS,
   });
   assert.equal(r.ok, true);
-  const next = parseOrder(r.content);
-  assert.deepEqual(next.queues, parseOrder(QUEUED).queues);
-  assert.deepEqual(next.parked, ['coordinator:F-027']);
+  assert.deepEqual(Object.keys(JSON.parse(r.content)), ['items']);
 });

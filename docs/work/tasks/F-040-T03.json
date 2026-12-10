@@ -4,7 +4,7 @@
   "parent": "F-040",
   "title": "Queues and parked move to docs/solution-positions.json",
   "goal": "Queues and parked move to docs/solution-positions.json",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-08 in NERV chat, choice A (\"a\"): queues and parked live in docs/solution-positions.json beside now and areas, the file the Workshop's batched reorder PR already writes; docs/solution-order.json, the old flat list, takes none of them",
     "F-040-T03: the positions reader takes optional queues (each a list of refs) and parked (refs) and refuses a ref in two queues, or queued and parked (F-040-T01's rules, moved); solution_order and work_graph keep serving queue and parked per node, now from the positions file; the solution-order reader drops them; a reorder keeps them; tests failing first"
@@ -36,6 +36,10 @@
   "prs": [
     {
       "pr": 297
+    },
+    {
+      "pr": 326,
+      "note": "batch 4"
     }
   ],
   "relates": [
