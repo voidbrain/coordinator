@@ -183,3 +183,32 @@ test('the snapshot is the newest repository update, with each repository time an
   assert.match(html, /fetch failed: git fetch failed: invented reason/);
   assert.match(html, /Snapshot <time datetime="2026-11-27T10:00:00.000Z">/);
 });
+
+test('F-033-T34: work_graph serves each unarchived record of the repositories it answers for: title, kind, priority, status', (t) => {
+  const db = cache(t);
+  assert.deepEqual(answer(db, 'work_graph', {}).records, [
+    {
+      id: 'alpha:F-001',
+      repo: 'alpha',
+      recordId: 'F-001',
+      title: 'Invented F-001',
+      kind: 'F',
+      priority: 'P2',
+      status: 'Open',
+    },
+    {
+      id: 'beta:F-003',
+      repo: 'beta',
+      recordId: 'F-003',
+      title: 'Invented F-003',
+      kind: 'F',
+      priority: 'P2',
+      status: 'Open',
+    },
+  ]);
+  assert.deepEqual(
+    answer(db, 'work_graph', { repo: 'beta' }).records.map((r) => r.id),
+    ['beta:F-003'],
+    'a repository filter keeps its own records only',
+  );
+});
