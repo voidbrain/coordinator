@@ -4,7 +4,7 @@
   "parent": "B-021",
   "title": "solution_areas takes work_graph's remaining hours and counts implemented steps apart",
   "goal": "solution_areas takes work_graph's remaining hours and counts implemented steps apart",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "B-021-T01: a failing test first: an area with one planned step (2 h) and one implemented step (3 h estimate) answers hoursLeft 2 (the same remaining hours as work_graph), and counts the implemented step apart (done, implemented or verifying, open), so % done and the forecast use the same rule as work_graph"
   ],
