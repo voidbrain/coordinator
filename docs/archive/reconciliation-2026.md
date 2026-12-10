@@ -167,3 +167,6 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — harness v12.9.2
 
 [#330](https://github.com/voidbrain/coordinator/pull/330) reconciles the harness to v12.9.2 (from 12.8.0) and closes B-025 (B-025-T01). The owner decided in chat on 2026-12-10 ("update the Coordinator") to reconcile now, as an exception to the rule that a reconcile waits until the template backlog is empty (16 open records). Eight copied files byte for byte from the tag; `docs/backlog/steps.md` and the ledger footer in `docs/work/layout.json` carry the template's ⏳ owner-cue wording by hand; `check:solution` passes again. Skipped: 12.8.2's `backlog-views.yml` pin bump (workflow not copied here). CI pending at this entry.
+## 2026-12-10 — stale PR and branches
+
+[#329](https://github.com/voidbrain/coordinator/pull/329): B-024 closed with the owner's OK: #243 closed, four stale branches deleted.

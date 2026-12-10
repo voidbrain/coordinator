@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 48.5 h agent + 3 h owner across 45 open steps of 17 features and 7 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 48.5 h agent + 2.75 h owner across 44 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -296,47 +296,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-023-T01: [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-10 |
-| Verification | Pending |
-| Reviewed | 2026-12-10 |
-
-</details>
-
----
-
-### <a id="b-024"></a>[🐞 B-024](#top)
-
-**A stale PR and three branches with no PR are left on the remote by retired or failed jobs**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
-
-🧑 **→** Next: [🤔](audits/2026-12-10-coordinator-scoped.md#findings) B-024-T01 — Owner: close #243 and delete chore/refresh-solution-views and the three reorder branches, or keep them (Planned).
-
-| | |
-|---|---|
-| **Issue** | Found in the scoped audit of 2026-12-10: PR #243 'chore: refresh solution views' (opened 2026-12-05 by the refresh workflow F-033-T06 retired the same day) is still open, and its branch chore/refresh-solution-views with it; the branches reorder/1796254352996, reorder/1796254391571 (2026-12-03) and reorder/1796513018335 (2026-12-06) hold reorder commits of 𖣂 NERV's reorder job that never became PRs and are not in main. None was created by an agent session, so closing and deleting them is the owner's call (AGENTS.md, ask first). |
-| **Reproduce** | gh pr list --repo voidbrain/coordinator --state open shows #243; git ls-remote --heads origin 'reorder/*' lists three branches; gh pr list --state all --head <each> is empty |
-| **Check** | B-024-T01: the owner says close #243 and delete the four branches, or keep them with a reason; after it gh pr list shows no #243 and git ls-remote shows none of the four branches |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
-|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-024-t01"></a>B-024-T01 — Owner: close #243 and delete chore/refresh-solution-views and the three reorder branches, or keep them | — | 0 h | 0 h agent + 0.25 h owner | Planned | [🤔](audits/2026-12-10-coordinator-scoped.md#findings) | [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-024.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-024-T01: [PR #327](https://github.com/voidbrain/coordinator/pull/327) Queue C batch 1: scoped audit. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
