@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-023-T01",
+  "parent": "B-023",
+  "title": "Audit the six stale areas (code, logic, tests, harness, security, delivery)",
+  "goal": "Audit the six stale areas (code, logic, tests, harness, security, delivery)",
+  "status": "implemented",
+  "acceptance": [
+    "B-023-T01: an audit of the six stale areas per docs/agents/audit.md, its report and manifest in docs/audits/, its findings recorded as records or steps; CI's audit evidence step passes and coordinator#326 can land.",
+    "2026-12-10 (Queue C batch 1): implemented: docs/audits/2026-12-10-coordinator-scoped.md and its manifest; check:audits reads all eight areas fresh (documentation and backlog from 2026-12-07, due again on 2026-12-14). Findings: B-024 (owner: stale PR #243 and three reorder branches), nerv:B-311 (the reorder job leaves its pushed branch when the PR is not opened); project-harness:B-142 and B-146 cited; a shared-pattern module proposed, report only."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 3
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 327,
+      "note": "Queue C batch 1: scoped audit"
+    }
+  ]
+}

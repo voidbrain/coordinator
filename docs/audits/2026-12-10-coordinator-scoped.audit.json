@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-10T14:43:00.000Z",
+  "baseline": "2ab847cf96c5c34e49b65f27366682cc6d9f51c1",
+  "report": "docs/audits/2026-12-10-coordinator-scoped.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: child processes, string-built SQL, MCP argument checks, mcp.mjs, claims.mjs read; lint clean; finding 4",
+      "limits": "seven src modules judged by tests and live answers; copied tools by outputs"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: live index path end to end on the running service (snapshot 14:39 UTC, record_document, tools/list); a test per new module",
+      "limits": "reorder and area-edit jobs judged by their tests only"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: 211 tests pass, none skipped; failing-first tests for B-016, B-018, B-019, B-021, B-022",
+      "limits": "no coverage tool for src/"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: 72 copied files match v12.8.0; v12.9.1 reconcile waits on the template backlog; maintenance current; finding 5; finding 7",
+      "limits": "rule-load budgets not re-measured"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: live Host 421 and Origin 403; argument validation; pinned actions; branch protection; npm audit 0; alerts; finding 1",
+      "limits": "no live attack testing beyond two requests; token scopes not visible"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md: 663 runs since 2026-12-03, main CI all green; leftover PR and branches (findings 2, 3)",
+      "limits": "scheduling observed through run history only"
+    }
+  },
+  "findings": [
+    {
+      "id": "2026-12-10-1",
+      "text": "Code-scanning js/regex-injection open on the copied tools/work-usage.mjs:975; not exploitable as read; tracked in project-harness:B-142",
+      "evidence": "tools/work-usage.mjs"
+    },
+    {
+      "id": "2026-12-10-2",
+      "text": "PR #243 from the retired refresh workflow is still open with its branch; owner decision in B-024",
+      "evidence": "docs/work/records/B-024.md"
+    },
+    {
+      "id": "2026-12-10-3",
+      "text": "Three reorder/* branches with no PR from NERV's reorder job; B-024 (delete) and nerv:B-311 (the job leaves its pushed branch when the PR is not opened)",
+      "evidence": "docs/work/records/B-024.md"
+    },
+    {
+      "id": "2026-12-10-4",
+      "text": "Proposal: one module for the label and step-reference patterns and the open/finished state words, defined in several src modules",
+      "evidence": "src/areas.mjs"
+    },
+    {
+      "id": "2026-12-10-5",
+      "text": "The 7-day audit limit failed every PR again; an early warning is the template's to decide (project-harness:B-146 related)",
+      "evidence": "docs/audits/2026-12-10-coordinator-scoped.md"
+    },
+    {
+      "id": "2026-12-10-6",
+      "text": "eslint and prettier one patch behind; take with the next dependency change",
+      "evidence": "package.json"
+    },
+    {
+      "id": "2026-12-10-7",
+      "text": "Local check:solution fails: the v12.8.0 tools/solution.mjs cannot read the waiting-owner mark of 12.9.x ledgers (nerv:F-004, project-harness:B-140); B-025",
+      "evidence": "docs/work/records/B-025.md"
+    }
+  ]
+}
