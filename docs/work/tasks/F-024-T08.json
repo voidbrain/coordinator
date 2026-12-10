@@ -16,7 +16,8 @@
   "acceptance": [
     "two weeks after F-024-T07, against the 2026-11-26 baseline of the decision page (\"What to measure to decide phase 2\"): mechanical bookkeeping PRs (40 of 228, 18%; target under 5%), \"name PR\" commits (130 in three repositories), dashboard age after a merge (up to 6 h 19 min; target under 10 min), ID collisions per week (three; target 0)",
     "written to docs/reviews/live-index/<date>.md and linked from F-020 as input to its phase 2 decision",
-    "2026-12-05, not run yet (queue batch 2): F-024-T07 closed on 2026-12-01, so the two weeks end on 2026-12-15; run it on or after that date. A notBefore field waits for the harness release of project-harness:F-126 here"
+    "2026-12-05, not run yet (queue batch 2): F-024-T07 closed on 2026-12-01, so the two weeks end on 2026-12-15; run it on or after that date. A notBefore field waits for the harness release of project-harness:F-126 here",
+    "2026-12-08: notBefore 2026-12-15 (harness 12.3.0, F-033-T15): two weeks of measurements after F-024-T07 closed 2026-12-01; work_graph reads it Waiting until then"
   ],
   "dependsOn": [
     "F-024-T07"
@@ -47,5 +48,6 @@
   ],
   "areas": [
     "live-index-migration"
-  ]
+  ],
+  "notBefore": "2026-12-15"
 }

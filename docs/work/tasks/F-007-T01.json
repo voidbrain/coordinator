@@ -4,9 +4,10 @@
   "parent": "F-007",
   "title": "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
   "goal": "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)"
+    "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
+    "2026-12-09, implemented (Queue A, batch 5): docs/SOLUTION.md, Version compatibility, the gauntlet-protocol row names the release NERV's domain-pack cases need (at least v0.11.0: v0.10.0 coding, logic-math, embedded; v0.11.0 italian-quality, cad-3d, code-review; v0.11.1 latest, runner fix), NERV's vendored 0.11.1 (read 2026-12-09) and links NERV's Gauntlet ledger, where the first run of those cases (nerv:F-120-T04, closed) starts 2026-11-26"
   ],
   "dependsOn": [
     "nerv:F-120-T01",
@@ -51,6 +52,9 @@
     {
       "pr": 77,
       "note": "externalMet nerv:F-120-T01, T03"
+    },
+    {
+      "pr": 307
     }
   ],
   "areas": [

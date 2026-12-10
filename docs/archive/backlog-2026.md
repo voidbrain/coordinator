@@ -2,6 +2,19 @@
 
 Closed records of the [backlog](../BACKLOG.md), in closing-date order. History, not current status.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 0 | 1 |
+| [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
+<!-- archive-recap:end -->
+
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-24
 
 ### F-005
@@ -674,6 +687,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 ---
 
+<a id="archive-week-2026-11-30"></a>
 ## Closed 2026-12-02
 
 ### B-006
@@ -1087,6 +1101,43 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-05 |
 | Verification | Pending |
 | Reviewed | 2026-12-05 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-07"></a>
+## Closed 2026-12-08
+
+### B-017
+
+**The live index reads no project-harness step**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-08: #287 merged (harness 12.2.1, test/harness-step-fields.test.mjs); after the index service update on 2026-12-08 the live index holds 297 project-harness steps and work_graph reports no problems (the five unknown-reference rows are gone).
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07 cross-project audit (proposal C1): the copied reader (harness 11.0.0 `work-items.mjs`) refuses `F-127-T04.json` for the `category` field harness 12.1.0 added, and the whole repository then indexes with no steps (problem row "Invalid task identity/status"). The dashboard shows no harness work and three gap findings were false. |
+| **Reproduce** | On a copy of the index cache: `SELECT count(*) FROM steps WHERE repo='project-harness'` is 0 while harness main has 295 step files. |
+| **Check** | B-017-T01: after adopting harness 12.2.1, `work_graph` has project-harness steps and no such problem row. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-08: #287 merged (harness 12.2.1, test/harness-step-fields.test.mjs); after the index service update on 2026-12-08 the live index holds 297 project-harness steps and work_graph reports no problems (the five unknown-reference rows are gone). 2026-12-07: opened; first step B-016-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 

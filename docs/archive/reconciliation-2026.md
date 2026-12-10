@@ -147,3 +147,15 @@ Reconciled from 10.25.3: `tools/work-items.mjs`, `tools/backlog-index.mjs`, `doc
 ## 2026-12-02 — main `114da53`
 
 PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 later; freeze lifted; #164, #165), B-006 closed (#166), F-026-T01 to T05 closed (#152, #155). B-004 and B-009 wait on their checks.
+
+## 2026-12-09 — owner reorder
+
+[#314](https://github.com/voidbrain/coordinator/pull/314): the owner's reorder of 2026-12-09 ("ok reorder", "mono before river", "old priority is fine"). Now pins merge trains (project-harness:F-136), mono (bricks:F-038, nerv:F-194), the forecast fixes (nerv:B-282, B-283), the batch river (nerv:F-181, bricks:F-033-T04), the calendar (bricks:F-029-T08, T11, T10; nerv:F-170-T16, T21, T15, T10) and nerv:F-196; everything else keeps its order.
+
+## 2026-12-09 — areas pass
+
+[#315](https://github.com/voidbrain/coordinator/pull/315): each open step without an area takes the area of its record (owner 2026-12-09, NERV chat); the lasting fix is project-harness:B-150.
+
+## 2026-12-09 — templates before the dashboard
+
+[#318](https://github.com/voidbrain/coordinator/pull/318): the owner's reorder of 2026-12-09 ("11 before 10"): project-harness:templates-and-rules moves before nerv:old-dashboard-migration in docs/solution-areas.json.

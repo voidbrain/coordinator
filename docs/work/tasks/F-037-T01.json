@@ -4,7 +4,7 @@
   "parent": "F-037",
   "title": "Apply the 12.0.0 and 12.1.0 upgrade notes",
   "goal": "The coordinator runs the current harness",
-  "status": "planned",
+  "status": "implemented",
   "dependsOn": [],
   "acceptance": [
     "Every upgrade note of 12.0.0 and 12.1.0 (project-harness CHANGELOG) done, including the coordinator-only ones for the retired solution dashboard",
@@ -41,6 +41,13 @@
   "prs": [
     {
       "pr": 281
+    },
+    {
+      "pr": 319,
+      "note": "batch 9"
     }
+  ],
+  "areas": [
+    "one-version"
   ]
 }

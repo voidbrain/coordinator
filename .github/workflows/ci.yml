@@ -57,6 +57,9 @@ jobs:
           retention-days: 30
       - name: Coordinator backlog and archive integrity
         run: node tools/check-backlog.mjs
+      # B-016-T01: the archive recaps match their archives, so drift fails a PR instead of staying on main
+      - name: Archive recaps are current
+        run: npm run check:archive-recap
       - name: No merge conflict markers in tracked files
         run: node tools/check-conflict-markers.mjs
       - name: The PR names itself in a record (skips pushes and bots)

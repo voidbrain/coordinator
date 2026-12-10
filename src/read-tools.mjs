@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { buildWorkGraph } from './work-graph.mjs';
+import { buildWorkGraph, localDay } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
@@ -79,7 +79,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems, each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the order file's queues; null when none) and parked (true when the order parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, and each repository's icon and label (repos). Optional filters: repo, lane, area, target.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -109,7 +109,7 @@ export const TOOLS = [
   {
     name: 'solution_order',
     description:
-      "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from, and base (the hash a reorder proposal is checked against); problem names a malformed order.",
+      "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from, base (the hash a reorder proposal is checked against), queues (each queue's refs in order, F-040) and parked (refs); problem names a malformed order.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -310,6 +310,13 @@ export function load(db) {
           return all('SELECT * FROM solution_order ORDER BY repo, rank');
         } catch {
           return []; // a cache from before F-032 has no table yet
+        }
+      })(),
+      queues: (() => {
+        try {
+          return all('SELECT * FROM solution_queues ORDER BY repo, rowid');
+        } catch {
+          return []; // a cache from before F-040 has no table yet
         }
       })(),
       ...(() => {
@@ -516,7 +523,7 @@ export function answer(db, name, args, now = new Date()) {
     const { query, limit, kinds, fields } = want;
     const hits = [],
       skipped = [];
-    const graph = buildWorkGraph(c);
+    const graph = buildWorkGraph(c, { today: localDay(now) });
     const nodes = new Map((graph.nodes ?? []).map((n) => [n.id, n]));
     const STATES = ['ready', 'to verify', 'waiting', 'blocked', 'done'];
     const stateOf = (n) =>
@@ -676,9 +683,20 @@ export function answer(db, name, args, now = new Date()) {
     // F-033-T29: the steps closed in the last 7 days (today and the 6 before, in the index host's time zone)
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
     const doneSince = new Date(local.getTime() - 6 * 86400000).toISOString().slice(0, 10);
-    const graph = buildWorkGraph(c, { ...want, doneSince });
+    const graph = buildWorkGraph(c, { ...want, doneSince, today: localDay(now) });
     for (const n of graph.nodes ?? [])
       n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
+    // F-040-T01: a node's queue (1, 2, …) and parked come from its own ref, else its record's, like rank.
+    const sets = new Map(c.queues.map((q) => [q.ref, q.queue]));
+    for (const n of graph.nodes ?? []) {
+      const key = sets.has(n.id)
+        ? n.id
+        : n.parent && sets.has(`${n.repo}:${n.parent}`)
+          ? `${n.repo}:${n.parent}`
+          : null;
+      n.queue = key ? sets.get(key) : null;
+      n.parked = key !== null && sets.get(key) === null;
+    }
     // F-035-T02: a node's area is its first tag (misc when untagged), ranked by the solution's area order.
     const areaRank = new Map(c.solutionAreas.filter((o) => o.rank !== null).map((o) => [o.ref, o.rank]));
     for (const n of graph.nodes ?? []) {
@@ -686,14 +704,14 @@ export function answer(db, name, args, now = new Date()) {
       n.areaRank = areaRank.get(`${n.repo}:${n.area}`) ?? null;
     }
     // F-035-T06: one placement per node: Now pins, then area by area with their positions, then the rest;
-    // unpositioned work by priority (B-012: rank, dependencies, ID).
+    // unpositioned work by priority (B-012: rank, dependencies, ID); an open blocker before what waits on it (B-020).
     placeNodes(
       graph.nodes ?? [],
       c.positions,
       c.solutionAreas.filter((o) => o.rank !== null).map((o) => o.ref),
     );
     // F-033-T08: each node's state and block, from the whole graph so a filter never hides a block's cause.
-    const view = ownerView(buildWorkGraph(c));
+    const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     // F-033-T28: the day a step first read implemented and closed on the default branch (null when unknown or not yet).
     const days = new Map(c.stepDates.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
@@ -711,7 +729,7 @@ export function answer(db, name, args, now = new Date()) {
     return { ...head, ...graph, sourceProblems, repos };
   }
   if (name === 'runway') {
-    const view = ownerView(buildWorkGraph(c));
+    const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     return {
       ...head,
       runway: [...view.runway].map(([repo, w]) => ({
@@ -749,7 +767,7 @@ export function answer(db, name, args, now = new Date()) {
       // unreadable: unknown
     }
     const days = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
-    const gaps = gapReview(c, buildWorkGraph(c), projects, done, recordTexts(db, c)).length;
+    const gaps = gapReview(c, buildWorkGraph(c, { today: localDay(now) }), projects, done, recordTexts(db, c)).length;
     const hours = head.snapshot ? Math.floor((now - Date.parse(head.snapshot)) / 3600000) : null;
     // F-033-T31: the newest Bricks release, from the bricks source's row at its cached commit
     const bricks = c.health.find((h) => {
@@ -778,7 +796,13 @@ export function answer(db, name, args, now = new Date()) {
     const texts = recordTexts(db, c);
     return {
       ...head,
-      gaps: gapReview(c, buildWorkGraph(c), healthOfProjects(c, now, ownerTurn()), done, texts),
+      gaps: gapReview(
+        c,
+        buildWorkGraph(c, { today: localDay(now) }),
+        healthOfProjects(c, now, ownerTurn()),
+        done,
+        texts,
+      ),
       notServed: texts.notServed,
     };
   }
@@ -809,6 +833,11 @@ export function answer(db, name, args, now = new Date()) {
       base: bad || !row ? null : itemsBase(listed.map((o) => ({ ref: o.ref, note: o.note ?? '' }))),
       problem: bad?.note ?? null,
       source: row && s ? from({ repo: row.repo, file: row.file }) : null,
+      // F-040-T01: each queue's refs in order, and the parked refs.
+      queues: c.queues
+        .filter((q) => q.queue !== null)
+        .reduce((all, q) => ((all[q.queue - 1] ??= []).push(q.ref), all), []),
+      parked: c.queues.filter((q) => q.queue === null).map((q) => q.ref),
     };
   }
   if (name === 'solution_areas') {

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-040-T01",
+  "parent": "F-040",
+  "title": "Optional queues and parked in docs/solution-order.json, validated and served",
+  "goal": "Optional queues and parked in docs/solution-order.json, validated and served",
+  "status": "verified",
+  "acceptance": [
+    "F-040-T01: the file takes optional queues (each a list of refs) and parked (refs); the reader validates both (a ref in two queues, or queued and parked, is refused); solution_order and work_graph nodes carry queue and parked; tests failing first (implemented 2026-12-08: parseOrder takes queues and parked and refuses a ref in two queues, parked twice, queued and parked, or malformed lists; addOrder stores them in solution_queues; solution_order serves queues and parked, work_graph nodes queue and parked (a step takes its record's); a reorder keeps them; test/reorder.test.mjs and test/solution-order.test.mjs, committed failing first; the order check in tools/solution.mjs still refuses the keys: F-040-T02)",
+    "2026-12-08, verified (queue 2 closing sweep): #294 merged on green CI (main CI run 48114370297, CodeQL 48114369237); the acceptance is automated (test/reorder.test.mjs, test/solution-order.test.mjs), no live check named; the order file carries queues and parked once F-040-T02 lands"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-08",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 292
+    },
+    {
+      "pr": 294
+    },
+    {
+      "pr": 296
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

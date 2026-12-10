@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-040-T03",
+  "parent": "F-040",
+  "title": "Queues and parked move to docs/solution-positions.json",
+  "goal": "Queues and parked move to docs/solution-positions.json",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-08 in NERV chat, choice A (\"a\"): queues and parked live in docs/solution-positions.json beside now and areas, the file the Workshop's batched reorder PR already writes; docs/solution-order.json, the old flat list, takes none of them",
+    "F-040-T03: the positions reader takes optional queues (each a list of refs) and parked (refs) and refuses a ref in two queues, or queued and parked (F-040-T01's rules, moved); solution_order and work_graph keep serving queue and parked per node, now from the positions file; the solution-order reader drops them; a reorder keeps them; tests failing first"
+  ],
+  "dependsOn": [
+    "F-040-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-08 at agent speed: F-040-T01's validation and serving move from the order reader to the positions reader (tools/solution.mjs, tools/reorder.mjs). Not a measurement.",
+    "reviewed": "2026-12-08",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 297
+    }
+  ],
+  "relates": [
+    {
+      "step": "F-040-T02",
+      "kind": "supersedes",
+      "why": "Owner choice A: queues and parked leave the old order file, so its harness check need not take them"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

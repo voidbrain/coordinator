@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-043-T01",
+  "parent": "F-043",
+  "title": "trend_stats: per week and repository, steps closed, agent hours closed, actual against baseline, PR lead time and CI failure rate, up to 26 weeks",
+  "goal": "trend_stats: per week and repository, steps closed, agent hours closed, actual against baseline, PR lead time and CI failure rate, up to 26 weeks",
+  "status": "planned",
+  "acceptance": [
+    "F-043-T01 trend_stats, F-043-T02 the events file served with it, F-043-T03 audit results per repository; each with tests; NERV's F-199 draws them",
+    "A read tool trend_stats (repo and weeks filters, default 12, at most 26): per ISO week (Monday, UTC) and repository: steps closed (the day a step's status became closed or verified, from the task file's git history), agent hours closed (their baseline), the median of actual against baseline where an actual is recorded, PRs merged and their median open-to-merge hours, and CI: runs on main and on PRs, the share that failed, and reruns",
+    "Read from the clones the index already keeps and the GitHub data it already fetches; no new token scope; cached with the index; a week with no data is absent, never zero",
+    "Tests committed failing first on fixture repositories: a step closed twice counts once, a reopened step leaves its week, a step without an actual stays out of the accuracy median",
+    "NERV owner 2026-12-09 in chat (\"will work with historical data too?\", \"ok all\"): the range goes up to the whole history (weeks: a number or all), not 26 weeks; each series says the date its data starts (actual hours only where steps recorded one; CI as far back as GitHub keeps runs)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-09",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 316,
+      "note": "recorded"
+    },
+    {
+      "pr": 317,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

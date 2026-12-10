@@ -69,8 +69,8 @@ export function proposePositions({ content, base, proposal, repos, areaRefs }) {
 
 /**
  * Placement for work-graph nodes: Now pins in order, then area by area in the solution's area order (each area's
- * positions, then its unpositioned nodes by priority: rank, dependencies, ID), then every other node by priority. A node's position is its own ref's,
- * else its record's. Sets n.placement (1…) and n.pinned on each node.
+ * positions, then its unpositioned nodes by priority: rank, dependencies, ID), then every other node by priority; an open
+ * blocker then moves before the first open step that waits on it (B-020). A node's position is its own ref's, else its record's. Sets n.placement (1…) and n.pinned on each node.
  */
 export function placeNodes(nodes, positions, areaOrder) {
   const now = positions?.now ?? [];
@@ -107,6 +107,22 @@ export function placeNodes(nodes, positions, areaOrder) {
     take(mine.filter((n) => at(list, n) === -1).sort(byPriority));
   }
   take([...nodes].sort(byPriority));
-  out.forEach((n, i) => (n.placement = i + 1));
+  // B-020: an open blocker takes the earliest place of the open steps that wait on it (its own open blockers before
+  // it), whatever its area; the rest keeps its order.
+  const index = new Map(out.map((n, i) => [n, i]));
+  const placed = [];
+  const done = new Set();
+  const place = (n) => {
+    if (done.has(n)) return;
+    done.add(n);
+    (n.dependsOn ?? [])
+      .map((id) => ids.get(id))
+      .filter((d) => d && d.state !== 'done' && !done.has(d))
+      .sort((a, b) => index.get(a) - index.get(b))
+      .forEach(place);
+    placed.push(n);
+  };
+  out.forEach((n) => (n.state === 'done' ? (done.add(n), placed.push(n)) : place(n)));
+  placed.forEach((n, i) => (n.placement = i + 1));
   for (const n of nodes) n.pinned = pinned.includes(n);
 }

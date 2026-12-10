@@ -10,6 +10,7 @@ const BLOCK_WORDS = {
   unavailable: 'unavailable prerequisite',
   cycle: 'cycle',
   'record-blocked': 'record marked Blocked',
+  date: 'date not reached',
 };
 
 const isOwner = (n) => n.lane === 'owner' || Boolean(n.ownerKind);
@@ -18,7 +19,9 @@ const isOwner = (n) => n.lane === 'owner' || Boolean(n.ownerKind);
 const NOT_AGENT = new Set(['night-run', 'evaluation']);
 const isAgent = (n) => !isOwner(n) && !NOT_AGENT.has(n.category);
 
-export function ownerView(graph) {
+// F-033-T15: `today` (YYYY-MM-DD) is the day a step's notBefore is compared with; a date ahead is a block that only
+// waits, so the step and what follows it read Waiting, never Blocked, and the runway leaves them out.
+export function ownerView(graph, today) {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const open = graph.nodes.filter((n) => n.state !== 'done');
   const openIds = new Set(open.map((n) => n.id));
@@ -40,7 +43,9 @@ export function ownerView(graph) {
     if (trail.has(id)) return null;
     trail.add(id);
     const node = byId.get(id);
-    let found = cause.get(id) ?? null;
+    let found =
+      cause.get(id) ??
+      (node?.notBefore && today && node.notBefore > today ? { kind: 'date', id: node.notBefore } : null);
     for (const p of node?.dependsOn ?? []) {
       if (found) break;
       if (!openIds.has(p)) continue;
@@ -61,7 +66,7 @@ export function ownerView(graph) {
     else {
       const block = blockOf(n.id);
       states.set(n.id, {
-        state: block ? 'Blocked' : n.state === 'available' ? 'Ready' : 'Waiting',
+        state: block?.kind === 'date' ? 'Waiting' : block ? 'Blocked' : n.state === 'available' ? 'Ready' : 'Waiting',
         block,
       });
     }
@@ -73,7 +78,7 @@ export function ownerView(graph) {
   for (const repo of repos) {
     const mine = open.filter((n) => n.repo === repo);
     const agent = mine.filter(isAgent);
-    const runnable = agent.filter((n) => states.get(n.id).state !== 'Blocked');
+    const runnable = agent.filter((n) => !states.get(n.id).block);
     const hours = runnable.filter((n) => !n.estimateMissing).reduce((h, n) => h + (n.remainingHours ?? 0), 0);
     const seen = new Set();
     const repoBlocks = [];

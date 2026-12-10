@@ -4,7 +4,7 @@
   "parent": "B-017",
   "title": "Adopt harness 12.2.0 so the live index reads project-harness steps again",
   "goal": "work_graph and gap_review see every project-harness step",
-  "status": "implemented",
+  "status": "closed",
   "dependsOn": [],
   "acceptance": [
     "The copied work-items.mjs and backlog-index.mjs come from harness 12.2.1, which accepts category and relates",
@@ -33,14 +33,17 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement. Closed 2026-12-08.",
     "reviewed": "2026-12-07",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "prs": [
     {
       "pr": 287
+    },
+    {
+      "pr": 289
     }
   ]
 }
