@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-10T15:53:20.628Z",
+  "reviewed": "2026-12-10T15:54:35.764Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
     "AGENTS.md": "852847f4bb0c3f008184df8307b94de1c4c21b895e47e18bf6211a0941eee4a4",
@@ -105,6 +105,12 @@
       "disposition": "no-change",
       "target": "docs/backlog/steps.md",
       "evidence": "The steps.md and parallel-work.md lines are the template's wording of its own tool behaviour (12.9.0 B-156, 12.8.1 B-154), measured in the template's release; no project rule changes, so no project rule edit or behaviour run here."
+    },
+    {
+      "kind": "tool",
+      "disposition": "backlog",
+      "target": "B-019",
+      "evidence": "Carried forward from the 12.8.0 review: B-019-T02 still owes a same-repository test (a step waiting on a failing record's step in the same repository). 12.9.2 brings the template fix (🦺 project-harness:B-155-T01) into tools/backlog-index.mjs here; the test and the step's closure stay with B-019-T02, noted in its acceptance."
     }
   ]
 }
