@@ -315,3 +315,11 @@ saved as an idea.
   when phase 2 ends.
 - 🧑 J6. The repository has two parts, Node 24 TypeScript for the MCP server and gates and Python for simulation,
   joined by one tested bridge? Recommended: yes.
+
+**Answered 2026-12-10, owner in chat: "j questions ok"**: J0 to J6 as recommended. J0: the repository is created
+once blueprints:F-006-T01 has landed. J5: the disk is decided when phase 2 ends. On J3 the owner added: "i use
+Betaflight so it would be nice but i know ardupilot is better for autonomous missions. already planning the wing with
+ardupilot for a non nerv phase tho". So the quads the owner flies stay Betaflight and outside NERV's control; the wing
+flies ArduPilot in its own stage outside NERV first ([solar-patrol-wing.md](solar-patrol-wing.md)), which phase 3's
+air world can later reuse. A Betaflight simulation is reconsidered only if a maintained one appears for a current
+simulator; no step waits on it.

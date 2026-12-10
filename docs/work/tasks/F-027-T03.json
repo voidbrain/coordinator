@@ -9,7 +9,8 @@
     "The owner reads the two evaluations and decides per idea; a build becomes records in the repository that will own it (a new repository only with the owner’s yes)",
     "2026-12-10: the owner also answers the 🧑 questions Q0 to Q8 on 🏗️ Blueprints in docs/ideas/blueprints.md, \"Owner decisions (F-027-T03)\" (create it or not yet, data store, versions, inventory, graduation, nerv:F-121, files, views, Clay); accepted records are then proposed to each repository",
     "2026-12-10, owner in chat: \"blueprints all yes\": yes to Q0 to Q8 as recommended (create it now; private repository for the text and a Mac folder for big files, backed up nightly to the folder chosen for 🚁 FPVBuddy, fpvbuddy:F-016-T02; a built version is frozen; no new inventory; \"build it\" only proposes records; printing stays in NERV with the file from the blueprint; files never overwritten, only the owner deletes; STEP waits; wiring and top view first; notes and sketches are a 🗿 Clay board). Created the same day: voidbrain/Blueprints (public, MIT) and voidbrain/blueprints-data (private). The other ideas' decisions stay open in this step",
-    "2026-12-10: the owner also answers the 🧑 questions J0 to J6 on 👺 J. F. Sebastian Army in docs/ideas/jf-sebastian-army.md, \"Owner decisions (F-027-T03)\" (create the repository after blueprints:F-006-T01, phase 1 bot, Docker for air and water, no Betaflight SITL, the four gates as written, disk before phase 3, Node and Python in one repository); accepted records are then proposed to each repository"
+    "2026-12-10: the owner also answers the 🧑 questions J0 to J6 on 👺 J. F. Sebastian Army in docs/ideas/jf-sebastian-army.md, \"Owner decisions (F-027-T03)\" (create the repository after blueprints:F-006-T01, phase 1 bot, Docker for air and water, no Betaflight SITL, the four gates as written, disk before phase 3, Node and Python in one repository); accepted records are then proposed to each repository",
+    "2026-12-10, owner in chat: \"j questions ok\": J0 to J6 as recommended (create the repository after blueprints:F-006-T01; the self-balancing robot first, in simulation; Docker for air and water; no Betaflight SITL and NERV never flies a Betaflight quad, the owner adding that the wing is already planned on ArduPilot in a stage outside NERV; the four gates; the disk decided when phase 2 ends; TypeScript and Python in one repository)"
   ],
   "dependsOn": [
     "F-027-T01",
@@ -35,10 +36,10 @@
   "ownerLink": "docs/ideas/README.md",
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement. 2026-12-10: +0.25 h owner for the eleven Blueprints questions of F-027-T05. 2026-12-10: the Blueprints questions answered (-0.25 h owner). 2026-12-10: +0.25 h owner for the seven 👺 J. F. Sebastian Army questions of F-027-T06.",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement. 2026-12-10: +0.25 h owner for the eleven Blueprints questions of F-027-T05. 2026-12-10: the Blueprints questions answered (-0.25 h owner). 2026-12-10: +0.25 h owner for the seven 👺 J. F. Sebastian Army questions of F-027-T06. 2026-12-10: the 👺 J. F. Sebastian Army questions answered (-0.25 h owner).",
     "reviewed": "2026-12-10",
-    "ownerHours": 0.5,
+    "ownerHours": 0.25,
     "ownerKind": "decision"
   },
   "prs": [
