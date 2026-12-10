@@ -198,3 +198,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-10 — J. F. Sebastian Army evaluated
 
 [#339](https://github.com/voidbrain/coordinator/pull/339): F-027-T06 implemented with the 👺 J. F. Sebastian Army evaluation in docs/ideas/jf-sebastian-army.md (owner 2026-12-10, "evaluate"); F-027-T03 gains the owner's questions J0 to J6; F-027 stays open.
+
+## 2026-12-11 — River v2, agenda and Summary table pinned
+
+[#342](https://github.com/voidbrain/coordinator/pull/342): owner "ok reorder. river v2, agenda and summary table and their dependecies": nerv:F-181-T12, nerv:F-171-T03, nerv:F-166-T33, bricks:F-044-T01, nerv:F-166-T30, bricks:F-003-T08 and nerv:F-198-T05 pinned at the top of docs/solution-positions.json.
