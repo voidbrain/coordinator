@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-022",
+  "kind": "bug",
+  "title": "A large tool answer is sent twice, so NERV cannot read the whole-solution work graph",
+  "priority": "P1",
+  "opened": "2026-12-10",
+  "reviewed": "2026-12-10"
+}
