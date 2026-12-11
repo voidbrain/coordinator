@@ -4,11 +4,12 @@
   "parent": "F-033",
   "title": "project_health serves each review's guide path and first sentence",
   "goal": "project_health serves each review's guide path and first sentence",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Asked by 𖣂 NERV:F-166-T32 (Queue A batch 16, 2026-12-11): the Summary explains each procedure in one line from its guide's first sentence, with a link to the guide and to its latest report",
     "project_health answers, per project and per review it already reports (audit, maintenance, reviews …), the guide's path in the project's repository, its first sentence, and the latest report's path when there is one; the coordinator's own solution procedures (cross-project review, gap review) the same way",
-    "A test committed failing first with a fake clone holding two guides, one with a report and one without"
+    "A test committed failing first with a fake clone holding two guides, one with a report and one without",
+    "Implemented 2026-12-12 (Queue B batch 16): each review in project_health carries guide (reviews.<kind>.doc, else the template page check:freshness names for the kind: audit, maintenance, rule-review for token, architecture-review, skills; maintenance for any other) and guideSentence (the first paragraph's first sentence, comments, titles and quotes left out; null when unreadable), beside result, the latest report or null; the coordinator's cross-project and gap reviews read their doc the same way. Test committed failing first. Live once the owner fast-forwards the index."
   ],
   "dependsOn": [],
   "resources": [

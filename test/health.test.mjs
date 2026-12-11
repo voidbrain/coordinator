@@ -176,10 +176,10 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  // F-033-T16 added `result` and F-033-T32 `runs` to each review (deliberate); their own tests check them, this one
-  // the other fields.
+  // F-033-T16 added `result`, F-033-T32 `runs` and F-033-T36 `guide` and `guideSentence` to each review (deliberate);
+  // their own tests check them, this one the other fields.
   assert.deepEqual(
-    JSON.parse(h.reviews).map(({ result: _, runs: __, ...r }) => r),
+    JSON.parse(h.reviews).map(({ result: _, runs: __, guide: ___, guideSentence: ____, ...r }) => r),
     [
       { kind: 'audit', last: '2026-11-25', days: 7 },
       { kind: 'maintenance', last: '2026-11-30', days: 7 },
