@@ -158,6 +158,37 @@ export async function healthOf({
       const top = runs.at(-1);
       reviews.push({ kind, last: top?.date ?? null, result: top?.result ?? null, days: r.days, runs });
     }
+  // F-033-T36: each review's guide, as check:freshness names it (reviews.<kind>.doc, else the template's page for the
+  // kind), and its first sentence: the first paragraph after the title, comments and quotes left out; null when the
+  // guide cannot be read.
+  const guides = {
+    audit: 'docs/agents/audit.md',
+    maintenance: 'docs/agents/maintenance.md',
+    token: 'docs/agents/rule-review.md',
+    architecture: 'docs/agents/architecture-review.md',
+    skills: 'docs/agents/skills.md',
+  };
+  for (const review of reviews) {
+    const doc = harness?.reviews?.[review.kind]?.doc;
+    const guide = typeof doc === 'string' && doc ? doc : (guides[review.kind] ?? guides.maintenance);
+    // comment lines are dropped whole, line by line (a comment may span lines)
+    const kept = [];
+    let inComment = false;
+    for (const line of ((await read(guide)) ?? '').split('\n')) {
+      const t = line.trim();
+      if (inComment || t.startsWith('<!--')) inComment = !t.includes('-->');
+      else kept.push(t);
+    }
+    const paragraph = kept
+      .join('\n')
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !/^(#|>|```|\||<)/.test(p));
+    review.guide = guide;
+    review.guideSentence = paragraph
+      ? /^[\s\S]*?[.!?](?=\s|$)|^[\s\S]*$/.exec(paragraph.replace(/\s+/g, ' '))[0]
+      : null;
+  }
   // F-033-T20 (owner 2026-12-05, "t20 event"): the template gives the rule review and the behaviour checks no interval,
   // so they are event-driven: `last` from evidence the project keeps (a rule outcome in its maintenance receipt), else
   // unknown, never fine; no `next`. The behaviour checks are listed when a runner is set; their runs are local only.
