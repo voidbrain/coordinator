@@ -40,6 +40,10 @@
     {
       "pr": 355,
       "note": "Queue B batch 12"
+    },
+    {
+      "pr": 356,
+      "note": "closing sweep"
     }
   ]
 }
