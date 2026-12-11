@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 12 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 13 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1822,6 +1822,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+### B-027
+
+**The Coordinator still commits its generated docs/BACKLOG.md; it adopts built views (Harness F-140-T01) and its health check stops needing the file**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Closed 2026-12-11 (Queue B batch 12 closing sweep): coordinator#355 merged as f0b8903; CI on main passed on the first attempt; built views published on backlog-views.
+
+| | |
+|---|---|
+| **Issue** | NERV owner 2026-12-11: "coordinator too, correct?" then "Reorder this way". Every project but NERV commits docs/BACKLOG.md, so parallel record PRs conflict on it (six Bricks PRs today). Harness F-140-T01 makes built views the default; the Coordinator's src/health.mjs reads each project's docs/BACKLOG.md header (last reconcile day and SHA), which a built-views project no longer commits |
+| **Reproduce** | Two open Coordinator record PRs: once one merges, the other conflicts on docs/BACKLOG.md; health.mjs on a project without a committed ledger (NERV) |
+| **Check** | After reconciling to the Harness release with F-140-T01: docs/BACKLOG.md out of the index, views built and published; health.mjs takes the reconcile day and SHA from .harness.json or the published views, with a test for a project without a committed ledger, committed failing first; check:solution and the live index unchanged otherwise |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Closed 2026-12-11 (Queue B batch 12 closing sweep): coordinator#355 merged as f0b8903; CI on main passed on the first attempt; built views published on backlog-views. 2026-12-11: opened; first step B-027-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
 
 </details>
 
