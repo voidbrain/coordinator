@@ -114,9 +114,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Planned).
+💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -128,7 +128,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Planned | one-version | [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded |
+| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Implemented; verification pending | one-version | [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -138,7 +138,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded. — |
+| PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-11 |

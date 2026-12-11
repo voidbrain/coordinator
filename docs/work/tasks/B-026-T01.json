@@ -4,7 +4,7 @@
   "parent": "B-026",
   "title": "project_health reads review folders and dates by check:freshness's rules",
   "goal": "project_health and check:freshness give the same last run, due and missing answers for every declared review",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A test committed failing first (invented repository, test/health.test.mjs), then the fix in src/health.mjs; the fix never edits that test",
     "src/health.mjs:148: a reviews.<kind>.dir containing a dot (e.g. .github/reviews) is read as check:freshness reads it, not silently replaced by docs/reviews",
@@ -40,6 +40,10 @@
     {
       "pr": 351,
       "note": "recorded"
+    },
+    {
+      "pr": 352,
+      "note": "Queue A batch 23: failing test first (340ea31), then the fix"
     }
   ],
   "relates": [
