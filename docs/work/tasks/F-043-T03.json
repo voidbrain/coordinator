@@ -8,9 +8,12 @@
   "acceptance": [
     "trend_stats (or a sibling field) lists each repository's audits from docs/audits/*.audit.json: date, full or scoped, the areas checked, blocked or not applicable, and the findings counted by class (confirmed bug, incomplete agreed work, drift, documentation, annotation), and each time an enforced audit went due before a report landed (as Bricks on 2026-12-09)",
     "Findings are read from the manifest's findings list once project-harness F-134 ships it; until then from the report's findings table, said in the answer",
-    "Tests committed failing first on fixture audits"
+    "Tests committed failing first on fixture audits",
+    "Not started 2026-12-11 (NERV Queue A batch 18): trend_stats does not exist yet (F-043-T01 is planned), and this step adds its audit series to it; it waits on F-043-T01 so the answer's shape is set once"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-043-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -36,6 +39,10 @@
     {
       "pr": 316,
       "note": "recorded"
+    },
+    {
+      "pr": 346,
+      "note": "NERV Queue A batch 18"
     }
   ],
   "areas": [
