@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 8 | 10 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 12 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1714,6 +1714,114 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### B-018
+
+**Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #305, no findings.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-08 00:20 CET, found reconciling harness 12.2.1 (B-017): test/clones.test.mjs B-014-T01 fails on a clean main with the machine clock in Europe/Rome and passes with TZ=UTC. src/health.mjs sets today from new Date().toISOString() (UTC) while the commit days it compares come from git in local time, so for the hour after local midnight project_health answers backlog-freshness unknown. The live service runs in CET. |
+| **Reproduce** | Between 00:00 and 01:00 CET: node --test --test-name-pattern=B-014-T01 test/clones.test.mjs fails; TZ=UTC passes |
+| **Check** | B-018-T01: a test with a fixed clock just after local midnight fails first; both days come from one clock; the test passes in any time zone |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #305, no findings. 2026-12-07: opened; first step B-018-T01. 2026-12-11: fresh-context review (main session, origin/main 174a810, full suite 221/221): no findings on #305: the test fails with a UTC default today and passes under UTC, Los Angeles and Kiritimati.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+### B-021
+
+**solution_areas counts implemented steps at their full estimate, so an area's hours left and % disagree with work_graph**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #322 and #324, no findings.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 answering the NERV owner ("what inside?" on the areas table): solution_areas (src/read-tools.mjs, progress) counts a step as open until it is closed and adds its agent_hours and owner_hours, its original estimate, while work_graph gives an implemented step 0 remaining hours. nerv:backlog-integration reads 69.75 h left and 5 of 55 done, though 37 of its 50 open steps are implemented and its real remaining work is 20.5 h; the solution reads 1,239 h open against work_graph's 910.5 h (291 implemented and 23 verifying steps). Every area % and forecast end built on it is too late. |
+| **Reproduce** | On the 2026-12-10 09:02 index: answer(db, 'solution_areas') item nerv:backlog-integration has hoursLeft 69.75, done 5, open 50; the sum of work_graph remainingHours over the same steps is 20.5. |
+| **Check** | B-021-T01: a failing test first: an area with one planned step (2 h) and one implemented step (3 h estimate) answers hoursLeft 2 (the same remaining hours as work_graph), and counts the implemented step apart (done, implemented or verifying, open), so % done and the forecast use the same rule as work_graph |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #322 and #324, no findings. 2026-12-10: opened; first step B-021-T01. 2026-12-10: B-021-T01 implemented in #324 (Queue B batch 3): solution_areas takes work_graph's remaining hours per step (`remainingOfStep`, exported from src/work-graph.mjs) and answers `implemented` (steps implemented, waiting for verification) apart from `done` and `open`; the index has no separate verifying status (search calls implemented steps "to verify"). The failing test came first (test/areas.test.mjs). Live once the owner fast-forwards the live index. NERV still reads total as done + open: 𖣂 NERV:F-166-T34 reads `implemented`. 2026-12-11: fresh-context review (main session, origin/main 174a810, full suite 221/221): no findings on #322 and #324: the test fails with the old hours sum.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### F-037
+
+**Reconcile with project-harness 12.1.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #281 and #319, no findings.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07: the coordinator is on harness 11.0.0. 12.0.0 (major: the solution dashboard retires, unpinned actions fail check:tooling) and 12.1.0 (step category, JSON records, batches rules) are out. F-033-T30 copied only `tools/backlog-index.mjs` from 12.1.0, for the `steps.category` column. |
+| **Reproduce** | `.harness.json` reads `"version": "11.0.0"`; `npm run check:freshness` names the newer release. |
+| **Check** | F-037-T01: every 12.0.0 and 12.1.0 upgrade note done (CHANGELOG), `.harness.json` at 12.1.0, all checks and tests pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: 2026-12-11 (#351): every step verified (Queue A batch 22 reconcile, #350; main CI run 48723979860 green at b7482fa). Review: fresh-context design review (main session, origin/main 174a810, full suite 221/221) of #281 and #319, no findings. 2026-12-11: fresh-context review (main session, origin/main 174a810, full suite 221/221): no findings on #281 and #319: check-harness --strict exits 0 at 12.9.2. 2026-12-10: F-037-T01 implemented with no change left to make: B-017 (11.0.0 to 12.2.1) and B-019-T01 (12.4.0) applied every 12.0.0 and 12.1.0 upgrade note. Checked against the v12.4.0 tag: all 72 `copied` files byte-identical; every workflow action pinned to a commit SHA; `deps:audit` in CI and `.github/dependabot.yml` present; no `solution:dashboard` script or dashboard pages; `docs/decisions/README.md` carries the `npm run new -- decision` sentence; `.harness.json` at 12.4.0. 2026-12-07: opened; first step F-037-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 

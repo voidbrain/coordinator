@@ -53,6 +53,10 @@
     {
       "pr": 350,
       "note": "Queue A batch 22 reconcile"
+    },
+    {
+      "pr": 351,
+      "note": "2026-12-11 fresh-context review"
     }
   ],
   "areas": [

@@ -36,7 +36,12 @@
     "agentHours": 1.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 351,
+      "note": "recorded"
+    }
+  ],
   "relates": [
     {
       "step": "F-039-T01",

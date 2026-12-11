@@ -4,7 +4,7 @@
   "parent": "F-037",
   "title": "Apply the 12.0.0 and 12.1.0 upgrade notes",
   "goal": "The coordinator runs the current harness",
-  "status": "verified",
+  "status": "closed",
   "dependsOn": [],
   "acceptance": [
     "Every upgrade note of 12.0.0 and 12.1.0 (project-harness CHANGELOG) done, including the coordinator-only ones for the retired solution dashboard",
@@ -36,7 +36,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-07",
     "agentHours": 0,
     "estimateAgentHours": 1.5
@@ -52,6 +52,10 @@
     {
       "pr": 350,
       "note": "Queue A batch 22 reconcile"
+    },
+    {
+      "pr": 351,
+      "note": "2026-12-11 fresh-context review"
     }
   ],
   "areas": [

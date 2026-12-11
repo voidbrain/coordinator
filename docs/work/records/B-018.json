@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-018",
-  "kind": "bug",
-  "title": "Backlog freshness reads unknown from local midnight until UTC midnight: today is the UTC day, commit days are local",
-  "priority": "P3",
-  "opened": "2026-12-07",
-  "reviewed": "2026-12-07"
-}
