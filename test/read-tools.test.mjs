@@ -129,12 +129,13 @@ test('MCP: initialize, list read-only tools, call one; the cache file is never w
       'blocked_by',
       'work_graph',
       'work_stats',
+      'trend_stats',
       'solution_order',
       'runway',
       'project_health',
       'solution_areas',
       'gap_review',
-    ], // F-032-T01 adds solution_order, F-035-T02 solution_areas, F-033-T08 runway and project_health, F-033-T10 gap_review (deliberate)
+    ], // F-032-T01 adds solution_order, F-035-T02 solution_areas, F-033-T08 runway and project_health, F-033-T10 gap_review, F-043-T01 trend_stats (deliberate)
   );
   assert.deepEqual(tools, TOOLS);
   for (const x of tools) assert.deepEqual([x.annotations.readOnlyHint, x.annotations.destructiveHint], [true, false]);

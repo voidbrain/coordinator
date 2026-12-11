@@ -107,6 +107,23 @@ export const TOOLS = [
     annotations: READ_ONLY,
   },
   {
+    name: 'trend_stats',
+    description:
+      'Weekly trends per repository (F-043-T01), per ISO week (key = its Monday, UTC): steps closed (in the week of their last close; a reopened step is out), hours (their baseline agent hours; unestimated counts closed steps without one), accuracy (median of actual against baseline, over the steps that recorded an actual), prs (merged) and leadHours (median open-to-merge hours), and ci (runs on the default branch and on PRs, the share of finished ones that failed, and reruns). A week or a field with no data is absent, never zero; from gives the day each series starts (steps, actual, prs, lead, ci). F-043-T03: audits lists each audit in range from docs/audits/*.audit.json (date, kind, report, areas by result, findings: count, from manifest or report, byClass: confirmed bug, incomplete agreed work, documentation, drift, annotation or other, matched on the class words in the report table), and due each time an area of an enforced audit went past its interval before a report covered it again (landed null while still due); both null without a local clone. Optional filters: repo, weeks (a number, default 12, or all).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        repo: label('optional repository id filter, as in nerv or coordinator'),
+        weeks: {
+          oneOf: [{ type: 'integer', minimum: 1 }, { const: 'all' }],
+          description: 'the last N weeks, this one included (default 12), or all',
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
     name: 'solution_order',
     description:
       "The owner's solution order across repositories (F-032): items in rank order with their note and whether a backlog holds them (known), plus the order file, commit and link it was read from, base (the hash a reorder proposal is checked against), queues (each queue's refs in order) and parked (refs), both from docs/solution-positions.json (F-040-T03); problem names a malformed order.",
@@ -174,6 +191,16 @@ function parse(name, args) {
     const days = args?.days ?? 28;
     if (!Number.isInteger(days) || days < 1 || days > 92) throw Error('days must be an integer from 1 to 92');
     return { repo: args?.repo, days };
+  }
+  if (name === 'trend_stats') {
+    const extra = keys.find((k) => k !== 'repo' && k !== 'weeks');
+    if (extra) throw Error(`unknown argument ${extra}`);
+    if (args?.repo !== undefined && (typeof args.repo !== 'string' || !LABEL.test(args.repo) || args.repo.length > 40))
+      throw Error('repo must be a lowercase kebab label (up to 40 characters)');
+    const weeks = args?.weeks ?? 12;
+    if (weeks !== 'all' && (!Number.isInteger(weeks) || weeks < 1))
+      throw Error('weeks must be a positive integer or all');
+    return { repo: args?.repo, weeks };
   }
   if (name === 'search') {
     const extra = keys.find((k) => !['query', 'limit', 'kinds', 'fields'].includes(k));
@@ -371,6 +398,20 @@ export function load(db) {
           return all('SELECT * FROM merged_prs ORDER BY repo, merged_at');
         } catch {
           return []; // a cache from before F-029 has no table yet
+        }
+      })(),
+      runs: (() => {
+        try {
+          return all('SELECT * FROM runs ORDER BY repo, id');
+        } catch {
+          return []; // a cache from before F-043-T04 has no table yet
+        }
+      })(),
+      stepHours: (() => {
+        try {
+          return all('SELECT * FROM step_hours');
+        } catch {
+          return []; // a cache from before F-043-T04 has no table yet
         }
       })(),
     };
@@ -916,6 +957,7 @@ export function answer(db, name, args, now = new Date()) {
     };
   }
   if (name === 'work_stats') return { ...head, ...workStats(c, want, now, unknown) };
+  if (name === 'trend_stats') return { ...head, ...trendStats(c, want, now, unknown, db) };
   const x = `${want.repo}:${want.id}`;
   const items = [];
   for (const d of c.depends) {
@@ -1031,4 +1073,229 @@ function workStats(c, { repo, days }, now, unknown) {
     m.weekly[monday(day)] = (m.weekly[monday(day)] ?? 0) + 1;
   }
   return { days, since: since.slice(0, 10), records, steps, merged };
+}
+
+// F-043-T01: weekly trends per repository, from the store F-043-T04 added: step_dates (last close day), step_hours
+// (baseline and actual agent hours; an archived step's from the task file it last held), merged_prs and runs.
+const FAILED = new Set(['failure', 'timed_out', 'startup_failure']);
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const round = (n) => Math.round(n * 1000) / 1000;
+const mondayOf = (day) => {
+  const d = new Date(`${day.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+
+function trendStats(c, { repo, weeks }, now, unknown, db) {
+  if (repo && !c.sources.some((s) => s.repo === repo)) throw Error(`${repo} is not in the index`);
+  const bad = unknown.find((u) => u.repo === repo);
+  if (bad) throw Error(`${repo} is unknown: ${bad.message}`);
+  const since =
+    weeks === 'all'
+      ? null
+      : new Date(Date.parse(mondayOf(now.toISOString())) - (weeks - 1) * 7 * 86400000).toISOString().slice(0, 10);
+  const repos = {};
+  const of = (r) => (repos[r] ??= { from: {}, weekly: {}, series: {} });
+  const earliest = (r, series, day) => {
+    const from = of(r).from;
+    if (!from[series] || day < from[series]) from[series] = day;
+  };
+  const week = (r, day) => (since && mondayOf(day) < since ? null : (of(r).weekly[mondayOf(day)] ??= {}));
+  const listOf = (r, day, key) => {
+    const w = mondayOf(day);
+    return ((of(r).series[w] ??= {})[key] ??= []);
+  };
+  const mine = (row) => !repo || row.repo === repo;
+  const steps = new Map(c.steps.map((s) => [`${s.repo}:${s.id}`, s]));
+  const hours = new Map(c.stepHours.map((h) => [`${h.repo}:${h.id}`, h]));
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  for (const d of c.stepDates.filter(mine)) {
+    if (!d.closed_on) continue;
+    earliest(d.repo, 'steps', d.closed_on);
+    const k = `${d.repo}:${d.id}`;
+    const step = steps.get(k);
+    if (step && !DONE_STEPS.has(String(step.status).toLowerCase())) continue; // reopened
+    let effort = { baseline: null, actual: null };
+    if (step) {
+      const h = hours.get(k);
+      effort = { baseline: num(h?.baseline_agent_hours), actual: num(h?.actual_agent_hours) };
+    } else {
+      try {
+        const e = JSON.parse(d.task ?? 'null')?.effort;
+        effort = { baseline: num(e?.baselineAgentHours), actual: num(e?.actualAgentHours) };
+      } catch {
+        // an archived task file that was not JSON: counted, without hours
+      }
+    }
+    const day = d.last_closed_on ?? d.closed_on;
+    if (effort.actual !== null && effort.baseline) earliest(d.repo, 'actual', day);
+    const w = week(d.repo, day);
+    if (!w) continue;
+    w.steps = (w.steps ?? 0) + 1;
+    if (effort.baseline === null) w.unestimated = (w.unestimated ?? 0) + 1;
+    else w.hours = round((w.hours ?? 0) + effort.baseline);
+    if (effort.actual !== null && effort.baseline)
+      listOf(d.repo, day, 'accuracy').push(effort.actual / effort.baseline);
+  }
+  for (const p of c.merged.filter(mine)) {
+    earliest(p.repo, 'prs', p.merged_at.slice(0, 10));
+    if (p.created_at) earliest(p.repo, 'lead', p.merged_at.slice(0, 10));
+    const w = week(p.repo, p.merged_at);
+    if (!w) continue;
+    w.prs = (w.prs ?? 0) + 1;
+    if (p.created_at)
+      listOf(p.repo, p.merged_at, 'lead').push((Date.parse(p.merged_at) - Date.parse(p.created_at)) / 3600000);
+  }
+  const branch = new Map(c.sources.map((s) => [s.repo, s.ref]));
+  for (const r of c.runs.filter(mine)) {
+    const main = r.event === 'push' && r.branch === branch.get(r.repo);
+    if (!main && r.event !== 'pull_request') continue;
+    earliest(r.repo, 'ci', r.created_on);
+    const w = week(r.repo, r.created_on);
+    if (!w) continue;
+    const ci = (w.ci ??= { main: 0, prs: 0, failed: 0, reruns: 0, finished: 0 });
+    ci[main ? 'main' : 'prs'] += 1;
+    if (r.conclusion) ci.finished += 1;
+    if (FAILED.has(r.conclusion)) ci.failed += 1;
+    if (r.attempt > 1) ci.reruns += 1;
+  }
+  for (const r of Object.values(repos)) {
+    for (const [monday, w] of Object.entries(r.weekly)) {
+      const s = r.series[monday] ?? {};
+      if (s.accuracy) w.accuracy = round(median(s.accuracy));
+      if (s.lead) w.leadHours = round(median(s.lead));
+      if (w.ci) {
+        const { finished, ...ci } = w.ci;
+        w.ci = { ...ci, failed: finished ? round(ci.failed / finished) : null };
+      }
+    }
+    r.weekly = Object.fromEntries(Object.entries(r.weekly).sort(([a], [b]) => a.localeCompare(b)));
+    delete r.series;
+  }
+  // F-043-T03: each repository's audits from its local clone at the cached commit; null when there is none to read
+  for (const s of c.sources.filter((x) => mine(x) && x.layout !== 'unreadable')) {
+    const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+    Object.assign(
+      of(s.repo),
+      s.commit_sha && existsSync(clone) ? auditsOf(clone, s.commit_sha, since, now) : { audits: null, due: null },
+    );
+    delete repos[s.repo].series;
+  }
+  return { weeks, since, repos };
+}
+
+// F-043-T03: findings are counted by class from the report's findings table (the manifest's findings list, 🦺 Harness
+// F-134, carries no class; it gives the count when present). The class is matched on the table's Class or
+// Classification cell by its words, first match wins; a hypothesis or proposal is other.
+const CLASSES = [
+  [/hypothes|clue/i, 'other'],
+  [/\b(bug|defect)/i, 'confirmed bug'],
+  [/incomplete|missing/i, 'incomplete agreed work'],
+  [/documentation/i, 'documentation'],
+  [/drift/i, 'drift'],
+  [/annotation|context/i, 'annotation'],
+];
+function findingClasses(text) {
+  const lines = (text ?? '').split('\n');
+  const at = lines.findIndex((l) => /^#{2,3} .*\bfindings\b/i.test(l));
+  if (at < 0) return null;
+  const head = lines.findIndex((l, i) => i > at && l.startsWith('|'));
+  const cells = (l) =>
+    l
+      .split('|')
+      .slice(1, -1)
+      .map((x) => x.trim());
+  const col = head < 0 ? -1 : cells(lines[head]).findIndex((x) => /^class(ification)?$/i.test(x));
+  if (col < 0) return null;
+  const byClass = {};
+  for (let i = head + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const label = cells(lines[i])[col] ?? '';
+    const name = CLASSES.find(([re]) => re.test(label))?.[1] ?? 'other';
+    byClass[name] = (byClass[name] ?? 0) + 1;
+  }
+  return byClass;
+}
+
+function auditsOf(clone, commit, since, now) {
+  const names = execFileSync('git', ['-C', clone, 'ls-tree', '--name-only', commit, 'docs/audits/'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  })
+    .split('\n')
+    .filter((n) => /^docs\/audits\/\d{4}-\d{2}-\d{2}[^/]*\.audit\.json$/.test(n));
+  const files = filesAt(clone, commit, [...names, '.harness.json']);
+  const json = (text) => {
+    try {
+      return JSON.parse(text ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  const manifests = names
+    .map((n) => json(files.get(n)))
+    .filter((m) => m && typeof m.reviewed === 'string' && !Number.isNaN(Date.parse(m.reviewed)) && m.areas)
+    .sort((a, b) => a.reviewed.localeCompare(b.reviewed));
+  const reports = filesAt(
+    clone,
+    commit,
+    manifests.map((m) => m.report).filter((r) => typeof r === 'string'),
+  );
+  const audits = [];
+  for (const m of manifests) {
+    const date = m.reviewed.slice(0, 10);
+    if (since && date < since) continue;
+    const areas = {};
+    for (const [name, a] of Object.entries(m.areas)) (areas[a?.result] ??= []).push(name);
+    const byClass = findingClasses(reports.get(m.report));
+    const listed = Array.isArray(m.findings) ? m.findings.length : null;
+    audits.push({
+      date,
+      kind: m.kind ?? null,
+      report: m.report ?? null,
+      areas,
+      findings: {
+        count: listed ?? (byClass ? Object.values(byClass).reduce((a, b) => a + b, 0) : null),
+        from: listed !== null ? 'manifest' : byClass ? 'report' : null,
+        byClass,
+      },
+    });
+  }
+  // Each time an area went past its audit interval before a report covered it again (check:audits' rule: a blocked
+  // result is never fresh, so it never goes due); only when the audit is enforced.
+  const audit = json(files.get('.harness.json'))?.audit;
+  const due = [];
+  if (audit?.enforce === true) {
+    const days = Number.isInteger(audit.days) && audit.days > 0 ? audit.days : 7;
+    const last = new Map();
+    const went = (name, from, to) => {
+      const at = Date.parse(from) + days * 86400000;
+      if (to !== null && Date.parse(to) <= at) return;
+      if (to === null && now.getTime() <= at) return;
+      const d = new Date(at).toISOString().slice(0, 10);
+      const landed = to?.slice(0, 10) ?? null;
+      if (since && (landed ?? now.toISOString().slice(0, 10)) < since) return;
+      const e = due.find((x) => x.due === d && x.landed === landed);
+      if (e) e.areas.push(name);
+      else due.push({ due: d, landed, areas: [name] });
+    };
+    for (const m of manifests)
+      for (const [name, a] of Object.entries(m.areas)) {
+        if (last.has(name)) went(name, last.get(name), m.reviewed);
+        if (a?.result === 'blocked') last.delete(name);
+        else last.set(name, m.reviewed);
+      }
+    for (const [name, at] of last) went(name, at, null);
+    for (const e of due) e.areas.sort();
+    due.sort(
+      (a, b) =>
+        a.due.localeCompare(b.due) ||
+        (a.landed === null) - (b.landed === null) ||
+        (a.landed ?? '').localeCompare(b.landed ?? ''),
+    );
+  }
+  return { audits, due };
 }

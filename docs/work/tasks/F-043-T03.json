@@ -4,19 +4,22 @@
   "parent": "F-043",
   "title": "Audit results over time: per repository and audit, its kind, areas and findings by class",
   "goal": "Audit results over time: per repository and audit, its kind, areas and findings by class",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "trend_stats (or a sibling field) lists each repository's audits from docs/audits/*.audit.json: date, full or scoped, the areas checked, blocked or not applicable, and the findings counted by class (confirmed bug, incomplete agreed work, drift, documentation, annotation), and each time an enforced audit went due before a report landed (as Bricks on 2026-12-09)",
     "Findings are read from the manifest's findings list once project-harness F-134 ships it; until then from the report's findings table, said in the answer",
     "Tests committed failing first on fixture audits",
     "Not started 2026-12-11 (NERV Queue A batch 18): trend_stats does not exist yet (F-043-T01 is planned), and this step adds its audit series to it; it waits on F-043-T01 so the answer's shape is set once",
-    "2026-12-11, not started (Queue A batch 19): still waits on F-043-T01 (now after F-043-T04)"
+    "2026-12-11, not started (Queue A batch 19): still waits on F-043-T01 (now after F-043-T04)",
+    "2026-12-11 (Queue A batch 21), implemented: tests committed failing first in test/trend-stats.test.mjs (a fixture repository with a full and a scoped audit, a bare clone where the index keeps clones; the T01 test now compares its own fields, deliberately, since this step adds audits and due to each repository). trend_stats gives each repository audits (date, kind, report, areas by result, findings count, from and byClass) and due (enforced audits only: each time an area went past audit.days before a later manifest covered it; landed null while still due; a blocked area never goes due, as check:audits reads it), null without a local clone. F-134 shipped the manifest's findings list but it carries no class, so the count comes from it and the classes from the report's table. Assumption (cheap to undo, owner may change it): the five classes are matched on the table's Class or Classification cell by its words, first match wins (hypothesis or clue → other, bug or defect → confirmed bug, incomplete or missing → incomplete agreed work, documentation, drift, annotation or context → annotation, else other); on 2026-12-10 NERV's and Bricks' reports use free labels such as 'Process gap', 'Bookkeeping' or 'Quality gap', which count as other. Owner question: should the harness give each manifest finding a class (a field in F-134's list) so reports stop needing word matching? The enforce setting is read at the cached commit, not as it was at each audit. docs/SOLUTION.md describes the fields."
   ],
   "dependsOn": [
     "F-043-T01"
   ],
   "resources": [
-    "AGENTS.md"
+    "src/read-tools.mjs",
+    "test/trend-stats.test.mjs",
+    "docs/SOLUTION.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -48,6 +51,10 @@
     {
       "pr": 347,
       "note": "Queue A batch 19"
+    },
+    {
+      "pr": 349,
+      "note": "Queue A batch 21"
     }
   ],
   "areas": [
