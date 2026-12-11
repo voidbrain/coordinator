@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-033-T36",
+  "parent": "F-033",
+  "title": "project_health serves each review's guide path and first sentence",
+  "goal": "project_health serves each review's guide path and first sentence",
+  "status": "planned",
+  "acceptance": [
+    "Asked by 𖣂 NERV:F-166-T32 (Queue A batch 16, 2026-12-11): the Summary explains each procedure in one line from its guide's first sentence, with a link to the guide and to its latest report",
+    "project_health answers, per project and per review it already reports (audit, maintenance, reviews …), the guide's path in the project's repository, its first sentence, and the latest report's path when there is one; the coordinator's own solution procedures (cross-project review, gap review) the same way",
+    "A test committed failing first with a fake clone holding two guides, one with a report and one without"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-11",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 345,
+      "note": "recorded"
+    }
+  ]
+}
