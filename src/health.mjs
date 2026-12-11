@@ -170,13 +170,17 @@ export async function healthOf({
   };
   for (const review of reviews) {
     const doc = harness?.reviews?.[review.kind]?.doc;
-    const guide =
-      typeof doc === 'string' && doc
-        ? doc
-        : (guides[review.kind] ?? (review.kind in guides ? null : guides.maintenance));
-    const body = guide ? ((await read(guide)) ?? '') : '';
-    const paragraph = body
-      .replace(/<!--[\s\S]*?-->/g, '')
+    const guide = typeof doc === 'string' && doc ? doc : (guides[review.kind] ?? guides.maintenance);
+    // comment lines are dropped whole, line by line (a comment may span lines)
+    const kept = [];
+    let inComment = false;
+    for (const line of ((await read(guide)) ?? '').split('\n')) {
+      const t = line.trim();
+      if (inComment || t.startsWith('<!--')) inComment = !t.includes('-->');
+      else kept.push(t);
+    }
+    const paragraph = kept
+      .join('\n')
       .split(/\n\s*\n/)
       .map((p) => p.trim())
       .find((p) => p && !/^(#|>|```|\||<)/.test(p));
