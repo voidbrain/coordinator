@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-027",
+  "kind": "bug",
+  "title": "The Coordinator still commits its generated docs/BACKLOG.md; it adopts built views (Harness F-140-T01) and its health check stops needing the file",
+  "priority": "P2",
+  "opened": "2026-12-11",
+  "reviewed": "2026-12-11"
+}

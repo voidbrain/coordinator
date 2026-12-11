@@ -238,3 +238,5 @@ PR #350 merged on green CI (main CI run 48729841913). Closed B-018, B-021, F-037
 [#352](https://github.com/voidbrain/coordinator/pull/352) (Queue A batch 23): B-026-T01 implemented (failing test first, then `src/health.mjs` reads review dirs, flat names and dates by check:freshness's rules); F-012's Components links to bricks:F-001, F-002, F-004 dropped, since Bricks closed and archived them (its batch 22 reconcile), which made `check:solution` fail.
 
 [#353](https://github.com/voidbrain/coordinator/pull/353): owner priority "river v2" (2026-12-11), after the owner answered the second design pass: bricks:F-033-T07, T08, T09, T10, T11, T12, T05, then nerv:F-181-T13, T14, T16, T17, T15, T18, T21, T19 pinned right after nerv:F-181-T12.
+
+[#354](https://github.com/voidbrain/coordinator/pull/354): owner reorder "Reorder this way" (2026-12-11): project-harness:F-140-T01 (built backlog views by default, every project) and coordinator:B-027-T01 pinned right after bricks:F-033-T05, because every project but NERV still commits docs/BACKLOG.md and parallel record PRs conflict on it.
