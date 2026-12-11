@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-043-T04",
+  "parent": "F-043",
+  "title": "trend_stats store: what the index keeps for the weekly trends",
+  "goal": "The live index keeps the data trend_stats reads, so the tool step is only a query",
+  "status": "planned",
+  "acceptance": [
+    "Split 2026-12-11 (Queue A batch 19) from F-043-T01, as its 2026-12-10 note proposes (larger than its 3 h estimate): the store changes first, the trend_stats tool after",
+    "merged_prs keeps created_at, from the pulls answer the poller already fetches (mergedOf, addMerged and the backfill)",
+    "a runs table keeps the actions/runs answer the poller fetches and discards today (src/poller.mjs): event, branch, conclusion, run attempt, created day",
+    "steps keep baseline and actual agent hours from the task files at the cached commit (one git cat-file --batch; tools/backlog-index.mjs is a copied harness file and stays unchanged)",
+    "step_dates keeps the last close day as well as the first, so a step closed, reopened and closed again counts in its last close week",
+    "Tests committed failing first on fixture repositories; no new token scope"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-11",
+    "agentHours": 2.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 347,
+      "note": "Queue A batch 19"
+    }
+  ]
+}
