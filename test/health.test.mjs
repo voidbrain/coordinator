@@ -176,10 +176,10 @@ test('healthOf reads each review: the newest dated evidence, none in the future,
     today: '2026-12-04',
   });
   assert.equal(h.template, 'example/harness');
-  // F-033-T16 added `result` and F-033-T32 `runs` to each review (deliberate); their own tests check them, this one
-  // the other fields.
+  // F-033-T16 added `result`, F-033-T32 `runs` and F-033-T36 `guide` and `guideSentence` to each review (deliberate);
+  // their own tests check them, this one the other fields.
   assert.deepEqual(
-    JSON.parse(h.reviews).map(({ result: _, runs: __, ...r }) => r),
+    JSON.parse(h.reviews).map(({ result: _, runs: __, guide: ___, guideSentence: ____, ...r }) => r),
     [
       { kind: 'audit', last: '2026-11-25', days: 7 },
       { kind: 'maintenance', last: '2026-11-30', days: 7 },
@@ -760,4 +760,45 @@ test('B-018-T01: just after local midnight, a backlog header reviewed today is n
   const health = await healthOf({ ...localReader(dir, head) });
   const freshness = JSON.parse(health.activities).find((a) => a.kind === 'backlog-freshness');
   assert.deepEqual([freshness.state, freshness.last], ['fine', '2026-12-09']);
+});
+
+// F-033-T36 (asked by 𖣂 NERV:F-166-T32): each review serves its guide's path and first sentence beside its latest report
+test('F-033-T36: project_health serves each review guide path and first sentence, and the latest report when there is one', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'health '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  repository(join(root, 'alpha'), 'alpha', {
+    '.harness.json': {
+      version: '12.7.0',
+      audit: { days: 7 },
+      reviews: { token: { days: 30 }, models: { days: 30, doc: 'docs/agents/models-review.md' } },
+    },
+    'docs/agents/audit.md':
+      '# Audit\n\n<!-- invented note -->\nAn invented audit reads every\nfile once. It then writes a report.\n',
+    'docs/audits/2026-11-25.md': '# invented audit',
+    'docs/agents/rule-review.md': '# Rule review\n\n> A quoted aside.\n\nThe rule review keeps rules short!\n',
+  });
+  repository(join(root, 'hub'), 'hub', {
+    '.solution.json': {
+      schemaVersion: 1,
+      id: 'hub',
+      repository: 'example/hub',
+      backlog: 'docs/BACKLOG.md',
+      repositories: [
+        { id: 'alpha', repository: 'example/alpha', path: '../alpha', ref: 'main', backlog: 'docs/BACKLOG.md' },
+      ],
+    },
+  });
+  const db = join(root, 'index.sqlite');
+  await rebuild(db, sources(join(root, 'hub')));
+  const { projects } = answer(db, 'project_health', {}, new Date('2026-12-01T12:00:00Z'));
+  const reviews = projects.find((p) => p.repo === 'alpha').reviews;
+  assert.deepEqual(
+    reviews.map((r) => [r.kind, r.guide, r.guideSentence, r.result]),
+    [
+      ['audit', 'docs/agents/audit.md', 'An invented audit reads every file once.', 'docs/audits/2026-11-25.md'],
+      ['token', 'docs/agents/rule-review.md', 'The rule review keeps rules short!', null],
+      // a guide the clone does not hold: its path, no sentence
+      ['models', 'docs/agents/models-review.md', null, null],
+    ],
+  );
 });
