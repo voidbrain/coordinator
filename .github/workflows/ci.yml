@@ -42,11 +42,12 @@ jobs:
         run: npm run format:check && npm run lint
       - name: Overview readers and gap review on the fixtures
         run: npm test
-      - name: Record and task sources, and the generated ledger matches them
-        run: node tools/work-items.mjs check && node tools/work-items.mjs build && git diff --exit-code -- docs/BACKLOG.md
+      - name: Optional source-owned records and explicit tasks
+        # Before every step that reads docs/BACKLOG.md: with built views (unset or "built") it writes the fresh ledger (F-096, F-140).
+        run: node tools/work-items.mjs check
       - name: Which backlog views
         id: views
-        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && w.views === 'built')")" >> "$GITHUB_OUTPUT"
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
       - name: Built backlog views, attached to the run (F-096)
         if: steps.views.outputs.built == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
