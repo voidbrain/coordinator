@@ -167,10 +167,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-027-t01"></a>B-027-T01 — Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md | — | 0 h | 1.5 h | Planned |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-027-t01"></a>B-027-T01 — Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md | — | 0 h | 1.5 h | Planned | [PR #354](https://github.com/voidbrain/coordinator/pull/354) recorded and pinned |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -179,7 +179,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-027-T01: [PR #354](https://github.com/voidbrain/coordinator/pull/354) recorded and pinned. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-11 |
