@@ -284,7 +284,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-012-T01: [PR #244](https://github.com/voidbrain/coordinator/pull/244) Angular 22 row in SOLUTION Version compatibility · F-012-T05: [PR #306](https://github.com/voidbrain/coordinator/pull/306); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile. — |
-| Components | nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-007, fpvbuddy:F-008, bricks:F-001, bricks:F-002, bricks:F-004 |
+| Components | nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-007, fpvbuddy:F-008 |
 | Decisions | — |
 | Opened | 2026-11-25 |
 | Verification | Pending |
