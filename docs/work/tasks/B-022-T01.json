@@ -4,9 +4,10 @@
   "parent": "B-022",
   "title": "Send a large tool answer once, in structuredContent",
   "goal": "Send a large tool answer once, in structuredContent",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "B-022-T01: a failing test first: an answer whose JSON is over 256 KiB is sent once, in structuredContent, with a short text naming it; a smaller answer keeps its JSON text; live check: NERV's Workshop reads the index again after the fast-forward"
+    "B-022-T01: a failing test first: an answer whose JSON is over 256 KiB is sent once, in structuredContent, with a short text naming it; a smaller answer keeps its JSON text; live check: NERV's Workshop reads the index again after the fast-forward",
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #325 merged on green CI (main CI run 48723979860 green at b7482fa); live check: the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) sends work_graph's 2.19 MB answer once, in structuredContent, with a short text naming it; NERV's Workshop read the index after the fast-forward (the queue batches of 2026-12-10 were frozen from its live order)"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,10 +25,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-10",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

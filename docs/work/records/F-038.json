@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "F-038",
-  "kind": "feature",
-  "title": "Each component area names its solution macro-area, served by work_graph",
-  "priority": "P1",
-  "opened": "2026-12-07",
-  "reviewed": "2026-12-07"
-}

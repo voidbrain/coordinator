@@ -218,3 +218,13 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-11 — Queue A batch 21
 
 [#349](https://github.com/voidbrain/coordinator/pull/349): F-043-T01, trend_stats per week and repository on the F-043-T04 store (steps closed in their last close week, baseline hours, accuracy, merged PRs and lead time, CI runs; weeks a number or all); F-043-T03, audits over time and when an enforced audit went due; tests failing first. Finding classes matched by words: an assumption, owner question in F-043-T03.
+
+## 2026-12-11 — main `b7482fa`
+
+PRs #167 to #349 (182) merged on green CI; main CI run 48723979860 green. Closed B-020, B-022, B-023, F-038, F-042 and 9 steps; B-016, B-018, B-021, F-037, F-039 verified, waiting on a P1 review; F-040-T03, F-043-T01, T03, T04 not yet live.
+
+Queue A batch 22 reconcile (`npm run reconcile:draft`: every PR green, none failed). Live checks read the running live index read-only (service started 2026-12-10 19:51 on `7daf397`, snapshot 2026-12-11T06:27Z): work_graph sends its 2.19 MB answer once in structuredContent (B-022-T01), serves 433 records with step counts (F-033-T34), F-024-T08 Waiting on its date (F-033-T15); project_health serves findings (F-033-T33); solution_areas counts implemented steps apart (B-021-T01); record_lookup serves proposals (F-042-T01). Steps closed in open records: F-007-T01, F-012-T05, F-027-T06, F-033-T15, F-033-T30, F-033-T33, F-033-T34, F-040-T01, F-041-T01.
+
+P1 records left open with every step verified: B-016, B-018, B-021, F-037, F-039 have no fresh-context review recorded for their code (pull requests, "Independent review"); each closes after one, or the owner's "No review". B-019 (P3, both steps verified) stays open: the 2026-12-10 maintenance review has an open outcome linking it, so it closes with the next maintenance review. F-042 closed on #323's design review; B-023 is documentation only. Not live yet: #326 (F-040-T03), #348 and #349 (F-043-T04, T01, T03): the service checkout is at `ad76ef1` but the process still runs `7daf397`; they close once the owner restarts it on main.
+
+Named by no record, and needing none: view refreshes (#168, #191, #205, #213), order and position changes (#177, #182, #221, #262, #264, #279, #280), dependency bumps (#252, #288), documentation and record-only PRs (#187, #214, #218, #233, #274, #277, #278). `check:freshness` also lists `review/pr246`: no such branch is on GitHub; it is a leftover local ref (`refs/remotes/review/pr246`, already in main) in the shared repository, not created by this batch, left for the owner.

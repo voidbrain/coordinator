@@ -4,10 +4,11 @@
   "parent": "F-033",
   "title": "work_graph serves each unarchived record: title, kind, priority, status, step counts",
   "goal": "work_graph serves each unarchived record: title, kind, priority, status, step counts",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "F-033-T34: for 𖣂 nerv:F-200-T01 (a project's records by priority in the Workshop): the work_graph answer gains records, one per unarchived record of the repositories it answers for (the repo filter applies): id (repo:ID), repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (implemented, verified or closed), as the index read them; a test with invented data, failing first. Live once the owner fast-forwards the service checkout; nothing deployed.",
-    "2026-12-10 (NERV Queue B batch 4): src/read-tools.mjs adds records (with step counts) to the work_graph answer and the tool description names it; the read-tools test failed first. Live once the owner fast-forwards the service checkout; nothing deployed."
+    "2026-12-10 (NERV Queue B batch 4): src/read-tools.mjs adds records (with step counts) to the work_graph answer and the tool description names it; the read-tools test failed first. Live once the owner fast-forwards the service checkout; nothing deployed.",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #323 merged on green CI (main CI run 48723979860 green at b7482fa); live: work_graph on the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) answers 433 records with title, kind, priority, status, steps and stepsDone"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,10 +28,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-10",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

@@ -8,7 +8,8 @@
   "acceptance": [
     "Both run as their pages say, at each component's main SHA; the 2026-12-07 findings already known are confirmed or rejected there: 𖣂 NERV step cards repeating bricks (nerv docs/entities.json), queue steps overlapping across NERV records, macro-areas guessed in NERV",
     "Each finding is a proposal to its owning repository; the dated report and manifest are written",
-    "2026-12-08, verified: docs/audits/2026-12-07-cross-project.md and its manifest .audit.json, and 2026-12-07-gap-review.md, run at each component's main; the three 2026-12-07 findings confirmed with their plans (bricks:F-031, nerv:F-164-T12, coordinator:F-038-T01); 22 proposals each named to its owning repository for the owner. Already acted on: C1 (B-017 closed, #289), N1 (nerv #1248), N3 (models review declared and run, nerv #1256). F-039 stays open until the next due run (2026-12-14) comes up on its own"
+    "2026-12-08, verified: docs/audits/2026-12-07-cross-project.md and its manifest .audit.json, and 2026-12-07-gap-review.md, run at each component's main; the three 2026-12-07 findings confirmed with their plans (bricks:F-031, nerv:F-164-T12, coordinator:F-038-T01); 22 proposals each named to its owning repository for the owner. Already acted on: C1 (B-017 closed, #289), N1 (nerv #1248), N3 (models review declared and run, nerv #1256). F-039 stays open until the next due run (2026-12-14) comes up on its own",
+    "2026-12-11 (Queue A batch 22 reconcile): verified above (documentation only: the 2026-12-07 audit and gap review)"
   ],
   "dependsOn": [
     "F-039-T01"

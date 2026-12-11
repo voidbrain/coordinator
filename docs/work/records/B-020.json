@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-020",
-  "kind": "bug",
-  "title": "A blocker in another area stays far down the order: pull it before what waits on it",
-  "priority": "P1",
-  "opened": "2026-12-09",
-  "reviewed": "2026-12-09"
-}

@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 6 | 7 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 8 | 10 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1521,6 +1521,188 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 
 **Next action / closure evidence:** Closed 2026-12-10: #330 (harness reconcile 12.8.0 to 12.9.2, owner exception 2026-12-10 "update the Coordinator"): npm run check:solution passes (9 sources, 0 problems) and node tools/check-harness.mjs --strict passes on v12.9.2, on the PR head; npm test and the fast checks pass; fresh-context mechanical review, no blockers. 2026-12-10: opened; first step B-025-T01. 2026-12-10: B-025-T01 done in [#330](https://github.com/voidbrain/coordinator/pull/330): harness reconciled to 🦺 v12.9.2, as the owner's exception ("update the Coordinator", chat 2026-12-10) to the rule that a reconcile waits until the template backlog is empty. check:solution passes (9 sources, 0 problems); check-harness --strict passes on v12.9.2. PR / evidence: [#330](https://github.com/voidbrain/coordinator/pull/330)
 **Next action / closure evidence:** Closed 2026-12-10: Owner OK 2026-12-10 in chat ("close and delete"): PR #243 closed; branches chore/refresh-solution-views, reorder/1796254352996, reorder/1796254391571 and reorder/1796513018335 deleted on the remote (git ls-remote shows none). 2026-12-10: opened; first step B-024-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+## Closed 2026-12-11
+
+### B-020
+
+**A blocker in another area stays far down the order: pull it before what waits on it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-09, found answering the 𖣂 NERV owner ("are we sure about the tasks dispositions, opening / closing dates and blockers are correct?"): placeNodes (src/positions.mjs) orders each area by rank, then dependency depth, so a blocker comes before what waits on it only inside the same area. In the 2026-12-09 graph 46 open steps come before a blocker placed later, for example coordinator:F-033-T15 (#72) needs project-harness:F-126-T01 (#1404) and nerv:F-164-T48 needs nerv:B-210-T01 (#1293, area misc). Owner 2026-12-09: pulling blockers forward "should be the default order". |
+| **Reproduce** | work_graph on the 2026-12-09 index: coordinator:F-033-T15 placement 72, its prerequisite project-harness:F-126-T01 placement 1404. |
+| **Check** | B-020-T01: a failing test first; every open blocker gets a placement before every step that waits on it (it takes the earliest place of what waits on it, keeping the order inside its group); Now pins and dragged positions keep their order otherwise; no open step comes before an open blocker in the 2026-12-09 fixture. Measured with 𖣂 NERV's forecast on that graph: area ends move 0 to 3 days later than today's (which ignore those blockers), and agent work ends a day sooner (27 Feb against 28 Feb). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps. 2026-12-09: opened; first step B-020-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### B-022
+
+**A large tool answer is sent twice, so NERV cannot read the whole-solution work graph**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 by the NERV owner, right after the Coordinator fast-forward to 05a656e: NERV says 'The index could not be read: MCP server 127.0.0.1:7380 sent an answer too large to read.' src/mcp.mjs answers every tools/call with the JSON both as text and as structuredContent; the whole-solution work_graph is about 2.1 MB of JSON (1989 KB of nodes, 106 KB of the new records from F-033-T34), so the reply is about 4.3 MB, over NERV's 4 MiB reply cap (nerv:B-189). Before the fast-forward it was about 4.1 MB, at the edge. |
+| **Reproduce** | On the 2026-12-10 index: tools/call work_graph with no repo; the JSON-RPC reply body is over 4 MiB, and NERV's live index card shows the error. |
+| **Check** | B-022-T01: a failing test first: an answer whose JSON is over 256 KiB is sent once, in structuredContent, with a short text naming it; a smaller answer keeps its JSON text; live check: NERV's Workshop reads the index again after the fast-forward |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps. 2026-12-10: opened; first step B-022-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### F-038
+
+**Each component area names its solution macro-area, served by work_graph**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps.
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV's Summary groups areas into the five owner-approved macro-areas (UI & Bricks, Ops & Security, Domain & Hardware, Index & Planning, Agents & Models; nerv F-164-T95) by guessing from area names with keyword patterns. The solution owns that vocabulary; nerv F-184-T06 (owner "approve all", 2026-12-07) reads it from here instead. |
+| **Reproduce** | See Issue. |
+| **Check** | `F-038-T01`: `docs/macro-areas.json` lists the five and maps each component area (`repo:area`, a fallback per repository); work_graph nodes carry `macroArea`; a test fails on an area with no macro-area. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Queue A batch 22 reconcile: every step verified on main CI run 48723979860 (green at b7482fa) and, where it has one, on the live index; see the steps. 2026-12-07: recorded. F-038-T01 next. PR / evidence: [#282](https://github.com/voidbrain/coordinator/pull/282)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+### F-042
+
+**Serve each step's open proposals to NERV**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Queue A batch 22 reconcile: F-042-T01 verified on main CI run 48723979860 (green at b7482fa) and on the live index (record_lookup serves proposals). Review: fresh-context design-reviewer (Opus) on #323, its fix in 6c921cb.
+
+| | |
+|---|---|
+| **Issue** | 𖣂 NERV docs/decisions/workshop-v2.md §7 (decided): proposals live in a ```proposals block in a record or document (🦺 project-harness:F-137), then the coordinator serves the open proposals per step, then 𖣂 NERV:F-164-T11 shows them in the task panel with Accept, Decline, Postpone and Inspect more. No coordinator step reads the blocks. |
+| **Reproduce** | work_graph and the read tools return no proposals for any step. |
+| **Check** | The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Queue A batch 22 reconcile: F-042-T01 verified on main CI run 48723979860 (green at b7482fa) and on the live index (record_lookup serves proposals). Review: fresh-context design-reviewer (Opus) on #323, its fix in 6c921cb. 2026-12-09: opened; first step F-042-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### B-023
+
+**Every Coordinator PR fails CI: the full audit of 2026-12-03 went stale on 2026-12-10**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-11: Queue A batch 22 reconcile: B-023-T01 verified, #327 on green CI, main CI run 48723979860 green at b7482fa, check:freshness reports no stale audit area. No review: documentation only (an audit report and its manifest), no behaviour.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-10 by 𖣂 NERV's Queue B on coordinator#326 (🚦 Coordinator:F-040-T03): CI's 'Scope-aware audit evidence' step exits 1 because docs/audits/2026-12-03-coordinator-full.md is stale for code, logic, tests, harness, security and delivery (documentation and backlog are fresh from docs/audits/2026-12-07-cross-project.md). No Coordinator PR can land until a full or scoped audit refreshes those areas. |
+| **Reproduce** | Run the check job on any Coordinator PR (coordinator#326, run 48561362982): 'Audit review due: code, logic, tests, harness, security, delivery' and exit 1. |
+| **Check** | B-023-T01: an audit of the six stale areas per docs/agents/audit.md, its report and manifest in docs/audits/, its findings recorded as records or steps; CI's audit evidence step passes and coordinator#326 can land. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-11: Queue A batch 22 reconcile: B-023-T01 verified, #327 on green CI, main CI run 48723979860 green at b7482fa, check:freshness reports no stale audit area. No review: documentation only (an audit report and its manifest), no behaviour. 2026-12-10: B-023-T01 implemented by 𖣂 NERV's Queue C batch 1: scoped audit of the six areas ([report](../audits/2026-12-10-coordinator-scoped.md)); findings recorded as B-024 and 𖣂 nerv:B-311. Documentation and backlog come due on 2026-12-14 (2026-12-07 cross-project audit): a full audit before then keeps PRs green. 2026-12-10: opened; first step B-023-T01.
 
 **Estimates:** No remaining effort.
 

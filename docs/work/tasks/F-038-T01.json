@@ -4,12 +4,13 @@
   "parent": "F-038",
   "title": "Macro-areas in one solution file, carried by work_graph nodes",
   "goal": "NERV stops guessing macro-areas",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "docs/macro-areas.json: the five macro-areas with their names, and each component area mapped (repo:area, with a per-repository fallback)",
     "work_graph nodes carry macroArea; a test fails when an area in the index has no macro-area; docs/SOLUTION.md names the file",
     "2026-12-07, implemented: docs/macro-areas.json lists the five (UI & Bricks, Ops & Security, Domain & Hardware, Index & Planning, Agents & Models), a fallback for every solution repository and 18 area entries, seeded from nerv's keyword rules (src/live-index-charts.ts) so the Summary does not move, except four keyword accidents corrected: coordinator live-index-migration to index-planning (by the coordinator fallback) and project-harness live-index-migration to index-planning (not ui, from 'migration'), nerv:models-and-pilots to agents-models and nerv:assistant-skills to domain-hardware (both fell to the ops default). src/macro-areas.mjs parses it; the index stores it (solution_macro_areas) and work_graph nodes carry macroArea; an area with none is a problem. Tests: test/macro-areas.test.mjs (parse, refusals, nodes, the real file covers every repository, the join from the file to the served answer). docs/SOLUTION.md and the tool description name macroArea and the file. nerv F-184-T06 reads it next",
-    "2026-12-08, verified on the live index (snapshot 2026-12-08T13:59Z): every one of 1371 step nodes carries macroArea (index-planning 414, domain-hardware 292, ops-security 241, ui-bricks 225, agents-models 199)"
+    "2026-12-08, verified on the live index (snapshot 2026-12-08T13:59Z): every one of 1371 step nodes carries macroArea (index-planning 414, domain-hardware 292, ops-security 241, ui-bricks 225, agents-models 199)",
+    "2026-12-11 (Queue A batch 22 reconcile): closed on the 2026-12-08 verification above; #290 merged on green CI"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,7 +32,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-07",
     "agentHours": 0,
     "estimateAgentHours": 1.5

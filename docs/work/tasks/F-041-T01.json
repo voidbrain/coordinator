@@ -4,11 +4,12 @@
   "parent": "F-041",
   "title": "Reconcile to 🦺 Harness 12.7.0 or later and migrate the records to JSON and prose",
   "goal": "Reconcile to 🦺 Harness 12.7.0 and migrate the records to JSON and prose",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "F-041-T01: harness at 12.7.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed.",
     "Built backlog views moved to F-041-T02: 🦺 project-harness:F-140-T01 is still planned (checked 2026-12-10 at the v12.7.0 tag)",
-    "The lander lands in trains by default (project-harness:B-152, 12.7.0): the project's landing script and docs name trains, --one for exceptions"
+    "The lander lands in trains by default (project-harness:B-152, 12.7.0): the project's landing script and docs name trains, --one for exceptions",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #310, #320 and #321 merged on green CI (main CI run 48723979860 green at b7482fa); every record is <ID>.json plus prose <ID>.md; the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) reads them (433 records across the solution)"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-10",
-    "agentHours": 2
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
