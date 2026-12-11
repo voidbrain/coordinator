@@ -220,6 +220,34 @@ test('F-039-T01: a review with a dir reads its flat dated reports there, as chec
   assert.equal(byKind['gap-review'].last, null, "another review's report is not its run");
   assert.deepEqual(byKind['gap-review'].runs, []);
 });
+// B-026-T01: project_health reads the review folder, the flat names and the run dates by check:freshness's rules: a
+// dir with a dot is read (not replaced by docs/reviews), the flat name matches whatever its case, an impossible date
+// is no run, and in the <kind>/ folder only <date>.md is a run.
+test('B-026-T01: reviews are read by the same rules as check:freshness', async () => {
+  const files = {
+    '.harness.json': JSON.stringify({
+      reviews: { x: { days: 30, dir: '.github/reviews' }, y: { days: 30 }, z: { days: 30 } },
+    }),
+  };
+  const dirs = {
+    '.github/reviews/x': ['2026-12-01.md'],
+    'docs/reviews': ['2026-12-02-Y.md'],
+    'docs/reviews/z': ['2026-02-30.md', '2026-12-03-notes.txt', '2026-12-04-draft.md', '2026-11-20.MD'],
+  };
+  const h = await healthOf({
+    read: async (p) => files[p] ?? null,
+    list: async (d) => dirs[d] ?? [],
+    today: '2026-12-07',
+  });
+  const byKind = Object.fromEntries(JSON.parse(h.reviews).map((r) => [r.kind, r]));
+  assert.equal(byKind.x.result, '.github/reviews/x/2026-12-01.md', 'a dir with a dot is read where it is');
+  assert.equal(byKind.y.result, 'docs/reviews/2026-12-02-Y.md', 'the flat name matches whatever its case');
+  assert.deepEqual(
+    byKind.z.runs.map((r) => r.result),
+    ['docs/reviews/z/2026-11-20.MD'],
+    'an impossible date, a non-Markdown file and a suffixed name are no runs',
+  );
+});
 test('F-033-T16: each review names the document its last run wrote, or null', async () => {
   const files = {
     '.harness.json': JSON.stringify({
