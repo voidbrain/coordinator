@@ -246,3 +246,5 @@ PR #350 merged on green CI (main CI run 48729841913). Closed B-018, B-021, F-037
 PRs #351, #352, #353, #354 merged on green CI (main CI run 48777827580). #351: B-016, B-018, B-021, B-026, F-037, F-039; #352: B-026, F-012; #354: B-027 (described in the `174a810` entry above). #353 is an owner reorder (river v2), named by no record and needing none.
 
 Queue B batch 12: Harness 12.9.2 → 13.0.0 reconcile with built backlog views (B-027-T01 implemented): docs/BACKLOG.md leaves git and is published on `backlog-views` from the first push to main after this PR.
+
+2026-12-11: PR #357, Clay's six current areas replace its four old ones in docs/solution-areas.json, at the end of the order (the live index reported clay:specs missing; owner report).

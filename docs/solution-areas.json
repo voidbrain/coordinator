@@ -52,9 +52,11 @@
     { "ref": "hobo:maintenance" },
     { "ref": "openbando:maintenance" },
     { "ref": "hobo:later" },
-    { "ref": "clay:maintenance", "note": "owner 2026-12-10: \"Clay, capital, 🗿, public\"; \"plan but dont change priority\": at the end of the order; areas normalized like the other projects" },
-    { "ref": "clay:mocks-and-mcp" },
-    { "ref": "clay:app" },
-    { "ref": "clay:bricks-adoption" }
+    { "ref": "clay:specs", "note": "owner 2026-12-10: \"Clay, capital, 🗿, public\"; \"plan but dont change priority\": at the end of the order; 2026-12-11: Clay's six areas as its docs/areas.json lists them (the live index reported clay:specs missing)" },
+    { "ref": "clay:board" },
+    { "ref": "clay:bricks-mapping" },
+    { "ref": "clay:prompts" },
+    { "ref": "clay:mcp" },
+    { "ref": "clay:harness" }
   ]
 }
