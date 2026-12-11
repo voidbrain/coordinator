@@ -104,7 +104,9 @@ export async function healthOf({
     const names = only ?? (await list(dir));
     const dated = names.filter((f) => {
       const d = /^(\d{4}-\d{2}-\d{2})(?![\d])/.exec(f)?.[1];
-      return d && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && d <= today;
+      // B-026-T01: the date round-trips, as in check:freshness (Date.parse rolls 2026-02-30 over to March).
+      const day = d ? new Date(`${d}T00:00:00Z`) : null;
+      return d && !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === d && d <= today;
     });
     const stem = (f) => f.replace(/(\.[a-z]+)?\.(md|json)$/, '');
     const runs = [];
@@ -141,13 +143,16 @@ export async function healthOf({
     });
   }
   // F-039-T01: as check:freshness reads them: <dir>/<kind>/<date>.md and the flat <dir>/<date>-<kind>.md (dir defaults
-  // to docs/reviews; a dir that is not a plain relative path is ignored).
+  // to docs/reviews; a dir that is not a relative path inside the repository is ignored). B-026-T01: a dir may hold
+  // dots (.github/reviews), both names match whatever their case, and in <kind>/ only <date>.md is a run.
   for (const [kind, r] of Object.entries(harness?.reviews ?? {}))
     if (/^[a-z][a-z0-9-]*$/.test(kind) && days(r?.days)) {
       const given = typeof r.dir === 'string' ? r.dir.replace(/\/+$/, '') : '';
-      const dir = /^[a-z0-9_-]+(\/[a-z0-9_-]+)*$/i.test(given) ? given : 'docs/reviews';
-      const flat = (await list(dir)).filter((f) => f.endsWith('.md') && f.slice(10) === `-${kind}.md`);
-      const runs = [...(await runsOf(`${dir}/${kind}`)), ...(await runsOf(dir, flat))].sort(
+      const inside = given.split('/').every((p) => /^[a-z0-9_.-]+$/i.test(p) && p !== '.' && p !== '..');
+      const dir = inside ? given : 'docs/reviews';
+      const flat = (await list(dir)).filter((f) => f.slice(10).toLowerCase() === `-${kind}.md`);
+      const own = (await list(`${dir}/${kind}`)).filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/i.test(f));
+      const runs = [...(await runsOf(`${dir}/${kind}`, own)), ...(await runsOf(dir, flat))].sort(
         (a, b) => a.date.localeCompare(b.date) || a.result.localeCompare(b.result),
       );
       const top = runs.at(-1);
