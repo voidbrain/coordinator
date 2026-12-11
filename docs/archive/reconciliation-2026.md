@@ -214,3 +214,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-11 — Queue A batch 20
 
 [#348](https://github.com/voidbrain/coordinator/pull/348): F-043-T04, the trend store: merged_prs keeps created_at, a runs table keeps the CI runs the poller reads, step_hours keeps baseline and actual agent hours (one git cat-file --batch), step_dates keeps the last close day; tests failing first.
+
+## 2026-12-11 — Queue A batch 21
+
+[#349](https://github.com/voidbrain/coordinator/pull/349): F-043-T01, trend_stats per week and repository on the F-043-T04 store (steps closed in their last close week, baseline hours, accuracy, merged PRs and lead time, CI runs; weeks a number or all); F-043-T03, audits over time and when an enforced audit went due; tests failing first. Finding classes matched by words: an assumption, owner question in F-043-T03.
