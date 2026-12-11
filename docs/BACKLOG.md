@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 49.5 h agent + 2.75 h owner across 46 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 52 h agent + 2.75 h owner across 47 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -1112,9 +1112,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🔴 Large | 6 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 8.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-043-T01 — trend&#95;stats: per week and repository, steps closed, agent hours closed, actual against baseline, PR lead time and CI failure rate, up to 26 weeks (Planned).
+💻 **→** Next: F-043-T04 — trend&#95;stats store: what the index keeps for the weekly trends (Planned).
 
 | | |
 |---|---|
@@ -1126,10 +1126,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-043-t01"></a>F-043-T01 — trend&#95;stats: per week and repository, steps closed, agent hours closed, actual against baseline, PR lead time and CI failure rate, up to 26 weeks | — | 0 h | 3 h | Planned | — | [F-043-T02](#f-043-t02), [F-043-T03](#f-043-t03) | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #341](https://github.com/voidbrain/coordinator/pull/341) NERV Queue B batch 6 |
+| 🟡 Medium | <a id="f-043-t04"></a>F-043-T04 — trend&#95;stats store: what the index keeps for the weekly trends | — | 0 h | 2.5 h | Planned | — | [F-043-T01](#f-043-t01) | — | — |
+| 🟡 Medium | <a id="f-043-t01"></a>F-043-T01 — trend&#95;stats: per week and repository, steps closed, agent hours closed, actual against baseline, PR lead time and CI failure rate, up to 26 weeks | — | 0 h | 3 h | Planned | [F-043-T04](#f-043-t04) | [F-043-T02](#f-043-t02), [F-043-T03](#f-043-t03) | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #341](https://github.com/voidbrain/coordinator/pull/341) NERV Queue B batch 6 |
 | 🟡 Medium | <a id="f-043-t02"></a>F-043-T02 — Solution events: the dated changes a trend chart marks, served with trend&#95;stats | — | 0 h | 1.5 h | Planned | [F-043-T01](#f-043-t01) | — | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded |
 | 🟡 Medium | <a id="f-043-t03"></a>F-043-T03 — Audit results over time: per repository and audit, its kind, areas and findings by class | — | 0 h | 1.5 h | Planned | [F-043-T01](#f-043-t01) | — | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #346](https://github.com/voidbrain/coordinator/pull/346) NERV Queue A batch 18 |
-| 🔴 Large | **Total** | — | 0 h (0 of 3 steps recorded) | 6 h | 0 of 3 completed | | | | |
+| 🟣 Very large | **Total** | — | 0 h (0 of 4 steps recorded) | 8.5 h | 0 of 4 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>

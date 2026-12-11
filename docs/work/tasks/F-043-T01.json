@@ -11,9 +11,12 @@
     "Read from the clones the index already keeps and the GitHub data it already fetches; no new token scope; cached with the index; a week with no data is absent, never zero",
     "Tests committed failing first on fixture repositories: a step closed twice counts once, a reopened step leaves its week, a step without an actual stays out of the accuracy median",
     "NERV owner 2026-12-09 in chat (\"will work with historical data too?\", \"ok all\"): the range goes up to the whole history (weeks: a number or all), not 26 weeks; each series says the date its data starts (actual hours only where steps recorded one; CI as far back as GitHub keeps runs)",
-    "2026-12-10, not started (NERV Queue B batch 6, agent context): what the index lacks today, found reading it: merged_prs keeps no created_at (lead time needs it, from the pulls answer the poller already fetches: mergedOf, addMerged and the backfill); the poller fetches actions/runs and discards the answer (src/poller.mjs), so CI needs a runs table filled from it; the steps table has no baseline or actual hours and tools/backlog-index.mjs is a copied harness file, so the effort fields come from the task files at the cached commit (one git cat-file --batch) or a template change; step_dates keeps the first close only, so a reopened and closed-again step needs its last close day too. Larger than the 3 h estimate: a fresh context, or a split into the store changes and the tool."
+    "2026-12-10, not started (NERV Queue B batch 6, agent context): what the index lacks today, found reading it: merged_prs keeps no created_at (lead time needs it, from the pulls answer the poller already fetches: mergedOf, addMerged and the backfill); the poller fetches actions/runs and discards the answer (src/poller.mjs), so CI needs a runs table filled from it; the steps table has no baseline or actual hours and tools/backlog-index.mjs is a copied harness file, so the effort fields come from the task files at the cached commit (one git cat-file --batch) or a template change; step_dates keeps the first close only, so a reopened and closed-again step needs its last close day too. Larger than the 3 h estimate: a fresh context, or a split into the store changes and the tool.",
+    "2026-12-11, not started (Queue A batch 19, agent context): split as the note above proposes; the store changes are F-043-T04 (dependsOn), this step is the trend_stats tool over them. Its 3 h estimate stays for the tool alone"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-043-T04"
+  ],
   "resources": [
     "AGENTS.md"
   ],
