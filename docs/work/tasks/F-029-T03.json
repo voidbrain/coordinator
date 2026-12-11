@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-029-T03",
+  "parent": "F-029",
+  "title": "One-time backfill of merged PRs from each repository's closed-PR history",
+  "goal": "work_stats shows real merged-PR history, not only from when the index first saw each PR",
+  "status": "closed",
+  "acceptance": [
+    "backfill-merged reads closed PRs sorted by updated, 100 per page, stops at the cutoff (at most 10 pages per repository), fills merged_prs, adds nothing on a second run and stops below 1,000 remaining API calls; tests use a fake GitHub"
+  ],
+  "dependsOn": [
+    "F-029-T01"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "src/poller.mjs",
+    "src/merged-prs.mjs",
+    "test/work-stats.test.mjs"
+  ],
+  "capabilities": [
+    "backend"
+  ],
+  "privacy": "PR numbers and merge dates only; the token is never read or printed by the change.",
+  "validation": [
+    "npm test",
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "Material scope growth goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. Closed 2026-12-03: the owner ran backfill-merged with the service stopped: \"added 0 merged PRs from the last 92 days\"; the cache already held each repository's history (nerv from 2026-10-31, 947 rows) and the restarted service polls normally (09:06Z).",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 171,
+      "note": "one-time merged-PR backfill command"
+    }
+  ]
+}

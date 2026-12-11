@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-025",
+  "kind": "feature",
+  "title": "Reorder the solution order by drag and drop, landed as a reviewed PR",
+  "priority": "P3",
+  "opened": "2026-11-26",
+  "reviewed": "2026-11-26"
+}

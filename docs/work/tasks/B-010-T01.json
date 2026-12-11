@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "B-010-T01",
+  "parent": "B-010",
+  "title": "The live screen answers only a loopback Host",
+  "goal": "A web page that rebinds its own name to 127.0.0.1 cannot read the live screen",
+  "status": "closed",
+  "acceptance": [
+    "A test fails first: GET / with Host evil.example answers the screen today; after the fix it answers 403 (or 421), while localhost, 127.0.0.1 and [::1] with any port still answer the screen",
+    "/mcp keeps its Origin check and gains the same Host check; existing tests unchanged",
+    "npm run check:fast passes; the live service picks it up only via the owner's update/kickstart",
+    "2026-12-03, implemented: src/mcp.mjs answers 421 to any Host other than localhost, 127.0.0.1 or [::1] (any port), before the screen and /mcp; test/host-check.test.mjs committed failing first. Live after the owner's pull and kickstart of the index service"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/mcp.mjs",
+    "test/live-index.test.mjs",
+    "docs/work/records/B-010.md",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-03 at agent speed by the full audit: one regex, two tests. Not a measurement. Closed 2026-12-04.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "days": 0,
+    "baselineAgentHours": 0.75,
+    "estimateAgentHours": 0.75
+  },
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 197,
+      "note": "fix"
+    }
+  ]
+}

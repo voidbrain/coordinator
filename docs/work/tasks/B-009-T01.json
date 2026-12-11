@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "B-009-T01",
+  "parent": "B-009",
+  "title": "Bound one repository's rebuild and always reschedule the next poll",
+  "goal": "A rebuild that never settles can no longer stop the live index's poll chain",
+  "status": "closed",
+  "acceptance": [
+    "test/poller.test.mjs and test/serve-loop.test.mjs carry B-009 tests that fail without the fix and pass after, unedited",
+    "The poller bounds one repository's rebuild (default 15 minutes, injectable for tests), logs a timeout, keeps the old ETags and retries at the next poll",
+    "cli serve schedules the next poll even when a poll or its failure log throws",
+    "npm run check:fast passes; the record notes the live service picks the fix up only via the owner's update/kickstart"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/poller.mjs",
+    "src/cli.mjs",
+    "test/poller.test.mjs",
+    "test/serve-loop.test.mjs",
+    "docs/work/records/B-009.md",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-02: two reproduction tests, one bounded await, one reschedule guarantee; implemented same day, remaining is the owner's live update and check. Not a measurement. Closed 2026-12-03 by the full audit: #160 merged on green CI; the live service runs main since the 2026-12-02 kickstart and has polled since (record_document answered at df3ab81 on 2026-12-03).",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "ownerKind": "procedure",
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "ownerLink": "docs/live-index-install.md#update-stop-remove",
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "prs": [
+    {
+      "pr": 160,
+      "note": "B-009-T01"
+    }
+  ]
+}

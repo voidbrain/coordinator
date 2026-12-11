@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "F-035-T03",
+  "parent": "F-035",
+  "title": "Write each project's areas.json and tag its open steps",
+  "goal": "Every open step has an area",
+  "status": "closed",
+  "acceptance": [
+    "Nine PRs, one per project, from the PROJ:area proposal of 2026-12-03: the ordered list and the areas tag on every open step; docs/solution-areas.json orders them here",
+    "Steps whose area is unclear are listed for the owner (F-035-T04) instead of guessed",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#185), green main CI run 47689363084."
+  ],
+  "dependsOn": [
+    "F-035-T01",
+    "F-035-T02"
+  ],
+  "resources": [
+    "docs/work/records/F-035.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "backlog"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:work in each project",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 4,
+    "estimateAgentHours": 4
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 185,
+      "note": "Solution area order and this repository area list"
+    }
+  ]
+}

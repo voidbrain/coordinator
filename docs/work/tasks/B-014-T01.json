@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "B-014-T01",
+  "parent": "B-014",
+  "title": "Clones keep the history project_health reads",
+  "goal": "Coverage and backlog freshness read the same from a clone as from a local checkout",
+  "status": "closed",
+  "acceptance": [
+    "A clone build answers coverage `last` and backlog-freshness as a local checkout of the same commit does (test across syncClone and addHealth, committed failing first)",
+    "An existing shallow clone is deepened once; the fetch stays incremental after that",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#238, #242), green main CI run 47689363084."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/clones.mjs",
+    "src/health.mjs",
+    "test/**",
+    "docs/work/**",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; npm test; CI"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h",
+    "basis": "Estimated 2026-12-05 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-05",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 238,
+      "note": "recorded"
+    },
+    {
+      "pr": 242,
+      "note": "fix and test failing first"
+    }
+  ]
+}

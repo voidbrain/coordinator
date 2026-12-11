@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-028-T02",
+  "parent": "F-028",
+  "title": "Owner: review and approve per-project goal lists in docs/SOLUTION.md",
+  "goal": "Each project's short goal list in docs/SOLUTION.md is owner-approved",
+  "status": "planned",
+  "acceptance": [
+    "The owner reviews the drafted goal lists in docs/SOLUTION.md and approves or edits them"
+  ],
+  "dependsOn": [
+    "F-028-T01"
+  ],
+  "resources": [
+    "docs/SOLUTION.md",
+    "docs/work/records/F-028.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "Public architecture and backlog summaries only; no secrets or personal data.",
+  "validation": [
+    "Owner approval recorded in F-028 and docs/SOLUTION.md"
+  ],
+  "escalation": [
+    "Material scope growth goes to the owner"
+  ],
+  "ownerLink": "docs/SOLUTION.md",
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ]
+}

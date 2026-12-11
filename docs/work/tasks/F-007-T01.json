@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "F-007-T01",
+  "parent": "F-007",
+  "title": "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
+  "goal": "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
+  "status": "closed",
+  "acceptance": [
+    "Name the Gauntlet release NERV needs for its new cases in docs/SOLUTION.md (waits on nerv:F-120)",
+    "2026-12-09, implemented (Queue A, batch 5): docs/SOLUTION.md, Version compatibility, the gauntlet-protocol row names the release NERV's domain-pack cases need (at least v0.11.0: v0.10.0 coding, logic-math, embedded; v0.11.0 italian-quality, cad-3d, code-review; v0.11.1 latest, runner fix), NERV's vendored 0.11.1 (read 2026-12-09) and links NERV's Gauntlet ledger, where the first run of those cases (nerv:F-120-T04, closed) starts 2026-11-26",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #307 merged on green CI (main CI run 48723979860 green at b7482fa); documentation only, docs/SOLUTION.md names the Gauntlet release"
+  ],
+  "dependsOn": [
+    "nerv:F-120-T01",
+    "nerv:F-120-T02",
+    "nerv:F-120-T03"
+  ],
+  "externalMet": [
+    "nerv:F-120-T01",
+    "nerv:F-120-T02",
+    "nerv:F-120-T03"
+  ],
+  "resources": [
+    "docs/SOLUTION.md",
+    "docs/work/records/F-007.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "validation": [
+    "check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-24: read nerv:F-120 and the gauntlet-protocol release notes, update the compatibility table. Not a measurement. 2026-11-26: nerv:F-120-T01 and nerv:F-120-T03 recorded in externalMet (closed in nerv#752 and nerv#749; cross-project audit proposal 4, accepted by the owner 2026-11-26); it still waits on nerv:F-120-T02. Closed 2026-12-11.",
+    "reviewed": "2026-11-24",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "estimateAgentHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 39,
+      "note": "dependsOn nerv:F-120 open steps"
+    },
+    {
+      "pr": 77,
+      "note": "externalMet nerv:F-120-T01, T03"
+    },
+    {
+      "pr": 307
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

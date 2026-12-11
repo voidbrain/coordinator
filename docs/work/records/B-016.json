@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-016",
+  "kind": "bug",
+  "title": "check:archive-recap fails on main, and CI does not run it",
+  "priority": "P3",
+  "opened": "2026-12-07",
+  "reviewed": "2026-12-07"
+}

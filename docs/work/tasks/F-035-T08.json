@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-035-T08",
+  "parent": "F-035",
+  "title": "The reorder job rewrites the area order",
+  "goal": "The owner drags areas into a new order from the Workshop",
+  "status": "closed",
+  "acceptance": [
+    "tools/reorder.mjs show-areas prints the solution area order (docs/solution-areas.json) with its base; propose-areas checks a proposed order against that base, refuses a proposal that drops, adds or repeats an area, keeps each area's note, and prints the rewrite with its moves, like propose; read-only on git",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"1\"): nerv:F-164-T26's area drag needs this job; it lands first",
+    "Tests committed failing first",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#206), green main CI run 47689363084."
+  ],
+  "dependsOn": [
+    "F-035-T06"
+  ],
+  "resources": [
+    "src/**",
+    "tools/**",
+    "test/**",
+    "docs/work/records/F-035.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "distributed-contracts",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 206,
+      "note": "Area-order job"
+    }
+  ]
+}

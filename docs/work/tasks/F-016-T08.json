@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "parent": "F-016",
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "status": "closed",
+  "id": "F-016-T08",
+  "title": "Shared-logic inventory: whether to create blocks and its first package",
+  "goal": "A proposal says whether blocks is due and which package comes first, with evidence",
+  "acceptance": [
+    "the maps domain (geo and routing logic) of hobo and openbando is the candidate the owner named; its overlap is verified in both projects' code on main before any package is proposed, and the proposal says if the evidence does not support it",
+    "the fpvbuddy battery core (fpvbuddy:F-005) is recorded as fpvbuddy's own package, not a blocks candidate: per the owner decision 2026-11-26 NERV never imports the FPV core (nerv:F-101-T05 cancelled); NERV's FPV data moves to fpvbuddy behind its MCP server (nerv:F-101-T08) and NERV reaches it over MCP only",
+    "the grover and nerv alert contract is recorded as a distributed contract, a blocks contracts package only once producer and consumer import shared TypeScript types or validators",
+    "openbando's own blocks (blocks.ts, Bando building blocks) are noted as unrelated to 🧊 blocks",
+    "the proposal names whether to create voidbrain/blocks and its first package, or why not yet, and docs/DOMAINS.md shared-domains rows are corrected where the code says otherwise",
+    "reported to the owner through the gap review and recorded on this record"
+  ],
+  "dependsOn": [
+    "F-016-T02"
+  ],
+  "resources": [
+    "docs/DOMAINS.md",
+    "docs/work/records/F-016.md",
+    "docs/proposals/**",
+    "generated:backlog-views",
+    "docs/reviews/2026-11-shared-assets/**"
+  ],
+  "validation": [
+    "check:fast; final applicable CI"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-26 at agent speed for coordinator-only work; re-estimated the same day for the owner's widened scope. Not a measurement. Candidates narrowed by the owner 2026-11-26; estimate unchanged. 2026-11-26: battery-core note corrected after the owner's FPVBuddy decision (nerv:F-101-T05 cancelled); estimate unchanged. Implemented 2026-11-26 in docs/reviews/2026-11-shared-assets/blocks.md: Verdict not yet: no geo or routing function in hobo and openbando that both would import; geocoding is the candidate once hobo:F-013 adds a Nominatim geocoder. 2 proposals to hobo (close hobo:F-012-T01 with the reason; one lng-lat parser for both providers). docs/DOMAINS.md Maps and geo row and the openbando module table corrected; verification is the PR's green check:fast in CI and the owner's accept or reject of each proposal in the gap review. Closed 2026-11-26 on PR #97's green CI.",
+    "reviewed": "2026-11-26",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "prs": [
+    {
+      "pr": 61,
+      "note": "plan"
+    },
+    {
+      "pr": 62,
+      "note": "blocks criterion"
+    },
+    {
+      "pr": 63,
+      "note": "battery core not a blocks candidate"
+    },
+    {
+      "pr": 97,
+      "note": "inventory"
+    },
+    {
+      "pr": 98,
+      "note": "close"
+    }
+  ]
+}

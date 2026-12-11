@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "name": "voidbrain solution",
+  "repository": "voidbrain/coordinator",
+  "id": "coordinator",
+  "emoji": "🚦",
+  "label": "Coordinator",
+  "backlog": "docs/BACKLOG.md",
+  "order": "docs/solution-order.json",
+  "repositories": [
+    {
+      "id": "nerv",
+      "repository": "voidbrain/nerv",
+      "path": "../NERV",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "𖣂",
+      "label": "NERV"
+    },
+    {
+      "id": "gauntlet-protocol",
+      "repository": "voidbrain/gauntlet-protocol",
+      "path": "../gauntlet-protocol",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🤖",
+      "label": "Gauntlet"
+    },
+    {
+      "id": "project-harness",
+      "repository": "voidbrain/project-harness",
+      "path": "../project-harness",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🦺",
+      "label": "Harness"
+    },
+    {
+      "id": "fpvbuddy",
+      "repository": "voidbrain/FPVBuddy",
+      "path": "../FPVBuddy",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🚁",
+      "label": "FPVBuddy"
+    },
+    {
+      "id": "grover",
+      "repository": "voidbrain/Grover",
+      "path": "../Grover",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🪴",
+      "label": "Grover"
+    },
+    {
+      "id": "openbando",
+      "repository": "voidbrain/openbando",
+      "path": "../openbando",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🏚️",
+      "label": "OpenBando"
+    },
+    {
+      "id": "hobo",
+      "repository": "voidbrain/hobo",
+      "path": "../hobo",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🗺️",
+      "label": "Hobo"
+    },
+    {
+      "id": "bricks",
+      "repository": "voidbrain/bricks",
+      "path": "../bricks",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🧱",
+      "label": "Bricks"
+    },
+    {
+      "id": "clay",
+      "repository": "voidbrain/Clay",
+      "path": "../Clay",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🗿",
+      "label": "Clay"
+    },
+    {
+      "id": "blueprints",
+      "repository": "voidbrain/Blueprints",
+      "path": "../Blueprints",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🏗️",
+      "label": "Blueprints"
+    }
+  ],
+  "htmlTables": true,
+  "sharedAssets": [
+    {
+      "id": "bricks",
+      "component": "bricks",
+      "kind": "ui",
+      "package": "@voidbrain/bricks",
+      "skips": []
+    },
+    {
+      "id": "gauntlet",
+      "component": "gauntlet-protocol",
+      "kind": "evaluation",
+      "package": "@voidbrain/gauntlet-protocol",
+      "skips": []
+    }
+  ]
+}

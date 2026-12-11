@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "parent": "F-020",
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "status": "closed",
+  "id": "F-020-T07",
+  "title": "Make the coordinator's accepted proposals C2, C3, C6, C8 and C9",
+  "goal": "The coordinator's AGENTS.md and cross-project audit carry the template wording, with only its additions as project lines",
+  "acceptance": [
+    "C2: the template job-usage row is in the procedures table (workUsage.enabled is true)",
+    "C3: the template lines for format and lint, testing the joins, privacy and one repository, one backlog are restored; only the coordinator's additions stay as project lines",
+    "C6: the template procedure rows are restored, the coordinator's own rows are project lines, and a dropped row has its reason",
+    "C8: cross-project audit check 5 reads the dashboard's audit gaps and, until project-harness F-104-T03 lands, applies audit.md; the cadence numbers live only in audit.md and .harness.json",
+    "C9: the two solution-order rules are cited from the solution profile, not restated; the file path and the ▶ note stay",
+    "every requirement is kept (rule review, \"Periodic rule consolidation\"): the PR lists each moved or restored line; the maintenance review is recorded in the same PR"
+  ],
+  "dependsOn": [
+    "F-020-T05"
+  ],
+  "resources": [
+    "AGENTS.md",
+    "docs/agents/cross-project-audit.md",
+    "docs/agents/maintenance-review.json",
+    "docs/work/records/F-020.md",
+    "generated:backlog-views"
+  ],
+  "validation": [
+    "check:fast; final applicable CI"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "five wording fixes in two files, estimated 2026-12-02. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 164,
+      "note": "plan"
+    },
+    {
+      "pr": 165,
+      "note": "C2, C3, C6, C8, C9"
+    }
+  ]
+}

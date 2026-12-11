@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-033-T04",
+  "parent": "F-033",
+  "title": "Full page: gap review proposals",
+  "goal": "Gap proposals are live and numbered for the owner",
+  "status": "closed",
+  "acceptance": [
+    "The gap kinds of harness solution-gaps.md computed from the cache and listed as numbered proposals naming the owning repository",
+    "Tests committed failing first on the documented kinds",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): dropped, not built: the live index serves data only (JSON read tools) and 𖣂 nerv renders it; this section is planned in nerv (Summary and procedures nerv:F-166-T02, proposals nerv:F-164-T11, open work in the Workshop, the runway panel nerv:F-164-T31) or served by F-033-T08"
+  ],
+  "dependsOn": [
+    "F-033-T01"
+  ],
+  "resources": [
+    "src/screen.mjs",
+    "test/**",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    }
+  ]
+}

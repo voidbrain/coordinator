@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-034-T04",
+  "parent": "F-034",
+  "title": "S11: decisions-pending tool, cleared when a PR records the decision",
+  "goal": "The owner's open decisions in one answer",
+  "status": "planned",
+  "acceptance": [
+    "A read tool lists open decision steps across repositories; a merged PR recording the decision clears it; tests committed first"
+  ],
+  "dependsOn": [
+    "F-024-T08"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "test/**",
+    "docs/work/records/F-034.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "3 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 3,
+    "baselineAgentHours": 3,
+    "estimateAgentHours": 3
+  },
+  "areas": [
+    "live-index-migration"
+  ]
+}

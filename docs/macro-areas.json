@@ -1,0 +1,58 @@
+{
+  "note": "Owner-approved macro-areas (nerv F-164-T95); each component area maps here, else its repository. Seeded 2026-12-07 from NERV's keyword rules (coordinator F-038-T01); edit an entry to move an area.",
+  "macroAreas": [
+    {
+      "id": "ui-bricks",
+      "title": "UI & Bricks"
+    },
+    {
+      "id": "ops-security",
+      "title": "Ops & Security"
+    },
+    {
+      "id": "domain-hardware",
+      "title": "Domain & Hardware"
+    },
+    {
+      "id": "index-planning",
+      "title": "Index & Planning"
+    },
+    {
+      "id": "agents-models",
+      "title": "Agents & Models"
+    }
+  ],
+  "repositories": {
+    "bricks": "ui-bricks",
+    "clay": "ui-bricks",
+    "blueprints": "domain-hardware",
+    "grover": "domain-hardware",
+    "fpvbuddy": "domain-hardware",
+    "hobo": "domain-hardware",
+    "openbando": "domain-hardware",
+    "gauntlet-protocol": "agents-models",
+    "coordinator": "index-planning",
+    "project-harness": "index-planning",
+    "nerv": "ops-security"
+  },
+  "areas": {
+    "coordinator:grover-alerts": "domain-hardware",
+    "coordinator:security-baseline": "ops-security",
+    "fpvbuddy:bricks-adoption": "ui-bricks",
+    "grover:bricks-adoption": "ui-bricks",
+    "hobo:bricks-adoption": "ui-bricks",
+    "nerv:assistant-skills": "domain-hardware",
+    "nerv:backlog-integration": "index-planning",
+    "nerv:coding-agents": "agents-models",
+    "nerv:companion-and-phone": "ui-bricks",
+    "nerv:fpv": "domain-hardware",
+    "nerv:gauntlet-coverage": "agents-models",
+    "nerv:grover-alerts": "domain-hardware",
+    "nerv:models-and-pilots": "agents-models",
+    "nerv:old-dashboard-migration": "ui-bricks",
+    "nerv:voice": "ui-bricks",
+    "nerv:workshop-and-planning": "index-planning",
+    "project-harness:agent-speed": "agents-models",
+    "project-harness:live-index-migration": "index-planning"
+  }
+}

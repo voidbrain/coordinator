@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "F-033-T30",
+  "parent": "F-033",
+  "title": "work_graph: each node carries its category and who is working on it",
+  "goal": "NERV can tell agent work from owner work and show what is in progress",
+  "status": "closed",
+  "acceptance": [
+    "Needed by nerv:F-164-T03 (category, area and in-progress per step; nerv docs/decisions/workshop-v2.md §1 and §4); found by NERV queue 1 on 2026-12-05: nothing serves them",
+    "Each node carries category (from the task, project-harness:F-127; null before a project migrates) and the agent-ready states count only code, docs and research steps; a claim per node (who and since when) from the claims the projects already record (parallel-work claims) where present",
+    "Tests committed failing first on a fixture with each category and a claimed step",
+    "2026-12-07, implemented: work_graph step nodes carry `category` (from the index's steps.category, project-harness 12.1.0; null when unset), `agentReady` (available, not the owner's, and code, docs, research or unset) and `claim` (owner, branch, since, expires) from a new claims table (src/claims.mjs) that the clone build fills from each project's harness/claims-v1 branch: active, unexpired claims only, since = the first commit holding the lease; a repository without the branch has none. owner-check, purchase and hardware steps are in the owner lane; the owner view gives night-run and evaluation steps the state \"Not agent\" and leaves them out of the agent runway. Assumption, cheap to undo: a step with no category keeps its old lane rule. Tests committed failing first (test/category-claims.test.mjs, test/clones.test.mjs); docs/SOLUTION.md and the work_graph description updated",
+    "2026-12-08, verified on the live index (snapshot 2026-12-08T13:59Z): 1371 step nodes, 396 agentReady, 8 with category (12.1.0+ projects that set it); no claim is active in any repository, so the claim was checked on a copy of the index with one claims row: work_graph returns it on the node (owner, branch, since, expires) and NERV reads it (nerv:F-164-T03)",
+    "2026-12-11 (Queue A batch 22 reconcile), closed on the 2026-12-08 live verification above"
+  ],
+  "dependsOn": [
+    "project-harness:F-127-T01"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement. Closed 2026-12-11.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 281
+    },
+    {
+      "pr": 290
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
+    }
+  ]
+}

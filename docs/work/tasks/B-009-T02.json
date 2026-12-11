@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-009-T02",
+  "parent": "B-009",
+  "title": "The snapshot label explains partial polls",
+  "goal": "The owner can tell a stale oldest-read label from a stopped poller",
+  "status": "closed",
+  "acceptance": [
+    "The screen label says the snapshot is the oldest repository read and that a partial poll refreshes only changed repositories",
+    "The screen test asserts the new wording"
+  ],
+  "dependsOn": [
+    "B-009-T01"
+  ],
+  "resources": [
+    "src/screen.mjs",
+    "test/screen.test.mjs"
+  ],
+  "capabilities": [
+    "typescript"
+  ],
+  "privacy": "Neutral invented data only.",
+  "validation": [
+    "npm run check:fast",
+    "npm test"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h remaining",
+    "basis": "Label clarification found while reviewing B-009-T01 (queue note: snapshot stayed old during partial rebuilds). 2026-12-02. Closed 2026-12-03 by the full audit: #160 merged on green CI; screen label live.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25
+  },
+  "prs": [
+    {
+      "pr": 160,
+      "note": "B-009-T02"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "ref": "fpvbuddy:F-012",
+      "note": "owner 2026-12-05: \"three FPVBuddy fixes ok\" first (F-012-T03 spares in and out, T04 buzzer and compatible models, T05 add a drone like another; with nerv F-012 write tools so Misato can add parts and Butter)"
+    },
+    {
+      "ref": "coordinator:F-032",
+      "note": "live index serves the order (owner: high priority)"
+    },
+    {
+      "ref": "coordinator:F-033",
+      "note": "every dashboard section on the live full page, then retire the file"
+    },
+    {
+      "ref": "coordinator:F-035",
+      "note": "areas per project, solution order of areas (owner 2026-12-03)"
+    },
+    {
+      "ref": "nerv:F-164",
+      "note": "Workshop v2: the work graph"
+    },
+    {
+      "ref": "nerv:F-170"
+    },
+    {
+      "ref": "nerv:F-016",
+      "note": "relocate the coordinator without split brain (after B-124)"
+    },
+    {
+      "ref": "nerv:F-005",
+      "note": "remote workers (after B-091)"
+    },
+    {
+      "ref": "grover:F-008",
+      "note": "alerts NERV can deliver (cross-repository)"
+    },
+    {
+      "ref": "nerv:F-120",
+      "note": "Gauntlet coverage of NERV capabilities (cross-repository)"
+    },
+    {
+      "ref": "coordinator:F-024",
+      "note": "live index phase 1 (status); its measurements feed coordinator:F-020's phase-2 decision"
+    },
+    {
+      "ref": "nerv:F-122",
+      "note": "Grover alert delivery, unblocks grover:F-008"
+    },
+    {
+      "ref": "nerv:F-121",
+      "note": "printed parts per drone, print by chat"
+    },
+    {
+      "ref": "grover:F-011",
+      "note": "implemented P1 feed cycle; owner try-out pending"
+    },
+    {
+      "ref": "grover:F-004",
+      "note": "implemented P1 probe calibration"
+    },
+    {
+      "ref": "nerv:F-006",
+      "note": "orchestration across nodes (after B-119)"
+    },
+    {
+      "ref": "grover:F-003",
+      "note": "hardware bring-up on the Pi (P1, needs the device)"
+    }
+  ]
+}

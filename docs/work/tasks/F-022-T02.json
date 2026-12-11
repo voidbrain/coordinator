@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-022-T02",
+  "parent": "F-022",
+  "title": "Owner: apply the security baseline to the repositories",
+  "goal": "The owner turns on the baseline settings and the audit shows no gap",
+  "status": "closed",
+  "acceptance": [
+    "The owner runs the commands of the baseline page for each repository (secret scanning and push protection on project-harness, coordinator, gauntlet-protocol and grover; Dependabot alerts and security updates on all nine; CodeQL default setup where code exists)",
+    "The cross-project audit check reports no gap for the nine repositories; a refusal or a paid-plan limit is recorded with the repository",
+    "2026-12-05 reading (F-022-T01): only CodeQL default setup is missing, in gauntlet-protocol, project-harness, FPVBuddy, Grover, hobo, bricks and coordinator; every other setting is on in all nine. Commands: docs/reviews/2026-11-security-baseline.md, \"Commands for the owner\"",
+    "2026-12-05, done by the owner (\"f-022-t02 manually done\" in the NERV chat): CodeQL default setup turned on; read back by the agent with gh api repos/voidbrain/<repo>/code-scanning/default-setup: configured in gauntlet-protocol, project-harness, FPVBuddy, Grover, hobo, bricks and coordinator, each scanning actions and javascript-typescript. All seven are public, so CodeQL is free; no file in any repository changed"
+  ],
+  "dependsOn": [
+    "F-022-T01"
+  ],
+  "resources": [
+    "docs/reviews/2026-11-security-baseline.md",
+    "docs/work/records/F-022.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The audit check shows no gap"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "The report marks it \"1 h + owner\"; nine repositories, a few commands each. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement. Closed 2026-12-05: done by the owner, read back by the agent.",
+    "reviewed": "2026-12-05",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 0,
+    "estimateAgentHours": 0,
+    "ownerKind": "procedure"
+  },
+  "prs": [
+    {
+      "pr": 92,
+      "note": "plan"
+    }
+  ],
+  "areas": [
+    "security-baseline"
+  ],
+  "ownerLink": "docs/reviews/2026-11-security-baseline.md#commands-for-the-owner"
+}

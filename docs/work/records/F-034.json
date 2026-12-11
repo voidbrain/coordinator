@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-034",
+  "kind": "feature",
+  "title": "Live index, phase 2: IDs, derived step closing, decisions pending, no header catch-up",
+  "priority": "P3",
+  "opened": "2026-12-03",
+  "reviewed": "2026-12-03"
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-034-T05",
+  "parent": "F-034",
+  "title": "Header rule: no header catch-up for projects on the live index",
+  "goal": "Reconciliation keeps only record updates",
+  "status": "planned",
+  "acceptance": [
+    "After project-harness:F-123 releases: this repository adopts it; the reconciliation log keeps record-level notes only",
+    "2026-12-05, not run (queue 2 batch 4): project-harness:F-123 is released (v11.2.0), but adopting it is the harness reconcile to v11.2.0, which session start holds until the template backlog is empty (15 open records on 2026-12-05); F-034 also starts only after F-024-T08 (not before 2026-12-15) and F-020's acceptance of the rule changes",
+    "2026-12-05, not run (queue 2 batch 5): still held by the template backlog (reconcile to v11.2.0 waits until it is empty) and F-024-T08; the step now depends on F-024-T08, as the record's Check says"
+  ],
+  "dependsOn": [
+    "project-harness:F-123-T03",
+    "F-024-T08"
+  ],
+  "resources": [
+    "docs/**",
+    "docs/work/records/F-034.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-03",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "externalMet": [
+    "project-harness:F-123-T03"
+  ]
+}

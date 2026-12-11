@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-012-T05",
+  "parent": "F-012",
+  "title": "Add voidbrain/bricks to the solution and propose its adoption",
+  "goal": "voidbrain/bricks is a component of the solution, with its contract and first release in docs/SOLUTION.md, and adoption is proposed to each UI project",
+  "status": "closed",
+  "acceptance": [
+    "`.solution.json` lists the `bricks` component (repository voidbrain/bricks, emoji 🧱; added 2026-11-25); docs/SOLUTION.md names what it owns and its contract (added 2026-11-25) and the @voidbrain/bricks release each project pins (after bricks:F-004 publishes)",
+    "Adoption is planned in each project's backlog (2026-11-25): nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-008 (after fpvbuddy:F-007); the library's own build is planned in its own backlog",
+    "2026-12-09, implemented (Queue A, batch 4): docs/SOLUTION.md \"Version compatibility\" names the @voidbrain/bricks release each project pins, read from each package.json on main: nerv ^0.16.0, grover apps/client 0.5.0; hobo, fpvbuddy, openbando and gauntlet-protocol do not depend on it yet; latest published 0.17.0 (npm view). The component, its contract and the adoption plans were already in place (2026-11-25)",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #306 merged on green CI (main CI run 48723979860 green at b7482fa); documentation only, docs/SOLUTION.md names each project's @voidbrain/bricks pin"
+  ],
+  "dependsOn": [
+    "F-012-T04"
+  ],
+  "resources": [
+    "docs/SOLUTION.md",
+    ".solution.json",
+    "docs/work/records/F-012.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "structured-tools"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "validation": [
+    "check:fast; final applicable CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Re-estimated 2026-11-25: the component entry and contract row are done; the pinned release and the adoption proposals remain. Not a measurement. Closed 2026-12-11.",
+    "reviewed": "2026-11-25",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 0.5,
+    "ownerHours": 0
+  },
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 306
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
+    }
+  ]
+}

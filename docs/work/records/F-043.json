@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-043",
+  "kind": "feature",
+  "title": "Trends: serve speed, accuracy, lead time, CI health and audit results over time, with the solution's events",
+  "priority": "P2",
+  "opened": "2026-12-09",
+  "reviewed": "2026-12-09"
+}

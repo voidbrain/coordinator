@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "F-043-T04",
+  "parent": "F-043",
+  "title": "trend_stats store: what the index keeps for the weekly trends",
+  "goal": "The live index keeps the data trend_stats reads, so the tool step is only a query",
+  "status": "implemented",
+  "acceptance": [
+    "Split 2026-12-11 (Queue A batch 19) from F-043-T01, as its 2026-12-10 note proposes (larger than its 3 h estimate): the store changes first, the trend_stats tool after",
+    "merged_prs keeps created_at, from the pulls answer the poller already fetches (mergedOf, addMerged and the backfill)",
+    "a runs table keeps the actions/runs answer the poller fetches and discards today (src/poller.mjs): event, branch, conclusion, run attempt, created day",
+    "steps keep baseline and actual agent hours from the task files at the cached commit (one git cat-file --batch; tools/backlog-index.mjs is a copied harness file and stays unchanged)",
+    "step_dates keeps the last close day as well as the first, so a step closed, reopened and closed again counts in its last close week",
+    "Tests committed failing first on fixture repositories; no new token scope",
+    "2026-12-11 (NERV Queue A batch 20), implemented: test/trend-store.test.mjs committed failing first (the runs and step-hours modules did not exist). merged_prs keeps created_at from the pulls answer (mergedOf, addMerged, so the backfill too; an older cache gains the column); a runs table keeps the actions/runs answer the poller fetched and discarded (src/runs.mjs: id, event, branch, conclusion, attempt, created_on as the day in the host's time zone, as step_dates; a run seen again replaces its row), handed by the poller to rebuildOne beside the merged PRs and written in cli.mjs; step_hours keeps baseline and actual agent hours from the task files at the cached commit in one git cat-file --batch (src/step-hours.mjs, from buildOne's local read; a failed read is a problem row; tools/backlog-index.mjs unchanged); step_dates keeps last_closed_on beside closed_on (the archive move of a closed step is not a new close). Deliberate change: test/step-dates.test.mjs's archived-step expectation gains lastClosedOn. docs/decisions/live-index.md names the runs table. No new token scope; no new GitHub request. Live once the owner's index moves to main.",
+    "2026-12-11 (Queue A batch 22 reconcile): stays implemented: merged on green CI (main CI run 48723979860 green at b7482fa), but the running service (started 2026-12-10 19:51 on 7daf397) does not carry #348 and #349; live once the owner fast-forwards and restarts the service"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/merged-prs.mjs",
+    "src/runs.mjs",
+    "src/step-hours.mjs",
+    "src/step-dates.mjs",
+    "src/poller.mjs",
+    "src/cli.mjs",
+    "src/live-index.mjs",
+    "test/trend-store.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2.5 h agent",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-11",
+    "agentHours": 2.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 347,
+      "note": "Queue A batch 19"
+    },
+    {
+      "pr": 348,
+      "note": "NERV queue A batch 20"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
+    }
+  ]
+}

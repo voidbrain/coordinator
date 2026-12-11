@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "F-033-T10",
+  "parent": "F-033",
+  "title": "gap_review: serve the Gap review proposals as a read tool",
+  "goal": "NERV shows the Gap review without the dashboard file",
+  "status": "closed",
+  "acceptance": [
+    "F-033-T05 (2026-12-04): Gap review is the one dashboard section no live-index tool serves; tools/solution.mjs builds it only into SOLUTION-DASHBOARD.md",
+    "A read tool gap_review answers the same proposals (kind, where, evidence, proposal, owning repository) from the cache; docs/SOLUTION.md lists it; tests committed failing first",
+    "2026-12-04: served from the cache: prerequisite missing or unknown, no next step, no estimate, order item not in its backlog, behind the harness. The cache holds no record prose, Who links or ⏳ marks, so the text heuristic, waits on work that is done and owner's turn without a page are named in notServed and moved to F-033-T14 (assumption, cheap to undo)",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#204, #212), green main CI run 47689363084."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/read-tools.mjs",
+    "tools/solution.mjs",
+    "test/**",
+    "docs/SOLUTION.md",
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 204,
+      "note": "recorded"
+    },
+    {
+      "pr": 212,
+      "note": "implemented"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "F-032-T02",
+  "parent": "F-032",
+  "title": "The live screen shows the solution order",
+  "goal": "The full page shows the order with live state per item",
+  "status": "closed",
+  "acceptance": [
+    "The live index screen lists the order (rank, reference linked to its record, note, live status) from the cache",
+    "Test on the rendered page; no backlog IDs as user prose beyond the references themselves",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#181), green main CI run 47689363084."
+  ],
+  "dependsOn": [
+    "F-032-T01"
+  ],
+  "resources": [
+    "src/screen.mjs",
+    "test/**",
+    "docs/work/records/F-032.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "typescript",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h remaining",
+    "basis": "Estimated 2026-12-03 at agent speed. Not a measurement. Implemented 2026-12-03: a Solution order section first on the live screen (rank, linked item, live status, note; unknown items and a malformed order flagged).",
+    "reviewed": "2026-12-03",
+    "agentHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
+  },
+  "prs": [
+    {
+      "pr": 181
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

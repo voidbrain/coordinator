@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "F-027-T02",
+  "parent": "F-027",
+  "title": "Evaluate the solar patrol flying wing brief: numbers, risks, bill of materials",
+  "goal": "docs/ideas/solar-patrol-wing.md has a checked evaluation",
+  "status": "closed",
+  "acceptance": [
+    "Checks the brief’s numbers with standard formulas (wing area and loading, cruise power against the 18 half-cell array’s real yield, battery buffer, CG and static margin after the 180% span stretch, packed size) and flags what does not add up",
+    "Compares the airframes the owner named on 2026-11-29 (ZOHD Dart, Gremlin, Orca, WUDFLY Bandit, STRIX Nano Goblin and similar) for solar use: flat usable area for rigid cells, span and aspect ratio, packed size, weight; confirms or rejects the Gremlin plank with stretched wings, and evaluates a wider centre pod (for example as long as the outer panels, about 360 mm) for span and cell area at the same packed length",
+    "Confirms the parts the owner already has (Blitz Mini F7 v1.2, Blitz GPS mini v2, SuperD) and prices the rest with sources; effort in owner hours; risks (solar cell fragility, LTE link and BVLOS rules in Italy and the EU, EASA open-category limits); where gauntlet:F-039 can measure a local model on the same calculations",
+    "Asks the owner for the brief’s missing sections if it was cut after section 5",
+    "Owner 2026-11-30: the first build is probably a standard Gremlin 640 mm or another printed wing as built, without 4G, AI on board or maybe the gimbal; the evaluation covers that first step (parts, cost, effort, video choice: DJI O3 or O4 Pro with goggles linked to the ground station, or RunCam WiFiLink 2) before the full brief"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/**",
+    "docs/work/records/F-027.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Public product facts and the owner’s own notes only; no personal data in Git; the owner’s private parts inventory stays on the Mac.",
+  "validation": [
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
+    "baselineAgentHours": 2.25,
+    "estimateAgentHours": 2.25
+  },
+  "prs": [
+    {
+      "pr": 146
+    },
+    {
+      "pr": 157,
+      "note": "evaluated"
+    },
+    {
+      "pr": 161,
+      "note": "plan"
+    }
+  ]
+}

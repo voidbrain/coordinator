@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "F-033-T05",
+  "parent": "F-033",
+  "title": "Check that every dashboard section is shown in 𖣂 NERV, and list the gaps",
+  "goal": "Nothing is lost when SOLUTION-DASHBOARD.md goes, without a manual owner comparison",
+  "status": "closed",
+  "acceptance": [
+    "Open the live screen and SOLUTION-DASHBOARD.md side by side. Expected: every section of the file is on the page with fresher data. Reply ok, or name what is missing",
+    "Owner 2026-12-03 in a 𖣂 nerv session (\"ok but why are we implementing on a page that will be dismissed?\"; \"go\"): the check is that 𖣂 nerv's dashboard shows every dashboard section from the live index tools, not this repository's page",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"i am not going to manually check 13 sections elements if each one is somewhere in NERV!\"): the comparison is agent work, not an owner check. The agent maps each of the 13 sections of docs/SOLUTION-DASHBOARD.md to the live-index tool that serves it and the 𖣂 NERV view that renders it (NERV main, code and a browser screenshot), writes the table into docs/work/records/F-033.md, and records each gap as a 𖣂 NERV step; F-033-T06 waits until no gap is open",
+    "Closed 2026-12-06 (Batch #4 verify sweep): merged (#195, #203, #204), green main CI run 47689363084."
+  ],
+  "dependsOn": [
+    "F-033-T02",
+    "F-032-T02",
+    "F-033-T08",
+    "F-033-T09"
+  ],
+  "resources": [
+    "docs/work/records/F-033.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation",
+    "evidence-review"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "Section table in F-033 Verification",
+    "npm run check:fast",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
+  },
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 195,
+      "note": "re-scope"
+    },
+    {
+      "pr": 203,
+      "note": "owner answers 2026-12-04"
+    },
+    {
+      "pr": 204,
+      "note": "section mapping"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-029-T02",
+  "parent": "F-029",
+  "title": "Owner: pull the primary checkout, restart the live index and see work_stats answer",
+  "goal": "The running live index serves work_stats",
+  "status": "closed",
+  "acceptance": [
+    "After the pull and restart, tools/list on http://127.0.0.1:7380/mcp names work_stats and a call answers records and merged counts"
+  ],
+  "dependsOn": [
+    "F-029-T01"
+  ],
+  "resources": [
+    "docs/work/records/F-029.md"
+  ],
+  "capabilities": [
+    "owner-release"
+  ],
+  "privacy": "No secrets or personal data.",
+  "validation": [
+    "Owner check recorded in F-029"
+  ],
+  "escalation": [
+    "Material scope growth goes to the owner"
+  ],
+  "ownerLink": "docs/archive/backlog-2026.md",
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. Closed 2026-12-03: the live index restarted at 08:02Z from the pulled checkout; tools/list on 127.0.0.1:7380/mcp names work_stats and record_document, work_stats answers (snapshot 08:51Z), and index.log shows \"rebuilt … from local clones\" every poll.",
+    "reviewed": "2026-12-03",
+    "ownerHours": 0,
+    "ownerKind": "procedure",
+    "agentHours": 0
+  },
+  "prs": []
+}

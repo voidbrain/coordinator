@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "F-025-T01",
+  "parent": "F-025",
+  "title": "Decision note: NERV opens the reorder PR (write path and guard rails)",
+  "goal": "The chosen write path and its guard rails are recorded on a short decision note",
+  "status": "closed",
+  "acceptance": [
+    "docs/decisions/solution-order-reorder.md records the owner's choice (b): NERV opens the PR with its existing PR tool behind an approval card, the live index stays read-only",
+    "The guard rails are stated: reject unknown items or a stale list, change only order lines, open a PR, never merge"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/decisions/solution-order-reorder.md",
+    "docs/decisions/live-index.md",
+    "docs/work/records/F-025.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation"
+  ],
+  "privacy": "Neutral invented data only; no personal data, tokens or private reports in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test",
+    "CI"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Re-estimated 2026-11-27 from 1 h to 0.25 h: the owner chose (b) before the options page was written, so this is a short decision note, not a comparison. Closed 2026-11-27, about 0.25 h agent (stated).",
+    "reviewed": "2026-11-27",
+    "agentHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25,
+    "actualAgentHours": 0.25,
+    "actualSource": "stated"
+  },
+  "prs": [
+    {
+      "pr": 119,
+      "note": "plan"
+    },
+    {
+      "pr": 120,
+      "note": "decision"
+    }
+  ]
+}

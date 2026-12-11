@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-028-T01",
+  "parent": "F-028",
+  "title": "Draft the triple-loop architecture and per-project goal lists in docs/SOLUTION.md",
+  "goal": "docs/SOLUTION.md explains the triple loop and drafts a concise goal list per repository from its records",
+  "status": "closed",
+  "acceptance": [
+    "docs/SOLUTION.md includes 'The triple loop' (harness, coordinator, nerv; bricks and gauntlet; domain modules over MCP)",
+    "docs/SOLUTION.md includes a short drafted goal list for every repository in .solution.json (plus coordinator), derived from active backlog records and marked for owner approval"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/SOLUTION.md",
+    "docs/work/records/F-028.md",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "documentation"
+  ],
+  "privacy": "Public architecture and backlog summaries only; no secrets or personal data.",
+  "validation": [
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "Material scope growth goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-02",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 158,
+      "note": "triple loop and drafted project goals in docs/SOLUTION.md"
+    }
+  ]
+}

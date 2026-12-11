@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-033-T33",
+  "parent": "F-033",
+  "title": "project_health serves each review's findings as items (id, text, evidence)",
+  "goal": "project_health serves each review's findings as items (id, text, evidence)",
+  "status": "closed",
+  "acceptance": [
+    "F-033-T33: for 𖣂 nerv:F-166-T18 (decisions per finding): project_health serves, for each review's last run, its findings as separate items, each with a stable id, its text and its evidence (a repository path or URL); null when the run's result names none. Today a run carries only openFindings (a count) and the audit manifests (docs/audits/*.audit.json) hold no findings list, so the review result first needs a findings list the harness defines (a 🦺 project-harness step, recorded there before this one starts); tests with invented data, failing first",
+    "2026-12-10 (NERV Queue B batch 3): src/health.mjs reads each run's manifest findings (🦺 Harness F-134-T01, in v12.6.0) and serves them as findings: [{id, text, evidence}], null when the manifest lists none or a list check:audits would refuse; the existing runs test gains findings: null (deliberate, this step); a unit test and a join test (repository, rebuild, project_health) failed first. Live once the owner fast-forwards the service checkout; nothing deployed.",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #321 merged on green CI (main CI run 48723979860 green at b7482fa); live: project_health on the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) serves findings on 5 review runs"
+  ],
+  "dependsOn": [
+    "project-harness:F-134-T01"
+  ],
+  "resources": [
+    "AGENTS.md",
+    "src/health.mjs",
+    "src/read-tools.mjs",
+    "test/health.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-08 at agent speed. Not a measurement. Closed 2026-12-11.",
+    "reviewed": "2026-12-08",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 295
+    },
+    {
+      "pr": 321,
+      "note": "batch 3"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

@@ -1,0 +1,358 @@
+# voidbrain solution
+
+This repository owns solution outcomes, shared contracts and integration acceptance. Components own implementation and their own backlogs. The [manifest](../.solution.json) names sources; the [solution backlog](BACKLOG.md) owns integration status; [solution-profile guidance](agents/solution-profile.md) defines aggregation. The views across repositories are the live index alone (owner, 2026-12-02, coordinator:B-006: "final solution will only have live index"): derived evidence, not an editable second ledger; the generated dashboard file was retired in F-033-T06.
+
+## The triple loop
+
+The voidbrain solution is organised as **three interlocking loops** supported by **two shared enablers** and **four domain modules**:
+
+```text
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 🦺 Harness (rules for all)                                          │
+  │   Safety boundaries, backlog & task schemas, CI gates, audits       │
+  │   Reconciled out to every repo by tag (vX.Y.Z); depends on none     │
+  └───────────────────────────────┬─────────────────────────────────────┘
+                                  ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 🚦 Coordinator (the work of all)                                    │
+  │   Cross-repo contracts, solution order, dependency work graph       │
+  │   Read-only live index over MCP; reads backlogs, never writes them  │
+  └───────────────────────────────┬─────────────────────────────────────┘
+                                  ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 𖣂 NERV (doing)                                                      │
+  │   Local agents, models, pilots, bases/nodes, PWA/Telegram/voice     │
+  │   Reaches every domain module & coordinator over MCP (deny-default) │
+  └───────┬───────────────────────┬──────────────────────────┬──────────┘
+          │                       │                          │
+          ▼                       ▼                          ▼
+   🧱 Bricks               🤖 Gauntlet                 Domain modules (MCP)
+   Shared UI library       Model evidence              🪴 Grover · 🚁 FPVBuddy
+   Tokens, themes,         Packs, graders, ledger      🗺️ Hobo · 🏚️ OpenBando
+   components & genUI      Night-run planner           Own their screens & data
+```
+
+| Layer | Repository | Role in the loop | Boundary |
+|---|---|---|---|
+| **Loop 1 — Rules** | 🦺 `project-harness` | Rules, safety boundaries, backlog/step tools and CI checks for every repository | Reconciled by release tag (`vX.Y.Z`); never depends on any consumer |
+| **Loop 2 — Work** | 🚦 `coordinator` | Cross-repo contracts, owner solution order, dependency work graph (`work_graph`), live index MCP service and gap/coherence reviews | Reads component backlogs one way; holds `repo:ID` references only, never copies component status |
+| **Loop 3 — Doing** | 𖣂 `nerv` | Runs agents, models, pilots, scheduled jobs, alerts, voice and dashboard across home bases; integrates modules over MCP | Never duplicates another module's full screens; renders surface cards (🧱 bricks) and links/MCP Apps |
+| **Shared UI** | 🧱 `bricks` | `@voidbrain/bricks`: tokens, themes (`base`, `plain`, `eva`), Angular 22 components, charts, work graph and genUI surfaces | UI only — no domain logic, maps or routing; components added on real demand |
+| **Model evidence** | 🤖 `gauntlet-protocol` | Capability-scoped evaluation packs, deterministic/vision graders, bounded runners, evidence ledger and night-run planner | Evidence only — no automatic promotion; NERV picks per-role/pilot models from reviewed ledger results |
+| **Domain modules** | 🪴 `grover`, 🚁 `fpvbuddy`, 🗺️ `hobo`, 🏚️ `openbando` | Domain-specific apps, hardware controllers and local services | Own their storage, screens and MCP tool contracts; no cross-module code imports until two repos share code (🧊 `blocks` criterion) |
+
+## Project goals (draft for owner approval)
+
+> Drafted 2026-12-02 from each repository's active backlog records (`coordinator:F-028-T01`) for owner review and approval (`coordinator:F-028-T02`). Edit, trim or reprioritise before treating as standing targets.
+
+- **🦺 `project-harness`**
+  - Keep one clear, coherent rule and verification baseline across every repository, with behaviour checks verifying rules actually hold (`F-111`, `F-112`, `B-126`).
+  - Eliminate generated-backlog merge noise and add stronger template defaults (PR self-naming, dependency vulnerability audit, SBOM, Angular Axe accessibility checks, step `areas` metadata; `F-096`, `F-106`–`F-109`, `F-114`).
+  - Keep solution gap reviews and cadence/evidence dashboards grounded in verifiable repository signals (`F-103`–`F-105`).
+- **🚦 `coordinator`**
+  - Keep the solution coherent: cross-repo contracts (`alerts/1`, live index `work_graph`, reorder), solution-wide data/credential inventories and GitHub security baselines (`F-018`, `F-020`–`F-023`).
+  - Run the read-only live index (`F-024`, `F-026`) and validated PR-backed solution reordering (`F-025`) so the owner steers across all nine repositories from one Workshop view.
+  - Evaluate new build ideas with real EUR budgets and physics/legal checks before opening work (`F-027`).
+- **𖣂 `nerv`**
+  - Operate a reliable local-first multi-base agent runtime (Misato, EVA sandboxes, multi-base failover, macOS companion, scheduled updates and off-host backups; `F-005`, `F-006`, `F-011`, `F-016`, `F-049`, `F-062`, `F-102`).
+  - Integrate domain modules cleanly over deny-by-default MCP (`grover`, `fpvbuddy`, `hobo`, `coordinator`) with unified alert delivery, Workshop work graph, recipes, lists, voice and Fuyutsuki's chronicle (`F-004`, `F-007`, `F-082`, `F-083`, `F-122`, `F-151`, `F-160`).
+  - Select local models per role and pilot strictly from Gauntlet evidence, keeping Italian quality, privacy and cloud budget guard rails enforced (`F-126`, `F-153`–`F-156`, `F-161`, `F-162`).
+- **🧱 `bricks`**
+  - Maintain `@voidbrain/bricks` on npm with semantic versioning, trusted publishing, licence allow-listing and three themes (`base`, `plain`, `eva`; `F-002`, `F-004`, `F-005`, `F-012`).
+  - Deliver demand-driven shared UI components and genUI surfaces (`bx-combobox`, `bx-line-chart`, `bx-work-graph`, sortable list, `image-choice`) adopted by `nerv`, `grover`, `fpvbuddy` and `hobo` (`F-006`–`F-009`, `F-013`, `F-015`–`F-018`).
+- **🤖 `gauntlet-protocol`**
+  - Measure local models honestly across real owner domains: general/Italian quality, structured output, coding, embedded, drone CAD (`cad-3d` v1.1), fixed-wing/solar aero design (`aero-design-v1`), image generation and local 3D mesh generation (`F-021`, `F-037`–`F-039`).
+  - Automate unattended overnight local-model campaigns (`night-plan` / `night-run` / `night-summary`) with strict memory/budget isolation and reviewed ledger updates (`F-036`).
+- **🪴 `grover`**
+  - Run a dependable Raspberry Pi grow-tent controller (hub on Calvary, Pi agent in the tent, calibrated pH/EC probes, automated lighting/feeding/dosing schedules and timed overrides; `F-003`–`F-007`, `F-011`, `F-018`, `F-028`).
+  - Track full plant lifecycles (nursery through harvest or ended-without-harvest), surface readable `bricks` charts and mobile PWA controls, and deliver alerts and MCP tools to NERV with tested backups (`F-008`, `F-013`, `F-014`, `F-019`, `F-020`, `F-026`, `F-027`, `F-029`–`F-031`).
+- **🚁 `fpvbuddy`**
+  - Become the single source of truth for FPV fleet, batteries, spares, crashes, Blackbox analysis and build notes on Angular 22 + `bricks`, retiring NERV's old FPV views (`F-007`, `F-008`, `F-010`, `F-014`, `F-015`, `F-017`, `F-023`, `F-025`).
+  - Expose read-only and approval-gated MCP tools (`fpv_preflight`, batteries, fleet, spares, battery storage alerts) to NERV, backed by automated data backups and a bilingual Gauntlet pack (`F-009`, `F-011`–`F-013`, `F-016`, `F-022`, `F-024`).
+- **🗺️ `hobo`**
+  - Organise places, multi-day trips, leg/day/trip routing totals, what-if stop ordering and A/B trip variants with shareable exports (`F-002`–`F-008`).
+  - Adopt `bricks` UI, expose read and approval-gated write MCP tools (trip queries, adding places, attaching images) to NERV, and optionally support self-hosted routing/geocoding (`F-010`, `F-011`, `F-013`, `F-018`).
+- **🏚️ `openbando`**
+  - Improve 3D bando site modelling, Blackbox/DVR flight replay alignment, point-cloud reconstruction from flight video, and real-device FPV racing/simulator fidelity (`F-001`, `F-009`, `F-021`, `F-024`, `F-040`–`F-043`, `F-053`).
+  - Keep its dedicated racing design system (`F-054` skip of `bricks`), harden quality/security checks (threat map, browser coverage) and qualify its in-browser site-edit AI assistant with a bilingual Gauntlet pack (`F-039`, `F-055`–`F-057`).
+
+## Components and contracts
+
+| ID | Repository | Owns | Meets other components through |
+|---|---|---|---|
+| `nerv` | [voidbrain/nerv](https://github.com/voidbrain/nerv) | NERV Agency: local agent runtime, bases and nodes, dashboard, companion, packs | MCP client of Grover's hub; runs its own Gauntlet packs (`evals/gauntlet/`) with the vendored gauntlet-protocol package; harness consumer |
+| `gauntlet-protocol` | [voidbrain/gauntlet-protocol](https://github.com/voidbrain/gauntlet-protocol) | Capability-scoped AI evaluation library and CLI, packs and evidence ledger | Its library, CLI, pack and ledger formats, vendored by NERV as a release tarball; harness consumer |
+| `project-harness` | [voidbrain/project-harness](https://github.com/voidbrain/project-harness) | The reusable harness template: rules, backlog tools, solution profile | Releases (tags `vX.Y.Z`) each component reconciles to; it never depends on them |
+| `fpvbuddy` | [voidbrain/FPVBuddy](https://github.com/voidbrain/FPVBuddy) | FPV companion app (Angular) | Planned alert producer for NERV ([alert contract](#alert-contract), fpvbuddy:F-013); harness consumer |
+| `openbando` | [voidbrain/openbando](https://github.com/voidbrain/openbando) | OpenBando: browser app (Angular, Three.js, Leaflet) to build abandoned places in 3D from the map, replay real FPV flights from Betaflight Blackbox logs and DVR, fly a simulator and share | No contract recorded yet; harness consumer |
+| `grover` | [voidbrain/Grover](https://github.com/voidbrain/Grover) | Grow-tent controller: hub, Pi agent, client | MCP tool surface used by NERV, alerts included (`grover_alerts`; tool table in Grover's `docs/DESIGN.md`, "NERV"; shape in the [alert contract](#alert-contract)); harness consumer |
+| `hobo` | [voidbrain/hobo](https://github.com/voidbrain/hobo) | Hobo: trip planner (Angular, Leaflet, OpenRouteService): places, trips, routes and variants | Planned MCP surface for NERV (places, trips, route totals; hobo:F-011); maps/geo a candidate shared package with openbando (hobo:F-012); shared UI from bricks (coordinator:F-012); harness consumer |
+| `bricks` | [voidbrain/bricks](https://github.com/voidbrain/bricks) | 🧱 Bricks: shared Angular UI library `@voidbrain/bricks` (Angular 22): tokens (primitive → semantic → component), themes (base, plain, eva), foundations, components, patterns and the genUI surface catalogue. UI only: no domain logic, maps or routing | Its package, consumed by nerv, hobo, grover and fpvbuddy (coordinator:F-012); the genUI contract keeps nerv's `shared/surface.ts` version 1 (component ids, schemas, validation); published on public npm with trusted publishing (bricks:F-004, not yet); harness consumer |
+
+Which domains each component covers, and which ones two or more share, is in the [domain map](DOMAINS.md). Where durable data lives, how each store is backed up today and which stores are rebuildable caches are in the [backups and redundancy inventory](BACKUPS.md) (`coordinator:F-021-T01`). Which credential each component holds, where it is kept and how to revoke it is in the [credentials inventory](CREDENTIALS.md) (`coordinator:F-021-T02`).
+
+Screens are owned by their project; NERV integrates via MCP: surface cards (🧱 bricks surfaces) and MCP Apps/links; no duplicate views (owner decision 2026-11-25; details in the [domain map](DOMAINS.md#the-rule-for-screens)). A project that NERV shows publishes MCP tools returning surface-typed data, and an MCP Apps page or a link for full screens.
+
+Contracts are owned by the component that publishes them; this table links, it does not copy. A change to a published surface is announced in the publisher's backlog and, when a consumer must follow, recorded here as a coordination record with `Components` links.
+
+### Version compatibility
+
+| Consumer | Depends on | Pinned by |
+|---|---|---|
+| Every component | project-harness release | `version` in its `.harness.json` (all nine on 10.21.4 on 2026-11-26: nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks and this repository; read from the dashboard) |
+| nerv | Grover hub MCP tools | Grover's MCP tool names and `PROTOCOL_VERSION` (MQTT, inside Grover) |
+| nerv (nerv:F-147), agents on the base | coordinator live index MCP tools | the tool names and `version` 1 in the [live index contract](#live-index-contract) (coordinator:F-024-T04) |
+| Every UI component (nerv, grover `apps/client`, fpvbuddy, hobo, openbando) and bricks | Angular 22, the one major for the solution (coordinator:F-012-T01) | `@angular/core` in each `package.json` on `main`, read 2026-12-05: nerv `22.3.2` (root `package.json`, which builds `web/src`), grover `apps/client` `^22.3.0`, fpvbuddy `^22.3.0` (upgraded from 21 in fpvbuddy:F-007, [voidbrain/FPVBuddy#15](https://github.com/voidbrain/FPVBuddy/pull/15); its owner phone check fpvbuddy:F-007-T04 is open), hobo `^22.3.0`, openbando `^22.3.0`, bricks `^22.3.0`. A new major moves every UI component together, as a coordination record here |
+| nerv | gauntlet-protocol | the vendored package `@voidbrain/gauntlet-protocol` in nerv's `package.json` (0.11.1 on 2026-11-26, still 0.11.1 on 2026-12-09, `vendor/voidbrain-gauntlet-protocol-0.11.1.tgz`), used by `tools/gauntlet.mjs`. NERV's domain-pack cases (nerv:F-120) need at least v0.11.0: v0.10.0 added `coding`, `logic-math` and `embedded`, v0.11.0 added `italian-quality`, `cad-3d` and `code-review`, and v0.11.1, the latest release, fixes the coding runner's container errors (coordinator:F-007-T01). The first run of those cases (nerv:F-120-T04, from 2026-11-26) is in NERV's [Gauntlet ledger](https://github.com/voidbrain/nerv/blob/main/evals/gauntlet/ledger.json) |
+| nerv, grover `apps/client` (coordinator:F-012-T05) | 🧱 bricks, `@voidbrain/bricks` (latest published 0.17.0) | `@voidbrain/bricks` in each `package.json` on `main`, read 2026-12-09: nerv `^0.16.0` (root `package.json`), grover `apps/client` `0.5.0`; hobo, fpvbuddy, openbando and gauntlet-protocol do not depend on it yet (their adoption: hobo:F-010, fpvbuddy:F-008, nerv:F-130 continues) |
+
+The pinned values above are a dated reading, not live status; the owning repositories are authoritative.
+
+## Live index contract
+
+The coordinator's live index (coordinator:F-024, F-026) answers these read tools over MCP, streamable HTTP, at `http://127.0.0.1:7380/mcp` on the base that runs it (today NERV-01; `serve --port` changes the port). Loopback only, no session, no authentication: a client on the same base only, and a browser page from another origin is refused. Published by `src/read-tools.mjs`, `src/work-graph.mjs` and `src/mcp.mjs` here (coordinator:F-024-T04, F-026-T03); NERV's card (nerv:F-147-T01, F-160-T01) is its first consumer.
+
+| Tool | Input | Output (`structuredContent`; the same JSON as the text content) |
+|---|---|---|
+| `record_lookup` | `ref`: `repo:ID`, a record or a step (`nerv:F-147`, `coordinator:F-024-T04`) | `item`: the record or step, or `null` when the repository has no such ID; a record also lists its `steps` |
+| `record_document` | `ref`: `repo:ID`, a record or a step | `document`: `kind` (`record` or `step`), `format` (`markdown` or `json`), `text` (the record's own file or its section of a ledger or archive; the step's JSON), `truncated` (text cut at 24,000 characters), `source` (file, commit, link); `null` when the repository has no such ID. Read from the index's local clone (`<data>/clones/<repo>.git`) at the cached commit; one document per call, so the answer stays under NERV's 32 KB limit (coordinator:F-031) |
+| `waiting_on_me` | none | `steps`: open owner steps (`ownerKind` `procedure`, `decision` or `both`) whose prerequisites are all done (closed or verified), across every repository |
+| `blocked_by` | `ref`: `repo:ID` | `items`: open records and steps whose prerequisites name it (bare in its own repository, `repo:ID` elsewhere) |
+| `work_graph` | optional `repo`, `lane`, `area` (lowercase kebab labels, ≤40 chars), `target` (`repo:ID`) | `nodes` (with `lane`, `runner`, `areas`, `macroArea` (the solution macro-area of the node's first area, from `docs/macro-areas.json`: an entry per `repo:area`, else the repository's; null without one, reported in `problems`), `category` (the step's kind of work, project-harness F-127; null when unset; `owner-check`, `purchase` and `hardware` put the step in the owner lane), `agentReady` (available, not the owner's, and code, docs, research or unset; F-033-T30), `claim` (the active claim on the project's `harness/claims-v1` branch: `owner`, `branch`, `since`, `expires`; null when none; F-033-T30), `area` (the first tag, `misc` when untagged) `areaRank` (its place in the area order, F-035), `placement` (1…: Now pins, then area by area with the positions in `docs/solution-positions.json`, then the rest; F-035-T06; work with no position, in an area or after them, by priority: its `rank` in the solution order (unranked last), then dependency order, then ID; B-012; then every open blocker moves to just before the first open step that waits on it, whatever its area, Now pins included; B-020) and `pinned`, `remainingHours` (0 for an implemented step, which only waits for verification and never holds back what depends on it; F-033-T18), `estimate`, `actualHours`, `slack`, `earliestStart` (hours of unfinished work on the longest chain of prerequisites, 0 when it can start now, null when done or in a cycle) and `earliestStartAtLeast` (a prerequisite has no estimate; F-033-T12), `onCriticalPath`, `state`, `prs` (`number`, `state`, `ci`, as on the other tools' items; F-033-T13), `implementedOn` and `closedOn` (the day, `YYYY-MM-DD` in the index host's time zone, a step first read implemented or closed on the default branch, or left the tasks folder for the archive; from git history at the cached commit, first parent only, rebuilt on every refresh; null when unknown, not yet, or for a record node or a remote read; F-033-T28); besides the open work and the done prerequisites, the steps closed in the last 7 days (today and the 6 days before, in the index host's time zone) are `done` nodes even when nothing depends on them, a step archived meanwhile drawn from the task file it last had; they add no edges and no hours and the filters apply to them (F-033-T29), `source`, `dependsOn`, `unlocks`, `mustFollow`, `mustPrecede`), `edges`, `criticalPath`, `totalHours`, `partial`, `gaps`, `problems`, `facets`, `sourceProblems`, `repos` (each repository's `id`, `emoji` (null when the manifest has none) and `label`, from `.solution.json`, the coordinator first; F-033-T11), and `goal` (when `target` is given). Definitions: [work-graph.md](decisions/work-graph.md) |
+| `work_stats` | optional `repo` (lowercase kebab label), `days` (integer 1–92, default 28) | `days`, `since` (date), `records` (`{repo: {status: [open record ids]}}`, records with steps included), `steps` (`{repo: {status: count}}`, open steps), `merged` (`{repo: {from, daily: {date: n}, weekly: {Monday: n}}}`, UTC; `from` is the oldest merge the index has seen: merges come from the PR list the poller already fetches, kept across polls, so history starts when the index first saw them). F-029-T03: `node src/cli.mjs backfill-merged [--data <dir>] [--days 92]` reads each repository's closed-PR history once (100 per page, at most 10 pages per repository, stopping at the cutoff) with the same token file, stops cleanly below 1,000 remaining API calls and adds nothing when run twice; run it with the live index stopped, since a rebuild replaces the cache file. About 3 KB unfiltered on 2026-12-02 (F-029). |
+| `trend_stats` | optional `repo` (lowercase kebab label), `weeks` (a positive integer, default 12, or `all`) | `weeks`, `since` (the first Monday in range, `null` for all), `repos` (`{repo: {from, weekly}}`). `weekly` is keyed by ISO week (its Monday, UTC): `steps` (steps closed that week, in the week of their last close; a step reopened since is out; an archived one counts), `hours` (their baseline agent hours), `unestimated` (closed steps without a baseline), `accuracy` (median of actual against baseline, over steps that recorded an actual), `prs` (merged) and `leadHours` (median open-to-merge hours, PRs with a created time), `ci` (`main`: push runs on the default branch, `prs`: pull_request runs, `failed`: the share of finished ones that failed, timed out or failed to start, `reruns`: runs past their first attempt). A week or a field with no data is absent, never zero. `from` is where each series starts (`steps`, `actual`, `prs`, `lead`, `ci`): history from git for steps, from the poller and the merged backfill for PRs (`lead` from F-043-T04 on), from the poller for CI (the runs it saw since F-043-T04). Read from the cache only (F-043-T04's store); no new GitHub request. F-043-T03 adds to each repository `audits` (each audit in range, from `docs/audits/*.audit.json` in the local clone at the cached commit: `date`, `kind`, `report`, `areas` by result (`checked`, `blocked`, `not-applicable`), `findings`: `count` (the manifest's findings list, 🦺 Harness F-134, when present, else the report table's rows), `from` (`manifest` or `report`), `byClass` from the report's findings table, its Class or Classification cell matched by its words, first match wins: hypothesis or clue → `other`, bug or defect → `confirmed bug`, incomplete or missing → `incomplete agreed work`, documentation → `documentation`, drift → `drift`, annotation or context → `annotation`, anything else → `other`) and `due` (when `.harness.json` enforces the audit: each `{due, landed, areas}` where an area went past `audit.days` after its last manifest before a later one covered it, `landed` null while it is still due; a blocked area never goes due, as `check:audits` reads it). Both are `null` for a repository without a local clone. |
+| `solution_order` | none | `items` in rank order: `rank`, `ref`, `note`, `known` (a backlog holds it), `kind`, `title`, `status`, `source`; `problem` names a malformed order file; `source` is the order file at the cached commit (F-032); `queues` (each queue's refs in order) and `parked` (refs) from `docs/solution-positions.json`, beside `now` and `areas`, where a ref sits in one queue or parked, never both; `work_graph` nodes carry them as `queue` and `parked` (F-040-T03) |
+| `solution_areas` | none | `items` in the solution's area order (`docs/solution-areas.json`): `rank`, `ref` (`repo:area`), `note`, `known`, `title`, `scope`, `acceptance`, `done`, `implemented` (implemented steps waiting for verification, B-021), `open` (the rest), `hoursLeft` (work_graph's remaining hours of the area's steps not done: none for an implemented step, B-021); `unordered`: areas a project lists that the order leaves out; `problems`: malformed files, step tags not in the project's `docs/areas.json`, order items that are no area, areas missing from the order (F-035) |
+| `runway` | none | `runway`: per repository `repo`, `agentHours` (agent work that can run before it reaches a block), `atLeast` and `unestimated` (steps with no estimate), `blocks` (the blocks the rest reaches) and `unblockOwnerHours` (owner hours that unblock the next layer); `nothingToDo`: the repositories with nothing to do and why (F-033-T08) |
+| `gap_review` | none | `gaps`: proposals only, each `kind`, `where`, `evidence`, `proposal` (names the repository that would own the fix): a prerequisite missing or in an unreadable source, an open record with no next step, open steps without an estimate, an order item no backlog holds, a project behind its template's latest release, and (F-033-T14, read from the index's local clones at the cached commit) a cross-repository need with no counterpart (a text heuristic), a step that still waits on done work, and the owner's turn without a page; and (F-033-T17) the shared-asset kinds, read from the same clones: the shared UI library not used, shared logic bypassed, model-facing work without an evaluation case, and an invalid shared-asset declaration. The shared assets and each component's skips, each with its reason, are declared in `.solution.json` `sharedAssets` (owner decision F-033-T26, option A). A logic asset is declared once 🧊 blocks is in the manifest; `notServed`: the repositories whose record text could not be read (no local clone, or an authored ledger), each with the reason, so their text kinds are unknown, never none |
+| `project_health` | none | `projects`: each `repo`, `harnessVersion`, `lastAudit`, `latestRelease` (of the template it follows), `bricksVersion` (F-033-T31: its `package.json` dependency on `@voidbrain/bricks` as written, `null` when it has none), and `reviews`: each `kind` (audit, maintenance, token, architecture, skills…), `last` (newest evidence date), `days`, `due`, `overdue` and `result`, the repository path of the document its last run wrote (the audit report, the review page, the maintenance receipt), `null` when none (F-033-T16; a cache built before it has no `result`, so a consumer treats it as absent); and `activities` (F-033-T20): the periodic activities beyond the reviews, each `kind`, `trigger` (`event` for one the template gives no interval), `last`, `next`, `state` (fine, due, overdue, never run, unknown) and `evidence` (a repository path or URL, `null` when none). It lists now the rule review (`last` from a rule outcome in the maintenance receipt), the behaviour checks (when `behaviour.runner` is set; their runs are local, so `unknown`), coverage (when `coverage.summary` is set: `last` is the day `docs/agents/coverage.json` last changed) and estimate calibration (when `workItems.estimation` is set: `last` is its `since`, the last re-estimation day, `state` is `due` when `work-items calibrate` would say so on the closed steps, with its `reasons`), work-usage measurement (F-033-T22, when `workUsage.enabled`: `last` is the newest job the private local ledger holds under the repository's id or owner/name, only its start day read; `never run` when it holds none, `unknown` when it cannot be read) and backlog freshness (when the project keeps `docs/BACKLOG.md` or `workItems.enabled`: `last` is the backlog header's day, from `docs/BACKLOG.md` or else the newest reconciliation-log entry; `behind` lists the `prs` merged on the first-parent line since the header's commit and the `commits` with no PR, as check:freshness reads them, records-only merges exempt; `due` while under `freshness.backlogPRs` and `backlogDays`, `overdue` at either or with a commit that has no PR); and, read from GitHub by the live service's clone build (F-033-T23; a rebuild from local checkouts has none), `ci` (each workflow's newest completed push run on the default branch; `overdue` with the names in `failing` when one failed), `flaky-tests` (`reruns` among the newest `runs`, at most 20; `due` when any), `scheduled-workflows` (when a workflow file has a cron: each in `workflows` with `path`, `days` from its cron (31, 7 or 1), `last`, `conclusion` and `state`, `overdue` when its newest run failed or is more than a day past its interval; `last` is the oldest of them) and `security-alerts` (open `codeScanning` and `dependabot` alert counts, 100 meaning 100 or more; `due` when any; `unknown` when the token cannot read either), and (F-033-T24) `dependency-currency` (the open Dependabot PRs: `openPrs` and the `oldest` one's day; `due` when any) and `housekeeping` (`branches`: merged PR branches still on the remote at the merged commit; `due` when any). At answer time each project with `activities` also gets `owner-queue` (F-033-T24): `waiting` (the owner steps `waiting_on_me` lists for it), `last` and `oldestDays` from the oldest one's first merged PR, `undated` (those no merged PR names) and `evidence` (that step's file); `due` when any waits. The answer also carries one `solution` row (F-033-T25): `repo` (the coordinator, `null` when its row is unknown) and `activities` in the same shape: `order-age` (`last` is the day `docs/solution-order.json` last changed, with its age in `days`), `contract-versions` (`contracts`: each `consumer`, `dependsOn` and `pinnedBy` row of this page's Version compatibility table, `last` the day this page last changed), `cross-project-audit` (the newest `docs/audits/<date>…cross-project…` report), all three `unknown` when the coordinator's row cannot be read, then `gap-review` (the count of `gap_review`'s `gaps`, `due` when any) and `snapshot-age` (`hours` since the answer's `snapshot`, `overdue` from 24). It also carries `latestBricks` (F-033-T31): the newest `vX.Y.Z` tag of the `bricks` source, read from its clone (the clone fetches `v*` tags) or local checkout at its cached commit, `null` when unknown. A file's day needs history: a shallow clone dates none, so it reads `unknown` (coordinator:B-014). Missing evidence reads `unknown`, never fine, and a cache built before it has no `activities`; null when unknown or read from another commit |
+| `search` | `query` (2–200 characters), optional `limit` (1–200, default 50), `kinds` (any of `records`, `steps`, `areas`, `ideas`; default all) and `fields` (any of `id`, `title`, `description`; default all) | `hits`: each `ref` (repo:ID, repo:area, or repo:ideas/<file> for an idea), `kind` (record, step, area or idea), `title`, `snippet` (the first line holding every word, else the first holding one), and `area`, `remainingHours` and `state` (`ready`, `to verify`, `waiting`, `blocked`, `done`) as `work_graph` gives them (a record with steps: its first step's area, its open steps' hours, its most advanced step's state; an area: its open work's hours, no state; null when the graph has no node). An item matches when it holds every word of the query on its own, in any order, each where a word of its text starts (`wing` finds wing and wing-span, never showing), case and punctuation ignored (`order json` finds `order.json`), and every phrase in double quotes as written, its words next to each other in that order (`"fixed wing"`, B-015); areas match by title. A query made only of IDs (`F-036-T02, nerv:F-169`; spaces, commas or semicolons between; a bare ID in every repository) lists each item in that order, closed ones included. An idea is every indexed repository's `docs/ideas/*.md` but its README: its title is the first heading, its hit also lists `records`, the IDs it names (such as `F-027-T02`), and it has no area, hours or state (F-036-T03). From every repository's open records and steps and its ideas at the commit the index read; `truncated` when the limit cut them; `skipped` lists repositories with no clone or commit, or one git could not read (F-036-T01, F-036-T02, for 𖣂 NERV:F-169) |
+
+Every answer carries `version` (1; a consumer refuses a major version it does not know), `snapshot` (the oldest `read_at` of the repositories in the cache, ISO time) and `unknown` (repositories the index could not read, with the reason: their work is unknown, never none). Every item carries `kind` (`record` or `step`), `repo`, `id`, `title`, `status`, `dependsOn`, `prs` (`number`, `state`, `ci`) and `source` (`repo`, `file`, `commit`, and `url`, the file on GitHub at that commit). A step adds `parent`, `ownerKind`, `agentHours` and `ownerHours`; a record adds `priority`, `humanAction`, `next` and `archived`. A bad `ref`, a repository not in the index, an unreadable one and a cache not built yet answer `isError: true` with the reason. Every tool is annotated `readOnlyHint: true`, `destructiveHint: false`; none writes. A `waiting_on_me` answer on the nine repositories was about 17 KB on 2026-11-27 and an unfiltered `work_graph` answer was about 762 KB on 2026-12-01 (841 nodes, 784 edges, 58 cross-repo, 0 problems), so a consumer reads `structuredContent` rather than a text capped shorter (and may filter `work_graph` by `repo`, `lane`, `area` or `target`).
+
+## Alert contract
+
+One shape for every producer whose alerts NERV delivers (coordinator:F-018). It generalises the Grover-only design of nerv:F-122 ([grover-alert-delivery](https://github.com/voidbrain/nerv/blob/f71140b4/docs/decisions/grover-alert-delivery.md), read at nerv `f71140b4`) so that a second producer, FPVBuddy's battery storage alerts (fpvbuddy:F-013, nerv:F-101-T09), needs no second delivery path. Read 2026-11-26 at grover `080194c` (`packages/contracts/src/api.ts` `Alert`, `apps/hub/src/alerts.ts`, `feeder.ts`, `store.ts`, `mcp.ts`) and fpvbuddy `6043323` (F-013 and its steps). Each producer owns its key grammar and its texts; this section owns the shape, the lifecycle and the delivery rules both sides agree on. Nothing here is implemented yet: the side changes are proposed through F-018-T02.
+
+### Transport
+
+The producer exposes a read-only MCP tool, annotated `readOnlyHint: true`, that takes no arguments and answers with a **snapshot of the alerts open now**, newest first (`grover_alerts` today; FPVBuddy's tool from fpvbuddy:F-013-T03). There is no history, cursor or notification: a clear is the key's absence. NERV reaches the tool through its MCP registry (nerv:F-123: deny by default, a grant pinned to the tool's description, reachability reported) and polls it; it never subscribes to a producer's own socket.
+
+### Fields
+
+The answer is an envelope:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `contract` | yes | `"alerts/1"`. A consumer refuses a major version it does not know (see [Versioning](#versioning)). |
+| `producer` | yes | The producer kind: `grover`, `fpvbuddy`, later `openbando`, `hobo`. It selects the night-class table below. The consumer's own registered server id, not this field, names the producer instance in its ledger, so two Grover hubs are two instances of one kind. |
+| `alerts` | yes | The open alerts, newest `since` first; empty when nothing is open. |
+
+Each alert:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `key` | yes | Names the condition, in the producer's grammar (`probe:tank-water:below`, `battery:b-7:storage`). Stable while the condition lasts. At most 200 characters, no whitespace. |
+| `since` | yes | Integer milliseconds since the Unix epoch (UTC) when this episode was raised. Stored by the producer, so it survives a producer restart. |
+| `level` | yes | `warn` or `bad`: the producer's own severity, in the meaning its table below states. It is not the night class. |
+| `message` | yes | Plain text for the owner, in the producer's words and language. Untrusted: shown, never put into a planner prompt; the consumer strips control characters and caps it at 300 characters. |
+| `scope` | no | A short label for where it happens, shown in the delivery line (`tent-a`). Replaces Grover's required `roomId`; a producer with no natural place (a battery) leaves it out. |
+| `subject` | no | `{ "type": "...", "id": "..." }`: the thing the alert is about (`pot`, `probe`, `agent`, `battery`), for a link or a later query. |
+| `context` | no | Producer-specific flat facts (string, number, boolean or null values only), read only by that producer's night-class rule; Grover's `roomId`, `potId` and, if it adds it, the probe's kind. Any other consumer ignores it. |
+| `repeat` | no | `{ "n": 1, "at": <ms> }`: the episode is still open and the producer asks for a reminder. `n` starts at 1 and only grows within an episode; `at` is when this reminder became due. Absent on an alert that is never repeated. |
+| `announceClear` | no | Default `true`. `false` records the clear in the inbox only, without a push or Telegram message: for an alert the owner clears by their own action (storing a battery). |
+
+### Lifecycle
+
+An **episode** is `(producer instance, key, since)`.
+
+- **Raise**: a key appears with a `since` the consumer has not seen. Delivered once.
+- **Refresh**: the same `(key, since)` with a new `message` or `level`. Not a new alert: the consumer keeps the latest text for the clear. One exception: a level that rises from `warn` to `bad` on an open episode is delivered once as an escalation (Grover's `feed:<pot>` can do this, a refused feed followed by a stopped one under the same key). A level that falls is not delivered.
+- **Repeat**: the same `(key, since)` with a `repeat.n` higher than the last one delivered. One reminder is delivered for the highest new `n` (a consumer that missed several sends one, not each); no clear is sent between reminders. A producer that wants a daily nudge uses `repeat`; it never closes and reopens the key, which would deliver a clear each day.
+- **Clear**: the episode is absent from **two consecutive successful** snapshots (a missing key, or the same key with another `since`). Delivered once, following the route its alert took, unless `announceClear` is `false`. The same key raised later with a new `since` is a new episode.
+- A failed poll (unreachable, timeout, suspended grant, an answer that is not the envelope) changes no episode: absence from a failed poll is never a clear.
+- Holding an alert against flapping is the producer's job (Grover's hysteresis, grover:F-008-T02); the consumer's two-poll confirmation only absorbs a key that vanishes once.
+
+### Dedup and episodes
+
+- The consumer keeps one ledger row per episode, durably, replicated so a coordinator handover does not deliver twice. Each delivery has a deterministic id, `<instance>:<key>:<since>:raised`, `…:escalated`, `…:repeat-<n>`, `…:cleared`, inserted once. A restart, a crash between the poll and a send, or a second base cannot deliver the same one twice.
+- Deduplicating by `key` alone is wrong (it swallows a real re-raise); deduplicating in memory is wrong (a restart resends everything).
+- An episode raised and cleared between two polls is never seen. Accepted: producers that need it add a history with a cursor in a later major version.
+- An entry that does not match the schema is skipped and counted (`nerv doctor`), without blocking the valid entries of the same snapshot.
+
+### Delivery expectations
+
+NERV's rules, which bind every producer alike:
+
+- **Inbox** at once, always, quiet hours included: the delivery row is the durable record.
+- **Push first, Telegram as fallback** (nerv:F-004-T09; the same order for briefs and update notices in nerv:F-133): a phone push first; Telegram when the push fails, no device is subscribed, or the alert is not opened within about 10 minutes. A clear goes to Telegram only when its alert did.
+- **Quiet hours** 22:00 to 07:00 in the owner's timezone (nerv:F-122 owner decision 2026-11-25): a serious alert, its escalation and its clear go out at once; a minor one is held from push and Telegram and the night's held items go out at 07:00 as one message. Serious or minor is decided by the producer's table below, never by `level` alone. An unknown key shape, an unknown producer or a missing fact counts as serious.
+- **First poll of an instance** and the first poll after an outage: alerts not yet in the ledger go out once as one listing message, each with its own ledger row.
+- **Unreachable producer**: one message after 15 minutes without contact, one when contact returns; never a clear.
+- **Delivery line**: `<Producer> · <scope>: <message>` (or `<Producer>: <message>` without a scope); a clear says how long the episode lasted.
+
+### Night classes per producer
+
+**grover** (from nerv:F-122's table; key grammar and levels as the hub raises them, to be pinned by grover:F-008-T04):
+
+| Key shape | `level` | Class at night |
+|---|---|---|
+| `probe:<id>:below` or `:above`, probe kind `ph` or `ec` | `warn` | Serious |
+| `feed:<pot>` as `bad` (stopped partway, all switched off) | `bad` | Serious |
+| `probe:<id>:below` or `:above`, kind `air_temperature`, `water_temperature` or `water_level` | `warn` | Minor |
+| `feed:<pot>` as `warn` (an automatic feed refused) | `warn` | Minor |
+| `agent:<id>` (offline) | `bad` | Minor |
+| Any other shape, or a probe whose kind cannot be read | any | Serious |
+
+**fpvbuddy** (storage reminders, fpvbuddy:F-013):
+
+| Key shape | `level` | Class at night |
+|---|---|---|
+| `battery:<id>:storage` | `warn` | Minor (raised and repeated at 21:00, before the window; a late one waits until 07:00) |
+| Any other shape | any | Serious |
+
+`openbando` (deadlines) and `hobo` (departures) are future producers: no table until they have an alert record of their own, and until then any alert of theirs counts as serious.
+
+### How the producers map
+
+| Field | grover (`grover_alerts`) | fpvbuddy (storage, fpvbuddy:F-013) |
+|---|---|---|
+| `producer` | `grover`; today the tool answers a bare array, read as legacy (below) | `fpvbuddy` |
+| `key` | `probe:<id>:below`, `probe:<id>:above`, `feed:<pot>`, `agent:<id>` | `battery:<batteryId>:storage` |
+| `since` | when the hub raised it (`Date.now()`, kept in its table) | 21:00 local on the day the battery was left charged (the next day if 21:00 had passed): the first reminder |
+| `level` | `warn`: a probe out of range, an automatic feed refused; `bad`: a feed stopped partway, an agent offline | `warn` |
+| `message` | the hub's text (`Water tank low (12, alert below 15): refill it. …`) | NERV's wording today, Italian or English: `Metti in storage batteria #3 (charged)` / `Store battery #3 (charged)` |
+| `scope` | the room id (`tent-a`) | left out |
+| `subject` | `{pot, <potId>}` when `potId` is set, else `{probe}` or `{agent}` from the key | `{battery, <batteryId>}` |
+| `context` | `{ roomId, potId }`; the probe kind once the hub adds it, else NERV reads it from `grover_overview` | none |
+| `repeat` | never | absent on the first reminder; `{n: 1, at}` at 21:00 five days later; then `n` + 1 at 21:00 each day |
+| Clear | the hub deletes the row when the condition clears | the battery is stored or retired: the key disappears |
+| `announceClear` | `true` | `false` (the owner stored it) |
+| Heartbeat (`lastReadAt`) | the hub stores the time of the last `grover_alerts` call | the MCP service stores the time of the last call of its alerts tool |
+
+A battery stored and later left charged again gets a new `since`: a new episode, after the old one cleared.
+
+### Heartbeat and producer fallback
+
+Nothing outside NERV tells the owner that NERV has stopped delivering (practices transfer report, C3 and X1; coordinator:F-018-T04). This part lets a producer notice it and reach the owner itself. It is additive under [Versioning](#versioning): no field and no tool is added, so `alerts/1` and the schema stay as they are.
+
+- **What the producer observes**: every successful call of its alerts tool by the consumer is the heartbeat. The producer stores the time of the last one (`lastReadAt`) durably, so a producer restart does not restart the count. A read proves that NERV's poller runs and reaches the producer; whether NERV then delivered is NERV's own check (its inbox always records the alert, and a second base watching the main one is nerv:F-135). An explicit acknowledgement tool is not added: it would be a second write path into a read-only tool surface for a case the read already covers.
+- **Interval**: NERV polls every `pollSeconds`, 60 by default and at most 600 (nerv:F-122's design). The producer never assumes a shorter interval.
+- **N = 30 minutes**: "NERV has not acknowledged" means no read for 30 minutes. Justified by: three polls at the longest allowed interval (3 × 600 s), so a slow but working poller never trips it; twice NERV's own 15-minute unreachable window, so a short network outage that NERV already reports does not make both sides speak at once; short enough that a serious night alert (a pH or EC out of range, a stopped feed) still reaches the owner within the hour.
+- **Never dropped**: an alert NERV has not read stays open in the producer's snapshot; it is not removed, rotated out or marked handed over because nobody read it. When reads return, NERV's first-poll listing delivers what is still open.
+- **Fallback, after N minutes without a read**: the producer tells the owner through its own path, once per outage, and once more when reads return ("NERV reads alerts again"). The night classes above apply: during quiet hours (22:00 to 07:00) the outage notice goes out at once only if a serious alert is open, otherwise it waits until 07:00; an alert raised during the outage follows the same rule. While the outage lasts, a new serious alert gets its own notice; minor ones do not.
+
+| Producer | Its own owner notice path | What it does after N minutes |
+|---|---|---|
+| grover | none today; to build (proposal, coordinator:F-018-T05): a notice from Grover's own client (for example a browser push) and a banner in it | one notice "NERV has not read Grover's alerts since <time>", listing the open serious alerts; a banner in the client while the outage lasts; one notice when reads return |
+| fpvbuddy | none today; to build (proposal, coordinator:F-018-T05): a notice from the FPVBuddy app itself | its storage reminders are minor: no outage notice at night; at the next 21:00 the app shows the open storage reminders itself while NERV is not reading; one line when reads return |
+
+The fallback is the producer's; it never sends through NERV's channels (Telegram, NERV's push), which may be the very thing that is down.
+
+### Versioning
+
+- `contract` is `alerts/<major>`. Adding an optional field, a key shape or a producer is not a new major; consumers ignore fields they do not know. Changing a required field, the meaning of `since`, `level` or `repeat`, or the lifecycle above is a new major, written here first, with a coordination record naming both sides.
+- A producer that changes its key grammar or the meaning of its levels names the consumer record (nerv:F-122) in its PR and updates its row above in the same coordination change (grover:F-008-T04 already requires this on Grover's side).
+- **Legacy**: Grover's bare array (no envelope, `roomId` and `potId` instead of `scope`, `subject` and `context`) is read as `alerts/1` from producer `grover`, mapped as in the table above, until Grover answers with the envelope. No other producer gets a legacy form.
+
+### Schema
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/voidbrain/coordinator/blob/main/docs/SOLUTION.md#alert-contract",
+  "title": "Open alerts snapshot, alerts/1",
+  "type": "object",
+  "required": ["contract", "producer", "alerts"],
+  "properties": {
+    "contract": { "const": "alerts/1" },
+    "producer": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$" },
+    "alerts": { "type": "array", "items": { "$ref": "#/$defs/alert" } }
+  },
+  "$defs": {
+    "alert": {
+      "type": "object",
+      "required": ["key", "since", "level", "message"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^\\S+$" },
+        "since": { "type": "integer", "minimum": 0 },
+        "level": { "enum": ["warn", "bad"] },
+        "message": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subject": {
+          "type": "object",
+          "required": ["type", "id"],
+          "properties": {
+            "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$" },
+            "id": { "type": "string", "minLength": 1, "maxLength": 128 }
+          },
+          "additionalProperties": false
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+        },
+        "repeat": {
+          "type": "object",
+          "required": ["n", "at"],
+          "properties": {
+            "n": { "type": "integer", "minimum": 1 },
+            "at": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "announceClear": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}
+```
+
+### Differences from nerv:F-122's design, for F-018-T02
+
+| # | nerv:F-122 today | This contract | Side that would move |
+|---|---|---|---|
+| 1 | Bare array from `grover_alerts`; config key and ledger tables named `grover` | Envelope with `contract` and `producer`; producer-scoped config and ledger (instance, key, since), Grover's bare array read as legacy | nerv (poller, config, ledger); grover optionally answers with the envelope |
+| 2 | Entries without `roomId` are skipped | `scope` optional; `roomId` and `potId` move to `scope`, `subject` and `context` | nerv |
+| 3 | No repeats: a changed `since` is a new episode and the old one is cleared | `repeat` delivers a reminder of an open episode without a clear | nerv; fpvbuddy:F-013 uses it |
+| 4 | A level change on an open episode sends nothing | A rise from `warn` to `bad` is delivered once as an escalation | nerv (owner decides) |
+| 5 | Every clear is announced | `announceClear: false` records the clear in the inbox only | nerv; fpvbuddy:F-013 sets it (owner decides) |
+| 6 | Night class from Grover key shapes only | Night class from the producer's table; unknown producer or shape is serious | nerv |
+| 7 | Delivery line `Grover · <roomId>: …` | `<Producer> · <scope>: …`, scope optional | nerv |
+| 8 | Probe kind read from `grover_overview` | Probe kind may come in `context` (`probeKind`) when the hub adds it; overview stays the fallback | grover (optional), nerv |
+
+## Security baseline
+
+Every component repository has these GitHub settings on (owner decision 2026-11-26, `coordinator:F-022`). Repository settings are the owner's to change; the [cross-project audit](agents/cross-project-audit.md), check 6, reads them, and the [baseline page](reviews/2026-11-security-baseline.md) has the commands.
+
+| Setting | Read with | Expected |
+|---|---|---|
+| Secret scanning | `gh api repos/voidbrain/<repo> --jq .security_and_analysis.secret_scanning.status` | `enabled` |
+| Push protection | `gh api repos/voidbrain/<repo> --jq .security_and_analysis.secret_scanning_push_protection.status` | `enabled` |
+| Dependabot alerts | `gh api -i repos/voidbrain/<repo>/vulnerability-alerts` | `HTTP/2.0 204` (404 means off) |
+| Dependabot security updates | `gh api repos/voidbrain/<repo>/automated-security-fixes --jq .enabled` | `true` |
+| CodeQL, where code exists | `gh api repos/voidbrain/<repo>/code-scanning/default-setup --jq .state`, or a CodeQL workflow with recent analyses | `configured`, or analyses from the workflow |
+
+A setting that cannot be read is unknown, never on.
+
+## Integration acceptance
+
+| Join | Observable check | Where it can run |
+|---|---|---|
+| NERV ↔ Grover | NERV lists Grover's MCP tools and reads `grover_overview` from a running hub | A base with network access to the hub (Tailscale) |
+| NERV ↔ gauntlet-protocol | A Gauntlet run of NERV's pack completes and its ledger entry is recorded | A NERV base with the Gauntlet installed |
+| Harness ↔ components | Each component's `check:freshness` reports its template release with no conflicts | Each component's CI |
+
+Component CI is evidence for its own scope. The solution may wait for component releases before verifying integration; it never holds an independently complete component record open.
+
+## Work tracking
+
+Use ordinary B-/F- IDs in this repository's backlog. A solution record's Issue, next action and closure describe coordination, contracts or integration owned here. Add `| Components | nerv:F-120, grover:F-008 |` to its metadata table to link implementation work, with exact manifest IDs. A component may link back using a `Solution` metadata field; do not copy statuses or histories between ledgers.
+
+The owner steers across repositories with the [solution order](solution-order.json). A component step that needs another repository's step names it as `repo:ID` in its Depends on (owner decision 2026-11-24: every project uses step-level dependencies); in this repository a step's `dependsOn` takes `repo:STEP-ID`; prose such as "waits on repo:ID" is not read. The views are the live index's read tools, rendered by 𖣂 nerv's Workshop; the generated dashboard and its hourly refresh PR were retired in F-033-T06. `npm run check:solution` checks the manifest, the order and the component sources on GitHub. A failed source stays Unknown, never empty.
+
+The coordinator-only procedures (copied only here since harness 10.24.2): [solution refresh](agents/solution-refresh.md) (verification, how each backlog is read, adoption in CI). The gap review is the live index's `gap_review` tool ([gap review](agents/gap-review.md)).
+
+## MCP and execution environments
+
+Use [MCP guidance](agents/mcp.md). No MCP selection is recorded for the coordinator: it needs only `git`, `gh` and Node. A shared recommendation does not grant every agent access to every component or device.

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "B-020-T01",
+  "parent": "B-020",
+  "title": "work_graph: an open blocker is placed before everything that waits on it",
+  "goal": "work_graph: an open blocker is placed before everything that waits on it",
+  "status": "closed",
+  "acceptance": [
+    "B-020-T01: a failing test first; every open blocker gets a placement before every step that waits on it (it takes the earliest place of what waits on it, keeping the order inside its group); Now pins and dragged positions keep their order otherwise; no open step comes before an open blocker in the 2026-12-09 fixture. Measured with 𖣂 NERV's forecast on that graph: area ends move 0 to 3 days later than today's (which ignore those blockers), and agent work ends a day sooner (27 Feb against 28 Feb).",
+    "2026-12-09, implemented: placeNodes (src/positions.mjs) places, after the area order, every open blocker just before the first open step that waits on it (its own open blockers before it, in their earlier order); done steps keep their place. Test: test/positions.test.mjs \"B-020\" (committed failing first); the F-035-T06 placement test now expects the pinned alpha:F-001-T03 after its open blocker alpha:F-001-T02 (requirement changed by B-020). Measured on a copy of the live index of 2026-12-09 (1466 nodes): open steps placed before an open blocker 52 before the change, 0 after; coordinator:F-033-T15 68 and its blocker project-harness:F-126-T01 1438 before, 69 and 68 after. The NERV forecast measurement is recorded with 𖣂 NERV:B-282-T01. The live index shows it only after the owner's fast-forward and restart.",
+    "2026-12-10, closed: verified live after the Coordinator fast-forward to e253fa6 and restart (owner \"ff yes\", 2026-12-09 ~23:00): the live work_graph places 26 of 26 open 🧱 Bricks blockers before the steps that wait on them (8 of 25 before); bricks:F-039-T01 at 29 and nerv:F-196-T03 at 30"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-09 at agent speed (2 h); done in #312 (queue batch 6) and verified live 2026-12-10. Actual stated, not measured.",
+    "reviewed": "2026-12-10",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "estimateAgentHours": 2,
+    "actualAgentHours": 1.5,
+    "actualSource": "stated"
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 311,
+      "note": "recorded, Now pins"
+    },
+    {
+      "pr": 312,
+      "note": "batch 6"
+    },
+    {
+      "pr": 320,
+      "note": "recorded"
+    }
+  ]
+}

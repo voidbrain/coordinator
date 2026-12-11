@@ -1,0 +1,115 @@
+name: CI
+
+# Coordinator-owned checks only: this repository's backlog, rules, harness evidence and the solution order.
+# Component availability is not a gate here; the live index reads the components.
+# tools/ci-status.mjs reads this workflow by its name (CI); keep it.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # By hand on any branch.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # check:freshness compares the backlog's commit with the default branch and lists merged branches
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # project: the live index service needs Node 24 (coordinator:F-024-T02)
+          cache: npm
+      - run: npm ci
+
+      # SBOM for every stack (template docs/apply/write-ci.md, "SBOM"; coordinator:F-023-T01). npm sbom needs package.json's version.
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Upload CycloneDX SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Format (Prettier) and lint (ESLint) the project's own tools and tests
+        run: npm run format:check && npm run lint
+      - name: Overview readers and gap review on the fixtures
+        run: npm test
+      - name: Optional source-owned records and explicit tasks
+        # Before every step that reads docs/BACKLOG.md: with built views (unset or "built") it writes the fresh ledger (F-096, F-140).
+        run: node tools/work-items.mjs check
+      - name: Which backlog views
+        id: views
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
+      - name: Built backlog views, attached to the run (F-096)
+        if: steps.views.outputs.built == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backlog-views
+          path: docs/BACKLOG.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Coordinator backlog and archive integrity
+        run: node tools/check-backlog.mjs
+      # B-016-T01: the archive recaps match their archives, so drift fails a PR instead of staying on main
+      - name: Archive recaps are current
+        run: npm run check:archive-recap
+      - name: No merge conflict markers in tracked files
+        run: node tools/check-conflict-markers.mjs
+      - name: The PR names itself in a record (skips pushes and bots)
+        run: node tools/check-pr-record.mjs
+      - name: Steps added or reworded are not near-copies of open steps (F-129)
+        run: npm run check:overlap
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
+      - name: Optional MCP recommendation metadata
+        run: node tools/mcp.mjs check
+      - name: Required maintenance evidence
+        run: node tools/maintenance.mjs check
+      - name: Scope-aware audit evidence
+        run: node tools/check-audits.mjs --github
+      - name: Safety rules in AGENTS, procedures on demand
+        run: node tools/check-rules.mjs
+      - name: Rule load budgets (warnings only)
+        run: node tools/rule-load.mjs --check
+      - name: A formatter check and a linter exist and run in CI
+        run: node tools/check-tooling.mjs
+      - name: Solution order format (offline; component checkouts are absent here, so only order problems fail)
+        run: |
+          out=$(node tools/solution.mjs check --offline 2>&1) || true
+          printf '%s\n' "$out"
+          printf '%s\n' "$out" | grep -q '^Solution ' || { echo "::error::tools/solution.mjs check did not run"; exit 1; }
+          if printf '%s\n' "$out" | grep -q '^order:'; then echo "::error::docs/solution-order.json has problems (above)"; exit 1; fi
+
+      - name: Optional backlog dependency validation
+        run: |
+          if test -f tools/backlog-dependencies.mjs; then
+            node tools/backlog-dependencies.mjs --check
+          fi
+
+      - name: Optional backlog work-queue validation
+        run: |
+          if test -f tools/backlog-queue.mjs; then
+            node tools/backlog-queue.mjs --check
+          fi
+
+      - name: Harness template, for the release check below
+        run: |
+          repo=$(node -p "require('./.harness.json').template?.repo ?? ''")
+          if [ -n "$repo" ]; then
+            git clone --quiet "$repo" "$RUNNER_TEMP/project-harness" ||
+              echo "::warning title=Harness template::Could not clone $repo: template release check skipped."
+          fi
+      - name: Impact map page matches the rows
+        run: node tools/impact-map.mjs && git diff --exit-code -- docs/agents/impact-map.md
+      - name: Freshness, template release and required review evidence
+        env:
+          HARNESS_HOME: ${{ runner.temp }}/project-harness
+        run: node tools/check-freshness.mjs --github

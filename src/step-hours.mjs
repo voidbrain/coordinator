@@ -1,0 +1,87 @@
+// F-043-T04: each step's baseline and actual agent hours (effort.baselineAgentHours, effort.actualAgentHours), read
+// from its task file at the cached commit in one `git cat-file --batch` (tools/backlog-index.mjs is a copied harness
+// file and keeps no hours but the remaining ones). Kept in a `step_hours` table, rebuilt per repository on every
+// refresh; a failed read is a problem row, never a throw.
+import { spawn } from 'node:child_process';
+import { DatabaseSync } from 'node:sqlite';
+
+const SHA = /^[a-f0-9]{40}$/;
+
+// git cat-file --batch for the names given; resolves to its whole output.
+const batch = (dir, names) =>
+  new Promise((resolve, reject) => {
+    const git = spawn('git', ['-C', dir, 'cat-file', '--batch']);
+    const out = [],
+      err = [];
+    git.stdout.on('data', (b) => out.push(b));
+    git.stderr.on('data', (b) => err.push(b));
+    git.on('error', reject);
+    git.on('close', (code) =>
+      code === 0 ? resolve(Buffer.concat(out)) : reject(Error(Buffer.concat(err).toString().trim() || `exit ${code}`)),
+    );
+    git.stdin.end(names.map((n) => `${n}\n`).join(''));
+  });
+
+// The objects in a batch answer, in order: a blob's text, or null for a missing one.
+function blobs(buffer) {
+  const found = [];
+  let at = 0;
+  while (at < buffer.length) {
+    const end = buffer.indexOf(10, at);
+    const header = buffer.toString('utf8', at, end).split(' ');
+    at = end + 1;
+    if (header.length !== 3) {
+      found.push(null);
+      continue;
+    }
+    const size = Number(header[2]);
+    found.push(buffer.toString('utf8', at, at + size));
+    at += size + 1;
+  }
+  return found;
+}
+
+const hours = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+export async function addStepHours(db, repo, dir) {
+  const d = new DatabaseSync(db);
+  try {
+    d.exec(
+      'CREATE TABLE IF NOT EXISTS step_hours (repo, id, baseline_agent_hours, actual_agent_hours, PRIMARY KEY (repo, id))',
+    );
+    d.prepare('DELETE FROM step_hours WHERE repo = ?').run(repo);
+    const sha = d.prepare('SELECT commit_sha FROM sources WHERE repo = ?').get(repo)?.commit_sha;
+    const steps = d.prepare('SELECT id, file FROM steps WHERE repo = ? AND file IS NOT NULL').all(repo);
+    if (!SHA.test(sha ?? '') || !steps.length) return;
+    let found;
+    try {
+      found = blobs(
+        await batch(
+          dir,
+          steps.map((s) => `${sha}:${s.file}`),
+        ),
+      );
+    } catch (e) {
+      d.prepare('INSERT INTO problems (repo, file, message) VALUES (?, ?, ?)').run(
+        repo,
+        steps[0].file,
+        `step hours could not be read from git: ${e.message.split('\n')[0]}`,
+      );
+      return;
+    }
+    const put = d.prepare(
+      'INSERT INTO step_hours (repo, id, baseline_agent_hours, actual_agent_hours) VALUES (?, ?, ?, ?)',
+    );
+    steps.forEach((s, i) => {
+      let effort;
+      try {
+        effort = JSON.parse(found[i] ?? 'null')?.effort;
+      } catch {
+        effort = null; // check:work reports a task file that is not JSON
+      }
+      put.run(repo, s.id, hours(effort?.baselineAgentHours), hours(effort?.actualAgentHours));
+    });
+  } finally {
+    d.close();
+  }
+}

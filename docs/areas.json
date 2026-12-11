@@ -1,0 +1,24 @@
+{
+  "areas": [
+    {
+      "id": "one-version",
+      "title": "One version: no repeated code, rules or plans"
+    },
+    {
+      "id": "live-index-migration",
+      "title": "Live index replaces the files"
+    },
+    {
+      "id": "security-baseline",
+      "title": "Security baseline across the repositories"
+    },
+    {
+      "id": "grover-alerts",
+      "title": "Grover alerts reach NERV"
+    },
+    {
+      "id": "solution-planning",
+      "title": "Solution planning and project goals"
+    }
+  ]
+}
