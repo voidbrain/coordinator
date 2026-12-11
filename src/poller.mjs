@@ -4,6 +4,7 @@
 // the repository's local clone, answering its commit) instead of the API; a new commit also rebuilds.
 import { readFileSync } from 'node:fs';
 import { mergedOf } from './merged-prs.mjs';
+import { runsOf } from './runs.mjs';
 
 const paths = (s) => [
   `repos/${s.ownerName}/pulls?state=all&sort=updated&direction=desc&per_page=30`,
@@ -52,6 +53,7 @@ export function poller({
         note(s.repo, null);
         const fresh = new Map();
         let merged = []; // F-029-T01: merged PRs of a changed pulls answer, handed to the rebuild
+        let runs = []; // F-043-T04: the runs of a changed actions/runs answer, likewise
         for (const path of paths(s)) {
           const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` };
           if (etags.has(path)) headers['If-None-Match'] = etags.get(path);
@@ -62,14 +64,14 @@ export function poller({
           if (response.status === 304) continue;
           if (!response.ok) throw Error(`GitHub returned HTTP ${response.status} for ${path}`);
           if (path.includes('/pulls?')) merged = mergedOf(JSON.parse(await response.text()));
-          else await response.arrayBuffer();
+          else runs = runsOf(JSON.parse(await response.text()));
           fresh.set(path, response.headers.get('etag'));
         }
         if (!fresh.size && built.get(s.repo) === sha) continue;
         let timer;
         try {
           await Promise.race([
-            rebuildOne(s, merged),
+            rebuildOne(s, merged, runs),
             new Promise((_, reject) => {
               timer = setTimeout(() => reject(Error(`rebuild timed out after ${rebuildMs} ms`)), rebuildMs);
             }),

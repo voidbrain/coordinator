@@ -9,6 +9,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addMerged, backfillMerged } from './merged-prs.mjs';
+import { addRuns } from './runs.mjs';
 import { rebuild, rebuildOne, sources } from './live-index.mjs';
 import { buildFromClone, clonePath, noteFetch, syncClone } from './clones.mjs';
 import { mcpServer } from './mcp.mjs';
@@ -112,10 +113,11 @@ if (o.command === 'rebuild') {
     token,
     sync: (s) => syncClone(o.data, s, { token }),
     note: (repo, error) => noteFetch(db, repo, error),
-    rebuildOne: (s, merged) =>
+    rebuildOne: (s, merged, runs) =>
       rebuildOne(db, async (file) => {
         await buildFromClone(file, s, clonePath(o.data, s), { token });
         addMerged(file, s.repo, merged);
+        addRuns(file, s.repo, runs);
       }),
     log,
   });

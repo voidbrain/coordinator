@@ -1,5 +1,6 @@
 // F-043-T04: what the index keeps for the weekly trends (F-043-T01): merged PRs' created time, the CI runs the poller
 // reads, each step's baseline and actual agent hours, and its last close day. Invented data, no network.
+/* global Response */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -33,7 +34,10 @@ const temp = (t) => {
 const rows = (db, sql) => {
   const d = new DatabaseSync(db);
   try {
-    return d.prepare(sql).all();
+    return d
+      .prepare(sql)
+      .all()
+      .map((r) => ({ ...r })); // plain objects, not node:sqlite null-prototype rows
   } finally {
     d.close();
   }

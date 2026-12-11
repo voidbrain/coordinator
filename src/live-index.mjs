@@ -7,6 +7,7 @@ import { addHealth, localReader, remoteReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
 import { addStepDates } from './step-dates.mjs';
+import { addStepHours } from './step-hours.mjs';
 import { addProposals } from './proposals.mjs';
 import { buildLocal, buildRemote } from '../tools/backlog-index.mjs';
 
@@ -40,6 +41,8 @@ export async function buildOne(file, s, remote) {
   await addAreas(file, s.repo, reader);
   // F-033-T28: the remote read has no git history, so its step days stay unknown.
   if (!remote) await addStepDates(file, s.repo, s.checkout);
+  // F-043-T04: baseline and actual agent hours, one batched read of the clone.
+  if (!remote) await addStepHours(file, s.repo, s.checkout);
   // F-042-T01: one batched read of the clone; the remote read would cost a request per record and step.
   if (!remote) await addProposals(file, s.repo, reader);
 }

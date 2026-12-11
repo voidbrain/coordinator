@@ -118,7 +118,7 @@ test('a step that left the tasks folder for the archive is closed on that day', 
   const db = cache(t, work, sha);
   process.env.TZ = 'Europe/Rome';
   const dates = await addStepDates(db, 'alpha', work);
-  assert.deepEqual(dates.get('F-001-T05'), { implementedOn: null, closedOn: '2026-12-04' });
+  assert.deepEqual(dates.get('F-001-T05'), { implementedOn: null, closedOn: '2026-12-04', lastClosedOn: '2026-12-04' });
 });
 
 test('a cache with no step dates answers null days', (t) => {
