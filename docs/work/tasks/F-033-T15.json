@@ -4,12 +4,13 @@
   "parent": "F-033",
   "title": "work_graph: a step whose notBefore date is ahead reads Waiting until that date, not Available",
   "goal": "A calendar wait never looks like work to start",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-04 in a 𖣂 nerv session: \"coordinator:F-024-T08 · Available, in details Depends on coordinator:F-024-T07. is F-024-T07 closed? otherwise why coordinator:F-024-T08 in second position?\" F-024-T07 closed 2026-12-01, so T08 is Available by its prerequisites, but it is two weeks of measurements whose report cannot start before 2026-12-15",
     "After project-harness:F-126 releases notBefore: the cache keeps it, work_graph nodes carry notBefore and an ownerState Waiting with block {kind: 'date', id: <date>} while the date is ahead, runway does not count it, earliestStart is at least the days left; tests on the fixture cache committed failing first",
     "F-024-T08 gets notBefore 2026-12-15 (two weeks after F-024-T07 closed)",
-    "2026-12-08, implemented: harness 12.3.0 adopted (tools/work-items.mjs, task-claims.mjs, check-freshness.mjs and backlog-index.mjs copied from v12.3.0, which still matched v12.2.1 here; the notBefore line merged into docs/backlog/steps.md). work_graph nodes carry notBefore (null for no date or a value that is not one); while it is ahead of the index host's local day the step is not agentReady, reads ownerState Waiting with block {kind: 'date', id: <date>}, and so does every step that follows it; runway leaves them out; earliestStart is at least the calendar hours until the date (assumption: calendar hours, as days × 24, since a date wait does not run on work hours). F-024-T08 gets notBefore 2026-12-15. Tests failing first: test/not-before.test.mjs (2, on a fixture cache written by tools/backlog-index.mjs)"
+    "2026-12-08, implemented: harness 12.3.0 adopted (tools/work-items.mjs, task-claims.mjs, check-freshness.mjs and backlog-index.mjs copied from v12.3.0, which still matched v12.2.1 here; the notBefore line merged into docs/backlog/steps.md). work_graph nodes carry notBefore (null for no date or a value that is not one); while it is ahead of the index host's local day the step is not agentReady, reads ownerState Waiting with block {kind: 'date', id: <date>}, and so does every step that follows it; runway leaves them out; earliestStart is at least the calendar hours until the date (assumption: calendar hours, as days × 24, since a date wait does not run on work hours). F-024-T08 gets notBefore 2026-12-15. Tests failing first: test/not-before.test.mjs (2, on a fixture cache written by tools/backlog-index.mjs)",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #293 merged on green CI (main CI run 48723979860 green at b7482fa); live: the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) answers coordinator:F-024-T08 with notBefore 2026-12-15, ownerState Waiting, block {kind: date, id: 2026-12-15}, agentReady false, earliestStart 96"
   ],
   "dependsOn": [
     "project-harness:F-126-T01"
@@ -38,7 +39,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-04 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-08",
     "agentHours": 0,
     "baselineAgentHours": 1,
@@ -54,6 +55,10 @@
     },
     {
       "pr": 293
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
     }
   ]
 }

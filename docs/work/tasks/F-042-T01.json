@@ -4,10 +4,11 @@
   "parent": "F-042",
   "title": "Read the proposals blocks into the index and serve them per step",
   "goal": "Read the proposals blocks into the index and serve them per step",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The live index reads every repository's proposals blocks (and tasks' proposals field) and a read tool returns a step's proposals with their status; a malformed block is reported, not served; tests committed failing first",
-    "2026-12-10 (NERV Queue B batch 4): src/proposals.mjs reads, at the cached commit, each unarchived record's proposals block and the document each open step's proposals field names (one batched read of the checkout or clone; not in the --remote rebuild, which would cost a request per file) into a proposals table, checked as 🦺 Harness 12.8.0's check:backlog checks them; a malformed block is a problem row and serves nothing. record_lookup serves each item's proposals (a step's document, else its record's block) with id, title, detail, doc, status, decided, until and evidence. A unit test and a join test (checkout, rebuild, dump, record_lookup) failed first. Live once the owner fast-forwards the service checkout; nothing deployed."
+    "2026-12-10 (NERV Queue B batch 4): src/proposals.mjs reads, at the cached commit, each unarchived record's proposals block and the document each open step's proposals field names (one batched read of the checkout or clone; not in the --remote rebuild, which would cost a request per file) into a proposals table, checked as 🦺 Harness 12.8.0's check:backlog checks them; a malformed block is a problem row and serves nothing. record_lookup serves each item's proposals (a step's document, else its record's block) with id, title, detail, doc, status, decided, until and evidence. A unit test and a join test (checkout, rebuild, dump, record_lookup) failed first. Live once the owner fast-forwards the service checkout; nothing deployed.",
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #323 merged on green CI (main CI run 48723979860 green at b7482fa); live: record_lookup on the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) serves each item's proposals (empty: no repository holds a proposals block yet, and the proposals table has no problem row); the join test covers a filled block. Review: fresh-context design-reviewer (Opus) on #323, its fix in 6c921cb"
   ],
   "dependsOn": [
     "project-harness:F-137-T01"
@@ -29,10 +30,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-09 at agent speed. Not a measurement. Closed 2026-12-11.",
     "reviewed": "2026-12-09",
-    "agentHours": 3
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -43,6 +44,10 @@
     {
       "pr": 323,
       "note": "batch 2"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
     }
   ],
   "areas": [

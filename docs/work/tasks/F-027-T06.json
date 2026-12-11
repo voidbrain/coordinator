@@ -4,9 +4,10 @@
   "parent": "F-027",
   "title": "Evaluate J. F. Sebastian Army: simulation, training and control for the bots",
   "goal": "Evaluate J. F. Sebastian Army: simulation, training and control for the bots",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Owner 2026-12-10 in chat (codename J. F. Sebastian Army; full airflow simulation saved): answers the seven questions in docs/ideas/jf-sebastian-army.md (simulator per world on the Mac, blueprint to simulation model, terrain and surroundings, training and where it runs, control and safety gates, where it lives, what exists); builds on the 🏗️ Blueprints digital twin; a recommendation with steps and hours per repository; nothing created before the owner decides; not urgent, no change to the order"
+    "Owner 2026-12-10 in chat (codename J. F. Sebastian Army; full airflow simulation saved): answers the seven questions in docs/ideas/jf-sebastian-army.md (simulator per world on the Mac, blueprint to simulation model, terrain and surroundings, training and where it runs, control and safety gates, where it lives, what exists); builds on the 🏗️ Blueprints digital twin; a recommendation with steps and hours per repository; nothing created before the owner decides; not urgent, no change to the order",
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #335 and #339 merged on green CI (main CI run 48723979860 green at b7482fa); the evaluation is in docs/ideas/jf-sebastian-army.md; the owner's decision is F-027-T03's (questions J0 to J6)"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,7 +26,7 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. 2026-12-10: implemented; evaluation in docs/ideas/jf-sebastian-army.md, \"Evaluation (F-027-T06, 2026-12-10)\"; the owner's decisions J0 to J6 go to F-027-T03. No actual: the session did not record when the step started.",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. 2026-12-10: implemented; evaluation in docs/ideas/jf-sebastian-army.md, \"Evaluation (F-027-T06, 2026-12-10)\"; the owner's decisions J0 to J6 go to F-027-T03. No actual: the session did not record when the step started. Closed 2026-12-11.",
     "reviewed": "2026-12-10",
     "agentHours": 0,
     "baselineAgentHours": 3,
@@ -40,6 +41,10 @@
     {
       "pr": 339,
       "note": "evaluated"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
     }
   ]
 }

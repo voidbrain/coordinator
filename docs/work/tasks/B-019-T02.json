@@ -4,12 +4,13 @@
   "parent": "B-019",
   "title": "One failing record no longer drops its repository",
   "goal": "One failing record no longer drops its repository",
-  "status": "implemented",
+  "status": "verified",
   "acceptance": [
     "A test where one record of a repository fails the record check fails first; the index keeps the other records and steps of that repository and lists the failing record (file and reason) as a problem; work_graph reports it once instead of one unknown reference per dependent step",
     "2026-12-10 (NERV Queue B batch 4): reconciled to 🦺 Harness 12.8.0 (tools/backlog-index.mjs, check-backlog.mjs and work-items.mjs copied byte for byte from the tag; the template's 12.7.0→12.8.0 diff applied to the adapted docs/backlog/records.md and steps.md; version 12.8.0). src/live-index.mjs gives each source `others` (the manifest's other repositories as bare ids and repository names, never labels) and passes it to buildLocal and buildRemote, and src/clones.mjs to buildLocal; work_graph names a step of an unreadable record once, as an unreadable-record problem, and each step waiting on it as a broken chain. A join test (rebuild, dump, work_graph) failed first; the existing sources test now drops the new others field (deliberate: sources gained it). Not done, so the step stays open: in 12.8.0 a step that waits on a failing record's step in the same repository fails that repository again. The first test (2c5f435) put the waiting steps in the failing record's own repository; f016351 moved them to another repository so the test passes, which tests the cross-repository case (the 2026-12-08 incident) but leaves the same-repository case unmet (fresh-context review, Queue B batch 4: blocker). 🦺 project-harness:B-155-T01 (recorded in the batch's Harness PR) fixes it in the template; this step closes with a same-repository test after that release. Live once the owner fast-forwards the service checkout; nothing deployed.",
     "2026-12-10: the template fix (🦺 project-harness:B-155-T01, release 12.9.2) is adopted here by the B-025-T01 reconcile; this step's same-repository test and its closure remain to do.",
-    "2026-12-11 (Queue A batch 19): Test: test/live-index.test.mjs \"B-019-T02: a step waiting on a failing record of its own repository keeps the repository\" (alpha:F-005-T01 waits on alpha:B-003-T01, whose record fails the check): it fails with tools/backlog-index.mjs as before 8023982 (🦺 Harness 12.8.0: alpha keeps no step) and passes with the 12.9.2 copy (B-025-T01 reconcile, carrying 🦺 project-harness:B-155-T01): alpha keeps F-001-T01 and F-005-T01, one unreadable-record problem, one broken chain. The test was written after the fix had landed by the reconcile, so its failing run is against the previous copy, not a committed red state. Live once the owner fast-forwards the service checkout"
+    "2026-12-11 (Queue A batch 19): Test: test/live-index.test.mjs \"B-019-T02: a step waiting on a failing record of its own repository keeps the repository\" (alpha:F-005-T01 waits on alpha:B-003-T01, whose record fails the check): it fails with tools/backlog-index.mjs as before 8023982 (🦺 Harness 12.8.0: alpha keeps no step) and passes with the 12.9.2 copy (B-025-T01 reconcile, carrying 🦺 project-harness:B-155-T01): alpha keeps F-001-T01 and F-005-T01, one unreadable-record problem, one broken chain. The test was written after the fix had landed by the reconcile, so its failing run is against the previous copy, not a committed red state. Live once the owner fast-forwards the service checkout",
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #347 merged on green CI (main CI run 48723979860 green at b7482fa); the same-repository test runs in npm test; the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) keeps every repository in work_graph. The record closes at the next maintenance review, whose open outcome links B-019 (docs/agents/maintenance-review.json)"
   ],
   "dependsOn": [
     "B-019-T01",
@@ -31,10 +32,11 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-08 at agent speed. Not a measurement.",
     "reviewed": "2026-12-08",
-    "agentHours": 2
+    "agentHours": 0,
+    "estimateAgentHours": 2
   },
   "category": "code",
   "prs": [
@@ -56,6 +58,10 @@
     {
       "pr": 347,
       "note": "Queue A batch 19"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
     }
   ],
   "areas": [

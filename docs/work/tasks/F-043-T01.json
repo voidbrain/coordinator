@@ -13,7 +13,8 @@
     "NERV owner 2026-12-09 in chat (\"will work with historical data too?\", \"ok all\"): the range goes up to the whole history (weeks: a number or all), not 26 weeks; each series says the date its data starts (actual hours only where steps recorded one; CI as far back as GitHub keeps runs)",
     "2026-12-10, not started (NERV Queue B batch 6, agent context): what the index lacks today, found reading it: merged_prs keeps no created_at (lead time needs it, from the pulls answer the poller already fetches: mergedOf, addMerged and the backfill); the poller fetches actions/runs and discards the answer (src/poller.mjs), so CI needs a runs table filled from it; the steps table has no baseline or actual hours and tools/backlog-index.mjs is a copied harness file, so the effort fields come from the task files at the cached commit (one git cat-file --batch) or a template change; step_dates keeps the first close only, so a reopened and closed-again step needs its last close day too. Larger than the 3 h estimate: a fresh context, or a split into the store changes and the tool.",
     "2026-12-11, not started (Queue A batch 19, agent context): split as the note above proposes; the store changes are F-043-T04 (dependsOn), this step is the trend_stats tool over them. Its 3 h estimate stays for the tool alone",
-    "2026-12-11 (Queue A batch 21), implemented: test/trend-stats.test.mjs committed failing first (unknown tool), on a fixture repository through the F-043-T04 store (addStepDates, addStepHours, addMerged, addRuns): a step closed twice counts once in its last close week, a reopened step is out, an archived step counts with the hours its last task file held, a step without an actual stays out of the accuracy median, a week before the range is absent. trend_stats in src/read-tools.mjs: repo and weeks (a positive integer, default 12, or all, as the owner asked on 2026-12-09); per week steps, hours (baseline), unestimated, accuracy, prs, leadHours, ci {main, prs, failed share of finished runs, reruns}; from names where each series starts. CI history starts with the runs the poller kept since F-043-T04: no backfill of older runs (none asked; a later step if NERV's F-199 wants it). Deliberate change: test/read-tools.test.mjs's tool list gains trend_stats. docs/SOLUTION.md describes the answer. Live once the owner's index moves to main."
+    "2026-12-11 (Queue A batch 21), implemented: test/trend-stats.test.mjs committed failing first (unknown tool), on a fixture repository through the F-043-T04 store (addStepDates, addStepHours, addMerged, addRuns): a step closed twice counts once in its last close week, a reopened step is out, an archived step counts with the hours its last task file held, a step without an actual stays out of the accuracy median, a week before the range is absent. trend_stats in src/read-tools.mjs: repo and weeks (a positive integer, default 12, or all, as the owner asked on 2026-12-09); per week steps, hours (baseline), unestimated, accuracy, prs, leadHours, ci {main, prs, failed share of finished runs, reruns}; from names where each series starts. CI history starts with the runs the poller kept since F-043-T04: no backfill of older runs (none asked; a later step if NERV's F-199 wants it). Deliberate change: test/read-tools.test.mjs's tool list gains trend_stats. docs/SOLUTION.md describes the answer. Live once the owner's index moves to main.",
+    "2026-12-11 (Queue A batch 22 reconcile): stays implemented: merged on green CI (main CI run 48723979860 green at b7482fa), but the running service (started 2026-12-10 19:51 on 7daf397) does not carry #348 and #349; live once the owner fast-forwards and restarts the service"
   ],
   "dependsOn": [
     "F-043-T04"
@@ -61,6 +62,10 @@
     {
       "pr": 349,
       "note": "Queue A batch 21"
+    },
+    {
+      "pr": 350,
+      "note": "Queue A batch 22 reconcile"
     }
   ],
   "areas": [
