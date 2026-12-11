@@ -7,7 +7,8 @@
   "status": "verified",
   "acceptance": [
     "B-021-T01: a failing test first: an area with one planned step (2 h) and one implemented step (3 h estimate) answers hoursLeft 2 (the same remaining hours as work_graph), and counts the implemented step apart (done, implemented or verifying, open), so % done and the forecast use the same rule as work_graph",
-    "2026-12-11 (Queue A batch 22 reconcile), verified: #324 merged on green CI (main CI run 48723979860 green at b7482fa); live: solution_areas on the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) answers done, implemented, open and hoursLeft per area. The P1 record closes after a fresh-context review of #324 (pull requests, Independent review) or the owner's No review"
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #324 merged on green CI (main CI run 48723979860 green at b7482fa); live: solution_areas on the live index (service started 2026-12-10 19:51 on 7daf397, which carries the PR; snapshot 2026-12-11T06:27Z) answers done, implemented, open and hoursLeft per area. The P1 record closes after a fresh-context review of #324 (pull requests, Independent review) or the owner's No review",
+    "2026-12-11 fresh-context review (main session, origin/main 174a810, full suite 221/221): no findings on #322 and #324. Evidence: the test fails with the old hours sum (full estimate of implemented steps)"
   ],
   "dependsOn": [],
   "resources": [

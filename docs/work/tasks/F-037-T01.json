@@ -9,7 +9,8 @@
   "acceptance": [
     "Every upgrade note of 12.0.0 and 12.1.0 (project-harness CHANGELOG) done, including the coordinator-only ones for the retired solution dashboard",
     ".harness.json version 12.1.0; every check and npm test pass",
-    "2026-12-11 (Queue A batch 22 reconcile), verified: #281 and #319 merged on green CI (main CI run 48723979860 green at b7482fa); the later reconciles reached 12.9.2 (#330) and node tools/check-harness.mjs --strict exits 0 on b7482fa. The P1 record closes after a fresh-context review of #281 and #319 (pull requests, Independent review) or the owner's No review"
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #281 and #319 merged on green CI (main CI run 48723979860 green at b7482fa); the later reconciles reached 12.9.2 (#330) and node tools/check-harness.mjs --strict exits 0 on b7482fa. The P1 record closes after a fresh-context review of #281 and #319 (pull requests, Independent review) or the owner's No review",
+    "2026-12-11 fresh-context review (main session, origin/main 174a810, full suite 221/221): no findings on #281 and #319. Evidence: node tools/check-harness.mjs --strict exits 0 at 12.9.2"
   ],
   "resources": [
     ".harness.json",

@@ -4,7 +4,7 @@ Current work ledger, reviewed 11 December 2026 against main `b7482fa`. PRs #167 
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 32.5 h agent + 2.75 h owner across 34 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 34 h agent + 2.75 h owner across 35 open steps of 15 features and 5 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -199,6 +199,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="b-026"></a>[🐞 B-026](#top)
+
+**project_health reads review folders and dates differently from check:freshness**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-11 in a fresh-context design review of F-039 (main session, origin/main 174a810): src/health.mjs reads the periodic reviews (F-039-T01) with rules that differ from check:freshness, so project_health can report a review due, missing or present when check:freshness does not. src/health.mjs:148 a review dir containing a dot (e.g. .github/reviews) fails the plain-path test and silently falls back to docs/reviews; :149 the flat <dir>/<date>-<kind>.md match is case-sensitive while check:freshness matches case-insensitively; runsOf (:107) accepts impossible dates such as 2026-02-30 (Date.parse rolls them over) and any date-prefixed file in the <kind>/ folder, while check:freshness round-trips the date and accepts only <date>.md. |
+| **Reproduce** | An invented repository whose .harness.json declares reviews.x with dir .github/reviews and a run .github/reviews/x/2026-12-01.md: project_health reads docs/reviews and reports x missing, check:freshness reads the run; likewise a flat 2026-12-01-X.md, a x/2026-02-30.md or a x/2026-12-01-notes.txt give different answers. |
+| **Check** | B-026-T01: a failing test first, then project_health reads the review dir, flat names and run dates by the same rules as check:freshness |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Planned | one-version |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-026.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
 
 </details>
 

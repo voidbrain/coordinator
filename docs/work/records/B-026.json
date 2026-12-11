@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-026",
+  "kind": "bug",
+  "title": "project_health reads review folders and dates differently from check:freshness",
+  "priority": "P3",
+  "opened": "2026-12-11",
+  "reviewed": "2026-12-11"
+}

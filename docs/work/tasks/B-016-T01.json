@@ -10,7 +10,8 @@
     "node tools/archive-recap.mjs regenerates the recap; npm run check:archive-recap passes",
     "The CI workflow runs check:archive-recap",
     "Owner 2026-12-09 in chat (\"archive check dunno, for all?\", then \"questions ok both\"): for every project: the template first (🦺 project-harness F-135), then the Coordinator adds the check to its CI on the reconcile",
-    "2026-12-11 (Queue A batch 22 reconcile), verified: #281, #308 and #319 merged on green CI (main CI run 48723979860 green at b7482fa); ci.yml runs npm run check:archive-recap and it passes on b7482fa (1 recap checked). The P1 record closes after a fresh-context review of the change (pull requests, Independent review) or the owner's No review"
+    "2026-12-11 (Queue A batch 22 reconcile), verified: #281, #308 and #319 merged on green CI (main CI run 48723979860 green at b7482fa); ci.yml runs npm run check:archive-recap and it passes on b7482fa (1 recap checked). The P1 record closes after a fresh-context review of the change (pull requests, Independent review) or the owner's No review",
+    "2026-12-11 fresh-context review (main session, origin/main 174a810, full suite 221/221): no code findings on #281, #308 and #319; stays open. The owner answered the order (template 🦺 project-harness:F-135 first) with \"ok? dunno\", not a clear yes: closing waits for the owner to confirm the Coordinator going first"
   ],
   "resources": [
     "docs/archive",
