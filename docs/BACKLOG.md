@@ -4,7 +4,7 @@ Current work ledger, reviewed 2 December 2026 against main `114da53`. PRs #129 t
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 48 h agent + 2.75 h owner across 45 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
+**Remaining effort:** 49.5 h agent + 2.75 h owner across 46 open steps of 17 features and 6 other records. 1.75 h of actual effort recorded on 2 steps. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -713,7 +713,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 4 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🔴 Large | 5.5 h | `project-harness:F-126-T01`, `project-harness:F-134-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status, step counts (Implemented; verification pending).
 
@@ -731,7 +731,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | 🟡 Medium | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | 2 h | Implemented; verification pending | `project-harness:F-134-T01` | — | live-index-migration | 🤖 | [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3 |
 | 🟢 Small | <a id="f-033-t34"></a>F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status, step counts | — | 0 h | 0.5 h | Implemented; verification pending | — | — | live-index-migration | 🤖 | [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2 |
 | 🟡 Medium | <a id="f-033-t35"></a>F-033-T35 — project&#95;health serves each project's harness opt-ins | — | 0 h | 1.5 h | Planned | — | — | — | 🤖 | [PR #344](https://github.com/voidbrain/coordinator/pull/344) recorded |
-| 🟡 Medium | **Total** | 47.75 h (30 of 35 steps) | 0 h (0 of 35 steps recorded) | 4 h | 31 of 35 completed | | | | | |
+| 🟡 Medium | <a id="f-033-t36"></a>F-033-T36 — project&#95;health serves each review's guide path and first sentence | — | 0 h | 1.5 h | Planned | — | — | — | 🤖 | — |
+| 🔴 Large | **Total** | 47.75 h (30 of 36 steps) | 0 h (0 of 36 steps recorded) | 5.5 h | 31 of 36 completed | | | | | |
 
 <details><summary>Done steps (31)</summary>
 
