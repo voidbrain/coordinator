@@ -11,7 +11,8 @@
     "cross-project-audit.md and gap-review.md name the interval",
     "2026-12-07, implemented: .harness.json reviews.cross-project and reviews.gap-review (days 7, dir docs/audits, doc the procedure page); cross-project-audit.md and gap-review.md name the interval. check:freshness now reports cross-project 11 days old (2026-11-26) and gap-review missing: both due, run by F-039-T02. project_health read only docs/reviews/<kind>; src/health.mjs now reads the dir and the flat <dir>/<date>-<kind>.md as check:freshness does (test/health.test.mjs committed failing first)",
     "2026-12-08, verified: with the 2026-12-07 audits present check:freshness is quiet; with them moved aside (scratch worktree) it reports cross-project 12 days old (limit 7) and gap-review missing; main CI green (12ecc45a)",
-    "2026-12-11 (Queue A batch 22 reconcile): verified above; the P1 record closes after a fresh-context review of #284 (pull requests, Independent review) or the owner's No review"
+    "2026-12-11 (Queue A batch 22 reconcile): verified above; the P1 record closes after a fresh-context review of #284 (pull requests, Independent review) or the owner's No review",
+    "2026-12-11 fresh-context review (main session, origin/main 174a810, full suite 221/221): reviewed #284; stays open until its due run (2026-12-14) comes up on its own. Finding: project_health reads review folders and dates differently from check:freshness, recorded as B-026"
   ],
   "dependsOn": [],
   "resources": [
@@ -53,6 +54,10 @@
     {
       "pr": 350,
       "note": "Queue A batch 22 reconcile"
+    },
+    {
+      "pr": 351,
+      "note": "2026-12-11 fresh-context review"
     }
   ],
   "areas": [

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "B-026-T01",
+  "parent": "B-026",
+  "title": "project_health reads review folders and dates by check:freshness's rules",
+  "goal": "project_health and check:freshness give the same last run, due and missing answers for every declared review",
+  "status": "planned",
+  "acceptance": [
+    "A test committed failing first (invented repository, test/health.test.mjs), then the fix in src/health.mjs; the fix never edits that test",
+    "src/health.mjs:148: a reviews.<kind>.dir containing a dot (e.g. .github/reviews) is read as check:freshness reads it, not silently replaced by docs/reviews",
+    "src/health.mjs:149: the flat <dir>/<date>-<kind>.md name matches case-insensitively, as in check:freshness",
+    "runsOf (src/health.mjs:107): an impossible date such as 2026-02-30 is rejected (the date round-trips, as in check:freshness), and in the <kind>/ folder only <date>.md counts as a run, not any date-prefixed file",
+    "npm test and npm run check:fast pass"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/health.mjs",
+    "test/health.test.mjs",
+    "tools/check-freshness.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-11",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 351,
+      "note": "recorded"
+    }
+  ],
+  "relates": [
+    {
+      "step": "F-039-T01",
+      "kind": "distinct",
+      "why": "F-039-T01 made project_health read review dirs and flat names; this aligns those rules with check:freshness (found in F-039 fresh-context review 2026-12-11)"
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}
