@@ -114,9 +114,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Planned).
+💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -128,7 +128,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Planned | one-version | [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded |
+| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Implemented; verification pending | one-version | [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -138,7 +138,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded. — |
+| PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-11 |
@@ -284,7 +284,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-012-T01: [PR #244](https://github.com/voidbrain/coordinator/pull/244) Angular 22 row in SOLUTION Version compatibility · F-012-T05: [PR #306](https://github.com/voidbrain/coordinator/pull/306); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile. — |
-| Components | nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-007, fpvbuddy:F-008, bricks:F-001, bricks:F-002, bricks:F-004 |
+| Components | nerv:F-130, hobo:F-010, grover:F-020, fpvbuddy:F-007, fpvbuddy:F-008 |
 | Decisions | — |
 | Opened | 2026-11-25 |
 | Verification | Pending |
