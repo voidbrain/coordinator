@@ -255,6 +255,49 @@ test('B-019-T02: one failing record is one problem; the repository keeps its oth
   );
 });
 
+test('B-019-T02: a step waiting on a failing record of its own repository keeps the repository', async (t) => {
+  const { root, hub } = solution(t);
+  rmSync(join(root, 'alpha'), { recursive: true, force: true });
+  repository(
+    join(root, 'alpha'),
+    'alpha',
+    owned({
+      'docs/work/records/F-001.md': recordSource('F-001', 'Invented feature'),
+      'docs/work/records/F-005.md': recordSource('F-005', 'Invented waiting feature'),
+      'docs/work/records/B-003.md': '### B-003\n\n**Invented broken record**\n\nNo summary table.\n',
+      'docs/work/tasks/F-001-T01.json': task('F-001-T01'),
+      'docs/work/tasks/F-005-T01.json': task('F-005-T01', { dependsOn: ['B-003-T01'] }),
+      'docs/work/tasks/B-003-T01.json': task('B-003-T01'),
+    }),
+  );
+  const db = join(root, 'data', 'index.sqlite');
+  await rebuild(db, sources(hub));
+  const { tables } = JSON.parse(dump(db));
+  assert.deepEqual(
+    tables.steps
+      .filter((s) => s.repo === 'alpha')
+      .map((s) => s.id)
+      .sort(),
+    ['F-001-T01', 'F-005-T01'],
+  );
+  // The fixture's beta is a legacy backlog this test does not rewrite: only alpha's problems count here.
+  assert.deepEqual(
+    tables.problems.filter((p) => p.repo === 'alpha').map((p) => [p.repo, p.file]),
+    [['alpha', 'docs/work/records/B-003.md']],
+  );
+  const graph = answer(db, 'work_graph', {});
+  assert.deepEqual(
+    graph.problems
+      .filter((p) => p.kind !== 'no-macro-area' && p.target?.startsWith('alpha:'))
+      .map((p) => [p.kind, p.target]),
+    [['unreadable-record', 'alpha:B-003']],
+  );
+  assert.deepEqual(
+    graph.gaps.brokenChains.map((b) => [b.from, b.reason]),
+    [['alpha:F-005-T01', 'unreadable-record']],
+  );
+});
+
 test('B-019-T02: each source names the manifest other repositories, by id and repository name', (t) => {
   const { hub } = solution(t);
   assert.deepEqual(
