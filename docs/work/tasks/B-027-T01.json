@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "B-027-T01",
+  "parent": "B-027",
+  "title": "Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md",
+  "goal": "Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md",
+  "status": "planned",
+  "acceptance": [
+    "After reconciling to the Harness release with F-140-T01: docs/BACKLOG.md out of the index, views built and published; health.mjs takes the reconcile day and SHA from .harness.json or the published views, with a test for a project without a committed ledger, committed failing first; check:solution and the live index unchanged otherwise"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-11",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": []
+}

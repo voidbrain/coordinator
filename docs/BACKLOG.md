@@ -4,7 +4,7 @@ Current work ledger, reviewed 11 December 2026 against main `174a810`. PR #350 m
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 34 h agent + 2.75 h owner across 32 open steps of 14 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 35.5 h agent + 2.75 h owner across 33 open steps of 14 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -139,6 +139,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### <a id="b-027"></a>[🐞 B-027](#top)
+
+**The Coordinator still commits its generated docs/BACKLOG.md; it adopts built views (Harness F-140-T01) and its health check stops needing the file**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-027-T01 — Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md (Planned).
+
+| | |
+|---|---|
+| **Issue** | NERV owner 2026-12-11: "coordinator too, correct?" then "Reorder this way". Every project but NERV commits docs/BACKLOG.md, so parallel record PRs conflict on it (six Bricks PRs today). Harness F-140-T01 makes built views the default; the Coordinator's src/health.mjs reads each project's docs/BACKLOG.md header (last reconcile day and SHA), which a built-views project no longer commits |
+| **Reproduce** | Two open Coordinator record PRs: once one merges, the other conflicts on docs/BACKLOG.md; health.mjs on a project without a committed ledger (NERV) |
+| **Check** | After reconciling to the Harness release with F-140-T01: docs/BACKLOG.md out of the index, views built and published; health.mjs takes the reconcile day and SHA from .harness.json or the published views, with a test for a project without a committed ledger, committed failing first; check:solution and the live index unchanged otherwise |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status |
+|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-027-t01"></a>B-027-T01 — Adopt built views by reconcile and make health.mjs read the reconcile evidence without docs/BACKLOG.md | — | 0 h | 1.5 h | Planned |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-027.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-11 |
