@@ -17,7 +17,7 @@ The solution coordinator for the voidbrain projects: one place to see and steer 
 - Live index: the solution views, served from a cache of each repository's `main` by this repository's read tools (MCP at `http://127.0.0.1:7380/mcp`, a screen at `/`) and rendered by 𖣂 nerv's Workshop: a summary per project (🚦 coordinator, 𖣂 nerv, 🤖 gauntlet-protocol, 🦺 project-harness, 🚁 fpvbuddy, 🪴 grover, 🏚️ openbando, 🗺️ hobo) with harness and next audit, the solution order with each item's live state, agent and owner hours and open prerequisites, what is blocked and on what, which projects have nothing to do and why, what waits for the owner, the agent runway before the next owner block, audits and reviews, the gap review, each project's open steps, remaining hours with the solution total, and the component sources with their revisions and link checks.
 - [Domain map](docs/DOMAINS.md): each project's modules and domains, and the domains two or more projects share.
 - [Solution order](docs/solution-order.json): the owner's order; agents take the first ready item.
-- [Backlog](docs/BACKLOG.md): cross-repository work only. [Solution](docs/SOLUTION.md): components, contracts, integration acceptance.
+- [Backlog](https://github.com/voidbrain/coordinator/blob/backlog-views/docs/BACKLOG.md): cross-repository work only, published from `main` on the `backlog-views` branch (`npm run work:build` writes it locally). [Solution](docs/SOLUTION.md): components, contracts, integration acceptance.
 
 ## Run it
 
@@ -33,7 +33,7 @@ npm run check:freshness                               # at session start
 ```
 .solution.json          the components: repository, ref, backlog path, local checkout path
 docs/solution-order.json  the owner's order across repositories
-docs/BACKLOG.md         cross-repository records
+docs/work/              cross-repository records and steps (docs/BACKLOG.md is built from them)
 docs/SOLUTION.md        components, contracts, integration acceptance
 docs/proposals/         proposals for other repositories, delivered by the owner
 tools/                  harness tools (copied)
@@ -41,4 +41,4 @@ tools/                  harness tools (copied)
 
 ## Working on it
 
-Agents follow [AGENTS.md](AGENTS.md); the [backlog rules](docs/BACKLOG-RULES.md) govern records; the [style guide](docs/STYLE-GUIDE.md) covers writing. Harness: [project-harness](https://github.com/voidbrain/project-harness) v10.9.0 with the solution profile.
+Agents follow [AGENTS.md](AGENTS.md); the [backlog rules](docs/BACKLOG-RULES.md) govern records; the [style guide](docs/STYLE-GUIDE.md) covers writing. Harness: [project-harness](https://github.com/voidbrain/project-harness) v13.0.0 with the solution profile.

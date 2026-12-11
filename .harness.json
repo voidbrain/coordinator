@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "12.9.2",
+  "version": "13.0.0",
   "stacks": [
     "core",
     "solution"
@@ -80,7 +80,8 @@
     "tools/overlap.mjs": "core/tools/overlap.mjs",
     "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
     "tools/new.mjs": "core/tools/new.mjs",
-    ".github/dependabot.yml": "core/.github/dependabot.yml"
+    ".github/dependabot.yml": "core/.github/dependabot.yml",
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
   },
   "forked": {},
   "freshness": {
@@ -239,6 +240,7 @@
   },
   "workItems": {
     "enabled": true,
+    "views": "built",
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",
