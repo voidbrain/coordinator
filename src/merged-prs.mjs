@@ -10,15 +10,34 @@ export function mergedOf(pulls) {
   if (!Array.isArray(pulls)) return [];
   return pulls
     .filter((p) => Number.isInteger(p?.number) && typeof p.merged_at === 'string' && ISO.test(p.merged_at))
-    .map((p) => ({ number: p.number, merged_at: p.merged_at }));
+    .map((p) => ({
+      number: p.number,
+      // F-043-T04: when the PR was opened, for lead time
+      created_at: typeof p.created_at === 'string' && ISO.test(p.created_at) ? p.created_at : null,
+      merged_at: p.merged_at,
+    }));
 }
+
+// The table, with the created_at column a cache from before F-043-T04 lacks.
+const table = (d) => {
+  d.exec('CREATE TABLE IF NOT EXISTS merged_prs (repo, number, merged_at, created_at, PRIMARY KEY (repo, number))');
+  if (
+    !d
+      .prepare('PRAGMA table_info(merged_prs)')
+      .all()
+      .some((c) => c.name === 'created_at')
+  )
+    d.exec('ALTER TABLE merged_prs ADD COLUMN created_at');
+};
 
 export function addMerged(db, repo, merged) {
   const d = new DatabaseSync(db);
   try {
-    d.exec('CREATE TABLE IF NOT EXISTS merged_prs (repo, number, merged_at, PRIMARY KEY (repo, number))');
-    const put = d.prepare('INSERT OR REPLACE INTO merged_prs (repo, number, merged_at) VALUES (?, ?, ?)');
-    for (const p of merged) put.run(repo, p.number, p.merged_at);
+    table(d);
+    const put = d.prepare(
+      'INSERT OR REPLACE INTO merged_prs (repo, number, merged_at, created_at) VALUES (?, ?, ?, ?)',
+    );
+    for (const p of merged) put.run(repo, p.number, p.merged_at, p.created_at ?? null);
   } finally {
     d.close();
   }
@@ -27,7 +46,7 @@ export function addMerged(db, repo, merged) {
 const count = (db) => {
   const d = new DatabaseSync(db);
   try {
-    d.exec('CREATE TABLE IF NOT EXISTS merged_prs (repo, number, merged_at, PRIMARY KEY (repo, number))');
+    table(d);
     return d.prepare('SELECT count(*) AS n FROM merged_prs').get().n;
   } finally {
     d.close();

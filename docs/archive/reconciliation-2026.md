@@ -210,3 +210,7 @@ PRs #129 to #166 merged, all green: F-020 closed (owner accepted C1–C14, C15 l
 ## 2026-12-11 — Queue A batch 19
 
 [#347](https://github.com/voidbrain/coordinator/pull/347): B-019-T02 gets its same-repository test (fails on the 12.8.0 backlog-index copy, passes on 12.9.2); F-043-T01 split as its note proposed, the store changes recorded as F-043-T04; F-043-T01 and F-043-T03 not started (agent context).
+
+## 2026-12-11 — Queue A batch 20
+
+[#348](https://github.com/voidbrain/coordinator/pull/348): F-043-T04, the trend store: merged_prs keeps created_at, a runs table keeps the CI runs the poller reads, step_hours keeps baseline and actual agent hours (one git cat-file --batch), step_dates keeps the last close day; tests failing first.

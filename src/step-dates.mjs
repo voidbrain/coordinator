@@ -18,14 +18,13 @@ export async function addStepDates(db, repo, dir) {
   const d = new DatabaseSync(db);
   try {
     d.exec('CREATE TABLE IF NOT EXISTS step_dates (repo, id, implemented_on, closed_on, PRIMARY KEY (repo, id))');
-    // A cache from before F-033-T29 lacks the task column.
-    if (
-      !d
-        .prepare('PRAGMA table_info(step_dates)')
-        .all()
-        .some((c) => c.name === 'task')
-    )
-      d.exec('ALTER TABLE step_dates ADD COLUMN task');
+    // A cache from before F-033-T29 lacks the task column, one from before F-043-T04 the last close day.
+    const columns = d
+      .prepare('PRAGMA table_info(step_dates)')
+      .all()
+      .map((c) => c.name);
+    for (const column of ['task', 'last_closed_on'])
+      if (!columns.includes(column)) d.exec(`ALTER TABLE step_dates ADD COLUMN ${column}`);
     d.prepare('DELETE FROM step_dates WHERE repo = ?').run(repo);
     const sha = d.prepare('SELECT commit_sha FROM sources WHERE repo = ?').get(repo)?.commit_sha;
     const file = d.prepare('SELECT file FROM steps WHERE repo = ? LIMIT 1').get(repo)?.file;
@@ -72,7 +71,7 @@ export async function addStepDates(db, repo, dir) {
       gone = null;
     const tasks = new Map();
     const of = (step) => {
-      if (!dates.has(step)) dates.set(step, { implementedOn: null, closedOn: null });
+      if (!dates.has(step)) dates.set(step, { implementedOn: null, closedOn: null, lastClosedOn: null });
       return dates.get(step);
     };
     for (const line of stdout.split('\n')) {
@@ -89,18 +88,25 @@ export async function addStepDates(db, repo, dir) {
       else if (line === '+++ /dev/null') {
         const s = of(id);
         s.closedOn ??= day;
+        s.lastClosedOn ??= day; // the archive move of a closed step is not a new close
         gone = [];
       } else {
         const status = /^\+ {2}"status": "([^"]+)"/.exec(line)?.[1];
         if (!status || !id) continue;
         const s = of(id);
         if (status === 'implemented') s.implementedOn ??= day;
-        if (CLOSED.has(status)) s.closedOn ??= day;
+        if (CLOSED.has(status)) {
+          s.closedOn ??= day;
+          s.lastClosedOn = day; // F-043-T04: a step closed, reopened and closed again counts in its last close week
+        }
       }
     }
     if (gone) tasks.set(id, gone.join('\n'));
-    const put = d.prepare('INSERT INTO step_dates (repo, id, implemented_on, closed_on, task) VALUES (?, ?, ?, ?, ?)');
-    for (const [step, s] of dates) put.run(repo, step, s.implementedOn, s.closedOn, tasks.get(step) ?? null);
+    const put = d.prepare(
+      'INSERT INTO step_dates (repo, id, implemented_on, closed_on, task, last_closed_on) VALUES (?, ?, ?, ?, ?, ?)',
+    );
+    for (const [step, s] of dates)
+      put.run(repo, step, s.implementedOn, s.closedOn, tasks.get(step) ?? null, s.lastClosedOn);
     return dates;
   } finally {
     d.close();
