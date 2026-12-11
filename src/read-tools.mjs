@@ -109,7 +109,7 @@ export const TOOLS = [
   {
     name: 'trend_stats',
     description:
-      'Weekly trends per repository (F-043-T01), per ISO week (key = its Monday, UTC): steps closed (in the week of their last close; a reopened step is out), hours (their baseline agent hours; unestimated counts closed steps without one), accuracy (median of actual against baseline, over the steps that recorded an actual), prs (merged) and leadHours (median open-to-merge hours), and ci (runs on the default branch and on PRs, the share of finished ones that failed, and reruns). A week or a field with no data is absent, never zero; from gives the day each series starts (steps, actual, prs, lead, ci). Optional filters: repo, weeks (a number, default 12, or all).',
+      'Weekly trends per repository (F-043-T01), per ISO week (key = its Monday, UTC): steps closed (in the week of their last close; a reopened step is out), hours (their baseline agent hours; unestimated counts closed steps without one), accuracy (median of actual against baseline, over the steps that recorded an actual), prs (merged) and leadHours (median open-to-merge hours), and ci (runs on the default branch and on PRs, the share of finished ones that failed, and reruns). A week or a field with no data is absent, never zero; from gives the day each series starts (steps, actual, prs, lead, ci). F-043-T03: audits lists each audit in range from docs/audits/*.audit.json (date, kind, report, areas by result, findings: count, from manifest or report, byClass: confirmed bug, incomplete agreed work, documentation, drift, annotation or other, matched on the class words in the report table), and due each time an area of an enforced audit went past its interval before a report covered it again (landed null while still due); both null without a local clone. Optional filters: repo, weeks (a number, default 12, or all).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -957,7 +957,7 @@ export function answer(db, name, args, now = new Date()) {
     };
   }
   if (name === 'work_stats') return { ...head, ...workStats(c, want, now, unknown) };
-  if (name === 'trend_stats') return { ...head, ...trendStats(c, want, now, unknown) };
+  if (name === 'trend_stats') return { ...head, ...trendStats(c, want, now, unknown, db) };
   const x = `${want.repo}:${want.id}`;
   const items = [];
   for (const d of c.depends) {
@@ -1090,7 +1090,7 @@ const mondayOf = (day) => {
   return d.toISOString().slice(0, 10);
 };
 
-function trendStats(c, { repo, weeks }, now, unknown) {
+function trendStats(c, { repo, weeks }, now, unknown, db) {
   if (repo && !c.sources.some((s) => s.repo === repo)) throw Error(`${repo} is not in the index`);
   const bad = unknown.find((u) => u.repo === repo);
   if (bad) throw Error(`${repo} is unknown: ${bad.message}`);
@@ -1176,5 +1176,126 @@ function trendStats(c, { repo, weeks }, now, unknown) {
     r.weekly = Object.fromEntries(Object.entries(r.weekly).sort(([a], [b]) => a.localeCompare(b)));
     delete r.series;
   }
+  // F-043-T03: each repository's audits from its local clone at the cached commit; null when there is none to read
+  for (const s of c.sources.filter((x) => mine(x) && x.layout !== 'unreadable')) {
+    const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+    Object.assign(
+      of(s.repo),
+      s.commit_sha && existsSync(clone) ? auditsOf(clone, s.commit_sha, since, now) : { audits: null, due: null },
+    );
+    delete repos[s.repo].series;
+  }
   return { weeks, since, repos };
+}
+
+// F-043-T03: findings are counted by class from the report's findings table (the manifest's findings list, 🦺 Harness
+// F-134, carries no class; it gives the count when present). The class is matched on the table's Class or
+// Classification cell by its words, first match wins; a hypothesis or proposal is other.
+const CLASSES = [
+  [/hypothes|clue/i, 'other'],
+  [/\b(bug|defect)/i, 'confirmed bug'],
+  [/incomplete|missing/i, 'incomplete agreed work'],
+  [/documentation/i, 'documentation'],
+  [/drift/i, 'drift'],
+  [/annotation|context/i, 'annotation'],
+];
+function findingClasses(text) {
+  const lines = (text ?? '').split('\n');
+  const at = lines.findIndex((l) => /^#{2,3} .*\bfindings\b/i.test(l));
+  if (at < 0) return null;
+  const head = lines.findIndex((l, i) => i > at && l.startsWith('|'));
+  const cells = (l) =>
+    l
+      .split('|')
+      .slice(1, -1)
+      .map((x) => x.trim());
+  const col = head < 0 ? -1 : cells(lines[head]).findIndex((x) => /^class(ification)?$/i.test(x));
+  if (col < 0) return null;
+  const byClass = {};
+  for (let i = head + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const label = cells(lines[i])[col] ?? '';
+    const name = CLASSES.find(([re]) => re.test(label))?.[1] ?? 'other';
+    byClass[name] = (byClass[name] ?? 0) + 1;
+  }
+  return byClass;
+}
+
+function auditsOf(clone, commit, since, now) {
+  const names = execFileSync('git', ['-C', clone, 'ls-tree', '--name-only', commit, 'docs/audits/'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  })
+    .split('\n')
+    .filter((n) => /^docs\/audits\/\d{4}-\d{2}-\d{2}[^/]*\.audit\.json$/.test(n));
+  const files = filesAt(clone, commit, [...names, '.harness.json']);
+  const json = (text) => {
+    try {
+      return JSON.parse(text ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  const manifests = names
+    .map((n) => json(files.get(n)))
+    .filter((m) => m && typeof m.reviewed === 'string' && !Number.isNaN(Date.parse(m.reviewed)) && m.areas)
+    .sort((a, b) => a.reviewed.localeCompare(b.reviewed));
+  const reports = filesAt(
+    clone,
+    commit,
+    manifests.map((m) => m.report).filter((r) => typeof r === 'string'),
+  );
+  const audits = [];
+  for (const m of manifests) {
+    const date = m.reviewed.slice(0, 10);
+    if (since && date < since) continue;
+    const areas = {};
+    for (const [name, a] of Object.entries(m.areas)) (areas[a?.result] ??= []).push(name);
+    const byClass = findingClasses(reports.get(m.report));
+    const listed = Array.isArray(m.findings) ? m.findings.length : null;
+    audits.push({
+      date,
+      kind: m.kind ?? null,
+      report: m.report ?? null,
+      areas,
+      findings: {
+        count: listed ?? (byClass ? Object.values(byClass).reduce((a, b) => a + b, 0) : null),
+        from: listed !== null ? 'manifest' : byClass ? 'report' : null,
+        byClass,
+      },
+    });
+  }
+  // Each time an area went past its audit interval before a report covered it again (check:audits' rule: a blocked
+  // result is never fresh, so it never goes due); only when the audit is enforced.
+  const audit = json(files.get('.harness.json'))?.audit;
+  const due = [];
+  if (audit?.enforce === true) {
+    const days = Number.isInteger(audit.days) && audit.days > 0 ? audit.days : 7;
+    const last = new Map();
+    const went = (name, from, to) => {
+      const at = Date.parse(from) + days * 86400000;
+      if (to !== null && Date.parse(to) <= at) return;
+      if (to === null && now.getTime() <= at) return;
+      const d = new Date(at).toISOString().slice(0, 10);
+      const landed = to?.slice(0, 10) ?? null;
+      if (since && (landed ?? now.toISOString().slice(0, 10)) < since) return;
+      const e = due.find((x) => x.due === d && x.landed === landed);
+      if (e) e.areas.push(name);
+      else due.push({ due: d, landed, areas: [name] });
+    };
+    for (const m of manifests)
+      for (const [name, a] of Object.entries(m.areas)) {
+        if (last.has(name)) went(name, last.get(name), m.reviewed);
+        if (a?.result === 'blocked') last.delete(name);
+        else last.set(name, m.reviewed);
+      }
+    for (const [name, at] of last) went(name, at, null);
+    for (const e of due) e.areas.sort();
+    due.sort(
+      (a, b) =>
+        a.due.localeCompare(b.due) ||
+        (a.landed === null) - (b.landed === null) ||
+        (a.landed ?? '').localeCompare(b.landed ?? ''),
+    );
+  }
+  return { audits, due };
 }
