@@ -324,7 +324,7 @@ flies ArduPilot in its own stage outside NERV first ([solar-patrol-wing.md](sola
 air world can later reuse. A Betaflight simulation is reconsidered only if a maintained one appears for a current
 simulator; no step waits on it.
 
-## Owner answers, third round (2026-12-13): Field, house, real-world control
+## Owner answers, third round (2026-12-13, [#360](https://github.com/voidbrain/coordinator/pull/360)): Field, house, real-world control
 
 Owner 2026-12-13 in chat: "JF Sebastian army will be about simulating house / terrain / sub / air drones and controlling them in real world, so i think this is jf sebastian field" · asked "(a) a rename or (b) a part": "(b) a part" · "house. just simple obstacles for now." · "llm as capt and world model for imagination. just for sim or rw too?" · "lets' say a rover or a air wing, with cam, fc, eventaully rpi zero 2w or some. step 1 i build and manually build them; step 2 i add some auto pilot function, ardupilot for instance, with a ground station, ai vision not needed; step 3 ai controlled. on board? or remotely controlled? wifi? radio? 4g? would be controlled by nerv, or speak with nerv? using a totally different sw or a nerv custom?"
 
