@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-028-T01",
+  "parent": "B-028",
+  "title": "Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed",
+  "goal": "Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed",
+  "status": "planned",
+  "acceptance": [
+    "Test committed failing first: for a project with docs/work records, the mark counts steps implemented with every named PR merged and not closed (the sweep debt) and the oldest such merge's age, due or overdue by the harness freshness limits; docs/work changes are records, not drift; the BACKLOG.md header path stays only for projects without docs/work"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-12 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-12",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 359,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

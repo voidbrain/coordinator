@@ -4,7 +4,7 @@ Current work ledger, reviewed 11 December 2026 against main `ce714ad`. PRs #351,
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 34 h agent + 2.75 h owner across 32 open steps of 14 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 36 h agent + 2.75 h owner across 33 open steps of 14 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -144,6 +144,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-11 |
 | Verification | Pending |
 | Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### <a id="b-028"></a>[🐞 B-028](#top)
+
+**Backlog up to date still measures the old BACKLOG.md header or the reconciliation log, so every JSON-record project reads overdue**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-12 in chat, on NERV's Summary: "is it real or still referencing to old md?": src/health.mjs backlogFreshness reads docs/BACKLOG.md's 'Current work ledger, reviewed … against <sha>' header or docs/archive/reconciliation-*.md entries, then counts every later commit outside docs/BACKLOG.md, archive and audits; with records in docs/work/*.json every PR touches docs/work, so all eleven projects read overdue (live index 2026-12-12) whatever their state |
+| **Reproduce** | project_health for nerv: backlog-freshness overdue, last 2026-12-08, evidence docs/archive, though its records are closed by sweep PRs daily |
+| **Check** | Test committed failing first: for a project with docs/work records, the mark counts steps implemented with every named PR merged and not closed (the sweep debt) and the oldest such merge's age, due or overdue by the harness freshness limits; docs/work changes are records, not drift; the BACKLOG.md header path stays only for projects without docs/work |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-028-t01"></a>B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed | — | 0 h | 2 h | Planned | live-index-migration | [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-028.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-028-T01: [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-12 |
+| Verification | Pending |
+| Reviewed | 2026-12-12 |
 
 </details>
 
