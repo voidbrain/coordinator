@@ -248,3 +248,5 @@ PRs #351, #352, #353, #354 merged on green CI (main CI run 48777827580). #351: B
 Queue B batch 12: Harness 12.9.2 → 13.0.0 reconcile with built backlog views (B-027-T01 implemented): docs/BACKLOG.md leaves git and is published on `backlog-views` from the first push to main after this PR.
 
 2026-12-11: PR #357, Clay's six current areas replace its four old ones in docs/solution-areas.json, at the end of the order (the live index reported clay:specs missing; owner report).
+
+2026-12-13: PR [#360](https://github.com/voidbrain/coordinator/pull/360), idea note only: 👺 J. F. Sebastian Army gains a house world, real-world control proposals and a Coral Edge TPU on board (owner answers in chat); the name stays.
