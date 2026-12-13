@@ -4,10 +4,11 @@
   "parent": "F-044",
   "title": "Reconcile to 13.1.1: copy the two updated files from the tag, bump the stamp",
   "goal": "Reconcile to 13.1.1: copy the two updated files from the tag, bump the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "node tools/check-harness.mjs --strict exits 0 on v13.1.1; .harness.json version 13.1.1; CI green",
-    "2026-12-13: implemented in #361; check-harness --strict exits 0 on v13.1.1 locally; closes on the merged PR's green CI"
+    "2026-12-13: implemented in #361; check-harness --strict exits 0 on v13.1.1 locally; closes on the merged PR's green CI",
+    "2026-12-13 (coordinator queue sweep), closed: #361 merged on green CI; main CI green at e3e57b2 (run on #364's landing commit, which carries #361); check-harness --strict passes in that CI run"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,7 +27,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement. Closed 2026-12-13 (coordinator queue sweep): #361 merged on green CI; main CI green at e3e57b2 (run on #364's landing commit, which carries #361); check-harness --strict passes in that CI run",
     "reviewed": "2026-12-13",
     "agentHours": 0
   },
