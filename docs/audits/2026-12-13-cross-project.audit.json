@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-13T22:50:00.000Z",
+  "baseline": "4d5d3a6529c7c15cd44f705df5e395ff59396d91",
+  "report": "docs/audits/2026-12-13-cross-project.md",
+  "areas": {
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-cross-project.md: the gap review's 24 findings checked against the step files of the eleven repositories at their origin/main revisions and the open bricks, clay and openbando PRs they point to; .harness.json audit, reviews and workItems settings and audit manifests per repository; the owner's four requests of 2026-12-13; 17 proposals",
+      "limits": "Text heuristics; open PRs read at their heads of 2026-12-13; check 6 tests and security settings not run."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-cross-project.md: DOMAINS read by hand (clay and blueprints sections, two contract rows, bricks version corrected), BACKUPS.md and CREDENTIALS.md row by row, the 2026-12-13 openbando:F-059 plan against the 2026-11-26 skip",
+      "limits": "Only the solution-level pages."
+    }
+  }
+}

@@ -4,10 +4,11 @@
   "parent": "F-041",
   "title": "Built backlog views",
   "goal": "docs/BACKLOG.md is built and published on backlog-views, not committed",
-  "status": "planned",
+  "status": "verified",
   "acceptance": [
     "Built backlog views (project-harness:F-140-T01, owner 2026-12-10 \"yes\" to built views in every project): workItems.views is \"built\" and docs/BACKLOG.md is generated, once that release is out",
-    "Reconciled to the release that ships project-harness:F-140-T01 (APPLY.md, Reconciling and built-views.md)"
+    "Reconciled to the release that ships project-harness:F-140-T01 (APPLY.md, Reconciling and built-views.md)",
+    "2026-12-13 (gap review finding 14, F-039-T03), verified: delivered by B-027-T01 (#355, harness 12.9.2 -> 13.0.0, the release that ships project-harness:F-140-T01, closed): .harness.json workItems.views is \"built\", docs/BACKLOG.md is git-ignored and absent from main 4d5d3a6, and backlog-views holds \"Backlog views for 4d5d3a6\" (2026-12-13 21:14 UTC)"
   ],
   "dependsOn": [
     "F-041-T01",
@@ -31,19 +32,27 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-10",
-    "agentHours": 1
+    "reviewed": "2026-12-13",
+    "agentHours": 0,
+    "estimateAgentHours": 1
   },
   "category": "code",
   "prs": [
     {
       "pr": 321,
       "note": "batch 3"
+    },
+    {
+      "pr": 355,
+      "note": "B-027-T01 delivered it"
     }
   ],
   "areas": [
     "live-index-migration"
+  ],
+  "externalMet": [
+    "project-harness:F-140-T01"
   ]
 }
