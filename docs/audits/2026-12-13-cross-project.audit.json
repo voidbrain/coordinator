@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "scoped",
-  "reviewed": "2026-12-13T22:50:00.000Z",
+  "reviewed": "2026-12-13T21:30:00.000Z",
   "baseline": "4d5d3a6529c7c15cd44f705df5e395ff59396d91",
   "report": "docs/audits/2026-12-13-cross-project.md",
   "areas": {

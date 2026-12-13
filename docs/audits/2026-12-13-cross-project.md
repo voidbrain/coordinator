@@ -4,7 +4,7 @@ Third run of the [cross-project audit](../agents/cross-project-audit.md), at the
 
 ## Baseline
 
-Components read at `origin/main` after `git fetch` (2026-12-13 ~23:45 CET), local checkouts' working trees untouched; the live index snapshot (21:20 UTC) held the same commits:
+Components read at `origin/main` after `git fetch` (2026-12-13 ~21:20 UTC), local checkouts' working trees untouched; the live index snapshot (21:20 UTC) held the same commits:
 
 | Component | Revision | Component | Revision |
 |---|---|---|---|
@@ -91,4 +91,4 @@ Changed here: `coordinator:F-041-T02` verified (gap finding 14); [DOMAINS](../DO
 
 - Checks 1 to 3 read text and can be wrong both ways; "no findings" does not prove the repositories agree.
 - Check 6's test and security parts were not run; check 3 compared plans only, because no pair runs end to end.
-- The open PRs named above were read at their heads of 2026-12-13 ~23:45; they may change before they land.
+- The open PRs named above were read at their heads of 2026-12-13 ~21:20 UTC; they may change before they land.
