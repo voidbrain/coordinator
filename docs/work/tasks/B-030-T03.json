@@ -38,6 +38,10 @@
     {
       "pr": 368,
       "note": "recorded"
+    },
+    {
+      "pr": 377,
+      "note": "Harness v13.2.0 reconcile"
     }
   ],
   "areas": [
