@@ -36,6 +36,7 @@ Each MCP producer against what its consumer expects: tool names, message fields,
 - 🪴 grover's alerts (`grover:F-008`; the hub's `mcp.ts` and `alerts.ts`) against what 𖣂 nerv delivers (`nerv:F-122`).
 - 🚁 fpvbuddy's MCP tools against what 𖣂 nerv consumes (`nerv:F-101-T08` to `nerv:F-101-T10`).
 - 🗺️ hobo's MCP server (`hobo:F-011`: places, trips and totals) against what 𖣂 nerv consumes (`nerv:F-131-T03`).
+- 🏗️ blueprints' MCP read tools (`blueprints:F-002`: `blueprint_lookup`, `part_file`) against what 𖣂 nerv consumes (`nerv:F-121-T05`), and its `bom_check` against 🚁 fpvbuddy's `list_spares` (added 2026-12-13).
 - Any alert producer (grover, fpvbuddy, later openbando and hobo) against the producer-neutral alert contract (`coordinator:F-018`) once it is written.
 
 Add a pair when a new producer or consumer is recorded. A side that diverges from the written contract gets the proposal; when the contract is silent or both sides changed, propose a coordination record here with `Components` links, and the owner decides which side moves.
