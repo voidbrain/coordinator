@@ -108,6 +108,7 @@ test('the cursor walks every node of both parts once, and together they are the 
   assert.equal(new Set(seen).size, seen.length, 'no node twice');
   assert.deepEqual(new Set(seen), new Set(whole.nodes.map((n) => n.id)));
   assert.equal(open.at(-1).nextCursor, null);
+  assert.equal(done.at(-1).nextCursor, null);
   assert.ok(
     [...open.slice(1), ...done.slice(1)].every((p) => p.records === undefined),
     'records come once, on the first open page',
@@ -193,4 +194,10 @@ test('the tool describes its parts and pages', () => {
   assert.match(tool.description, /nextCursor/);
   assert.deepEqual(tool.inputSchema.properties.part.enum, ['open', 'done']);
   assert.ok(tool.inputSchema.properties.cursor);
+});
+
+test('part pages a filtered graph: repo keeps its own nodes only', (t) => {
+  const page = answer(bigCache(t), 'work_graph', { part: 'open', repo: 'alpha' }, NOW);
+  assert.equal(page.total, N);
+  assert.ok(page.nodes.every((n) => n.repo === 'alpha'));
 });
