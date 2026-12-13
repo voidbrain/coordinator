@@ -746,7 +746,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-039-t03"></a>F-039-T03 — Run the cross-project audit and gap review of 2026-12-13 | 2 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #364](https://github.com/voidbrain/coordinator/pull/364) |
+| 🟢 Small | <a id="f-039-t03"></a>F-039-T03 — Run the cross-project audit and gap review of 2026-12-13 | 2 h | 0 h | 0 h | Implemented; verification pending | one-version | [PR #364](https://github.com/voidbrain/coordinator/pull/364); [PR #365](https://github.com/voidbrain/coordinator/pull/365) proposal 8 answered |
 | 🟢 Small | **Total** | 5 h | 0 h (0 of 3 steps recorded) | 0 h | 2 of 3 completed | | |
 
 <details><summary>Done steps (2)</summary>
@@ -765,7 +765,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-039-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review · F-039-T02: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-039-T03: [PR #364](https://github.com/voidbrain/coordinator/pull/364). — |
+| PR / evidence | Steps: F-039-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review · F-039-T02: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-039-T03: [PR #364](https://github.com/voidbrain/coordinator/pull/364); [PR #365](https://github.com/voidbrain/coordinator/pull/365) proposal 8 answered. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-07 |
