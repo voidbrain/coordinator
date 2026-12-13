@@ -802,3 +802,65 @@ test('F-033-T36: project_health serves each review guide path and first sentence
     ],
   );
 });
+
+// F-033-T35 (asked by 𖣂 NERV:F-166-T38): project_health serves each project's harness opt-ins, read from its
+// .harness.json at the indexed commit: on, off, or absent when the file does not name it.
+test('F-033-T35: project_health serves each harness opt-in: on, off or absent', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'health '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  repository(join(root, 'alpha'), 'alpha', {
+    '.harness.json': {
+      version: '13.1.1',
+      copied: { 'tools/axe-routes.mjs': 'angular/tools/axe-routes.mjs' },
+      workItems: { enabled: true, records: 'docs/work/records', views: 'built', order: 'queue', estimation: {} },
+      audit: { days: 7, enforce: true },
+      coverage: { enforce: false },
+      ciActionPins: { 'actions/checkout': { release: 'v7.0.1', sha: 'a'.repeat(40) } },
+    },
+    'docs/entities.json': { entities: [] },
+  });
+  repository(join(root, 'beta'), 'beta', {
+    '.harness.json': { version: '13.1.1', workItems: { enabled: true, views: 'committed' }, audit: { enforce: false } },
+  });
+  repository(join(root, 'hub'), 'hub', {
+    '.solution.json': {
+      schemaVersion: 1,
+      id: 'hub',
+      repository: 'example/hub',
+      backlog: 'docs/BACKLOG.md',
+      repositories: ['alpha', 'beta'].map((id) => ({
+        id,
+        repository: `example/${id}`,
+        path: `../${id}`,
+        ref: 'main',
+        backlog: 'docs/BACKLOG.md',
+      })),
+    },
+  });
+  const db = join(root, 'index.sqlite');
+  await rebuild(db, sources(join(root, 'hub')));
+  const { projects } = answer(db, 'project_health', {}, new Date('2026-12-01T12:00:00Z'));
+  const of = (repo) => projects.find((p) => p.repo === repo).harnessOptIns;
+  assert.deepEqual(of('alpha'), {
+    builtViews: 'on',
+    jsonRecords: 'on',
+    axePerRoute: 'on',
+    entities: 'on',
+    auditEnforced: 'on',
+    coverageEnforced: 'off',
+    pinnedCiActions: 'on',
+    workOrder: 'on',
+    estimates: 'on',
+  });
+  assert.deepEqual(of('beta'), {
+    builtViews: 'off',
+    jsonRecords: 'off',
+    axePerRoute: 'absent',
+    entities: 'absent',
+    auditEnforced: 'off',
+    coverageEnforced: 'absent',
+    pinnedCiActions: 'absent',
+    workOrder: 'absent',
+    estimates: 'absent',
+  });
+});
