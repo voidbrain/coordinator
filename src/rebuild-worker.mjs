@@ -2,24 +2,31 @@
 // git archive, readSnapshot and the health readers run synchronously. The worker copies the cache, builds the
 // repository's rows into the copy and moves it over the cache (rebuildOne), so a read always sees the last built
 // index. An aborted rebuild (the poller's rebuildMs bound) terminates its worker and removes its copy.
+import { randomUUID } from 'node:crypto';
 import { rmSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 
 export function rebuildInWorker(job, signal) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL(import.meta.url), { workerData: job });
-    let next = null;
+    // The copy's name is chosen here, so an abort removes it even when it comes during the copy.
+    const next = `${job.db}.${randomUUID()}.next`;
+    const worker = new Worker(new URL(import.meta.url), { workerData: { ...job, next } });
     const stop = () => {
-      worker.terminate();
-      if (next) rmSync(next, { force: true });
+      worker.terminate().finally(() => {
+        for (const f of [next, `${next}-journal`]) rmSync(f, { force: true });
+      });
       reject(signal.reason ?? Error('rebuild aborted'));
     };
     if (signal?.aborted) return stop();
     signal?.addEventListener('abort', stop, { once: true });
     worker.on('message', (m) => {
-      if (m.next) next = m.next;
-      else if (m.done) resolve();
-      else if (m.error) reject(Error(m.error));
+      if (m.done) {
+        resolve();
+        worker.terminate();
+      } else if (m.error) {
+        reject(Error(m.error));
+        worker.terminate();
+      }
     });
     worker.on('error', reject);
     worker.on('exit', () => {
@@ -30,7 +37,7 @@ export function rebuildInWorker(job, signal) {
 }
 
 if (!isMainThread && workerData?.b030) {
-  const { db, data, s, merged, runs, token } = workerData;
+  const { db, data, s, merged, runs, token, next } = workerData;
   const [{ rebuildOne }, { buildFromClone, clonePath }, { addMerged }, { addRuns }] = await Promise.all([
     import('./live-index.mjs'),
     import('./clones.mjs'),
@@ -38,12 +45,15 @@ if (!isMainThread && workerData?.b030) {
     import('./runs.mjs'),
   ]);
   try {
-    await rebuildOne(db, async (file) => {
-      parentPort.postMessage({ next: file });
-      await buildFromClone(file, s, clonePath(data, s), { token });
-      addMerged(file, s.repo, merged);
-      addRuns(file, s.repo, runs);
-    });
+    await rebuildOne(
+      db,
+      async (file) => {
+        await buildFromClone(file, s, clonePath(data, s), { token });
+        addMerged(file, s.repo, merged);
+        addRuns(file, s.repo, runs);
+      },
+      next,
+    );
     parentPort.postMessage({ done: true });
   } catch (e) {
     parentPort.postMessage({ error: e.message });
