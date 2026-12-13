@@ -4,13 +4,15 @@
   "parent": "F-043",
   "title": "Solution events: the dated changes a trend chart marks, served with trend_stats",
   "goal": "Solution events: the dated changes a trend chart marks, served with trend_stats",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "docs/solution-events.json, one entry per event: date, repository or all, kind (rule, format, process, release, tool), a short title and a link; seeded from what the records and the reconciliation logs date, for example the JSON records migration, queues and closed batches, economy mode (2026-12-06), merge trains (2026-12-09)",
     "Harness releases come in by themselves: each project-harness tag, and each project's adoption of it (the commit that changed its .harness.json version), with no hand entry",
     "trend_stats returns the events in its window; a check validates the file (dates, kinds, known repositories); tests committed failing first",
     "Owner 2026-12-09 (\"ok all\"): events also come from steps that carry project-harness F-138's marks field, dated the day the step closed; past rule and format changes are back-filled from the records and the reconciliation logs, each entry naming its source",
-    "Not started 2026-12-12 (Queue B batch 16, skipped): one of its sources, steps carrying the marks field, waits for 🦺 project-harness:F-138-T01 (planned); the rest (events file, check, harness tags and adoption commits, back-fill) is larger than the batch had left. Question for the owner: build the file, check, trend_stats window and the two harness sources now, and leave the marks source as its own step after F-138-T01?"
+    "Not started 2026-12-12 (Queue B batch 16, skipped): one of its sources, steps carrying the marks field, waits for 🦺 project-harness:F-138-T01 (planned); the rest (events file, check, harness tags and adoption commits, back-fill) is larger than the batch had left. Question for the owner: build the file, check, trend_stats window and the two harness sources now, and leave the marks source as its own step after F-138-T01?",
+    "2026-12-14, implemented (the owner question above unanswered; assumption, cheap to undo: build what does not wait, the marks source becomes F-043-T05 after project-harness:F-138-T01): test/solution-events.test.mjs committed failing first (9a3033f); docs/solution-events.json (version 1; date, repo or all, kind, title, link, source) seeded with four events whose dates the repositories hold (nerv's and the coordinator's move to docs/work files, economy mode, merge trains); src/events.mjs checkEvents validates it (the committed file is checked by npm test) and solutionEvents adds each project-harness v* tag and each commit that changed a project's .harness.json version, from the local clones; trend_stats returns events in its window (repo filter keeps the solution-wide ones) and eventProblems. On a copy of the live cache: 535 events (369 adoptions), trend_stats about 1.8 s against 0.6 s before (about 0.7 s of git reads)",
+    "2026-12-14, fresh-context design review of #376: no blockers; fixed in the same PR with tests committed failing first: project-harness's own .harness.json no longer doubles each release as an adoption (368 events, 202 adoptions on the live cache copy), an events file that cannot be read is an eventProblems line, the file is checked against every indexed repository, and the events are kept until an indexed commit changes (a repeated trend_stats about 1.2 s). Not built here and moved to F-043-T05: the back-fill of past rule and format changes from the records and reconciliation logs (queues and closed batches among them) and a dated source for economy mode, beside the marks source"
   ],
   "dependsOn": [
     "F-043-T01"
@@ -48,6 +50,10 @@
     {
       "pr": 358,
       "note": "Queue B batch 16"
+    },
+    {
+      "pr": 376,
+      "note": "implemented"
     }
   ],
   "areas": [
