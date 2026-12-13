@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "date": "2026-11-08",
+      "repo": "nerv",
+      "kind": "format",
+      "title": "Steps move to docs/work task files (Harness 4.2.0 source-owned tasks)",
+      "link": "https://github.com/voidbrain/nerv/commit/dae167c02d32f6b452009607f3a4ebf9b53ae774",
+      "source": "nerv commit dae167c02 (first docs/work/records file)"
+    },
+    {
+      "date": "2026-11-24",
+      "repo": "coordinator",
+      "kind": "format",
+      "title": "Coordinator records get step files with agent and owner hours",
+      "link": "https://github.com/voidbrain/coordinator/commit/b3457985a81df66e27245f1f11863c44ade4f1a8",
+      "source": "coordinator commit b345798 (first docs/work/records file)"
+    },
+    {
+      "date": "2026-12-06",
+      "repo": "all",
+      "kind": "process",
+      "title": "Economy mode",
+      "link": null,
+      "source": "coordinator:F-043-T02 acceptance (owner list, 2026-12-09)"
+    },
+    {
+      "date": "2026-12-09",
+      "repo": "all",
+      "kind": "process",
+      "title": "Merge trains: ready PRs land together, one CI run",
+      "link": "https://github.com/voidbrain/nerv/pull/1355",
+      "source": "nerv docs/archive/reconciliation-2026.md, 2026-12-09 merge train #1355"
+    }
+  ]
+}
