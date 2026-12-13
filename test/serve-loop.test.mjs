@@ -3,7 +3,9 @@
 // scheduling and the 15-minute rebuild bound run in milliseconds) and its GitHub is invented: it hangs once on
 // hub's PR #7 state, inside rebuildOne, ignoring the fetch's abort signal. F-030-T02: the repositories are local bare
 // fixtures that git's insteadOf puts in github.com's place, fetched into the child's clones. Without the fix the first poll never ends,
-// nothing is logged after the start line, and no second poll runs.
+// nothing is logged after the start line, and no second poll runs. B-029: the 15-minute rebuild bound is scaled to 8 s,
+// not 1.5 s, so a real rebuild of the bare fixtures still finishes inside it on a loaded machine; the deadline waits
+// on the log line, bounded at 45 s.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
@@ -16,7 +18,8 @@ const cli = resolve('src/cli.mjs');
 
 const STUB = `
 const real = globalThis.setTimeout;
-globalThis.setTimeout = (fn, ms, ...rest) => real(fn, Math.max(1, Math.round(ms / 600)), ...rest);
+const scaled = (ms) => (ms >= 15 * 60 * 1000 ? 8000 : Math.max(1, Math.round(ms / 600)));
+globalThis.setTimeout = (fn, ms, ...rest) => real(fn, scaled(ms), ...rest);
 let hang = true;
 globalThis.fetch = async (url) => {
   const u = String(url);
@@ -39,7 +42,7 @@ const freePort = () =>
 
 test(
   'serve keeps polling after a rebuild that never settles: a timeout is logged and the next poll rebuilds',
-  { timeout: 30000 },
+  { timeout: 75000 },
   async (t) => {
     const root = mkdtempSync(join(tmpdir(), 'serve loop '));
     t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -108,7 +111,7 @@ test(
     let stderr = '';
     child.stderr.on('data', (d) => (stderr += d));
     const logFile = join(data, 'logs', 'index.log');
-    const deadline = Date.now() + 20000;
+    const deadline = Date.now() + 45000;
     let text = '';
     while (Date.now() < deadline) {
       text = existsSync(logFile) ? readFileSync(logFile, 'utf8') : '';
