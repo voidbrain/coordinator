@@ -4,13 +4,14 @@
   "parent": "B-030",
   "title": "Big read tools answer open work first, in pages of at most 1000",
   "goal": "Big read tools answer open work first, in pages of at most 1000",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-13 ~23:25: \"split index in batches: open and closed, each split again to max 1000 items. default load open, async load closed anyway but this way can arrive a bit later.\" Lead (owner, \"index includes closed items?\"): the live work_graph answer had 1734 nodes (planned 779, closed 531, implemented 386, verified 23, ready 15) and 1189 edges, 2.3 MB; the steps table holds 1762 closed of 2983",
     "work_graph, and any other read tool whose answer passes 1000 items, returns open steps by default and closed and verified ones on request (a part argument: open or done), each in pages of at most 1000 nodes with a cursor; an edge to a closed or verified step carries what the open view needs (met, title); critical path, slack and lanes are computed on the whole graph as today",
     "Tests committed failing first with an invented graph over 1000 nodes: the default page holds no done node, the cursor walks every node once, a met edge names its done step; the tool descriptions say it",
     "Before cutting anything, every NERV reader of work_graph (River past zone, Graph, Done filters, Show done) is listed with the part it needs; the matching NERV step (loads open pages first, then the done pages in the background) is recorded in nerv's backlog",
-    "2026-12-13: the matching NERV reader step is 𖣂 nerv:F-214-T02 (recorded in nerv#1597): open pages first, done pages in the background, after nerv:F-214-T01 lists the readers"
+    "2026-12-13: the matching NERV reader step is 𖣂 nerv:F-214-T02 (recorded in nerv#1597): open pages first, done pages in the background, after nerv:F-214-T01 lists the readers",
+    "2026-12-14, implemented: test/work-graph-pages.test.mjs committed failing first (6 of 7 failed on 3cb6094, an invented graph of 2200 nodes); work_graph takes part (open or done) and cursor: pages of at most 1000 nodes by id with nextCursor and total, a page's edges are those into its nodes with met and, when met, the done prerequisite's title; critical path, slack and states on the whole graph; records on the first open page only. Assumptions, cheap to undo: without part the whole answer is unchanged until nerv:F-214-T02 reads the parts (then B-030-T04); the done part is the done nodes today's answer holds (prerequisites of open work, steps closed in the last 7 days), not every closed step. Only work_graph passes 1000 items (the other read tools measured under 100). Measured on a copy of the live cache (1725 nodes, 1197 edges): whole answer 2222 KB in 1117 ms; open page 1 1414 KB (1000 nodes) in 1122 ms, open page 2 213 KB, done page 646 KB (555 nodes); time per answer unchanged (about 1.1 s, building the graph); npm test 233 of 233"
   ],
   "dependsOn": [
     "B-030-T01"
@@ -40,6 +41,10 @@
     {
       "pr": 368,
       "note": "recorded"
+    },
+    {
+      "pr": 374,
+      "note": "implemented"
     }
   ],
   "areas": [

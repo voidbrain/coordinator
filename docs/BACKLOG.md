@@ -4,7 +4,7 @@ Current work ledger, reviewed 13 December 2026 against main `e3e57b2`. Coordinat
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 31 h agent + 2.75 h owner across 28 open steps of 12 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 31.5 h agent + 2.75 h owner across 29 open steps of 12 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -147,7 +147,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🔴 Large | 6.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔺 P1 | 🔴 Large | 7 h | `nerv:F-214-T02` | — | 🤖 | — | — |
 
 💻 **→** Next: B-030-T01 — Rebuild each repository in a worker thread (Implemented; verification pending).
 
@@ -162,9 +162,10 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="b-030-t01"></a>B-030-T01 — Rebuild each repository in a worker thread | — | 0 h | 2 h | Implemented; verification pending | — | [B-030-T02](#b-030-t02), [B-030-T03](#b-030-t03) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented |
-| 🟡 Medium | <a id="b-030-t02"></a>B-030-T02 — Big read tools answer open work first, in pages of at most 1000 | — | 0 h | 4 h | Planned | [B-030-T01](#b-030-t01) | — | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded |
+| 🟡 Medium | <a id="b-030-t02"></a>B-030-T02 — Big read tools answer open work first, in pages of at most 1000 | — | 0 h | 4 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | [B-030-T04](#b-030-t04) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented |
 | 🟢 Small | <a id="b-030-t03"></a>B-030-T03 — The snapshot extract no longer pipes the archive into tar | — | 0 h | 0.5 h | Planned | [B-030-T01](#b-030-t01) | — | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded |
-| 🔴 Large | **Total** | — | 0 h (0 of 3 steps recorded) | 6.5 h | 0 of 3 completed | | | | |
+| 🟢 Small | <a id="b-030-t04"></a>B-030-T04 — work&#95;graph answers the open part by default and drops the whole answer | — | 0 h | 0.5 h | Planned | [B-030-T02](#b-030-t02), `nerv:F-214-T02` | — | live-index-migration | [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded |
+| 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 7 h | 0 of 4 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -173,7 +174,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded. — |
+| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded · B-030-T04: [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
