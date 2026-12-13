@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "project_health serves each review's guide path and first sentence",
   "goal": "project_health serves each review's guide path and first sentence",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Asked by 𖣂 NERV:F-166-T32 (Queue A batch 16, 2026-12-11): the Summary explains each procedure in one line from its guide's first sentence, with a link to the guide and to its latest report",
     "project_health answers, per project and per review it already reports (audit, maintenance, reviews …), the guide's path in the project's repository, its first sentence, and the latest report's path when there is one; the coordinator's own solution procedures (cross-project review, gap review) the same way",
@@ -27,10 +27,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-11 at agent speed. Not a measurement. Closed 2026-12-13 (health sweep): PRs #345, #358 merged with every check green; #358 landed as ccc020a67, main CI run(s) 48892198492,48892198429 green; acceptance automated.",
     "reviewed": "2026-12-11",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

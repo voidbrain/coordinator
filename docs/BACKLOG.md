@@ -1,10 +1,10 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 11 December 2026 against main `ce714ad`. PRs #351, #352, #353, #354 merged on green CI (main CI run 48777827580). #351: B-016, B-018, B-021, B-026, F-037, F-039; #352: B-026, F-012; #354: B-027 (described in the `174a810` entry above). #353 is an owner reorder (river v2), named by no record and needing none.
+Current work ledger, reviewed 13 December 2026 against main `c8f4baa`. Health sweep #363: PRs #355–#360 (6) merged with no failing check; 2 implemented steps closed on green main CI, 1 records archived. Harness reconcile not done here.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 36 h agent + 2.75 h owner across 34 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 34 h agent + 2.75 h owner across 33 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -108,47 +108,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="b-026"></a>[🐞 B-026](#top)
-
-**project_health reads review folders and dates differently from check:freshness**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Found 2026-12-11 in a fresh-context design review of F-039 (main session, origin/main 174a810): src/health.mjs reads the periodic reviews (F-039-T01) with rules that differ from check:freshness, so project_health can report a review due, missing or present when check:freshness does not. src/health.mjs:148 a review dir containing a dot (e.g. .github/reviews) fails the plain-path test and silently falls back to docs/reviews; :149 the flat <dir>/<date>-<kind>.md match is case-sensitive while check:freshness matches case-insensitively; runsOf (:107) accepts impossible dates such as 2026-02-30 (Date.parse rolls them over) and any date-prefixed file in the <kind>/ folder, while check:freshness round-trips the date and accepts only <date>.md. |
-| **Reproduce** | An invented repository whose .harness.json declares reviews.x with dir .github/reviews and a run .github/reviews/x/2026-12-01.md: project_health reads docs/reviews and reports x missing, check:freshness reads the run; likewise a flat 2026-12-01-X.md, a x/2026-02-30.md or a x/2026-12-01-notes.txt give different answers. |
-| **Check** | B-026-T01: a failing test first, then project_health reads the review dir, flat names and run dates by the same rules as check:freshness |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-026-t01"></a>B-026-T01 — project&#95;health reads review folders and dates by check:freshness's rules | — | 0 h | 1.5 h | Implemented; verification pending | one-version | [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-026.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-026-T01: [PR #351](https://github.com/voidbrain/coordinator/pull/351) recorded; [PR #352](https://github.com/voidbrain/coordinator/pull/352) Queue A batch 23: failing test first (340ea31), then the fix. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-11 |
-| Verification | Pending |
-| Reviewed | 2026-12-11 |
-
-</details>
-
----
-
 ### <a id="b-028"></a>[🐞 B-028](#top)
 
 **Backlog up to date still measures the old BACKLOG.md header or the reconciliation log, so every JSON-record project reads overdue**
@@ -185,6 +144,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-12 |
 | Verification | Pending |
 | Reviewed | 2026-12-12 |
+
+</details>
+
+---
+
+### <a id="b-029"></a>[🐞 B-029](#top)
+
+**The serve-loop B-009 test fails when the machine is loaded**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-029-T01 — Make the serve-loop rebuild-timeout test independent of machine load (Planned).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-13 in the solution health sweep: npm run check:fast failed once on origin/main c8f4baa while ten other repositories ran their checks in parallel: test/serve-loop.test.mjs 'serve keeps polling after a rebuild that never settles' logged 'hub: rebuild timed out' twice and then only 'rebuilt alpha from local clones', so the expected /rebuilt hub, alpha from local clones/ never appeared. Run alone it passed three times out of three. The test depends on the wall-clock timing of child processes. |
+| **Reproduce** | Run npm run check:fast while the machine is busy (several npm ci or test suites at once): the serve-loop test fails on its final log match; alone it passes. |
+| **Check** | B-029-T01: the test waits on the poller's own events (or a generous bounded deadline) instead of a fixed timing window, so it passes under load; a run under parallel load is the evidence. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-029-t01"></a>B-029-T01 — Make the serve-loop rebuild-timeout test independent of machine load | — | 0 h | 1 h | Planned | live-index-migration |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-029.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 
@@ -604,7 +604,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-033-T35 — project&#95;health serves each project's harness opt-ins (Planned).
 
@@ -619,10 +619,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Who | PRs |
 |---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-033-t35"></a>F-033-T35 — project&#95;health serves each project's harness opt-ins | — | 0 h | 1.5 h | Planned | 🤖 | [PR #344](https://github.com/voidbrain/coordinator/pull/344) recorded |
-| 🟡 Medium | <a id="f-033-t36"></a>F-033-T36 — project&#95;health serves each review's guide path and first sentence | — | 0 h | 1.5 h | Implemented; verification pending | 🤖 | [PR #345](https://github.com/voidbrain/coordinator/pull/345) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16 |
-| 🟡 Medium | **Total** | 47.75 h (30 of 36 steps) | 0 h (0 of 36 steps recorded) | 3 h | 34 of 36 completed | | |
+| 🟡 Medium | **Total** | 47.75 h (30 of 36 steps) | 0 h (0 of 36 steps recorded) | 1.5 h | 35 of 36 completed | | |
 
-<details><summary>Done steps (34)</summary>
+<details><summary>Done steps (35)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -660,6 +659,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | — | <a id="f-033-t32"></a>F-033-T32 — Serve per-run review measures: tokens per session, skills used, findings still open | 2 h | 0 h | Completed | — |
 | — | <a id="f-033-t33"></a>F-033-T33 — project&#95;health serves each review's findings as items (id, text, evidence) | — | 0 h | Completed | [PR #295](https://github.com/voidbrain/coordinator/pull/295); [PR #321](https://github.com/voidbrain/coordinator/pull/321) batch 3; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile |
 | — | <a id="f-033-t34"></a>F-033-T34 — work&#95;graph serves each unarchived record: title, kind, priority, status, step counts | — | 0 h | Completed | [PR #323](https://github.com/voidbrain/coordinator/pull/323) batch 2; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile |
+| — | <a id="f-033-t36"></a>F-033-T36 — project&#95;health serves each review's guide path and first sentence | — | 0 h | Completed | [PR #345](https://github.com/voidbrain/coordinator/pull/345) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16 |
 
 </details>
 
