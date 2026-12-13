@@ -108,6 +108,36 @@ Contracts are owned by the component that publishes them; this table links, it d
 
 The pinned values above are a dated reading, not live status; the owning repositories are authoritative.
 
+### Design tokens
+
+The shared design tokens are 🧱 Bricks' CSS custom properties (coordinator:F-012-T02), as nerv's [style guide](https://github.com/voidbrain/nerv/blob/main/docs/STYLE-GUIDE.md) says ("🧱 bricks is the source of tokens and shared components"): three layers in `projects/bricks/styles/tokens.css` and `styles/themes/*.css`. Primitive scales (`--bx-space-1…8` on a 4 px grid, `--bx-font-size-xs…2xl` 11–23 px, `--bx-radius-0/sm/md/lg` 0/3/6/8 px, `--bx-font-sans`, `--bx-font-mono`, motion) are never read by a component; every theme defines every semantic token below; component tokens (`--bx-card-…`, `--bx-control-…`) read semantic ones only. A project restyles by a theme (`[data-bx-theme='<name>']`) or, on one wrapper, by mapping its own tokens onto the semantic ones (`data-bx-host`, bricks:B-037); it never writes a literal colour in a component.
+
+| Semantic token | Use | Bricks `base` (light) | Bricks `eva` (dark) | nerv workspace | grover (light · dark) | fpvbuddy today |
+|---|---|---|---|---|---|---|
+| `--bx-surface` | page background | `#f4f5f7` | `#050508` | `--panel` | `#f4f6f3` · `#0f1411` | `--color-surface` `#121416` |
+| `--bx-surface-raised` | cards, panels | `#ffffff` | `#0d0d12` | `--panel2` | `#ffffff` · `#161d18` | `--color-surface-container` `#1e2022` |
+| `--bx-surface-sunken` | fields, stat tiles | `#f7f8fa` | `#09090d` | `--bg` | `#f8faf7` · `#1b241e` | `--color-surface-container-lowest` `#0c0e10` |
+| `--bx-border` | lines and outlines | `#d8dde8` | the hue at 40 % | `--border` (`--line`) | `#d9e0d6` · `#2a352d` | `--color-outline-variant` `#404753` |
+| `--bx-text` | body text | `#1a1d26` | the hue's tint | `--text` | `#17201a` · `#e6ede7` | `--color-on-surface` `#e2e2e5` |
+| `--bx-text-muted` | labels, meta lines | `#5c657a` | the hue's soft shade | `--muted` | `#56635a` · `#9aa89e` | `--color-on-surface-variant` `#c0c7d5` |
+| `--bx-accent` | actions, selection | `#1d5fd1` (or the accent hue) | the accent hue | `--accent` | `#2f7d4f` · `#5cc285` | `--color-primary` `#a3c9ff` |
+| `--bx-on-accent` | text on the accent | `#ffffff` | `#000000` | `--brand-fg` | `#ffffff` · `#0b1a10` | `--color-on-primary` `#00315d` |
+| `--bx-focus` | focus ring | as accent | as accent | `--accent` | as accent | none |
+| `--bx-ok` | success | `#166534` | `#22c55e` | `--ok` | `#2f7d4f` · `#5cc285` | `--color-secondary` `#78dc77` (nearest) |
+| `--bx-warn` | attention | `#a15c07` | `#ffcc00` | `--warn` | `#a86400` · `#e3a44a` | none |
+| `--bx-danger` | failure, alert | `#b91c1c` | `#ff0033` | `--danger` | `#b3261e` · `#f2867d` | `--color-error` `#ffb4ab` |
+| `--bx-info` | information | `#0369a1` | `#00aaff` | none | `#1f6391` · `#7cc0ea` | none |
+| `--bx-font` | text face | `--bx-font-sans` | `'Share Tech Mono'`, mono | Arial, Helvetica (`web/src/styles.css`) | `'Inter'`, sans | `'Inter'` body, `'Space Grotesk'` headlines |
+| `--bx-radius` | corners | 8 px | 0 | Bricks' theme (Simple rounded, Eva square) | 10 px (badges 999 px) | Tailwind defaults |
+
+Read 2026-12-14 from each repository's `main` at the commit the live index holds: bricks v0.32.0 (`styles/themes/base.css`, `eva.css`); nerv's workspace tokens (`src/dashboard-theme.ts`, bound by `ThemeService`; the old page's `web/src/styles.css`) and its per-wrapper maps (for example `web/src/group-panel.ts`), its Eva · Dark · Orange theme equal to `:root`, all 24 theme combinations computed by `palette()` and kept equal by `test/dashboard-theme.test.ts`; grover `apps/client/src/grover-theme.css` (a full Bricks theme, light and dark by `prefers-color-scheme`, loaded between Bricks' `tokens.css` and `foundations.css`); fpvbuddy `src/styles.css` (Tailwind with Material 3 colour roles, one dark palette). A dated reading, not live status.
+
+Differences for the owner (coordinator:F-012-T02):
+
+- **fpvbuddy** maps nothing onto Bricks yet: its colours are Material 3 roles under Tailwind, it has no `--bx-warn`, `--bx-info` or focus colour, and it pins `@voidbrain/bricks` 0.5.0 against v0.32.0. The fpvbuddy column above is the nearest role for each token, a proposal for its own theme (`[data-bx-theme='fpvbuddy']`) in fpvbuddy:F-008, not a decision.
+- **grover** follows the contract with its own values: a green accent, `'Inter'`, 10 px corners and pill badges, and two local extras (`--gr-radius-lg` 16 px, `--gr-space-10` 2.5 rem) outside Bricks' scales.
+- **nerv** maps its workspace tokens onto `--bx-*` on each wrapper that hosts a Bricks component, not once per theme, and has no info colour; its own text face (Arial) differs from both Bricks themes.
+
 ## Live index contract
 
 The coordinator's live index (coordinator:F-024, F-026) answers these read tools over MCP, streamable HTTP, at `http://127.0.0.1:7380/mcp` on the base that runs it (today NERV-01; `serve --port` changes the port). Loopback only, no session, no authentication: a client on the same base only, and a browser page from another origin is refused. Published by `src/read-tools.mjs`, `src/work-graph.mjs` and `src/mcp.mjs` here (coordinator:F-024-T04, F-026-T03); NERV's card (nerv:F-147-T01, F-160-T01) is its first consumer.
