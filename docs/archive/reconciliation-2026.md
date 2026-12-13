@@ -272,3 +272,7 @@ PRs read: #361 F-044; #362 F-027, idea note; #363 the previous sweep, records on
 Closed, each with its PRs and the green main run on the step: F-044-T01, F-039-T03, and F-040-T03, F-043-T01, F-043-T03, F-043-T04, now live (the service runs on 4d5d3a6 since 2026-12-13 22:12; checked on a copy of its index). Archived: F-044, F-040, F-041, B-019.
 
 Kept open: B-016-T01 (waits on the owner's clear yes on the order), F-039-T01 (closes when its due run comes up on its own, 2026-12-14). The merged branch review/pr246 is still on the remote: not deleted (not created by this sweep), left to the owner.
+
+## 2026-12-13 — merge train #370
+
+Merge train #370: #366, #367, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
