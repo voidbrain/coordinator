@@ -937,3 +937,55 @@ test('B-028-T01: with docs/work records, backlog freshness counts implemented st
     ['fine', 'docs/work/tasks', { prs: [], commits: [], steps: [], since: null }],
   );
 });
+
+// B-028-T01 review: a step names its planning and record PRs too; it became sweepable when its last named PR merged,
+// so since is the earliest of those days, and backlogPRs counts each step's finishing PR. A squash merge "(#N)" counts;
+// one task file that is not JSON makes the mark unknown, never fine.
+test('B-028-T01: the sweep debt dates each step by its last merged PR', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'sweep days '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, 'alpha');
+  repository(dir, 'alpha', {
+    '.harness.json': { workItems: { enabled: true }, freshness: { backlogPRs: 2, backlogDays: 3 } },
+    'docs/work/tasks/F-001-T01.json': { id: 'F-001-T01', status: 'planned', prs: [] },
+  });
+  const at = (when, ...args) =>
+    execFileSync('git', ['-C', dir, ...args], {
+      env: { ...env, GIT_AUTHOR_DATE: when, GIT_COMMITTER_DATE: when },
+      encoding: 'utf8',
+    });
+  const land = (when, subject, files) => {
+    for (const [path, content] of Object.entries(files)) put(dir, path, content);
+    git(dir, 'add', '.');
+    at(when, 'commit', '-qm', subject);
+  };
+  land('2026-12-01T10:00:00Z', 'Record F-001 (#31)', { 'docs/a.md': '1' });
+  land('2026-12-10T10:00:00Z', 'Implement F-001-T01 (#32)', {
+    'docs/work/tasks/F-001-T01.json': {
+      id: 'F-001-T01',
+      status: 'implemented',
+      prs: [
+        { pr: 31, note: 'recorded' },
+        { pr: 32, note: 'implemented' },
+      ],
+    },
+  });
+  const freshness = async (today) =>
+    JSON.parse((await healthOf({ ...localReader(dir, git(dir, 'rev-parse', 'HEAD')), today })).activities).find(
+      (a) => a.kind === 'backlog-freshness',
+    );
+  const one = await freshness('2026-12-11');
+  assert.deepEqual(
+    [one.state, one.behind],
+    ['due', { prs: [32], commits: [], steps: ['F-001-T01'], since: '2026-12-10' }],
+  );
+  // a second finishing PR reaches backlogPRs: overdue
+  land('2026-12-11T10:00:00Z', 'Implement F-001-T02 (#33)', {
+    'docs/work/tasks/F-001-T02.json': { id: 'F-001-T02', status: 'implemented', prs: [{ pr: 33 }] },
+  });
+  const two = await freshness('2026-12-11');
+  assert.deepEqual([two.state, two.behind.prs], ['overdue', [32, 33]]);
+  // a task file that is not JSON: unknown
+  land('2026-12-11T11:00:00Z', 'Broken (#34)', { 'docs/work/tasks/F-001-T03.json': '{ no' });
+  assert.equal((await freshness('2026-12-11')).state, 'unknown');
+});
