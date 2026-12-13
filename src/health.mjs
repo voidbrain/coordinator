@@ -39,6 +39,7 @@ export async function healthOf({
   lastJob,
   landed,
   descends,
+  merged,
   tags,
   names = [],
   // B-018-T01: the local day, as the backlog header and git's commit days (%cs) are; never the UTC day.
@@ -261,8 +262,15 @@ export async function healthOf({
   // backlog header names (docs/BACKLOG.md, else the newest entry of the reconciliation log for a built ledger), a merge
   // that only records evidence exempt; due while under freshness.backlogPRs and backlogDays, overdue at either or for
   // a commit with no PR; a header or commit that cannot be read is unknown.
+  // B-028-T01: a project with docs/work records reads it from them instead: the sweep debt (sweepDebt, below).
+  const taskDir = harness?.workItems?.tasks ?? 'docs/work/tasks';
+  const taskNames = harness ? (await list(taskDir)).filter((f) => f.endsWith('.json')) : [];
   const ledger = await read('docs/BACKLOG.md');
-  if (harness && (ledger !== null || harness.workItems?.enabled)) {
+  if (taskNames.length) {
+    activities.push(
+      await sweepDebt({ harness, dir: taskDir, names: taskNames, read, readAll, merged, changed, today }),
+    );
+  } else if (harness && (ledger !== null || harness.workItems?.enabled)) {
     activities.push(await backlogFreshness({ harness, ledger, read, list, landed, descends, today }));
   }
   // F-033-T25: the solution row's stored part, for the coordinator only: when the order and SOLUTION.md last changed,
@@ -346,6 +354,59 @@ async function optInsOf(harness, read) {
     ),
     workOrder: flag(w?.order),
     estimates: flag(w?.estimation),
+  };
+}
+
+// B-028-T01: the steps implemented whose named PRs all merged (`merged()`: each PR's merge day, a merge-train member's
+// too) and are not yet closed, as check:freshness's limits read the PRs behind: due under freshness.backlogPRs PRs and
+// backlogDays days since the oldest such merge, overdue at either; last is the day the steps folder last changed.
+// docs/work changes are the records themselves, never drift; unreadable steps or history read unknown.
+async function sweepDebt({ harness, dir, names, read, readAll, merged, changed, today }) {
+  const days = merged ? merged() : null;
+  const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
+  const unknown = {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: null,
+    next: null,
+    state: 'unknown',
+    evidence: null,
+  };
+  if (!days || !texts) return unknown;
+  const steps = [],
+    prs = new Set();
+  let since = null;
+  for (const t of texts) {
+    let s = null;
+    try {
+      s = JSON.parse(t ?? 'null');
+    } catch {
+      return unknown;
+    }
+    const named = Array.isArray(s?.prs) ? s.prs.map((p) => p?.pr) : [];
+    if (s?.status !== 'implemented' || !named.length || !named.every((n) => days.has(n))) continue;
+    steps.push(s.id);
+    for (const n of named) {
+      prs.add(n);
+      since = since === null || days.get(n) < since ? days.get(n) : since;
+    }
+  }
+  const limit = (v, d) => (Number.isInteger(v) && v > 0 ? v : d);
+  const age = since === null ? 0 : Math.floor((Date.parse(today) - Date.parse(since)) / 86_400_000);
+  const state = !steps.length
+    ? 'fine'
+    : prs.size >= limit(harness.freshness?.backlogPRs, 10) || age >= limit(harness.freshness?.backlogDays, 1)
+      ? 'overdue'
+      : 'due';
+  const last = changed ? await changed(dir) : null;
+  return {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: last && last <= today ? last : null,
+    next: null,
+    state,
+    evidence: dir,
+    behind: { prs: [...prs].sort((a, b) => a - b), commits: [], steps: steps.sort(), since },
   };
 }
 
@@ -628,6 +689,17 @@ export const localReader = (checkout, sha, store = STORE) => ({
           const [hash, day, ...subject] = line.split(' ');
           return { hash, day, subject: subject.join(' '), files: files.filter(Boolean) };
         });
+    }),
+  // B-028-T01: each PR number a commit up to the commit names as merged ("Merge pull request #N", a train's
+  // "Merge PR #N", a squash's "(#N)"), with the day of its oldest such commit; null when the history cannot be read
+  merged: () =>
+    missing(() => {
+      const days = new Map();
+      for (const line of git(checkout, 'log', '--format=%cs %s', sha).split('\n')) {
+        const n = /^\S+ (?:Merge pull request #(\d+)|Merge PR #(\d+)|.*\(#(\d+)\)$)/.exec(line)?.slice(1).find(Boolean);
+        if (n) days.set(Number(n), line.slice(0, 10));
+      }
+      return days;
     }),
   descends: (child, parent) => missing(() => git(checkout, 'merge-base', '--is-ancestor', parent, child)) !== null,
   read: async (path) => missing(() => git(checkout, 'show', `${sha}:${path}`)),
