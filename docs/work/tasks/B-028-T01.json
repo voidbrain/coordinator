@@ -4,9 +4,10 @@
   "parent": "B-028",
   "title": "Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed",
   "goal": "Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Test committed failing first: for a project with docs/work records, the mark counts steps implemented with every named PR merged and not closed (the sweep debt) and the oldest such merge's age, due or overdue by the harness freshness limits; docs/work changes are records, not drift; the BACKLOG.md header path stays only for projects without docs/work"
+    "Test committed failing first: for a project with docs/work records, the mark counts steps implemented with every named PR merged and not closed (the sweep debt) and the oldest such merge's age, due or overdue by the harness freshness limits; docs/work changes are records, not drift; the BACKLOG.md header path stays only for projects without docs/work",
+    "2026-12-14, implemented: test/health.test.mjs committed failing first (9e10e44: read overdue from the stale BACKLOG.md header); for a project with docs/work/tasks, src/health.mjs sweepDebt counts the steps implemented whose named PRs all merged (merged(): each PR a commit names, \"Merge pull request #N\", a train's \"Merge PR #N\" or a squash's \"(#N)\", with its oldest day) and are not closed; due under freshness.backlogPRs PRs and backlogDays since the oldest such merge, overdue at either; behind gains steps and since; evidence the tasks folder, last the day it last changed. Read-only run on the live clones 2026-12-14: overdue nerv 222 steps (270 PRs, since 2026-11-20), bricks 54, project-harness 27, coordinator 4, clay 2, grover, blueprints, openbando 1; fine fpvbuddy, gauntlet-protocol, hobo. npm test 227 of 227"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,6 +35,10 @@
     {
       "pr": 359,
       "note": "recorded"
+    },
+    {
+      "pr": 375,
+      "note": "implemented"
     }
   ],
   "areas": [

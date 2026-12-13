@@ -267,9 +267,7 @@ export async function healthOf({
   const taskNames = harness ? (await list(taskDir)).filter((f) => f.endsWith('.json')) : [];
   const ledger = await read('docs/BACKLOG.md');
   if (taskNames.length) {
-    activities.push(
-      await sweepDebt({ harness, dir: taskDir, names: taskNames, read, readAll, merged, changed, today }),
-    );
+    activities.push(await sweepDebt({ harness, dir: taskDir, names: taskNames, readAll, merged, changed, today }));
   } else if (harness && (ledger !== null || harness.workItems?.enabled)) {
     activities.push(await backlogFreshness({ harness, ledger, read, list, landed, descends, today }));
   }
@@ -361,7 +359,7 @@ async function optInsOf(harness, read) {
 // too) and are not yet closed, as check:freshness's limits read the PRs behind: due under freshness.backlogPRs PRs and
 // backlogDays days since the oldest such merge, overdue at either; last is the day the steps folder last changed.
 // docs/work changes are the records themselves, never drift; unreadable steps or history read unknown.
-async function sweepDebt({ harness, dir, names, read, readAll, merged, changed, today }) {
+async function sweepDebt({ harness, dir, names, readAll, merged, changed, today }) {
   const days = merged ? merged() : null;
   const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
   const unknown = {
@@ -377,7 +375,7 @@ async function sweepDebt({ harness, dir, names, read, readAll, merged, changed, 
     prs = new Set();
   let since = null;
   for (const t of texts) {
-    let s = null;
+    let s;
     try {
       s = JSON.parse(t ?? 'null');
     } catch {
