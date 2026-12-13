@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 13 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 14 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1847,6 +1847,44 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-11: Closed 2026-12-11 (Queue B batch 12 closing sweep): coordinator#355 merged as f0b8903; CI on main passed on the first attempt; built views published on backlog-views. 2026-12-11: opened; first step B-027-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-11 |
+| Verification | Pending |
+| Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+## Closed 2026-12-13
+
+### B-026
+
+**project_health reads review folders and dates differently from check:freshness**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-13: Health sweep 2026-12-13: every step closed with its PR merged on green CI and a green main run (see each step).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-11 in a fresh-context design review of F-039 (main session, origin/main 174a810): src/health.mjs reads the periodic reviews (F-039-T01) with rules that differ from check:freshness, so project_health can report a review due, missing or present when check:freshness does not. src/health.mjs:148 a review dir containing a dot (e.g. .github/reviews) fails the plain-path test and silently falls back to docs/reviews; :149 the flat <dir>/<date>-<kind>.md match is case-sensitive while check:freshness matches case-insensitively; runsOf (:107) accepts impossible dates such as 2026-02-30 (Date.parse rolls them over) and any date-prefixed file in the <kind>/ folder, while check:freshness round-trips the date and accepts only <date>.md. |
+| **Reproduce** | An invented repository whose .harness.json declares reviews.x with dir .github/reviews and a run .github/reviews/x/2026-12-01.md: project_health reads docs/reviews and reports x missing, check:freshness reads the run; likewise a flat 2026-12-01-X.md, a x/2026-02-30.md or a x/2026-12-01-notes.txt give different answers. |
+| **Check** | B-026-T01: a failing test first, then project_health reads the review dir, flat names and run dates by the same rules as check:freshness |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-13: Health sweep 2026-12-13: every step closed with its PR merged on green CI and a green main run (see each step). 2026-12-11: opened from the F-039 fresh-context review (main session) in [#351](https://github.com/voidbrain/coordinator/pull/351); relates to F-039 (F-039-T01 wrote the code it corrects); first step B-026-T01. 2026-12-11 (Queue A batch 23): B-026-T01 implemented in [#352](https://github.com/voidbrain/coordinator/pull/352): the test committed failing first, then the fix; `runsOf`'s date round-trip also applies to the audits list.
 
 **Estimates:** No remaining effort.
 
