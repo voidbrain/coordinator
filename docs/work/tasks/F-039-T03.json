@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner 2026-12-13 ~23:40: \"Gap review points too\"; both run as their pages say, at each component's main SHA, the gap review on a copy of the live index (never the live one), the domain map and the three shared-asset checks by hand",
     "The owner's requests of 2026-12-13 added by hand with their words: the ecosystem schema in Clay, OpenBando's 3D places for J. F. Sebastian Army, Clay drafting Blueprints, the Blueprint theme, the draggable panel for OpenBando",
-    "2026-12-13, implemented: docs/audits/2026-12-13-gap-review.md, 2026-12-13-cross-project.md and its manifest; 24 gap findings checked, 17 proposals for the owner: 1 bricks lands #316, #317, #319, #310, then #318 (IDs Clay, Blueprints and NERV depend on; F-055 renumbered F-056); 2 clay lands Clay#15; 3 openbando lands #321; 4 bricks F-040-T01 externalMet; 5 nerv externalMet on B-326-T02, F-207-T01, F-166-T32; 6 grover F-020-T03 met and bricks 0.5.0 bumped; 7 openbando F-057-T03 command and result; 8 owner: openbando's bricks skip against openbando:F-059; 9 clay Gauntlet cases or skip for its MCP server; 10 blueprints Gauntlet cases for blueprint_lookup and bom_check; 11 coordinator full audit overdue; 12 clay and blueprints audit.enforce and reviews; 13 grover full audit, token and skills reviews; 14 hobo full audit; 15 openbando token and skills reviews, land #320; 16 credential records in openbando, hobo, grover; 17 owner deletes REFRESH_TOKEN. Fixed here: F-041-T02 verified; DOMAINS clay, blueprints, contract rows, bricks version"
+    "2026-12-13, implemented: docs/audits/2026-12-13-gap-review.md, 2026-12-13-cross-project.md and its manifest; 24 gap findings checked, 17 proposals for the owner: 1 bricks lands #316, #317, #319, #310, then #318 (IDs Clay, Blueprints and NERV depend on; F-055 renumbered F-056); 2 clay lands Clay#15; 3 openbando lands #321; 4 bricks F-040-T01 externalMet; 5 nerv externalMet on B-326-T02, F-207-T01, F-166-T32; 6 grover F-020-T03 met and bricks 0.5.0 bumped; 7 openbando F-057-T03 command and result; 8 owner: openbando's bricks skip against openbando:F-059; 9 clay Gauntlet cases or skip for its MCP server; 10 blueprints Gauntlet cases for blueprint_lookup and bom_check; 11 coordinator full audit overdue; 12 clay and blueprints audit.enforce and reviews; 13 grover full audit, token and skills reviews; 14 hobo full audit; 15 openbando token and skills reviews, land #320; 16 credential records in openbando, hobo, grover; 17 owner deletes REFRESH_TOKEN. Fixed here: F-041-T02 verified; DOMAINS clay, blueprints, contract rows, bricks version",
+    "Owner 2026-12-14 on the 2026-12-13 proposals: 8 \"retire skip\": the openbando/bricks skip row is removed from docs/DOMAINS.md (dated note kept); openbando opens its own Bricks adoption record. The other proposals wait for the owner's answer."
   ],
   "dependsOn": [
     "F-039-T01"
@@ -40,6 +41,10 @@
   "prs": [
     {
       "pr": 364
+    },
+    {
+      "pr": 365,
+      "note": "proposal 8 answered"
     }
   ],
   "areas": [
