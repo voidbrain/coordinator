@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-13T22:19:00.000Z",
+  "baseline": "95a080719a1437263478c1b8fe8ea1ed638e4297",
+  "report": "docs/audits/2026-12-13-coordinator-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: diff since 2ab847c read; serve path read in full; no TODO/FIXME; lint clean; findings 1, 2",
+      "limits": "copied harness tools judged by outputs"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: read tools timed on a copy of the live cache (work_graph 2 s, project_health 7.6 s) against 54 s and over 60 s live; findings 1, 2",
+      "limits": "the live service not called from here"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: 223 tests pass alone; serve-loop flake under load (finding 3, #367); new cross-part test for reads during a rebuild (#368)",
+      "limits": "no coverage tool for src/"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: README, AGENTS.md, live-index-install commands exist; one stale path fixed (finding 5)",
+      "limits": "built views judged by their workflow runs"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: Harness 13.1.1, check-harness --strict green in #361 CI; tooling and maintenance pass",
+      "limits": "template clone 11 commits behind; strict check not rerun locally"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: deps audit clean, Dependabot 0, code-scanning alert #1 open (finding 4), no repository secrets",
+      "limits": "Host/Origin checks judged by tests"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: CI 133 runs since 2026-12-10 (none failed on main), CodeQL 139 green; merged branches left (finding 6)",
+      "limits": "merge is not the running service; fast-forward is an owner step"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-13-coordinator-full.md: 15 active records read; budget and lifecycle warnings (finding 7)",
+      "limits": "component backlogs out of scope"
+    }
+  },
+  "findings": [
+    {
+      "id": "rebuild-blocks-reads",
+      "text": "Rebuilds ran in the serving process and blocked reads for minutes (B-030)",
+      "evidence": "src/cli.mjs"
+    },
+    {
+      "id": "timed-out-rebuild-runs-on",
+      "text": "A timed-out rebuild kept running; seven stale .next copies (B-030-T01)",
+      "evidence": "src/poller.mjs"
+    },
+    {
+      "id": "serve-loop-flake",
+      "text": "serve-loop test failed under load (B-029, #367)",
+      "evidence": "test/serve-loop.test.mjs"
+    },
+    {
+      "id": "regex-injection-alert",
+      "text": "Code-scanning alert #1 js/regex-injection still open (project-harness:B-142)",
+      "evidence": "tools/work-usage.mjs"
+    },
+    {
+      "id": "stale-checkout-path",
+      "text": "AGENTS.md named ~/Projects/coordinator as the primary checkout (fixed)",
+      "evidence": "AGENTS.md"
+    },
+    {
+      "id": "merged-branches-left",
+      "text": "Merged branches review/pr246 and docs/f035-t05-done still on the remote (owner)",
+      "evidence": null
+    },
+    {
+      "id": "record-budgets",
+      "text": "F-024 and F-033 over the record budget; F-018-T06 two actors; F-033-T35 no area; B-016-T01 waits on the owner",
+      "evidence": "docs/work/records/F-033.md"
+    },
+    {
+      "id": "tests-archive-head",
+      "text": "Two tests archive the repository HEAD as fixture; unrelated ledger errors fail them",
+      "evidence": "test/inline-details.test.mjs"
+    },
+    {
+      "id": "outdated-dev-deps",
+      "text": "eslint and prettier behind their latest versions",
+      "evidence": "package.json"
+    }
+  ]
+}
