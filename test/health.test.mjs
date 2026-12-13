@@ -864,3 +864,76 @@ test('F-033-T35: project_health serves each harness opt-in: on, off or absent', 
     estimates: 'absent',
   });
 });
+
+// B-028-T01: with docs/work records, backlog freshness is the sweep debt: the steps implemented whose named PRs all
+// merged (a merge-train member too) and are not closed, due or overdue by freshness.backlogPRs and backlogDays on
+// their PRs and the oldest such merge; docs/work changes are records, never drift, and the BACKLOG.md header is not read.
+test('B-028-T01: with docs/work records, backlog freshness counts implemented steps whose PRs merged', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'sweep debt '));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, 'alpha');
+  const task = (id, status, prs) => ({ version: 1, id, parent: 'F-001', title: `Invented ${id}`, status, prs });
+  const tasks = (status) => ({
+    'docs/work/tasks/F-001-T01.json': task('F-001-T01', status, [{ pr: 21, note: 'implemented' }]),
+    'docs/work/tasks/F-001-T02.json': task('F-001-T02', 'implemented', [{ pr: 22 }, { pr: 23 }]),
+    'docs/work/tasks/F-001-T03.json': task('F-001-T03', 'closed', [{ pr: 24 }]),
+    'docs/work/tasks/F-001-T04.json': task('F-001-T04', status, [{ pr: 25 }]),
+    'docs/work/tasks/F-001-T05.json': task('F-001-T05', 'implemented', []),
+  });
+  repository(dir, 'alpha', {
+    '.harness.json': { workItems: { enabled: true }, freshness: { backlogPRs: 3, backlogDays: 2 } },
+    'src/a.txt': '0',
+  });
+  const base = git(dir, 'rev-parse', 'HEAD');
+  put(
+    dir,
+    'docs/BACKLOG.md',
+    `# Invented backlog\n\nCurrent work ledger, reviewed 3 December 2026 against main \`${base.slice(0, 7)}\`. Fixture.\n`,
+  );
+  git(dir, 'commit', '-qam', 'reconcile');
+  const branch = (name, files, message) => {
+    git(dir, 'checkout', '-qb', name);
+    for (const [path, content] of Object.entries(files)) put(dir, path, content);
+    git(dir, 'add', '.');
+    git(dir, 'commit', '-qm', message);
+    git(dir, 'checkout', '-q', 'main');
+  };
+  const merge = (name, message) => git(dir, 'merge', '-q', '--no-ff', '-m', message, name);
+  branch('b21', { 'src/a.txt': '21', ...tasks('implemented') }, 'change 21');
+  merge('b21', 'Merge pull request #21 from example/b21');
+  branch('b22', { 'src/b.txt': '22' }, 'change 22');
+  merge('b22', 'Merge pull request #22 from example/b22');
+  branch('b24', { 'src/c.txt': '24' }, 'change 24');
+  merge('b24', 'Merge pull request #24 from example/b24');
+  // #25 lands in a merge train, merged as #26
+  branch('b25', { 'src/d.txt': '25' }, 'change 25');
+  git(dir, 'checkout', '-qb', 'train');
+  git(dir, 'merge', '-q', '--no-ff', '-m', 'Merge PR #25 (merge train)', 'b25');
+  git(dir, 'checkout', '-q', 'main');
+  merge('train', 'Merge pull request #26 from example/train');
+  const day = git(dir, 'log', '-1', '--format=%cs');
+  const freshness = async (today = day) =>
+    JSON.parse((await healthOf({ ...localReader(dir, git(dir, 'rev-parse', 'HEAD')), today })).activities).find(
+      (a) => a.kind === 'backlog-freshness',
+    );
+  assert.deepEqual(await freshness(), {
+    kind: 'backlog-freshness',
+    trigger: 'event',
+    last: day,
+    next: null,
+    state: 'due',
+    evidence: 'docs/work/tasks',
+    behind: { prs: [21, 25], commits: [], steps: ['F-001-T01', 'F-001-T04'], since: day },
+  });
+  // the oldest such merge older than backlogDays: overdue
+  const later = new Date(Date.parse(day) + 3 * 86_400_000).toISOString().slice(0, 10);
+  assert.equal((await freshness(later)).state, 'overdue');
+  // the sweep closes them: fine, though the BACKLOG.md header is far behind
+  branch('sweep', tasks('closed'), 'sweep');
+  merge('sweep', 'Merge pull request #27 from example/sweep');
+  const swept = await freshness();
+  assert.deepEqual(
+    [swept.state, swept.evidence, swept.behind],
+    ['fine', 'docs/work/tasks', { prs: [], commits: [], steps: [], since: null }],
+  );
+});
