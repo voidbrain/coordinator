@@ -65,9 +65,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed (Planned).
+💻 **→** Next: B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -79,7 +79,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-028-t01"></a>B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed | — | 0 h | 2 h | Planned | live-index-migration | [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded |
+| 🟡 Medium | <a id="b-028-t01"></a>B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed | — | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -89,7 +89,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-028-T01: [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded. — |
+| PR / evidence | Steps: B-028-T01: [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-12 |
