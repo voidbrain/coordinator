@@ -4,7 +4,7 @@ Current work ledger, reviewed 11 December 2026 against main `ce714ad`. PRs #351,
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 36 h agent + 2.75 h owner across 33 open steps of 14 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 36 h agent + 2.75 h owner across 34 open steps of 15 features and 4 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -913,6 +913,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-09 |
 | Verification | Pending |
 | Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### <a id="f-044"></a>[✨ F-044](#top)
+
+**Harness reconcile to v13.1.1**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-044-T01 — Reconcile to 13.1.1: copy the two updated files from the tag, bump the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | The Coordinator was on Harness 13.0.0; the owner asked on 2026-12-13 ("ok harness all") for 13.1.1 with every check it requires. |
+| **Reproduce** | node tools/check-harness.mjs reported v13.1.1 out (two copied files behind: tools/merge-when-green.mjs, docs/agents/parallel-work.md). |
+| **Check** | node tools/check-harness.mjs --strict exits 0 on v13.1.1; .harness.json version 13.1.1; CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-044-t01"></a>F-044-T01 — Reconcile to 13.1.1: copy the two updated files from the tag, bump the stamp | — | 0 h | 0 h | Implemented; verification pending | one-version | [PR #361](https://github.com/voidbrain/coordinator/pull/361) Harness reconcile to 13.1.1 |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-044.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-044-T01: [PR #361](https://github.com/voidbrain/coordinator/pull/361) Harness reconcile to 13.1.1. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 
