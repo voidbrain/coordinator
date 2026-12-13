@@ -36,6 +36,16 @@ Codename J. F. Sebastian Army". An idea, evaluated 2026-12-10 ([F-027-T06](#eval
 6. Where it lives: a new repository, or Blueprints, FPVBuddy and NERV each taking their part.
 7. What already exists in the solution: Grover's hardware, FPVBuddy's fleet, NERV's pilots and Gauntlet's packs.
 
+## Owner note, 2026-12-13: OpenBando as a source
+
+Owner, in chat: "openbando recreates 3d places and logs flies to rebuild in 3d. maybe can connect to JF Sebastian
+Army?" 🗺️ OpenBando already rebuilds abandoned places in 3D and keeps FPV flight logs. For question 3 (terrain and
+surroundings) its 3D places are a candidate world for the air simulation, and its flight logs a candidate for
+replaying a real flight in the simulator and checking the simulated drone against it. The evaluation answers: the
+3D format OpenBando writes and whether the simulators of question 1 load it (mesh, scale, collision), what a flight
+log holds (position, attitude, sticks, telemetry rate) and whether it is enough to replay, and which repository owns
+the import. An idea note only; nothing moves in the queue.
+
 ## Owner answers so far (2026-12-10)
 
 - **Simulators (question 1):** the owner asked for a suggestion. Proposed: MuJoCo for the ground robots (fast on
