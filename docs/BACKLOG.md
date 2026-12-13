@@ -163,7 +163,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="b-030-t01"></a>B-030-T01 — Rebuild each repository in a worker thread | — | 0 h | 2 h | Implemented; verification pending | — | [B-030-T02](#b-030-t02), [B-030-T03](#b-030-t03) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented |
 | 🟡 Medium | <a id="b-030-t02"></a>B-030-T02 — Big read tools answer open work first, in pages of at most 1000 | — | 0 h | 4 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | [B-030-T04](#b-030-t04) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented |
-| 🟢 Small | <a id="b-030-t03"></a>B-030-T03 — The snapshot extract no longer pipes the archive into tar | — | 0 h | 0.5 h | Planned | [B-030-T01](#b-030-t01) | — | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded |
+| 🟢 Small | <a id="b-030-t03"></a>B-030-T03 — The snapshot extract no longer pipes the archive into tar | — | 0 h | 0.5 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | — | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #377](https://github.com/voidbrain/coordinator/pull/377) Harness v13.2.0 reconcile |
 | 🟢 Small | <a id="b-030-t04"></a>B-030-T04 — work&#95;graph answers the open part by default and drops the whole answer | — | 0 h | 0.5 h | Planned | [B-030-T02](#b-030-t02), `nerv:F-214-T02` | — | live-index-migration | [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded |
 | 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 7 h | 0 of 4 completed | | | | |
 
@@ -174,7 +174,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded · B-030-T04: [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded. — |
+| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #377](https://github.com/voidbrain/coordinator/pull/377) Harness v13.2.0 reconcile · B-030-T04: [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
