@@ -21,6 +21,7 @@ const COLUMNS = [
   'solution',
   'bricks_version',
   'release_tag',
+  'harness_opt_ins',
 ];
 const SHA = /^[a-f0-9]{40}$/;
 
@@ -310,6 +311,7 @@ export async function healthOf({
     return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
   };
   return {
+    harness_opt_ins: JSON.stringify(await optInsOf(harness, read)),
     bricks_version: text(bricks),
     release_tag: releases.sort(newer).at(-1) ?? null,
     solution: solution && JSON.stringify(solution),
@@ -318,6 +320,29 @@ export async function healthOf({
     last_audit: lastAudit,
     template: text(harness?.template),
     reviews: JSON.stringify(reviews),
+  };
+}
+
+// F-033-T35: each harness opt-in as .harness.json names it: on, off, or absent when the file does not name it. The
+// axe pass per route is on when its tool is a harness file; the entities registry when docs/entities.json exists.
+async function optInsOf(harness, read) {
+  const h = harness && typeof harness === 'object' ? harness : {};
+  const w = h.workItems && typeof h.workItems === 'object' ? h.workItems : null;
+  const flag = (v) => (v === undefined || v === null ? 'absent' : v ? 'on' : 'off');
+  const named = ['copied', 'forked', 'adapted'].flatMap((k) => {
+    const v = h[k];
+    return Array.isArray(v) ? v : v && typeof v === 'object' ? Object.keys(v) : [];
+  });
+  return {
+    builtViews: w?.views === undefined ? (w ? 'off' : 'absent') : flag(w.views === 'built'),
+    jsonRecords: w ? flag(Boolean(w.records)) : 'absent',
+    axePerRoute: named.includes('tools/axe-routes.mjs') ? 'on' : 'absent',
+    entities: (await read('docs/entities.json')) !== null ? 'on' : 'absent',
+    auditEnforced: flag(h.audit?.enforce),
+    coverageEnforced: flag(h.coverage?.enforce),
+    pinnedCiActions: h.ciActionPins ? 'on' : 'absent',
+    workOrder: flag(w?.order),
+    estimates: flag(w?.estimation),
   };
 }
 
@@ -682,6 +707,7 @@ export async function addHealth(db, repo, readerFor, github) {
       solution: null,
       bricks_version: null,
       release_tag: null,
+      harness_opt_ins: null,
     };
     try {
       if (sha) {
@@ -708,6 +734,7 @@ export async function addHealth(db, repo, readerFor, github) {
       found.solution,
       found.bricks_version,
       found.release_tag,
+      found.harness_opt_ins,
     );
   } finally {
     d.close();
