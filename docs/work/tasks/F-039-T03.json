@@ -37,7 +37,11 @@
     "agentHours": 0,
     "estimateAgentHours": 2
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 364
+    }
+  ],
   "areas": [
     "one-version"
   ]
