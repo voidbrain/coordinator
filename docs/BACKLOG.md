@@ -79,7 +79,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-028-t01"></a>B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed | — | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented |
+| 🟡 Medium | <a id="b-028-t01"></a>B-028-T01 — Measure backlog freshness from the JSON records: implemented steps whose PRs merged and are not closed | — | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -89,7 +89,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-028-T01: [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented. — |
+| PR / evidence | Steps: B-028-T01: [PR #359](https://github.com/voidbrain/coordinator/pull/359) recorded; [PR #375](https://github.com/voidbrain/coordinator/pull/375) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-12 |
@@ -162,7 +162,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="b-030-t01"></a>B-030-T01 — Rebuild each repository in a worker thread | — | 0 h | 2 h | Implemented; verification pending | — | [B-030-T02](#b-030-t02), [B-030-T03](#b-030-t03) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented |
-| 🟡 Medium | <a id="b-030-t02"></a>B-030-T02 — Big read tools answer open work first, in pages of at most 1000 | — | 0 h | 4 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | [B-030-T04](#b-030-t04) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented |
+| 🟡 Medium | <a id="b-030-t02"></a>B-030-T02 — Big read tools answer open work first, in pages of at most 1000 | — | 0 h | 4 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | [B-030-T04](#b-030-t04) | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md |
 | 🟢 Small | <a id="b-030-t03"></a>B-030-T03 — The snapshot extract no longer pipes the archive into tar | — | 0 h | 0.5 h | Implemented; verification pending | [B-030-T01](#b-030-t01) | — | live-index-migration | [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #377](https://github.com/voidbrain/coordinator/pull/377) Harness v13.2.0 reconcile |
 | 🟢 Small | <a id="b-030-t04"></a>B-030-T04 — work&#95;graph answers the open part by default and drops the whole answer | — | 0 h | 0.5 h | Planned | [B-030-T02](#b-030-t02), `nerv:F-214-T02` | — | live-index-migration | [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded |
 | 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 7 h | 0 of 4 completed | | | | |
@@ -174,7 +174,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #377](https://github.com/voidbrain/coordinator/pull/377) Harness v13.2.0 reconcile · B-030-T04: [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded. — |
+| PR / evidence | Steps: B-030-T01: [PR #368](https://github.com/voidbrain/coordinator/pull/368) implemented · B-030-T02: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #374](https://github.com/voidbrain/coordinator/pull/374) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md · B-030-T03: [PR #368](https://github.com/voidbrain/coordinator/pull/368) recorded; [PR #377](https://github.com/voidbrain/coordinator/pull/377) Harness v13.2.0 reconcile · B-030-T04: [PR #374](https://github.com/voidbrain/coordinator/pull/374) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -791,7 +791,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-043-t02"></a>F-043-T02 — Solution events: the dated changes a trend chart marks, served with trend&#95;stats | — | 0 h | 1.5 h | Implemented; verification pending | — | [F-043-T05](#f-043-t05) | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16; [PR #376](https://github.com/voidbrain/coordinator/pull/376) implemented |
+| 🟡 Medium | <a id="f-043-t02"></a>F-043-T02 — Solution events: the dated changes a trend chart marks, served with trend&#95;stats | — | 0 h | 1.5 h | Implemented; verification pending | — | [F-043-T05](#f-043-t05) | solution-planning | [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16; [PR #376](https://github.com/voidbrain/coordinator/pull/376) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md |
 | 🟡 Medium | <a id="f-043-t05"></a>F-043-T05 — Solution events: back-fill from records and logs, and steps that carry the marks field | — | 0 h | 2 h | Planned | [F-043-T02](#f-043-t02), `project-harness:F-138-T01` | — | solution-planning | [PR #376](https://github.com/voidbrain/coordinator/pull/376) recorded |
 | 🟡 Medium | **Total** | — | 0 h (0 of 5 steps recorded) | 3.5 h | 3 of 5 completed | | | | |
 
@@ -812,7 +812,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-043-T01: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #341](https://github.com/voidbrain/coordinator/pull/341) NERV Queue B batch 6; [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #349](https://github.com/voidbrain/coordinator/pull/349) Queue A batch 21; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T02: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16; [PR #376](https://github.com/voidbrain/coordinator/pull/376) implemented · F-043-T03: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #346](https://github.com/voidbrain/coordinator/pull/346) NERV Queue A batch 18; [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #349](https://github.com/voidbrain/coordinator/pull/349) Queue A batch 21; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T04: [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #348](https://github.com/voidbrain/coordinator/pull/348) NERV queue A batch 20; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T05: [PR #376](https://github.com/voidbrain/coordinator/pull/376) recorded. — |
+| PR / evidence | Steps: F-043-T01: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #341](https://github.com/voidbrain/coordinator/pull/341) NERV Queue B batch 6; [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #349](https://github.com/voidbrain/coordinator/pull/349) Queue A batch 21; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T02: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #317](https://github.com/voidbrain/coordinator/pull/317) recorded; [PR #358](https://github.com/voidbrain/coordinator/pull/358) Queue B batch 16; [PR #376](https://github.com/voidbrain/coordinator/pull/376) implemented; [PR #379](https://github.com/voidbrain/coordinator/pull/379) contract in SOLUTION.md · F-043-T03: [PR #316](https://github.com/voidbrain/coordinator/pull/316) recorded; [PR #346](https://github.com/voidbrain/coordinator/pull/346) NERV Queue A batch 18; [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #349](https://github.com/voidbrain/coordinator/pull/349) Queue A batch 21; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T04: [PR #347](https://github.com/voidbrain/coordinator/pull/347) Queue A batch 19; [PR #348](https://github.com/voidbrain/coordinator/pull/348) NERV queue A batch 20; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-043-T05: [PR #376](https://github.com/voidbrain/coordinator/pull/376) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-09 |
