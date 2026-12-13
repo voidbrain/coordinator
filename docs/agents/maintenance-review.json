@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-11T15:26:49.965Z",
+  "reviewed": "2026-12-13T20:40:02.380Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
     "AGENTS.md": "612eab57f508fee54f5bf7f9f4360981e99dfee04e768874cc9c3b93d3ca1b5a",
@@ -13,7 +13,7 @@
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
     "docs/agents/mcp.md": "7bafc3ad6eb4d137f7f1be21847680d337c41671c710d9c24605eccb46f1d86d",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
-    "docs/agents/parallel-work.md": "655a0acb19370253e22c0b22f25680b82204e10261b84730e45461b3bcc9b79d",
+    "docs/agents/parallel-work.md": "48e417b46c27ecea82f822c583aa3aded995bd67190bb42156b0165cbc09ab4c",
     "docs/agents/procedures.md": "97bd21552f434c4557de4ac23cda28d9c11d09699e7da93430c2e6dde8b70891",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
     "docs/agents/rule-review.md": "e6e554032dcf934aed5ffc609aa1c1e4bf43a46a9da598562c6c8374bafe09cd",
@@ -97,20 +97,8 @@
     {
       "kind": "tool",
       "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-11 (B-027-T01, Queue B batch 12): reconcile v12.9.2 -> v13.0.0 on the owner's instruction (2026-12-10/11, \"coordinator too\", \"Reorder this way\") although the template backlog has open records. 17 copied tools and pages copied byte for byte from the tag (check-harness exits 0); backlog-views.yml added to copied; the template diffs applied to the adapted docs/backlog/review.md, steps.md, feature-plans.md and docs/decisions/README.md; CI's ledger step now only runs work-items check (built views) and the views step reads an unset views as built; README links the published view. docs/BACKLOG.md untracked and git-ignored; workItems.views \"built\" set explicitly so the live index on 12.9.2 tools reads this repository correctly until the owner fast-forwards its checkout."
-    },
-    {
-      "kind": "none",
-      "disposition": "no-change",
-      "target": "docs/backlog/steps.md",
-      "evidence": "The steps, feature-plans, review, decisions, maintenance, parallel-work, session-start and audit-findings lines are the template's wording of its own tool behaviour (12.10.0 B-150, B-147; 12.11.0 F-137; 13.0.0 F-140), measured in the template's releases; no project rule changes, so no project rule edit or behaviour run here."
-    },
-    {
-      "kind": "tool",
-      "disposition": "backlog",
-      "target": "B-019",
-      "evidence": "Carried forward from the 12.9.2 review: B-019-T02 still owes a same-repository test (a step waiting on a failing record's step in the same repository); tools/backlog-index.mjs is unchanged in 13.0.0."
+      "target": "tools/merge-when-green.mjs",
+      "evidence": "2026-12-13 (F-044-T01): Harness reconcile v13.0.0 -> v13.1.1 on the owner instruction \"ok harness all\": copied files byte-identical to the v13.1.1 tag (check-harness --strict exits 0), template diffs carried into the adapted pages. No project rule changed; no new friction evidence."
     }
   ]
 }
