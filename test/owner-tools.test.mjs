@@ -39,10 +39,12 @@ test("project_health gives each repository's harness version and last audit at t
   d.prepare('INSERT INTO health VALUES (?, ?, ?, ?)').run('beta', 'f'.repeat(40), '10.20.0', '2026-11-01');
   d.close();
   const h = answer(db, 'project_health', {});
-  // F-033-T31 added bricksVersion to every project (deliberate); this test keeps checking its own fields.
+  // F-033-T31 added bricksVersion and F-033-T35 harnessOptIns to every project (deliberate); this test keeps checking
+  // its own fields.
   const repo = (name) => {
-    const { bricksVersion, ...rest } = h.projects.find((x) => x.repo === name);
+    const { bricksVersion, harnessOptIns, ...rest } = h.projects.find((x) => x.repo === name);
     assert.equal(bricksVersion, null);
+    assert.equal(harnessOptIns, null);
     return rest;
   };
   assert.deepEqual(repo('alpha'), { repo: 'alpha', harnessVersion: '10.27.0', lastAudit: '2026-12-01' });
