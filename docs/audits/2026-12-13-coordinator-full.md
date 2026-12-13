@@ -41,7 +41,7 @@ Land #368 and have the owner fast-forward and restart the service; then B-030-T0
 
 ## Backlog references
 
-New: [B-030](../work/records/B-030.md) (findings 1, 2), 𖣂 nerv:F-214 (B-030-T02's reader side, nerv#1597). Cited: [B-029](../work/records/B-029.md) (finding 3), 🦺 project-harness:B-142 (finding 4). Prior findings, current disposition: 2026-12-10 findings 1 and 6 repeat (4, 9 here); 2026-12-10 finding 2 (#243) and 3 (reorder branches) no longer show on the remote; 2026-12-03 finding 4 repeats (7 here).
+This audit is [#369](https://github.com/voidbrain/coordinator/pull/369), F-039-T01. New: [B-030](../work/records/B-030.md) (findings 1, 2), 𖣂 nerv:F-214 (B-030-T02's reader side, nerv#1597). Cited: [B-029](../work/records/B-029.md) (finding 3), 🦺 project-harness:B-142 (finding 4). Prior findings, current disposition: 2026-12-10 findings 1 and 6 repeat (4, 9 here); 2026-12-10 finding 2 (#243) and 3 (reorder branches) no longer show on the remote; 2026-12-03 finding 4 repeats (7 here).
 
 ## Checks performed
 
