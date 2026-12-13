@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-030-T04",
+  "parent": "B-030",
+  "title": "work_graph answers the open part by default and drops the whole answer",
+  "goal": "work_graph answers the open part by default and drops the whole answer",
+  "status": "planned",
+  "acceptance": [
+    "After 𖣂 nerv:F-214-T02 reads the parts (B-030-T02, #374): work_graph without part answers the open part's first page, the whole unpaged answer is removed with its tests and description, and no NERV reader still asks for it; tests committed first"
+  ],
+  "dependsOn": [
+    "B-030-T02",
+    "nerv:F-214-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 374,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
