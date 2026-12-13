@@ -48,6 +48,10 @@
     {
       "pr": 365,
       "note": "proposal 8 answered"
+    },
+    {
+      "pr": 366,
+      "note": "queue sweep: proposals 17 and the rest answered, closed"
     }
   ],
   "areas": [
