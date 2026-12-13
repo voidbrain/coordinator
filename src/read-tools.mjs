@@ -1233,11 +1233,7 @@ function trendStats(c, { repo, weeks }, now, unknown, db) {
     delete repos[s.repo].series;
   }
   // F-043-T02: the solution's events in the range: the coordinator's file (beside its order), Harness tags, adoptions
-  const found = solutionEvents(
-    join(dirname(db), 'clones'),
-    c.sources.filter((x) => x.layout !== 'unreadable'),
-    c.order[0]?.repo,
-  );
+  const found = solutionEvents(join(dirname(db), 'clones'), c.sources, c.order[0]?.repo);
   const events = found.events.filter(
     (e) => (!since || e.date >= since) && (!repo || e.repo === repo || e.repo === 'all'),
   );

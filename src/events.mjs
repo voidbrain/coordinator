@@ -46,7 +46,14 @@ const git = (clone, args) => {
 };
 
 // Every event, oldest first, and the file's problems. `sources` are the cache's rows, `hub` the coordinator's repo id.
+// They depend only on the indexed commits, so the last answer is kept until a commit changes (review of #376).
+let memo = { key: null, value: null };
 export function solutionEvents(clones, sources, hub) {
+  const key = JSON.stringify([clones, hub, sources.map((s) => [s.repo, s.commit_sha])]);
+  if (memo.key !== key) memo = { key, value: readEvents(clones, sources, hub) };
+  return memo.value;
+}
+function readEvents(clones, sources, hub) {
   const events = [],
     problems = [];
   const cloneOf = (s) => {
@@ -55,7 +62,8 @@ export function solutionEvents(clones, sources, hub) {
   };
   const home = sources.find((s) => s.repo === hub);
   const text = home && cloneOf(home) ? git(cloneOf(home), ['show', `${home.commit_sha}:${EVENTS_FILE}`]) : null;
-  if (text !== null) {
+  if (text === null) problems.push(`${EVENTS_FILE} could not be read from the coordinator clone`);
+  else {
     const found = checkEvents(
       text,
       sources.map((s) => s.repo),
@@ -88,7 +96,7 @@ export function solutionEvents(clones, sources, hub) {
       });
     }
   for (const s of sources) {
-    const clone = cloneOf(s);
+    const clone = s.repo === HARNESS ? null : cloneOf(s); // the template's own version is its release, above
     if (!clone) continue;
     let at = null,
       was = null;
