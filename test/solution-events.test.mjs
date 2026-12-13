@@ -103,7 +103,7 @@ function index(t) {
   const shas = {
     hub: repo('hub', [['2026-12-09T10:00:00Z', { 'docs/solution-events.json': events }]]),
     'project-harness': repo('project-harness', [
-      ['2026-09-02T10:00:00Z', { 'a.txt': '1' }, 'v1.0.0'],
+      ['2026-09-02T10:00:00Z', { 'a.txt': '1', '.harness.json': { version: '1.0.0' } }, 'v1.0.0'],
       ['2026-12-02T10:00:00Z', { 'a.txt': '2' }, 'v1.1.0'],
       ['2026-12-03T10:00:00Z', { 'a.txt': '3' }, 'nightly'],
     ]),
@@ -198,4 +198,14 @@ test('trend_stats describes its events', () => {
   const tool = TOOLS.find((x) => x.name === 'trend_stats');
   assert.match(tool.description, /F-043-T02: events/);
   assert.match(tool.description, /docs\/solution-events\.json/);
+});
+
+test('trend_stats says when the events file cannot be read', async (t) => {
+  const { db } = index(t);
+  const d = new DatabaseSync(db);
+  d.prepare('DELETE FROM solution_order').run();
+  d.close();
+  assert.deepEqual(answer(db, 'trend_stats', {}, NOW).eventProblems, [
+    'docs/solution-events.json could not be read from the coordinator clone',
+  ]);
 });
