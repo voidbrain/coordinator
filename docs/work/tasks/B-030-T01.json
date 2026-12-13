@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "B-030-T01",
+  "parent": "B-030",
+  "title": "Rebuild each repository in a worker thread",
+  "goal": "Rebuild each repository in a worker thread",
+  "status": "implemented",
+  "acceptance": [
+    "B-030-T01: each rebuild runs in a worker thread that the rebuildMs bound terminates; tools/list answers within 2 s while a rebuild blocks; B-030-T02: big read tools answer open work first, in pages",
+    "2026-12-13, implemented: test/serve-answers.test.mjs committed failing first (tools/list took 8053 ms while an invented rebuild blocked 8 s on 95a0807); src/rebuild-worker.mjs runs each repository's rebuild (copy, build, move over the cache) in a worker thread and the poller's rebuildMs bound aborts it, terminating the worker and removing its copy; tools/list then answers well under 2 s. The B-009 test's stub now hangs once through a file, since each worker loads it afresh, and its hung request holds its thread open as a socket would; npm test 224 of 224",
+    "2026-12-13, fresh-context design review of #368: no blockers; two should-fix findings fixed in the same PR: the parent now names the cache copy, so an abort during the copy removes it (and its journal) once the worker has terminated (test/rebuild-worker.test.mjs), and a finished worker is terminated"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 368,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

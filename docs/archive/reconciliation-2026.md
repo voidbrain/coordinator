@@ -276,3 +276,7 @@ Kept open: B-016-T01 (waits on the owner's clear yes on the order), F-039-T01 (c
 ## 2026-12-13 — merge train #370
 
 Merge train #370: #366, #367, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-13 — merge train #373
+
+Merge train #373: #368, #369, #371, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

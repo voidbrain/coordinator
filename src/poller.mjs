@@ -69,11 +69,16 @@ export function poller({
         }
         if (!fresh.size && built.get(s.repo) === sha) continue;
         let timer;
+        const stop = new AbortController(); // B-030: a timed-out rebuild is stopped, not left running
         try {
           await Promise.race([
-            rebuildOne(s, merged, runs),
+            rebuildOne(s, merged, runs, stop.signal),
             new Promise((_, reject) => {
-              timer = setTimeout(() => reject(Error(`rebuild timed out after ${rebuildMs} ms`)), rebuildMs);
+              timer = setTimeout(() => {
+                const e = Error(`rebuild timed out after ${rebuildMs} ms`);
+                stop.abort(e);
+                reject(e);
+              }, rebuildMs);
             }),
           ]);
         } finally {

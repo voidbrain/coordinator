@@ -5,7 +5,8 @@
 // fixtures that git's insteadOf puts in github.com's place, fetched into the child's clones. Without the fix the first poll never ends,
 // nothing is logged after the start line, and no second poll runs. B-029: the 15-minute rebuild bound is scaled to 8 s,
 // not 1.5 s, so a real rebuild of the bare fixtures still finishes inside it on a loaded machine; the deadline waits
-// on the log line, bounded at 45 s.
+// on the log line, bounded at 45 s. B-030: each rebuild runs in its own worker thread, which loads this stub afresh,
+// so "hangs once" is a file, not a variable, and the hung request keeps its thread alive as an open socket would.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
@@ -17,15 +18,16 @@ import { join, resolve } from 'node:path';
 const cli = resolve('src/cli.mjs');
 
 const STUB = `
+import { existsSync, writeFileSync } from 'node:fs';
 const real = globalThis.setTimeout;
 const scaled = (ms) => (ms >= 15 * 60 * 1000 ? 8000 : Math.max(1, Math.round(ms / 600)));
 globalThis.setTimeout = (fn, ms, ...rest) => real(fn, scaled(ms), ...rest);
-let hang = true;
 globalThis.fetch = async (url) => {
   const u = String(url);
-  if (hang && u.includes('example/hub/pulls/7')) {
-    hang = false;
-    return new Promise(() => {});
+  if (u.includes('example/hub/pulls/7') && !existsSync(process.env.B009_HUNG)) {
+    writeFileSync(process.env.B009_HUNG, 'hung');
+    // a hung request holds its thread open, as an open socket would
+    return new Promise(() => setInterval(() => {}, 1000));
   }
   return new Response('[]', { status: 200, headers: { ETag: '"v1"' } });
 };
@@ -60,6 +62,7 @@ test(
       GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
       GH_TOKEN: '',
       GITHUB_TOKEN: '',
+      B009_HUNG: join(root, 'hung'),
     };
     const checkout = join(root, 'checkout');
     mkdirSync(checkout, { recursive: true });

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-030-T03",
+  "parent": "B-030",
+  "title": "The snapshot extract no longer pipes the archive into tar",
+  "goal": "The snapshot extract no longer pipes the archive into tar",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-13 in NERV: 'Projects not readable: Coordinator (unreadable repository: spawnSync tar EPIPE)'. Cause, reproduced 2026-12-13: tools/backlog-index.mjs:365 (buildLocal) pipes the git archive into tar -x through stdin; bsdtar 3.5.3 (macOS) stops reading at the end-of-archive marker, so when it exits before the parent has written the trailing padding the write fails with EPIPE (a tar buffer followed by 8 MB of zeros fails every time); the repository then reads as unreadable until its next rebuild. The same EPIPE failed a CI run of #371 (test/trend-store.test.mjs)",
+    "tools/backlog-index.mjs is a copied harness file (.harness.json copied, core/tools/backlog-index.mjs): the fix goes to the template first (git archive -o to a file, then tar -xf; the same for the remote tarball at line 405), with a failing test there, then this repository reconciles; the coordinator never edits the template. Until then the next rebuild usually reads the repository again"
+  ],
+  "dependsOn": [
+    "B-030-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 368,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

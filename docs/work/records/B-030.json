@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-030",
+  "kind": "bug",
+  "title": "The live index stops answering while it rebuilds",
+  "priority": "P1",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}

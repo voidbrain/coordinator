@@ -8,10 +8,10 @@ import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addMerged, backfillMerged } from './merged-prs.mjs';
-import { addRuns } from './runs.mjs';
-import { rebuild, rebuildOne, sources } from './live-index.mjs';
-import { buildFromClone, clonePath, noteFetch, syncClone } from './clones.mjs';
+import { backfillMerged } from './merged-prs.mjs';
+import { rebuild, sources } from './live-index.mjs';
+import { noteFetch, syncClone } from './clones.mjs';
+import { rebuildInWorker } from './rebuild-worker.mjs';
 import { mcpServer } from './mcp.mjs';
 import { bricksCss, screen } from './screen.mjs';
 import { poller, readToken } from './poller.mjs';
@@ -113,12 +113,9 @@ if (o.command === 'rebuild') {
     token,
     sync: (s) => syncClone(o.data, s, { token }),
     note: (repo, error) => noteFetch(db, repo, error),
-    rebuildOne: (s, merged, runs) =>
-      rebuildOne(db, async (file) => {
-        await buildFromClone(file, s, clonePath(o.data, s), { token });
-        addMerged(file, s.repo, merged);
-        addRuns(file, s.repo, runs);
-      }),
+    // B-030: in a worker thread, so the read tools answer from the last built cache while it runs
+    rebuildOne: (s, merged, runs, signal) =>
+      rebuildInWorker({ b030: true, db, data: o.data, s, merged, runs, token }, signal),
     log,
   });
   // The first poll rebuilds every repository; a failed one keeps the last good cache and is logged. The next poll
