@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 9 | 14 |
+| [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
 <!-- archive-recap:end -->
@@ -1896,6 +1896,150 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-11 |
 | Verification | Pending |
 | Reviewed | 2026-12-11 |
+
+</details>
+
+---
+
+### F-044
+
+**Harness reconcile to v13.1.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step).
+
+| | |
+|---|---|
+| **Issue** | The Coordinator was on Harness 13.0.0; the owner asked on 2026-12-13 ("ok harness all") for 13.1.1 with every check it requires. |
+| **Reproduce** | node tools/check-harness.mjs reported v13.1.1 out (two copied files behind: tools/merge-when-green.mjs, docs/agents/parallel-work.md). |
+| **Check** | node tools/check-harness.mjs --strict exits 0 on v13.1.1; .harness.json version 13.1.1; CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step). 2026-12-13: opened; first step F-044-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### F-040
+
+**Queues and Parked in the solution positions file**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step).
+
+| | |
+|---|---|
+| **Issue** | NERV F-185-T02 (owner adopted 2026-12-08, from nerv F-164-T12): queue membership and the Parked container are part of the order the reorder job writes (nerv docs/decisions/workshop-v2.md 5c); docs/solution-order.json has items only. |
+| **Reproduce** | docs/solution-order.json: no queues, no parked section; solution_order and work_graph serve neither |
+| **Check** | F-040-T01: the file takes optional queues (each a list of refs) and parked (refs); the reader validates both (a ref in two queues, or queued and parked, is refused); solution_order and work_graph nodes carry queue and parked; tests failing first |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step). 2026-12-10 (Queue B batch 4): F-040-T03 implemented: the positions reader takes optional `queues` and `parked` with F-040-T01's rules; solution_order and work_graph serve them from the positions file; the order reader drops them; a positions reorder keeps them unless it names them; tests failing first. Live once the owner fast-forwards the index. 2026-12-08: opened; first step F-040-T01. 2026-12-08: owner chose A in NERV chat: queues and parked move to docs/solution-positions.json (F-040-T03); F-040-T02 closed as superseded.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-08 |
+| Verification | Pending |
+| Reviewed | 2026-12-08 |
+
+</details>
+
+---
+
+### F-041
+
+**Records as JSON and prose: migrate this repository's records**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-09: the record Markdown still holds tables, icons and status lines, while NERV reads the data. 🦺 Harness 12.4.0 added work-items migrate (JSON fields plus a short Markdown file of prose) and 12.5.0 makes new records follow it (🦺 Harness:F-125); no repository has migrated yet. The Coordinator goes first because 𖣂 NERV reads records through its live index. |
+| **Reproduce** | Open docs/work/records/F-018.md: a Signal/Priority/Status/Effort table, a Human action line and a details block that repeat what the steps hold. |
+| **Check** | F-041-T01: harness at 12.5.0 or later; node tools/work-items.mjs migrate run; every record is <ID>.json plus prose-only <ID>.md; check:work and check:fast pass; the live index and work_graph answer the same records, owner cues and hours before and after (a before/after dump compared); 𖣂 NERV:F-190 is told the format changed. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step). 2026-12-10 (NERV Queue B batch 3): F-041-T01 reconciled to v12.7.0 and migrated the records. Ten closed records went to the archive first (migrate refuses a closed record), two closed owner steps now link the archive, and F-033's section map is a list (prose takes no table). The backlog index built from this checkout before and after the migration is the same: 62 records, 195 steps, 149 dependencies, 545 PR links, no field changed. Built views wait for 🦺 project-harness:F-140-T01: F-041-T02. 2026-12-10: F-041-T01 not started by Queue A batch 9: 🦺 Harness 12.5.0 is on its main (VERSION, CHANGELOG) but has no `v12.5.0` tag, and a reconcile takes a published tag (`check-harness` compares tags only); 12.6.0 is in project-harness#453. Reconcile to the newest tag once it exists. 2026-12-09: opened; first step F-041-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### B-019
+
+**One record that fails the record check drops every step of its repository from the index**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step).
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-08 from the owner's Workshop (NERV F-187): the index holds 0 Harness steps. Its only problem row is project-harness docs/work/records 'F-125.md: prose holds a status line or details block' from tools/work-items.mjs (harness 12.3.0), which flags a details tag written inside inline code; harness main fixed that check in F-125-T04 (unreleased). Because the whole repository is dropped, every step depending on a Harness step reports an unknown reference (coordinator:F-033-T15 on project-harness:F-126-T01, coordinator:F-034-T05 on project-harness:F-123-T03). |
+| **Reproduce** | Copy ~/.coordinator-index/index.sqlite; select repo, count(*) from steps group by repo: no project-harness rows; problems holds the F-125.md line |
+| **Check** | B-019-T01: adopt harness 12.4.0 (its record check ignores a details tag written as inline code) so the Harness steps return; B-019-T02: a test where one record fails the check fails first; the index then keeps every other record and step of that repository and reports the failing record as the problem; work_graph reports the repository's unreadable record once, not one unknown reference per dependent |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-13: Closed 2026-12-13 (coordinator queue sweep): every step closed or verified with its PRs merged on green CI and a green main run (see each step). 2026-12-10 (NERV Queue B batch 3): B-019-T02 skipped again: 🦺 project-harness:B-151-T01 is fixed in the batch's Harness PR (coordinator #321 records this skip), which waits for its fresh-context review and a tag; adopt it on the reconcile after that tag. 2026-12-10: B-019-T02 waits on 🦺 project-harness:B-151-T01: the repository is dropped in `readSnapshot` of the copied `tools/backlog-index.mjs` (one `renderLedger` call for every record), so the fix goes to the template first and arrives here on the reconcile; the work_graph part (one problem, not one unknown reference per dependent) follows with it. 2026-12-08: opened; first step B-019-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-08 |
+| Verification | Pending |
+| Reviewed | 2026-12-08 |
 
 </details>
 
