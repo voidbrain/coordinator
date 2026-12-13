@@ -356,8 +356,9 @@ async function optInsOf(harness, read) {
 }
 
 // B-028-T01: the steps implemented whose named PRs all merged (`merged()`: each PR's merge day, a merge-train member's
-// too) and are not yet closed, as check:freshness's limits read the PRs behind: due under freshness.backlogPRs PRs and
-// backlogDays days since the oldest such merge, overdue at either; last is the day the steps folder last changed.
+// too) and are not yet closed, each dated by its last merged PR (the one that finished it; a step names its record and
+// plan PRs too), as check:freshness's limits read the PRs behind: due under freshness.backlogPRs finishing PRs and
+// backlogDays days since the oldest such day, overdue at either; last is the day the steps folder last changed.
 // docs/work changes are the records themselves, never drift; unreadable steps or history read unknown.
 async function sweepDebt({ harness, dir, names, readAll, merged, changed, today }) {
   const days = merged ? merged() : null;
@@ -383,11 +384,11 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
     }
     const named = Array.isArray(s?.prs) ? s.prs.map((p) => p?.pr) : [];
     if (s?.status !== 'implemented' || !named.length || !named.every((n) => days.has(n))) continue;
+    // it became sweepable when its last named PR merged; that PR finished it
+    const last = named.reduce((a, n) => (days.get(n) > days.get(a) ? n : a));
     steps.push(s.id);
-    for (const n of named) {
-      prs.add(n);
-      since = since === null || days.get(n) < since ? days.get(n) : since;
-    }
+    prs.add(last);
+    since = since === null || days.get(last) < since ? days.get(last) : since;
   }
   const limit = (v, d) => (Number.isInteger(v) && v > 0 ? v : d);
   const age = since === null ? 0 : Math.floor((Date.parse(today) - Date.parse(since)) / 86_400_000);
