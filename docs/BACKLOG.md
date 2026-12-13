@@ -189,9 +189,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-007-T02 — Link a Gauntlet run of the new NERV cases as acceptance (Planned).
+💻 **→** Next: F-007-T02 — Link a Gauntlet run of the new NERV cases as acceptance (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -203,7 +203,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-007-t02"></a>F-007-T02 — Link a Gauntlet run of the new NERV cases as acceptance | 0.5 h | 0 h | 0.5 h | Planned | solution-planning | — |
+| 🟢 Small | <a id="f-007-t02"></a>F-007-T02 — Link a Gauntlet run of the new NERV cases as acceptance | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | solution-planning | [PR #372](https://github.com/voidbrain/coordinator/pull/372) |
 | 🟢 Small | **Total** | 1 h | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -221,7 +221,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-007-T01: [PR #39](https://github.com/voidbrain/coordinator/pull/39) dependsOn nerv:F-120 open steps; [PR #77](https://github.com/voidbrain/coordinator/pull/77) externalMet nerv:F-120-T01, T03; [PR #307](https://github.com/voidbrain/coordinator/pull/307); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile. — |
+| PR / evidence | Steps: F-007-T01: [PR #39](https://github.com/voidbrain/coordinator/pull/39) dependsOn nerv:F-120 open steps; [PR #77](https://github.com/voidbrain/coordinator/pull/77) externalMet nerv:F-120-T01, T03; [PR #307](https://github.com/voidbrain/coordinator/pull/307); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-007-T02: [PR #372](https://github.com/voidbrain/coordinator/pull/372). — |
 | Components | nerv:F-120 |
 | Decisions | — |
 | Opened | 2026-11-24 |
