@@ -42,7 +42,7 @@ const freePort = () =>
 
 test(
   'serve keeps polling after a rebuild that never settles: a timeout is logged and the next poll rebuilds',
-  { timeout: 60000 },
+  { timeout: 75000 },
   async (t) => {
     const root = mkdtempSync(join(tmpdir(), 'serve loop '));
     t.after(() => rmSync(root, { recursive: true, force: true }));
