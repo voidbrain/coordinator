@@ -4,9 +4,10 @@
   "parent": "B-029",
   "title": "Make the serve-loop rebuild-timeout test independent of machine load",
   "goal": "Make the serve-loop rebuild-timeout test independent of machine load",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "B-029-T01: the test waits on the poller's own events (or a generous bounded deadline) instead of a fixed timing window, so it passes under load; a run under parallel load is the evidence."
+    "B-029-T01: the test waits on the poller's own events (or a generous bounded deadline) instead of a fixed timing window, so it passes under load; a run under parallel load is the evidence.",
+    "2026-12-13, implemented (coordinator queue): reproduced first, 6 parallel runs of test/serve-loop.test.mjs on e3e57b2 failed 6 of 6 (alpha's real rebuild also passed the 1.5 s scaled bound); the stub now scales the 15-minute rebuild bound to 8 s (scheduling stays 600x faster) and the log wait is bounded at 45 s; 10 parallel runs then passed 10 of 10 (about 28 s each under that load). The test still fails without the B-009 fix: the first poll then never ends and nothing is logged"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,7 +31,11 @@
     "agentHours": 1
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 367
+    }
+  ],
   "areas": [
     "live-index-migration"
   ]
