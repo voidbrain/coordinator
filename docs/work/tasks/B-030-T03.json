@@ -4,10 +4,11 @@
   "parent": "B-030",
   "title": "The snapshot extract no longer pipes the archive into tar",
   "goal": "The snapshot extract no longer pipes the archive into tar",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-13 in NERV: 'Projects not readable: Coordinator (unreadable repository: spawnSync tar EPIPE)'. Cause, reproduced 2026-12-13: tools/backlog-index.mjs:365 (buildLocal) pipes the git archive into tar -x through stdin; bsdtar 3.5.3 (macOS) stops reading at the end-of-archive marker, so when it exits before the parent has written the trailing padding the write fails with EPIPE (a tar buffer followed by 8 MB of zeros fails every time); the repository then reads as unreadable until its next rebuild. The same EPIPE failed a CI run of #371 (test/trend-store.test.mjs)",
-    "tools/backlog-index.mjs is a copied harness file (.harness.json copied, core/tools/backlog-index.mjs): the fix goes to the template first (git archive -o to a file, then tar -xf; the same for the remote tarball at line 405), with a failing test there, then this repository reconciles; the coordinator never edits the template. Until then the next rebuild usually reads the repository again"
+    "tools/backlog-index.mjs is a copied harness file (.harness.json copied, core/tools/backlog-index.mjs): the fix goes to the template first (git archive -o to a file, then tar -xf; the same for the remote tarball at line 405), with a failing test there, then this repository reconciles; the coordinator never edits the template. Until then the next rebuild usually reads the repository again",
+    "2026-12-14, implemented: Harness reconcile v13.1.1 -> v13.2.0 copies the template's B-168 fix (project-harness#487, released in v13.2.0): tools/backlog-index.mjs writes the git archive (buildLocal) and the GitHub tarball (buildRemote) to a temporary file and runs tar -xf on it, removing it afterwards, so tar never reads a pipe and cannot fail with EPIPE; the failing-first test is the template's. Copied files byte-identical to the tag (check-harness exits 0); adapted BACKLOG-RULES, records and feature-plans pages carry the template diff; CI's work-items check step gets GH_TOKEN (B-167). Verification after merge: the live index rebuilds this repository with no 'unreadable repository' row once the service runs the merged checkout"
   ],
   "dependsOn": [
     "B-030-T01"
