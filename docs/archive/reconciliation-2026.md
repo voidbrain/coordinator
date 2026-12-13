@@ -265,7 +265,9 @@ Recorded: B-029 (the serve-loop test fails under machine load; passed alone 3 of
 
 ## 2026-12-13 — main `e3e57b2`
 
-Coordinator queue sweep [#366](https://github.com/voidbrain/coordinator/pull/366), records only: PRs #361–#364 (4) merged on green CI (#361: F-044; #362: F-027, idea note; #363: the previous sweep, records only; #364: F-039, F-041). 6 implemented steps closed, 4 records archived. Harness reconcile not done here.
+Coordinator queue sweep [#366](https://github.com/voidbrain/coordinator/pull/366), records only: PRs #361–#364 merged on green CI; 6 implemented steps closed, 4 records archived. Harness reconcile not done here.
+
+PRs read: #361 F-044; #362 F-027, idea note; #363 the previous sweep, records only; #364 F-039, F-041.
 
 Closed, each with its PRs and the green main run on the step: F-044-T01, F-039-T03, and F-040-T03, F-043-T01, F-043-T03, F-043-T04, now live (the service runs on 4d5d3a6 since 2026-12-13 22:12; checked on a copy of its index). Archived: F-044, F-040, F-041, B-019.
 
