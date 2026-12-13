@@ -4,9 +4,10 @@
   "parent": "F-007",
   "title": "Link a Gauntlet run of the new NERV cases as acceptance",
   "goal": "Link a Gauntlet run of the new NERV cases as acceptance",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Link a Gauntlet run of the new NERV cases as acceptance"
+    "Link a Gauntlet run of the new NERV cases as acceptance",
+    "2026-12-13, implemented (coordinator queue): docs/SOLUTION.md's nerv/gauntlet-protocol row links NERV's F-126-T02 report (docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md at nerv 8682a92), the Gauntlet run of the domain-pack cases on 0.11.1, with the ledger's 12b results of nerv:F-120-T04/T07 as reference; documentation only"
   ],
   "dependsOn": [
     "F-007-T01"
