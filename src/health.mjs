@@ -324,7 +324,8 @@ export async function healthOf({
 }
 
 // F-033-T35: each harness opt-in as .harness.json names it: on, off, or absent when the file does not name it. The
-// axe pass per route is on when its tool is a harness file; the entities registry when docs/entities.json exists.
+// axe pass per route is on when its tool is a harness file (review of #371: every opt-in reads absent when its key is
+// missing, never off by default); the entities registry when docs/entities.json exists.
 async function optInsOf(harness, read) {
   const h = harness && typeof harness === 'object' ? harness : {};
   const w = h.workItems && typeof h.workItems === 'object' ? h.workItems : null;
@@ -334,13 +335,15 @@ async function optInsOf(harness, read) {
     return Array.isArray(v) ? v : v && typeof v === 'object' ? Object.keys(v) : [];
   });
   return {
-    builtViews: w?.views === undefined ? (w ? 'off' : 'absent') : flag(w.views === 'built'),
-    jsonRecords: w ? flag(Boolean(w.records)) : 'absent',
+    builtViews: w?.views === undefined || w?.views === null ? 'absent' : flag(w.views === 'built'),
+    jsonRecords: w?.records === undefined || w?.records === null ? 'absent' : flag(Boolean(w.records)),
     axePerRoute: named.includes('tools/axe-routes.mjs') ? 'on' : 'absent',
     entities: (await read('docs/entities.json')) !== null ? 'on' : 'absent',
     auditEnforced: flag(h.audit?.enforce),
     coverageEnforced: flag(h.coverage?.enforce),
-    pinnedCiActions: h.ciActionPins ? 'on' : 'absent',
+    pinnedCiActions: flag(
+      h.ciActionPins && typeof h.ciActionPins === 'object' ? Object.keys(h.ciActionPins).length > 0 : h.ciActionPins,
+    ),
     workOrder: flag(w?.order),
     estimates: flag(w?.estimation),
   };

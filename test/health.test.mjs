@@ -854,7 +854,7 @@ test('F-033-T35: project_health serves each harness opt-in: on, off or absent', 
   });
   assert.deepEqual(of('beta'), {
     builtViews: 'off',
-    jsonRecords: 'off',
+    jsonRecords: 'absent',
     axePerRoute: 'absent',
     entities: 'absent',
     auditEnforced: 'off',
