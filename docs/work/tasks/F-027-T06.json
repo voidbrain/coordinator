@@ -7,7 +7,8 @@
   "status": "closed",
   "acceptance": [
     "Owner 2026-12-10 in chat (codename J. F. Sebastian Army; full airflow simulation saved): answers the seven questions in docs/ideas/jf-sebastian-army.md (simulator per world on the Mac, blueprint to simulation model, terrain and surroundings, training and where it runs, control and safety gates, where it lives, what exists); builds on the 🏗️ Blueprints digital twin; a recommendation with steps and hours per repository; nothing created before the owner decides; not urgent, no change to the order",
-    "2026-12-11 (Queue A batch 22 reconcile), closed: #335 and #339 merged on green CI (main CI run 48723979860 green at b7482fa); the evaluation is in docs/ideas/jf-sebastian-army.md; the owner's decision is F-027-T03's (questions J0 to J6)"
+    "2026-12-11 (Queue A batch 22 reconcile), closed: #335 and #339 merged on green CI (main CI run 48723979860 green at b7482fa); the evaluation is in docs/ideas/jf-sebastian-army.md; the owner's decision is F-027-T03's (questions J0 to J6)",
+    "Owner note 2026-12-13 (#362): OpenBando's 3D places and flight logs as a terrain and replay source; added to docs/ideas/jf-sebastian-army.md for the evaluation"
   ],
   "dependsOn": [],
   "resources": [
@@ -45,6 +46,10 @@
     {
       "pr": 350,
       "note": "Queue A batch 22 reconcile"
+    },
+    {
+      "pr": 362,
+      "note": "idea note: OpenBando source"
     }
   ]
 }
