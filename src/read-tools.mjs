@@ -18,6 +18,7 @@ const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
 const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 24000; // NERV's tools process drops structured answers above about 32 KB
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
+const PAGE = 1000; // B-030-T02: nodes in one work_graph page
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const ref = {
   type: 'string',
@@ -79,7 +80,7 @@ export const TOOLS = [
   {
     name: 'work_graph',
     description:
-      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems (B-019-T02: a record the index could not read is one unreadable-record problem, its waiting steps broken chains), each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the queues in docs/solution-positions.json; null when none) and parked (true when that file parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, each repository's icon and label (repos), and (F-033-T34) records: each unarchived record of the repositories answered for, with id, repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (its steps implemented, verified or closed). Optional filters: repo, lane, area, target.",
+      "Dependency graph of open work across repositories: nodes, edges, critical path, slack, lanes, areas, reorder constraints, gaps and problems (B-019-T02: a record the index could not read is one unreadable-record problem, its waiting steps broken chains), each node's macroArea (the solution macro-area its first area maps to in the coordinator's docs/macro-areas.json; null without the file or a mapping, which is then a problem), each step node's category (code, docs, research, evaluation, owner-check, night-run, purchase or hardware; null when the step names none), agentReady (an agent can start it now: available, not the owner's, and code, docs, research or unset) and claim (the active claim the project records on its harness/claims-v1 branch: owner, branch, since, expires; null when none), each node's PRs (number, state, CI), each node's queue (1, 2, … from the queues in docs/solution-positions.json; null when none) and parked (true when that file parks it; a step takes its record's), each step node's implementedOn and closedOn (the day, in the index host's time zone, it first read implemented or closed on the default branch; null when unknown or not yet), the steps closed in the last 7 days as done nodes, each repository's icon and label (repos), and (F-033-T34) records: each unarchived record of the repositories answered for, with id, repo, recordId, title, kind (B or F), priority, status, steps and stepsDone (its steps implemented, verified or closed). Optional filters: repo, lane, area, target. B-030-T02: part open (every node not done) or done (the done nodes) answers that part only, in pages of at most 1000 nodes by id: nextCursor (null on the last page) is passed back as cursor for the next; total counts the part's nodes; a page's edges are those into its nodes (none in the done part), each with met (its prerequisite is done) and, when met, the prerequisite's title; records come on the first open page only; critical path, slack, lanes and states are computed on the whole graph. Each page is read from the cache as it is then: a rebuild between pages can move a node from one part to the other, so a reader whose updated changed starts again. Without part the whole graph comes at once, until NERV's reader (nerv:F-214-T02) reads the parts.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -87,6 +88,8 @@ export const TOOLS = [
         lane: label('optional runner/lane filter, as in owner, agent, night, codex or gemini'),
         area: label('optional project area filter from step areas, as in frontend or mcp'),
         target: ref,
+        part: { enum: ['open', 'done'], description: 'open or done work only, in pages of at most 1000 nodes' },
+        cursor: { ...ref, description: "the previous page's nextCursor (needs part)" },
       },
       additionalProperties: false,
     },
@@ -165,7 +168,7 @@ function parse(name, args) {
   if (!tool) throw Error(`unknown tool ${name}`);
   const keys = Object.keys(args ?? {});
   if (name === 'work_graph') {
-    const allowed = new Set(['repo', 'lane', 'area', 'target']);
+    const allowed = new Set(['repo', 'lane', 'area', 'target', 'part', 'cursor']);
     const extra = keys.find((k) => !allowed.has(k));
     if (extra) throw Error(`unknown argument ${extra}`);
     const out = {};
@@ -180,6 +183,16 @@ function parse(name, args) {
       if (typeof args.target !== 'string' || !REF.test(args.target))
         throw Error('target must be repo:ID, as in nerv:F-160-T02');
       out.target = args.target;
+    }
+    if (args?.part !== undefined) {
+      if (args.part !== 'open' && args.part !== 'done') throw Error('part must be open or done');
+      out.part = args.part;
+    }
+    if (args?.cursor !== undefined) {
+      if (!out.part) throw Error('cursor needs part');
+      if (typeof args.cursor !== 'string' || !REF.test(args.cursor))
+        throw Error("cursor must be a page's nextCursor, as in nerv:F-160-T02");
+      out.cursor = args.cursor;
     }
     return out;
   }
@@ -793,7 +806,33 @@ export function answer(db, name, args, now = new Date()) {
           stepsDone: own.filter((s) => finished.has(String(s.status).toLowerCase())).length,
         };
       });
-    return { ...head, ...graph, sourceProblems, repos, records };
+    if (!want.part) return { ...head, ...graph, sourceProblems, repos, records };
+    // B-030-T02: one part, by id after the cursor, at most PAGE nodes; the edges into them, met ones titled.
+    const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+    const all = graph.nodes
+      .filter((n) => (n.state === 'done') === (want.part === 'done'))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    const rest = want.cursor ? all.filter((n) => n.id > want.cursor) : all;
+    const nodes = rest.slice(0, PAGE);
+    const mine = new Set(nodes.map((n) => n.id));
+    const edges = graph.edges
+      .filter((e) => mine.has(e.to))
+      .map((e) => {
+        const met = byId.get(e.from)?.state === 'done';
+        return met ? { ...e, met, title: byId.get(e.from).title } : { ...e, met };
+      });
+    const page = {
+      ...head,
+      ...graph,
+      part: want.part,
+      total: all.length,
+      nodes,
+      edges,
+      nextCursor: rest.length > PAGE ? nodes.at(-1).id : null,
+      sourceProblems,
+      repos,
+    };
+    return want.part === 'open' && !want.cursor ? { ...page, records } : page;
   }
   if (name === 'runway') {
     const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
