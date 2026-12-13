@@ -103,7 +103,7 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 ### Known pitfalls
 
 - The live index is a cache of each repository's `main`, fetched every 5 minutes; read its snapshot time before acting on a state. <!-- project -->
-- A component's local checkout can be behind GitHub, and the manifest's checkout paths are relative to the primary checkout `~/Projects/coordinator` (a worktree has no siblings there). The npm scripts read GitHub (`--remote`); a plain `node tools/solution.mjs check` reads local checkouts and says "local checkout, not fetched". <!-- project -->
+- A component's local checkout can be behind GitHub, and the manifest's checkout paths are relative to the primary checkout `~/Projects/NERV/coordinator` (a worktree has no siblings there). The npm scripts read GitHub (`--remote`); a plain `node tools/solution.mjs check` reads local checkouts and says "local checkout, not fetched". <!-- project -->
 
 ## Area notes
 

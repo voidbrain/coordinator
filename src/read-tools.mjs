@@ -140,7 +140,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; read at the commit the backlog rows come from, null when unknown or read from another commit.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; read at the commit the backlog rows come from, null when unknown or read from another commit. F-033-T35: harnessOptIns, each harness opt-in read from the project's .harness.json at the indexed commit (builtViews, jsonRecords, axePerRoute from tools/axe-routes.mjs among its harness files, entities from docs/entities.json, auditEnforced, coverageEnforced, pinnedCiActions, workOrder, estimates): on, off, or absent when the file does not name it; null for a cache from before it.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -999,6 +999,13 @@ function healthOfProjects(c, now, turn) {
       harnessVersion: h?.harness_version ?? null,
       lastAudit: h?.last_audit ?? null,
       bricksVersion: h?.bricks_version ?? null,
+      harnessOptIns: (() => {
+        try {
+          return JSON.parse(h?.harness_opt_ins ?? 'null');
+        } catch {
+          return null;
+        }
+      })(),
     };
     if (h?.template) out.latestRelease = (template && current(template)?.harness_version) ?? null;
     if (reviews.length) out.reviews = reviews;

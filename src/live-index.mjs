@@ -64,8 +64,7 @@ export async function rebuild(db, list, { remote = false } = {}) {
 
 // F-024-T03: one repository rebuilt into a copy of the cache, then moved over it: `build(file)` writes that
 // repository's rows (the builder replaces only its own), and the other repositories' rows stay as they were.
-export async function rebuildOne(db, build) {
-  const next = `${db}.${randomUUID()}.next`;
+export async function rebuildOne(db, build, next = `${db}.${randomUUID()}.next`) {
   mkdirSync(dirname(db), { recursive: true });
   try {
     if (existsSync(db)) copyFileSync(db, next);
