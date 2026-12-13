@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-043-T05",
+  "parent": "F-043",
+  "title": "Solution events from steps that carry the marks field",
+  "goal": "Solution events from steps that carry the marks field",
+  "status": "planned",
+  "acceptance": [
+    "Split from F-043-T02 (2026-12-14): once 🦺 project-harness:F-138-T01 gives steps a marks field, trend_stats events also come from each step that carries it, dated the day the step closed (step dates), with the step as source; tests committed first"
+  ],
+  "dependsOn": [
+    "F-043-T02",
+    "project-harness:F-138-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 376,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

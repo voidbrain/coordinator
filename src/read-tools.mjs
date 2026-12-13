@@ -12,6 +12,7 @@ import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
 import { gapReview } from './gap-review.mjs';
+import { solutionEvents } from './events.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -112,7 +113,7 @@ export const TOOLS = [
   {
     name: 'trend_stats',
     description:
-      'Weekly trends per repository (F-043-T01), per ISO week (key = its Monday, UTC): steps closed (in the week of their last close; a reopened step is out), hours (their baseline agent hours; unestimated counts closed steps without one), accuracy (median of actual against baseline, over the steps that recorded an actual), prs (merged) and leadHours (median open-to-merge hours), and ci (runs on the default branch and on PRs, the share of finished ones that failed, and reruns). A week or a field with no data is absent, never zero; from gives the day each series starts (steps, actual, prs, lead, ci). F-043-T03: audits lists each audit in range from docs/audits/*.audit.json (date, kind, report, areas by result, findings: count, from manifest or report, byClass: confirmed bug, incomplete agreed work, documentation, drift, annotation or other, matched on the class words in the report table), and due each time an area of an enforced audit went past its interval before a report covered it again (landed null while still due); both null without a local clone. Optional filters: repo, weeks (a number, default 12, or all).',
+      'Weekly trends per repository (F-043-T01), per ISO week (key = its Monday, UTC): steps closed (in the week of their last close; a reopened step is out), hours (their baseline agent hours; unestimated counts closed steps without one), accuracy (median of actual against baseline, over the steps that recorded an actual), prs (merged) and leadHours (median open-to-merge hours), and ci (runs on the default branch and on PRs, the share of finished ones that failed, and reruns). A week or a field with no data is absent, never zero; from gives the day each series starts (steps, actual, prs, lead, ci). F-043-T03: audits lists each audit in range from docs/audits/*.audit.json (date, kind, report, areas by result, findings: count, from manifest or report, byClass: confirmed bug, incomplete agreed work, documentation, drift, annotation or other, matched on the class words in the report table), and due each time an area of an enforced audit went past its interval before a report covered it again (landed null while still due); both null without a local clone. F-043-T02: events, oldest first, the dated changes of the solution in range (date, repo or all, kind: rule, format, process, release or tool, title, link, source): docs/solution-events.json of the coordinator, each Harness release tag (project-harness clone) and each commit that changed the .harness.json version of a project (Adopts Harness x); eventProblems names a malformed file, whose entries are then left out. Optional filters: repo (its events and the solution-wide ones), weeks (a number, default 12, or all).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1231,7 +1232,16 @@ function trendStats(c, { repo, weeks }, now, unknown, db) {
     );
     delete repos[s.repo].series;
   }
-  return { weeks, since, repos };
+  // F-043-T02: the solution's events in the range: the coordinator's file (beside its order), Harness tags, adoptions
+  const found = solutionEvents(
+    join(dirname(db), 'clones'),
+    c.sources.filter((x) => x.layout !== 'unreadable'),
+    c.order[0]?.repo,
+  );
+  const events = found.events.filter(
+    (e) => (!since || e.date >= since) && (!repo || e.repo === repo || e.repo === 'all'),
+  );
+  return { weeks, since, repos, events, eventProblems: found.problems };
 }
 
 // F-043-T03: findings are counted by class from the report's findings table (the manifest's findings list, 🦺 Harness
