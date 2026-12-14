@@ -261,6 +261,7 @@ NERV's rules, which bind every producer alike:
 |---|---|---|
 | `probe:<id>:below` or `:above`, probe kind `ph` or `ec` | `warn` | Serious |
 | `feed:<pot>` as `bad` (stopped partway, all switched off) | `bad` | Serious |
+| `timer:<actuatorId>` (a switch left on past its timer, grover:F-028-T02; owner 2026-12-14, F-018-T06: a pump or light left on can do damage) | `warn` | Serious |
 | `probe:<id>:below` or `:above`, kind `air_temperature`, `water_temperature` or `water_level` | `warn` | Minor |
 | `feed:<pot>` as `warn` (an automatic feed refused) | `warn` | Minor |
 | `agent:<id>` (offline) | `bad` | Minor |
