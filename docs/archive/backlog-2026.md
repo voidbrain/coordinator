@@ -10,6 +10,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 0 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 4 | 3 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2064,11 +2065,27 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | **Issue** | `docs/SOLUTION.md` listed components and contracts without one concise picture of how the three loops (🦺 harness = rules for all, 🚦 coordinator = the work of all, 𖣂 nerv = doing over MCP; plus 🧱 bricks = shared UI and 🤖 gauntlet = choosing models on evidence) fit together or a short owner-approved goal list per project. |
 | **Reproduce** | `docs/SOLUTION.md` jumped directly from the intro paragraph to the component contract table. |
 | **Check** | `docs/SOLUTION.md` has a concise "The triple loop" architecture section and a short drafted goal list for every repository derived from their active backlog records; the owner approves or edits the goal lists. |
+### B-028
+
+**Backlog up to date still measures the old BACKLOG.md header or the reconciliation log, so every JSON-record project reads overdue**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-12 in chat, on NERV's Summary: "is it real or still referencing to old md?": src/health.mjs backlogFreshness reads docs/BACKLOG.md's 'Current work ledger, reviewed … against <sha>' header or docs/archive/reconciliation-*.md entries, then counts every later commit outside docs/BACKLOG.md, archive and audits; with records in docs/work/*.json every PR touches docs/work, so all eleven projects read overdue (live index 2026-12-12) whatever their state |
+| **Reproduce** | project_health for nerv: backlog-freshness overdue, last 2026-12-08, evidence docs/archive, though its records are closed by sweep PRs daily |
+| **Check** | Test committed failing first: for a project with docs/work records, the mark counts steps implemented with every named PR merged and not closed (the sweep debt) and the oldest such merge's age, due or overdue by the harness freshness limits; docs/work changes are records, not drift; the BACKLOG.md header path stays only for projects without docs/work |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-14: Owner approval in chat 2026-12-14, "ok goals, refresh"; Project goals refreshed in PR #389. 2026-12-14: `F-028-T02` closed: the owner approved the goal lists in chat, "ok goals, refresh"; ["Project goals"](../SOLUTION.md#project-goals) was refreshed the same day from each repository's active records at `origin/main`: 🗿 Clay and 🏗️ Blueprints added, eleven repositories (not nine), NERV's River, Coding page and API jobs and the Harness's UI-reuse check named, 2 to 3 bullets per project citing record IDs, the draft mark replaced by the dated approval line. 2026-12-02: `F-028-T01` added "The triple loop" and "Project goals (draft for owner approval)" to `docs/SOLUTION.md`. Remaining: `F-028-T02` owner approval of the per-project goal lists. PR / evidence: [#158](https://github.com/voidbrain/coordinator/pull/158); [#389](https://github.com/voidbrain/coordinator/pull/389)
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-12: opened; first step B-028-T01. 2026-12-14: B-028-T01 in review ([#375](https://github.com/voidbrain/coordinator/pull/375))
 
 **Estimates:** No remaining effort.
 
@@ -2080,6 +2097,225 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-02 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
+| Opened | 2026-12-12 |
+| Verification | Pending |
+| Reviewed | 2026-12-12 |
+
+</details>
+
+---
+
+### B-029
+
+**The serve-loop B-009 test fails when the machine is loaded**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | Found 2026-12-13 in the solution health sweep: npm run check:fast failed once on origin/main c8f4baa while ten other repositories ran their checks in parallel: test/serve-loop.test.mjs 'serve keeps polling after a rebuild that never settles' logged 'hub: rebuild timed out' twice and then only 'rebuilt alpha from local clones', so the expected /rebuilt hub, alpha from local clones/ never appeared. Run alone it passed three times out of three. The test depends on the wall-clock timing of child processes. |
+| **Reproduce** | Run npm run check:fast while the machine is busy (several npm ci or test suites at once): the serve-loop test fails on its final log match; alone it passes. |
+| **Check** | B-029-T01: the test waits on the poller's own events (or a generous bounded deadline) instead of a fixed timing window, so it passes under load; a run under parallel load is the evidence. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-13: opened; first step B-029-T01. PR / evidence: [#367](https://github.com/voidbrain/coordinator/pull/367)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### B-030
+
+**The live index stops answering while it rebuilds**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-13 ~23:05: NERV's Workshop says the Coordinator cannot be reached (MCP server 127.0.0.1:7380 did not answer in time); graph, sorties and approvals calls fail. Measured on the live service (pid 86213, main 4d5d3a6): record_lookup 0.06 s, work_graph 54 s (2.3 MB), project_health no answer in 60 s; on a copy of its cache the same answers take 0.3 s, 2 s and 7.6 s. Cause: each repository's rebuild runs in the serving process and its synchronous parts hold the event loop; for nerv alone buildLocal takes 25 s (git archive of 86 MB, readSnapshot 16 s), addHealth 10 s, addStepDates 4.5 s, so a poll over 11 repositories blocks reads for minutes, past NERV's 20 s client timeout. A timed-out rebuild also kept running (seven stale .next copies in the data folder). |
+| **Reproduce** | test/serve-answers.test.mjs: an invented GitHub blocks synchronously for 8 s inside a rebuild; tools/list then took 8053 ms on 95a0807 |
+| **Check** | B-030-T01: each rebuild runs in a worker thread that the rebuildMs bound terminates; tools/list answers within 2 s while a rebuild blocks; B-030-T02: big read tools answer open work first, in pages |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-13: B-030-T01 in review; then the owner fast-forwards and restarts the service 2026-12-14: B-030-T02 in review (#374); B-030-T04 makes the open part the default after nerv:F-214-T02 2026-12-14: B-030-T05 (measured by 𖣂 nerv#1610) builds work_graph once per index snapshot; B-030-T06 makes the cold build fast 2026-12-14: B-030-T06 in review (#381): first work_graph 1.07 s to 0.09 s; B-030-T07 removes the git spawns of project_health, gap_review and trend_stats 2026-12-14: B-030-T04 in review (#383): work_graph without part answers the open part's first page 2026-12-14: B-030-T07 in review (#384): on a copy of the live cache project_health 2.4 s to 0.24 s, gap_review 2 s to 0.22 s, trend_stats 2.5 s to 0.09 s after the first call PR / evidence: [#368](https://github.com/voidbrain/coordinator/pull/368), [#374](https://github.com/voidbrain/coordinator/pull/374), [#380](https://github.com/voidbrain/coordinator/pull/380), [#381](https://github.com/voidbrain/coordinator/pull/381), [#383](https://github.com/voidbrain/coordinator/pull/383), [#384](https://github.com/voidbrain/coordinator/pull/384)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### F-007
+
+**NERV capability coverage in the Gauntlet across both repositories**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | nerv:F-120 waits on domain packs requested from gauntlet-protocol the same day; gauntlet-protocol has no open record for them (gap review, kind 1). |
+| **Reproduce** | nerv F-120 Issue; gauntlet-protocol backlog: no open records on 2026-11-24. |
+| **Check** | The required gauntlet-protocol release and NERV's vendored version are named in docs/SOLUTION.md, and a Gauntlet run of the new NERV cases is linked. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. Coordination only; the packs are gauntlet-protocol's work and the coverage NERV's. The gauntlet-protocol record is a gap-review proposal for the owner (F-003).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | nerv:F-120 |
+| Decisions | — |
+| Opened | 2026-11-24 |
+| Verification | Pending |
+| Reviewed | 2026-11-24 |
+
+</details>
+
+---
+
+### F-033
+
+**Retire SOLUTION-DASHBOARD.md: every section on the live index full page**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-03 in a 𖣂 nerv session: "the final solution has only the live index. yes, all the info in SOLUTION-DASHBOARD working in full page with live data. retire page and procedures". The generated dashboard trails git by hours (coordinator:B-006 refresh) and costs refresh PRs. |
+| **Reproduce** | Compare SOLUTION-DASHBOARD.md with the live screen: the source table and status are live, but the owner view, agent runway, remaining effort, audits/reviews/harness and gap review exist only in the generated file. |
+| **Check** | The live index full page (its own screen) shows every section of SOLUTION-DASHBOARD.md from live data; the owner confirms it; then the file, its scheduled refresh workflow, `solution:refresh`/`dashboard --write` use and this repository's copies of the dashboard procedures are removed and every link points to the live page; 🦺 project-harness:F-122 retires the template side; the decision page (decisions/live-index.md) records that the file view is retired. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. **Section map (F-033-T01, 2026-12-03).** Every section of `docs/SOLUTION-DASHBOARD.md` against the live index today: the screen (`src/screen.mjs`, its own page) and the read tools (`src/read-tools.mjs`). - **Summary** (step T02): live index today: Partly: screen Summary (open records, agent and owner hours in open steps, problems, harness version, last audit). Missing, and the data it needs: Doable agent hours (the runway) and each project's state: step states from dependsOn across repositories. - **Solution order** (step T02): live index today: Served: screen Solution order; `solution_order` tool (F-032). Missing, and the data it needs: The ▶ marker on the next item and each item's Ready, Owner or Waiting state. - **Blocked** (step T02): live index today: Missing (`blocked_by` answers one ID; the screen lists graph problems only). Missing, and the data it needs: Per project, the first block each chain reaches: an owner step, a prerequisite here or in another repository, an unknown prerequisite. - **Nothing to do** (step T02): live index today: Missing. Missing, and the data it needs: Projects with no doable agent work and why, derived from the runway. - **Waiting for the owner** (step T02): live index today: Served: screen section; `waiting_on_me` tool (step, kind, owner hours). Missing, and the data it needs: Record-level owner time beside the steps. - **Agent runway** (step T02): live index today: Missing. Missing, and the data it needs: Agent hours that can run before a block, per project, as the harness views define them. - **Audits, reviews and harness** (step T03): live index today: Partly: Summary has the harness version and the last audit. Missing, and the data it needs: Each audit and periodic review against its interval, and the latest template release to compare with. - **Gap review** (step T04): live index today: Missing. Missing, and the data it needs: The harness gap kinds computed from the cache, as numbered proposals naming the owning repository. - **Open work by repository** (step T02): live index today: Served: screen section (record, title, status, next). Missing, and the data it needs: Each backlog's own order and the Ready, Owner or Waiting state per record. - **Remaining effort** (step T03): live index today: Partly: Summary hours in open steps. Missing, and the data it needs: The Total line across projects. - **Integration outcomes** (step T07): live index today: Missing; not covered by T02 to T04. Missing, and the data it needs: This repository's outcome records with status, human action, effort and component links. - **Component work** (step T07): live index today: Missing; not covered by T02 to T04. Missing, and the data it needs: This repository's component items with status, human action, effort and reviewed date. - **Source and link problems** (step —): live index today: Served: screen Sources and Source problems. Missing, and the data it needs: Nothing. The screen also has Areas and Critical path, which the dashboard does not. 2026-12-09: F-033-T33 waits on 🦺 project-harness:F-134-T01 (opened in project-harness#437; #304): the audit manifest has no findings list yet, which the step says the harness defines first (𖣂 NERV Queue B, batch 2). 2026-12-06: F-033-T32 implemented: project_health reviews carry `runs` (date, result, skills, openFindings; never tokens); skills read null until a review writes a `skills` list in its manifest or receipt; nerv:F-166-T12 can start (#273). 2026-12-06: the owner chose (b) for F-033-T32: NERV reads tokens from its own private usage store; the coordinator serves date, skills used and open findings per run. F-033-T32 can start (#272). 2026-12-05: F-033-T29 implemented (queue 1 batch 5): work_graph serves the steps closed in the last 7 days as done nodes, an archived one from the task file it last had; nerv:F-164-T66 can show them. 2026-12-05: F-033-T31 implemented (queue 1 batch 5): project_health serves `bricksVersion` per project and `latestBricks` (the bricks source's newest `v*` tag; clones now fetch `v*` tags); nerv:F-166-T11 can read it. 2026-12-05: F-033-T30 (category and claims per node, after project-harness:F-127-T01) and F-033-T31 (Bricks version per project in project_health) added from NERV queue 1's report. 2026-12-05: F-033-T28 implemented (work_graph nodes carry implementedOn and closedOn from git history; queue 2 batch 8); nerv:F-164-T66 and F-164-T71 can start; F-033-T29 added: a closed step nothing depends on is not yet a work_graph node, which F-164-T66's Done list needs. 2026-12-05: F-033-T28 added (implementedOn and closedOn per work_graph node), needed by nerv:F-164-T66 and nerv:F-164-T71. 2026-12-05: F-033-T06 implemented (queue 2 batch 6): the dashboard file, its refresh workflow and tools, the solution:refresh and solution:dashboard scripts, the template's dashboard pages (harness F-122) and the screen parts F-033-T02 added are removed; links point to the live index and 𖣂 NERV's Workshop; coordinator:B-013 closed as superseded. Open: F-033-T15 as its step says; the owner removes the now unused REFRESH_TOKEN secret. 2026-12-05: F-033-T27 closed: the live index token reads code-scanning and Dependabot alerts (200, was 403), done by the owner. 2026-12-05: F-033-T25 implemented in #240 (the solution row in project_health); the cadence columns F-033-T20 to F-033-T25 are done, F-033-T27 waits for the owner, coordinator:B-014 for the clone history. 2026-12-05: F-033-T24 implemented in #239 (dependency currency as open Dependabot PRs, merged branches left, owner queue); next F-033-T25. 2026-12-05: F-033-T23 implemented in #238 (CI, reruns, scheduled workflows and alert counts from GitHub); the alert counts read unknown until the owner gives the index's token the alert permissions (F-033-T27); next F-033-T24. 2026-12-05: F-033-T22 implemented in #237 (work-usage measurement and backlog freshness activities); next F-033-T23. 2026-12-05: F-033-T21 implemented in #236 (coverage and estimate calibration activities); next F-033-T22. 2026-12-05: F-033-T20 implemented in #235 on the owner's "t20 event" (project_health `activities`: rule review and behaviour checks, event-driven); next F-033-T21. 2026-12-05: the owner chose option A (F-033-T26 closed); F-033-T17 implemented in #234 (shared-asset kinds in gap_review, declared in .solution.json sharedAssets). 2026-12-05: F-033-T17 waits for the owner's decision F-033-T26 (where shared assets and their skips are declared: A, all in .solution.json, proposed; or B, skips in each component's .harness.json); F-033-T20 notes that the template gives rule review and behaviour checks no interval or dated evidence. 2026-12-05: F-033-T19 implemented (the plan): the cadence columns are F-033-T20 to F-033-T25, about 2 h each; next F-033-T20. 2026-12-05: F-033-T19 added (owner decision in the 𖣂 NERV chat): project-harness:F-105's cadence and evidence table, closed there unbuilt, becomes project_health columns. 2026-12-05: F-033-T14 implemented: gap_review serves all eight gap kinds, the three that need record text read from the index's local clones at the cached commit; notServed names unread repositories. 2026-12-05: F-033-T18 implemented: an implemented step counts 0 remaining hours and holds nothing back. 2026-12-05: F-033-T18 added (from 𖣂 nerv:F-164-T59): implemented steps count no remaining hours in the critical path, earliest starts and runway. 2026-12-05: F-033-T17 added (owner decision in the 𖣂 NERV chat): the shared-asset checks of project-harness:F-103, closed there unbuilt, become a fourth group of gap_review kinds; after F-033-T14. 2026-12-05: F-033-T16 implemented: each project_health review carries `result`, its document path; 𖣂 nerv:F-166-T06 opens it. 2026-12-05: F-033-T16 added (nerv:F-166-T02 hand-off): project_health names each review's result document. 2026-12-04: added F-033-T15 (calendar waits read Waiting until their date, 1 h; after project-harness:F-126) from the owner's question on F-024-T08. 2026-12-04: F-033-T10 implemented: `gap_review` serves five of the eight gap kinds from the cache; the three that need record text are F-033-T14, which F-033-T06 now waits on. 2026-12-04: F-033-T13 implemented: nodes carry `prs` for 𖣂 nerv:F-164-T29. 2026-12-04: F-033-T12 implemented: nodes carry `earliestStart` for 𖣂 nerv:F-164-T35. 2026-12-04: F-033-T11 implemented: work_graph `repos` (icon and label per repository) for 𖣂 nerv:F-164-T34. 2026-12-03, re-scoped (owner: "ok but why are we implementing on a page that will be dismissed?", then "go"): the live index serves data only and 𖣂 nerv renders it (earlier evidence: [archive](evidence-2026.md#f-033-moved-2026-12-04)). 2026-12-04: owner declined a manual 13-section comparison; F-033-T05 is now agent work (section-to-NERV table, gaps as 𖣂 NERV steps). Verification: F-033-T05 (2026-12-04, agent, from the code at main): each SOLUTION-DASHBOARD.md section, the live-index tool that serves it, and the 𖣂 NERV view. Summary: work_stats, work_graph → nerv:F-166-T02 Summary tab (planned). Solution order: solution_order → Order tab (shown). Blocked: runway, work_graph block → nerv:F-164-T31 (planned). Nothing to do: runway → nerv:F-164-T31 (planned). Waiting for the owner: waiting_on_me, work_graph → Your turn list (shown). Agent runway: runway → nerv:F-164-T31 (planned). Audits, reviews and harness: project_health → nerv:F-166-T02 (planned). Gap review: no tool → F-033-T10, then nerv:F-166-T05 (gap, recorded). Open work by repository: work_graph → Workshop graph, tree and list with the repository filter (shown). Remaining effort: work_stats → nerv:F-166-T02 (planned). Integration outcomes and Component work: their records and steps in work_graph and record_document → Workshop and task panel (shown). Source and link problems: work_graph problems, sourceProblems → nerv:F-164-T31 (planned). F-033-T06 waits on F-033-T10, nerv:F-164-T31, nerv:F-166-T02 and nerv:F-166-T05; a browser screenshot of the finished set is taken when they land. PR / evidence: Plan: [#176](https://github.com/voidbrain/coordinator/pull/176); [#253](https://github.com/voidbrain/coordinator/pull/253); [#258](https://github.com/voidbrain/coordinator/pull/258); [#259](https://github.com/voidbrain/coordinator/pull/259); [#260](https://github.com/voidbrain/coordinator/pull/260); [#263](https://github.com/voidbrain/coordinator/pull/263); [#265](https://github.com/voidbrain/coordinator/pull/265); [#266](https://github.com/voidbrain/coordinator/pull/266); [#267](https://github.com/voidbrain/coordinator/pull/267); [#268](https://github.com/voidbrain/coordinator/pull/268)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-03 |
+| Verification | Pending |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+
+### F-043
+
+**Trends: serve speed, accuracy, lead time, CI health and audit results over time, with the solution's events**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-09, NERV owner in chat: "roi, kpi, trends. using steps data and audits results, can we build some graphs about speed / tokens / else? with some keypoints: here new format adopted, here new rule, to visually see". Today work_stats serves merged PRs per day and week (at most 92 days) and open counts; nothing serves step throughput, estimate accuracy, lead time, CI health or audit results over time, and no file names the solution's events (harness releases, rule changes, format adoptions such as the JSON records or merge trains). |
+| **Reproduce** | Call work_stats: it has no series for closed steps, hours, accuracy, CI or audits, and no events. |
+| **Check** | F-043-T01 trend_stats, F-043-T02 the events file served with it, F-043-T03 audit results per repository; each with tests; NERV's F-199 draws them |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-09: opened; first step F-043-T01. 2026-12-14: F-043-T02 in review ([#376](https://github.com/voidbrain/coordinator/pull/376)); its marks source is F-043-T05, after project-harness:F-138-T01 2026-12-14: F-043-T05 in review ([#385](https://github.com/voidbrain/coordinator/pull/385)): events from closed steps that carry marks; back-fill of closed batches, the closing sweep and NERV queues
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-09 |
+| Verification | Pending |
+| Reviewed | 2026-12-09 |
+
+</details>
+
+---
+
+### F-045
+
+**Reconcile Harness v14.0.0 (archive check in CI)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.0.0 (2026-12-14, with 13.2.1) is a major: check:tooling fails while a project carrying tools/archive-recap.mjs has no check:archive-recap CI step; the archive check refuses interleaved record blocks; copied tools changed and adapted pages gain the UI-library bullet and UI families. This repository is on 13.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v14.0.0; CI runs check:archive-recap; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-14: opened; first step F-045-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
