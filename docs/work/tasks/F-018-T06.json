@@ -9,14 +9,15 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "closed",
   "id": "F-018-T06",
   "title": "Owner: choose the night class for Grover timer: alerts",
   "goal": "The owner decides whether a Grover switch-timer alert is Serious or Minor at night",
   "acceptance": [
     "Found 2026-12-06 by NERV queue 2 batch 9: grover:F-028-T02 (grover#108) adds alerts keyed timer:<actuatorId>; the night-class table has no timer: row, so NERV treats them as Serious (nerv:F-122)",
     "🧑 the owner chooses the class for timer: alerts (asked in the NERV chat 2026-12-06); the choice and its date are recorded on F-018",
-    "2026-12-14 (coordinator queue sweep): split into one actor per step as check:work asks; the table row and its test are F-018-T07"
+    "2026-12-14 (coordinator queue sweep): split into one actor per step as check:work asks; the table row and its test are F-018-T07",
+    "Owner 2026-12-14 (relayed by the coordinator session), asked how loud a Grover timer:<actuatorId> alert is at night: \"Serious\"; the reason given to the owner: a pump or light left on can do damage. Closed 2026-12-14: the choice is recorded on F-018; the row is F-018-T07"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,16 +29,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h agent, 0.25 h owner",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-06 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
     "ownerKind": "decision"
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 396
+    }
+  ],
   "areas": [
     "grover-alerts"
   ],
