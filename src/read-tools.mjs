@@ -442,6 +442,9 @@ export function load(db) {
 // B-030-T05: the cache file's snapshot: its identity (a rebuild moves a new file over it) and its SQLite change
 // counter (header bytes 24-27, raised by every write transaction, as noteFetch's in-place write). Read from one open
 // file, before load(): a write that lands between them leaves the cached graph under a key no later read gives.
+// It relies on the default rollback journal (nothing sets journal_mode; WAL does not raise the counter reliably), and
+// it reads the header without a lock: a rolled-back write or a reused inode with a matching counter (not on APFS)
+// could serve a stale graph until the next write, accepted as very unlikely.
 function snapshotOf(db) {
   const fd = openSync(db, 'r');
   try {
@@ -842,8 +845,8 @@ export function answer(db, name, args, now = new Date()) {
         };
       });
     graphBuilds++;
-    const value = deepFreeze({ head, graph, sourceProblems, repos, records });
-    if (cacheKey) graphCache = { key: cacheKey, value };
+    const value = { head, graph, sourceProblems, repos, records };
+    if (cacheKey) graphCache = { key: cacheKey, value: deepFreeze(value) };
     return workGraphPart(value, want);
   }
   if (name === 'runway') {
