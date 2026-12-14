@@ -281,21 +281,23 @@ estimated until the owner asks).
 
 ### Owner decisions (F-027-T03)
 
-- 🧑 Q0. Create 🏗️ Blueprints now, starting with the data and the read tools? Recommended: yes.
-- 🧑 Q1a. Keep the blueprint text (lists, wiring, notes) in a new private GitHub repository, and the big files (STL,
+- ✅ Q0. Create 🏗️ Blueprints now, starting with the data and the read tools? Recommended: yes.
+- ✅ Q1a. Keep the blueprint text (lists, wiring, notes) in a new private GitHub repository, and the big files (STL,
   3MF, STEP, PDFs, photos) in a folder on the Mac, outside Git? Recommended: yes.
-- 🧑 Q1b. Which backup folder gets a copy of the files every night? Recommended: the same one you choose for
+- ✅ Q1b. Which backup folder gets a copy of the files every night? Recommended: the same one you choose for
   FPVBuddy (fpvbuddy:F-016-T02).
-- 🧑 Q2. Once a drone is built from a version, that version stays as it is, and a change makes a new version that
+- ✅ Q2. Once a drone is built from a version, that version stays as it is, and a change makes a new version that
   reuses the parts that did not change? Recommended: yes.
-- 🧑 Q3. No new inventory for now: drone parts are checked against FPVBuddy's spares, and for other parts you note
+- ✅ Q3. No new inventory for now: drone parts are checked against FPVBuddy's spares, and for other parts you note
   how many you own on the list itself? Recommended: yes.
-- 🧑 Q4. "Build it" on an idea proposes the records on a card, you accept each one, and this comes after the first
+- ✅ Q4. "Build it" on an idea proposes the records on a card, you accept each one, and this comes after the first
   blueprint? Recommended: yes.
-- 🧑 Q5. Printing stays in NERV, the file to print comes from the blueprint, and you enter the AOS 5 parts there
+- ✅ Q5. Printing stays in NERV, the file to print comes from the blueprint, and you enter the AOS 5 parts there
   instead of in NERV? Recommended: yes.
-- 🧑 Q6a. A file is never overwritten, and only you can delete one for good, on an approval card? Recommended: yes.
-- 🧑 Q6b. STEP conversion waits until you have a STEP file to use? Recommended: yes.
-- 🧑 Q7. The wiring and a top view first, the assembled 3D view only later? Recommended: yes.
-- 🧑 Q8. Notes, images and sketches on a blueprint page are a Clay board kept in the blueprint's private folder, so
+- ✅ Q6a. A file is never overwritten, and only you can delete one for good, on an approval card? Recommended: yes.
+- ✅ Q6b. STEP conversion waits until you have a STEP file to use? Recommended: yes.
+- ✅ Q7. The wiring and a top view first, the assembled 3D view only later? Recommended: yes.
+- ✅ Q8. Notes, images and sketches on a blueprint page are a Clay board kept in the blueprint's private folder, so
   Blueprints draws no boards of its own? Recommended: yes.
+
+**Answered 2026-12-10, owner in chat: "blueprints all yes"**: Q0 to Q8 as recommended (✅). They are now answered by building it: voidbrain/Blueprints and the private voidbrain/blueprints-data exist, and the plan runs in Blueprints' own backlog, from the format and data store (blueprints:F-001) to the first fixed-wing draft blueprint (blueprints:F-009). Marked 2026-12-14 (`coordinator:F-027-T03`).

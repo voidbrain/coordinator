@@ -4,9 +4,10 @@
   "parent": "F-028",
   "title": "Owner: review and approve per-project goal lists in docs/SOLUTION.md",
   "goal": "Each project's short goal list in docs/SOLUTION.md is owner-approved",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner reviews the drafted goal lists in docs/SOLUTION.md and approves or edits them"
+    "The owner reviews the drafted goal lists in docs/SOLUTION.md and approves or edits them",
+    "2026-12-14, owner in chat: \"ok goals, refresh\": the goal lists are approved and refreshed from each repository active records at origin/main (Clay and Blueprints added, eleven repositories, NERV River, Coding page and API jobs, Harness UI-reuse check), with a dated approval line in docs/SOLUTION.md \"Project goals\""
   ],
   "dependsOn": [
     "F-028-T01"
@@ -29,13 +30,18 @@
   "ownerLink": "docs/SOLUTION.md",
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-02",
-    "ownerHours": 0.25,
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-02 at agent speed. Not a measurement. Closed 2026-12-14: owner approval in chat; refresh at agent speed.",
+    "reviewed": "2026-12-14",
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 389,
+      "note": "approved and refreshed"
+    }
+  ],
   "areas": [
     "solution-planning"
   ]
