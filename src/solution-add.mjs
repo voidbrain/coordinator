@@ -12,6 +12,7 @@ export function addRepository(manifest, { repository, emoji, skip, reason }) {
     repositories = manifest.repositories ?? [];
   if (!/^[a-z][a-z0-9-]*$/.test(id))
     return refuse(`${repository}: its ID ${id} must start with a letter and hold only letters, digits and hyphens`);
+  if (name.length > 40) return refuse(`${repository}: the name is its label, at most 40 characters`);
   if ([manifest, ...repositories].some((r) => r.repository?.toLowerCase() === repository.toLowerCase()))
     return refuse(`${repository} is already in the manifest`);
   if (id === (manifest.id ?? 'solution') || repositories.some((r) => r.id === id))

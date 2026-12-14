@@ -48,6 +48,14 @@ test('add writes the repositories entry: ID from the name, checkout beside the c
   assert.equal(MANIFEST.repositories.length, 1, 'the input manifest is not changed');
 });
 
+test('without a top-level id the coordinator is solution, and that ID is taken', () => {
+  const { id, ...manifest } = MANIFEST;
+  assert.equal(id, 'coordinator');
+  const r = addRepository(manifest, { repository: 'other/solution' });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /ID solution is already/);
+});
+
 test('add with a skip records it on the shared asset with its reason', () => {
   const r = addRepository(MANIFEST, { repository: 'example/Widget', skip: 'kit', reason: 'no screens' });
   assert.equal(r.ok, true);
@@ -67,6 +75,7 @@ test('add refuses an invalid or duplicate name and a skip without its reason', (
     [{ repository: 'other/Alpha' }, /ID alpha is already/],
     [{ repository: 'example/Coordinator' }, /already in the manifest/],
     [{ repository: 'other/coordinator' }, /ID coordinator is already/],
+    [{ repository: `example/${'w'.repeat(41)}` }, /at most 40/],
     [{ repository: 'example/Widget', emoji: ' ' }, /emoji/],
     [{ repository: 'example/Widget', skip: 'kit' }, /--skip and --reason go together/],
     [{ repository: 'example/Widget', reason: 'none' }, /--skip and --reason go together/],
