@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `78a1af1`. Coordinat
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 14.25 h agent + 1.75 h owner across 15 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 14.5 h agent + 1.75 h owner across 16 open steps of 9 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -424,6 +424,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-048-T01: [PR #398](https://github.com/voidbrain/coordinator/pull/398) Harness v14.2.0 reconcile. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### <a id="f-049"></a>[✨ F-049](#top)
+
+**Reconcile Harness 14.2.0 -> 14.2.1**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-049-T01 — Copy the changed files from v14.2.1 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-049-t01"></a>F-049-T01 — Copy the changed files from v14.2.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | one-version | [PR #401](https://github.com/voidbrain/coordinator/pull/401) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-049.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-049-T01: [PR #401](https://github.com/voidbrain/coordinator/pull/401) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
