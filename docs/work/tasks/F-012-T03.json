@@ -4,7 +4,7 @@
   "parent": "F-012",
   "title": "Shared component contract from what the NERV dashboard migration produced",
   "goal": "Once nerv:F-130 has produced them, the components that really repeat (status rows, cards, approval cards, fleet and battery views) are listed with their inputs and outputs",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Each candidate component names where it exists today in NERV, Grover and FPVBuddy and its inputs, outputs and tokens; one used by a single project is left out",
     "Fleet and battery views name the NERV and FPVBuddy data they show",
@@ -35,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: read the migrated NERV components and the matching FPVBuddy and Grover views. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: read the migrated NERV components and the matching FPVBuddy and Grover views. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2,
     "ownerHours": 0
@@ -51,6 +51,10 @@
     {
       "pr": 386,
       "note": "implemented"
+    },
+    {
+      "pr": 399,
+      "note": "closed in the 2026-12-14 closing sweep"
     }
   ]
 }
