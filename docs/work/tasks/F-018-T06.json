@@ -38,7 +38,11 @@
     "estimateAgentHours": 0,
     "ownerKind": "decision"
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 396
+    }
+  ],
   "areas": [
     "grover-alerts"
   ],
