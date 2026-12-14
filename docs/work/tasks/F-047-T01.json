@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "F-046-T01",
-  "parent": "F-046",
+  "id": "F-047-T01",
+  "parent": "F-047",
   "title": "Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp",
   "goal": "Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp",
   "status": "implemented",
@@ -39,6 +39,5 @@
   ],
   "areas": [
     "one-version"
-  ],
-  "relates": []
+  ]
 }
