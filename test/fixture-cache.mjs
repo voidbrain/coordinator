@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { write } from '../tools/backlog-index.mjs';
+import { answer } from '../src/read-tools.mjs';
 
 export const A = 'a'.repeat(40),
   B = 'b'.repeat(40);
@@ -79,4 +80,11 @@ export function cache(t) {
     problems: [{ repo: 'gamma', file: null, message: 'unreadable repository: HTTP 404' }],
   });
   return db;
+}
+
+// B-030-T04: work_graph answers one part at a time; both parts' nodes together, for a test about every node.
+export function bothParts(db, args, now) {
+  const open = answer(db, 'work_graph', { ...args, part: 'open' }, now);
+  const done = answer(db, 'work_graph', { ...args, part: 'done' }, now);
+  return { ...open, nodes: [...open.nodes, ...done.nodes] };
 }

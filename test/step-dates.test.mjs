@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { write } from '../tools/backlog-index.mjs';
-import { answer } from '../src/read-tools.mjs';
+import { bothParts } from './fixture-cache.mjs';
 import { addStepDates } from '../src/step-dates.mjs';
 
 const env = {
@@ -105,7 +105,7 @@ test('work_graph nodes carry the day each step first read implemented and closed
   const db = cache(t, work, sha);
   process.env.TZ = 'Europe/Rome';
   await addStepDates(db, 'alpha', work);
-  const nodes = new Map(answer(db, 'work_graph', {}).nodes.map((n) => [n.id, n]));
+  const nodes = new Map(bothParts(db, {}).nodes.map((n) => [n.id, n]));
   const days = (id) => [nodes.get(id).implementedOn, nodes.get(id).closedOn];
   assert.deepEqual(days('alpha:F-001-T01'), ['2026-12-02', '2026-12-04']);
   assert.deepEqual(days('alpha:F-001-T02'), [null, '2026-12-02'], 'closed straight from planned');
@@ -124,7 +124,7 @@ test('a step that left the tasks folder for the archive is closed on that day', 
 test('a cache with no step dates answers null days', (t) => {
   const { work, sha } = history(t);
   const db = cache(t, work, sha);
-  for (const n of answer(db, 'work_graph', {}).nodes) assert.deepEqual([n.implementedOn, n.closedOn], [null, null]);
+  for (const n of bothParts(db, {}).nodes) assert.deepEqual([n.implementedOn, n.closedOn], [null, null]);
 });
 
 test('a history git cannot read is a problem row, never a throw', async (t) => {
@@ -132,7 +132,7 @@ test('a history git cannot read is a problem row, never a throw', async (t) => {
   const db = cache(t, work, sha);
   rmSync(join(work, '.git'), { recursive: true, force: true });
   assert.equal((await addStepDates(db, 'alpha', work)).size, 0);
-  assert.match(answer(db, 'work_graph', {}).sourceProblems.at(-1).message, /^step days could not be read/);
+  assert.match(bothParts(db, {}).sourceProblems.at(-1).message, /^step days could not be read/);
 });
 
 // F-033-T29: the steps closed in the last 7 days are done nodes even when nothing depends on them; an archived one
@@ -183,9 +183,9 @@ test('F-033-T29: work_graph serves the steps closed in the last 7 days as done n
   );
   process.env.TZ = 'Europe/Rome';
   const now = new Date('2026-12-05T12:00:00Z');
-  const before = answer(db, 'work_graph', {}, now);
+  const before = bothParts(db, {}, now);
   await addStepDates(db, 'alpha', work);
-  const g = answer(db, 'work_graph', {}, now);
+  const g = bothParts(db, {}, now);
   const nodes = new Map(g.nodes.map((n) => [n.id, n]));
   assert.equal(nodes.get('alpha:F-001-T06')?.state, 'done', 'closed 2 days ago, nothing depends on it');
   assert.equal(nodes.get('alpha:F-001-T06').closedOn, '2026-12-03');
@@ -197,8 +197,8 @@ test('F-033-T29: work_graph serves the steps closed in the last 7 days as done n
   assert.deepEqual(g.criticalPath, before.criticalPath);
   // filters apply to them as to other nodes
   assert.equal(
-    answer(db, 'work_graph', { lane: 'owner' }, now).nodes.some((n) => n.state === 'done'),
+    bothParts(db, { lane: 'owner' }, now).nodes.some((n) => n.state === 'done'),
     false,
   );
-  assert.ok(answer(db, 'work_graph', { repo: 'alpha' }, now).nodes.some((n) => n.id === 'alpha:F-001-T08'));
+  assert.ok(bothParts(db, { repo: 'alpha' }, now).nodes.some((n) => n.id === 'alpha:F-001-T08'));
 });

@@ -10,10 +10,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
-import { cache } from './fixture-cache.mjs';
+import { bothParts, cache } from './fixture-cache.mjs';
 import { localReader } from '../src/health.mjs';
 import { addAreas } from '../src/areas.mjs';
-import { answer } from '../src/read-tools.mjs';
 
 const map = parseMacroAreas(
   JSON.stringify({
@@ -161,7 +160,7 @@ test('F-038-T01: docs/macro-areas.json is read into the index and served on work
   git('add', '.');
   git('-c', 'user.name=f', '-c', 'user.email=f@example.invalid', 'commit', '-qm', 'fixture');
   await addAreas(db, 'alpha', () => localReader(dir, git('rev-parse', 'HEAD')));
-  const g = answer(db, 'work_graph', {}, new Date('2026-12-07T00:00:00Z'));
+  const g = bothParts(db, {}, new Date('2026-12-07T00:00:00Z'));
   const alpha = g.nodes.filter((n) => n.repo === 'alpha');
   assert.equal(alpha.find((n) => n.id === 'alpha:F-001-T01').macroArea, 'ui');
   assert.ok(alpha.filter((n) => n.id !== 'alpha:F-001-T01').every((n) => n.macroArea === 'ops'));
