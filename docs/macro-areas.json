@@ -25,6 +25,7 @@
   "repositories": {
     "bricks": "ui-bricks",
     "clay": "ui-bricks",
+    "blocks": "domain-hardware",
     "blueprints": "domain-hardware",
     "grover": "domain-hardware",
     "fpvbuddy": "domain-hardware",
