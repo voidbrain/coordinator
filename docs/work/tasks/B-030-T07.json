@@ -4,7 +4,7 @@
   "parent": "B-030",
   "title": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
   "goal": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Found by B-030-T06 (CPU profile on a copy of the live cache, 2026-12-14): after the row scans were indexed, project_health still takes ~880 ms, gap_review ~640 ms and trend_stats ~1040 ms on every call, and 0.5-0.9 s of each is spawnSync of git (recordTexts' cat-file per repository, trend_stats' audit reads), not the answer's own computation",
     "The clone files these answers read are read once per index snapshot (or precomputed by the rebuild worker) and reused; answers stay byte-identical (a test, and a comparison on a copy of the live cache in the PR); each answers in under 300 ms there after the first call"
