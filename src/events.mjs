@@ -4,7 +4,7 @@
 // at the indexed commit.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 export const EVENTS_FILE = 'docs/solution-events.json';
 const KINDS = ['rule', 'format', 'process', 'release', 'tool'];
@@ -48,12 +48,70 @@ const git = (clone, args) => {
 // Every event, oldest first, and the file's problems. `sources` are the cache's rows, `hub` the coordinator's repo id.
 // They depend only on the indexed commits, so the last answer is kept until a commit changes (review of #376).
 let memo = { key: null, value: null };
-export function solutionEvents(clones, sources, hub) {
-  const key = JSON.stringify([clones, hub, sources.map((s) => [s.repo, s.commit_sha])]);
-  if (memo.key !== key) memo = { key, value: readEvents(clones, sources, hub) };
+// F-043-T05: `stepDates` are the cache's step_dates rows, also derived from the indexed commits; their count is in the
+// key so an answer read before they were filled is not kept (review of #385).
+export function solutionEvents(clones, sources, hub, stepDates = []) {
+  const key = JSON.stringify([clones, hub, sources.map((s) => [s.repo, s.commit_sha]), stepDates.length]);
+  if (memo.key !== key) memo = { key, value: readEvents(clones, sources, hub, stepDates) };
   return memo.value;
 }
-function readEvents(clones, sources, hub) {
+
+// F-043-T05: each closed step that carries project-harness F-138's marks is an event on the day it last closed, the
+// step its source: its marks from its task file at the indexed commit, or from the JSON an archived step's file last
+// held (step_dates.task). A step not closed yet waits; a marks of the wrong shape is a problem line.
+const TASKS = 'docs/work/tasks';
+function markedSteps(clone, s, dates, problems) {
+  const closed = dates.filter((d) => d.repo === s.repo && (d.last_closed_on ?? d.closed_on));
+  if (!closed.length) return [];
+  const texts = new Map(closed.filter((d) => d.task).map((d) => [d.id, { text: d.task, link: null }]));
+  // git grep exits 1 when nothing matches, read as none
+  for (const line of (git(clone, ['grep', '-l', '-F', '"marks"', s.commit_sha, '--', TASKS]) ?? '').split('\n')) {
+    const path = line.slice(s.commit_sha.length + 1);
+    if (!path.endsWith('.json')) continue;
+    const text = git(clone, ['show', `${s.commit_sha}:${path}`]);
+    if (text !== null)
+      texts.set(basename(path, '.json'), {
+        text,
+        link: `https://github.com/${s.owner_name}/blob/${s.commit_sha}/${path}`,
+      });
+  }
+  const events = [];
+  for (const d of closed) {
+    const found = texts.get(d.id);
+    if (!found?.text.includes('"marks"')) continue;
+    let marks;
+    try {
+      marks = JSON.parse(found.text).marks;
+    } catch {
+      continue; // a task file that does not parse is the backlog checks' to report
+    }
+    if (marks === undefined) continue;
+    const label = marks?.label;
+    if (
+      !KINDS.includes(marks?.kind) ||
+      typeof label !== 'string' ||
+      !label.trim() ||
+      [...label].length > 120 ||
+      /[|\n]/.test(label)
+    ) {
+      problems.push(
+        `${s.repo}:${d.id}: marks must be {"kind": rule, format, process, release or tool, "label": one line of at most 120 characters}`,
+      );
+      continue;
+    }
+    events.push({
+      date: d.last_closed_on ?? d.closed_on,
+      repo: s.repo,
+      kind: marks.kind,
+      title: label,
+      link: found.link,
+      source: `${s.repo}:${d.id}`,
+    });
+  }
+  return events;
+}
+
+function readEvents(clones, sources, hub, stepDates) {
   const events = [],
     problems = [];
   const cloneOf = (s) => {
@@ -95,6 +153,10 @@ function readEvents(clones, sources, hub) {
         source: `${HARNESS} tag ${tag}`,
       });
     }
+  for (const s of sources) {
+    const clone = cloneOf(s);
+    if (clone) events.push(...markedSteps(clone, s, stepDates, problems));
+  }
   for (const s of sources) {
     const clone = s.repo === HARNESS ? null : cloneOf(s); // the template's own version is its release, above
     if (!clone) continue;
