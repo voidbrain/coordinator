@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `a0f780b`. Backlog r
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 19 h agent + 2.25 h owner across 18 open steps of 9 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 19.5 h agent + 2.25 h owner across 19 open steps of 10 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -495,6 +495,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-046-T01: [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### <a id="f-047"></a>[✨ F-047](#top)
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-047-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-047-t01"></a>F-047-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | one-version | [PR #391](https://github.com/voidbrain/coordinator/pull/391) Harness v14.1.0 reconcile |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-047.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-047-T01: [PR #391](https://github.com/voidbrain/coordinator/pull/391) Harness v14.1.0 reconcile. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
