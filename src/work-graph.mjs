@@ -5,6 +5,18 @@
 
 import { macroAreaOf } from './macro-areas.mjs';
 
+// B-030-T06: rows grouped by a key, each group in the rows' order, so a lookup returns what a filter over every row did.
+export const groupBy = (rows, keyOf) => {
+  const m = new Map();
+  for (const r of rows) {
+    const k = keyOf(r);
+    const list = m.get(k);
+    if (list) list.push(r);
+    else m.set(k, [r]);
+  }
+  return m;
+};
+
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 // F-033-T30: the step categories (project-harness F-127) a coding agent runs; the owner's own categories.
 const AGENT_CATEGORIES = new Set(['code', 'docs', 'research']);
