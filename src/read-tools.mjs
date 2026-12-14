@@ -255,14 +255,30 @@ function parse(name, args) {
   return { repo: m[1], id: m[2] };
 }
 
+// B-030-T07: git reads of the local clones, counted so a test can tell a kept read from a new one, and kept until the
+// cache's snapshot changes. Every read names a commit, whose files never change; the snapshot only bounds the memo.
+export let cloneReads = 0;
+let cloneMemo = { snapshot: null, out: new Map() };
+function cloneGit(clone, args, input = '') {
+  const key = JSON.stringify([clone, args, input]);
+  if (!cloneMemo.out.has(key)) {
+    cloneReads++;
+    cloneMemo.out.set(
+      key,
+      execFileSync('git', ['-C', clone, ...args], {
+        input,
+        stdio: ['pipe', 'pipe', 'ignore'],
+        maxBuffer: 256 * 1024 * 1024,
+      }),
+    );
+  }
+  return cloneMemo.out.get(key);
+}
+
 // Every row the tools read, in one pass over the small cache.
 // F-033-T14: files of one clone at one commit, by path, in one `git cat-file --batch`; a path not there is left out.
 function filesAt(clone, commit, paths) {
-  const out = execFileSync('git', ['-C', clone, 'cat-file', '--batch'], {
-    input: paths.map((p) => `${commit}:${p}\n`).join(''),
-    stdio: ['pipe', 'pipe', 'ignore'],
-    maxBuffer: 256 * 1024 * 1024,
-  });
+  const out = cloneGit(clone, ['cat-file', '--batch'], paths.map((p) => `${commit}:${p}\n`).join(''));
   const files = new Map();
   let at = 0;
   for (const p of paths) {
@@ -278,10 +294,8 @@ function filesAt(clone, commit, paths) {
 
 // F-036-T03: the ideas of one clone at one commit (docs/ideas/*.md, not its README), by path.
 function ideaFiles(clone, commit) {
-  const names = execFileSync('git', ['-C', clone, 'ls-tree', '--name-only', commit, 'docs/ideas/'], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-  })
+  const names = cloneGit(clone, ['ls-tree', '--name-only', commit, 'docs/ideas/'])
+    .toString('utf8')
     .split('\n')
     .filter((n) => n.endsWith('.md') && n !== 'docs/ideas/README.md');
   return filesAt(clone, commit, names);
@@ -470,10 +484,13 @@ const deepFreeze = (v) => {
 
 export function answer(db, name, args, now = new Date()) {
   const want = parse(name, args);
+  const snapshot = existsSync(db) ? snapshotOf(db) : null;
+  // B-030-T07: a new snapshot starts the clone reads afresh.
+  if (snapshot !== cloneMemo.snapshot) cloneMemo = { snapshot, out: new Map() };
   // B-030-T05: an unfiltered work_graph is answered from the graph built for this snapshot and day, when there is one.
   const cacheKey =
-    name === 'work_graph' && !want.repo && !want.lane && !want.area && !want.target && existsSync(db)
-      ? `${snapshotOf(db)}|${localDay(now)}`
+    name === 'work_graph' && !want.repo && !want.lane && !want.area && !want.target && snapshot
+      ? `${snapshot}|${localDay(now)}`
       : null;
   if (cacheKey && graphCache?.key === cacheKey) return workGraphPart(graphCache.value, want);
   const c = load(db);
@@ -1321,10 +1338,8 @@ function findingClasses(text) {
 }
 
 function auditsOf(clone, commit, since, now) {
-  const names = execFileSync('git', ['-C', clone, 'ls-tree', '--name-only', commit, 'docs/audits/'], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-  })
+  const names = cloneGit(clone, ['ls-tree', '--name-only', commit, 'docs/audits/'])
+    .toString('utf8')
     .split('\n')
     .filter((n) => /^docs\/audits\/\d{4}-\d{2}-\d{2}[^/]*\.audit\.json$/.test(n));
   const files = filesAt(clone, commit, [...names, '.harness.json']);
