@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-030-T06",
+  "parent": "B-030",
+  "title": "work_graph's cold build answers in under 300 ms: index PRs and steps by item instead of scanning per node",
+  "goal": "work_graph's cold build answers in under 300 ms: index PRs and steps by item instead of scanning per node",
+  "status": "planned",
+  "acceptance": [
+    "Found by B-030-T05 (profile on a copy of the live cache, 2026-12-14): of the 1.1 s a cold work_graph takes, buildWorkGraph is 28 ms; most is answer()'s prs(row), which filters every PR row for each node, and the records list, which filters every step for each record",
+    "PRs and steps are looked up through maps built once per answer; every read tool's answers stay byte-identical (a test, and a comparison on a copy of the live cache in the PR); the first work_graph after a rebuild answers in under 300 ms there"
+  ],
+  "dependsOn": [
+    "B-030-T05"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}

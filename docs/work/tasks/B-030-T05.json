@@ -4,13 +4,14 @@
   "parent": "B-030",
   "title": "work_graph builds its graph once per index snapshot and reuses it for every part and page",
   "goal": "work_graph builds its graph once per index snapshot and reuses it for every part and page",
-  "status": "in-progress",
+  "status": "implemented",
   "acceptance": [
     "Measured 2026-12-14 by 𖣂 nerv#1610 (nerv:F-214, open-first Workshop) against the live index: every work_graph call costs about 1.1 s whatever its size, because the graph is rebuilt on each call; NERV's open-first draw took 2266 ms for two open pages against 1137 ms for the whole answer, then the done part about 1094 ms later, and NERV's readers now make 3 calls instead of 1",
     "work_graph builds the unfiltered graph once per index snapshot and reuses it for the whole answer and every part and page until a rebuild changes the snapshot; the cache key is the snapshot (the cache file and its SQLite change counter) and the local day the answer depends on, never a time to live; one cached graph, not one per caller",
     "Answers stay byte-identical to today's: a test compares cached and freshly built answers, and the PR compares origin/main's and the new answers on a copy of the live cache",
     "Open page 1 answers in well under 300 ms after the first build, measured on a copy of ~/.coordinator-index/index.sqlite before and after, numbers in the PR",
-    "A test committed failing first counts graph builds across part calls (timing-independent) and shows a rebuild, an in-place write and a new day each build again"
+    "A test committed failing first counts graph builds across part calls (timing-independent) and shows a rebuild, an in-place write and a new day each build again",
+    "2026-12-14, implemented: test/work-graph-cache.test.mjs committed failing first (2 of 6 failed on 2f1b5bf: 5 builds for 5 calls, a filtered call evicting nothing to evict); answer() keeps one unfiltered work_graph (head, graph, sourceProblems, repos, records, deep-frozen) under the key cache file dev:inode + SQLite change counter + local day, read before load(); filtered calls (repo, lane, area, target) build as before and leave it in place; the whole answer and the parts are cut from it by the same code. On a copy of the live cache (1725-node graph): origin/main whole 1113 ms, open page 1 1080 ms, open page 2 1076 ms, done 1054 ms; with this step the first call 1067 ms, then open page 1 1 ms, page 2 0 ms, done 0 ms, whole 0 ms (7 ms for open page 1 with the MCP reply's JSON); all six answers byte-identical to origin/main's. Found: the cold build's 1.1 s is mostly prs() and the records' per-node linear scans, not buildWorkGraph (28 ms): B-030-T06"
   ],
   "dependsOn": [
     "B-030-T02"
