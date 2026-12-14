@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T02:25:02.546Z",
+  "reviewed": "2026-12-14T02:32:37.783Z",
   "policy": "c9570a34ab0c7e4f1274fe37802a6eff8e7edfb8266c98f0cec7119533729b2b",
   "inputs": {
-    "AGENTS.md": "4998ee799cdef72fe240b7e56ed362027e129b8f50a616d864b67f0026c671ae",
+    "AGENTS.md": "a0a957c35627639e89aff603282d060d48ed89f889174091f51e28e9d899a38b",
     "docs/BACKLOG-RULES.md": "265f9156aa5cf7286068fdc3aa121173a0451b4d81e2e7442e88c8e601809772",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
@@ -95,9 +95,10 @@
   },
   "outcomes": [
     {
-      "kind": "none",
-      "disposition": "no-change",
-      "evidence": "Harness 14.0.0 reconcile: the changed inputs carry the template's diffs (AGENTS UI-library bullet, steps.md categories and marks, audit.md, angular.md); no project-owned rule, tool or skill change beyond the template"
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/archive-recap.mjs",
+      "evidence": "2026-12-14 (F-045-T01): Harness reconcile v13.2.0 -> v14.0.0 (13.2.1 included): copied files byte-identical to the v14.0.0 tag (check-harness), template diffs carried into the adapted pages, CI runs check:archive-recap (F-135-T01); no interleaved archive block"
     }
   ]
 }

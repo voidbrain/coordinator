@@ -1,6 +1,6 @@
 # Coordinator style guide
 
-How this repository's documents and generated views are written. The coordinator has no UI: its pages are Markdown read on GitHub. When this guide and a generator disagree, the generator is what ships: fix whichever is wrong and record the discrepancy in the backlog if it is not fixed in the same change.
+How this repository's documents and generated views are written. Its pages are Markdown read on GitHub; its one HTML page is the live index's screen (`src/screen.mjs`, F-024-T05). When this guide and a generator disagree, the generator is what ships: fix whichever is wrong and record the discrepancy in the backlog if it is not fixed in the same change.
 
 The reader is the owner, scanning what every project needs next. Pages lead with what to do, then the detail behind it.
 
@@ -16,6 +16,16 @@ This guide governs repository writing and the generated views; [Backlog rules](B
 - Projects are shown with their emoji from `.solution.json`: 🚦 coordinator (this repository; 🧭 until the owner decision of 2026-11-25), 𖣂 nerv, 🤖 gauntlet-protocol, 🦺 project-harness, 🚁 fpvbuddy, 🪴 grover.
 - References are always repository-qualified: `nerv:B-124`, `grover:F-003`, `coordinator:F-002` for this repository's own records, set by `id` in `.solution.json` (owner decision 2026-11-26: "NO! it's Coordinator"; older text and the archives say `solution:F-002`).
 - Hours as the owning backlog states them (`3.5 h agent + 1 h owner`); dates as `2026-11-24`; snapshot times in UTC ISO 8601.
+
+## UI families
+
+<!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
+
+The live index's screen (`src/screen.mjs`) is one server-rendered HTML page styled with 🧱 Bricks' framework-free layer (tokens, base theme, foundations); Bricks keeps the family list.
+
+| Family | Shared part | Sizes or variants | Local exceptions (reason) |
+|---|---|---|---|
+| Every family on the screen | Bricks tokens and foundations | — | Local HTML in `src/screen.mjs`: Bricks' components are Angular and the screen is framework-free (F-024-T05) |
 
 ## Generated views
 
