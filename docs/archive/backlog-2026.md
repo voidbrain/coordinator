@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 3 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2330,6 +2330,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
+
+</details>
+
+---
+
+### F-027
+
+**Project ideas: evaluate before they become work**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Evaluations merged on green CI in #157 (F-027-T01, T02, T04), #331 (T05) and #339 (T06); owner decisions on every idea recorded in F-027-T03 (#331, #333, #340, #389 and this records PR, 2026-12-14): Blueprints created, J. F. Sebastian Army confirmed, small robots, solar wing and water drone kept as ideas.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-11-29 in the 𖣂 nerv chat: "new section, sort of notes, projects i'd like to build", with two ideas and a request to evaluate feasibility, effort, price, buy or build, the best way and a bill of materials. The notes are in [docs/ideas](../ideas/README.md); no repository owns these projects yet. |
+| **Reproduce** | Before this record no page held the owner's build ideas. |
+| **Check** | One written evaluation per idea in docs/ideas (feasibility, effort, cost range in EUR with sources, buy or build, recommended approach, bill of materials marking parts the owner already has, risks and legal limits), and the owner's decision per idea: drop, keep as an idea, or open work in a named repository. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Evaluations merged on green CI in #157 (F-027-T01, T02, T04), #331 (T05) and #339 (T06); owner decisions on every idea recorded in F-027-T03 (#331, #333, #340, #389 and this records PR, 2026-12-14): Blueprints created, J. F. Sebastian Army confirmed, small robots, solar wing and water drone kept as ideas. 2026-12-14: `F-027-T03` closed, every idea decided. Owner in chat: small robots, "Duck and beni 2 different ideas so choosing duck dont dump beni or equivalent." (read as two ideas, both kept: the robot duck for a future 👺 J. F. Sebastian Army simulator project, and the camera robot, Beni bought or an equivalent such as a DIY wheeled-leg; the self-balancing robot stays the cheap build; an interpretation, cheap to change); solar patrol wing, "Keep as idea: the Gremlin is Stage 1; revisit solar after it flies" (blueprints:F-009); water drone, "Keep as idea; underwater, probably CPS 5 or fork from it". 🏗️ Blueprints and 👺 J. F. Sebastian Army were decided earlier and are in their own repositories or records. 2026-12-14: owner in chat, "Worlds as code ok" and "ok sebastian, with openbando sites": 👺's simulators, generator and worlds as code confirmed; real places come from 🏚️ OpenBando's site models (openbando:F-064, [openbando#327](https://github.com/voidbrain/openbando/pull/327)) instead of heightmaps ([the idea page](../ideas/jf-sebastian-army.md#owner-decision-2026-12-14-worlds-as-code-openbando-sites)); 🏗️ Blueprints' Q0 to Q8 marked answered by building it (blueprints:F-001 to F-009). 2026-12-10: implemented `F-027-T06` ([docs/ideas/jf-sebastian-army.md](../ideas/jf-sebastian-army.md), "Evaluation (F-027-T06, 2026-12-10)"): MuJoCo native on the Mac for ground and training, Gazebo Harmonic with ArduPilot SITL headless in Docker for air and water from phase 3, no Betaflight SITL; MJCF and SDF from one generator fed by 🏗️ Blueprints; phase 1 the self-balancing robot in simulation; a Node 24 TypeScript and Python repository; first records proposed, 26 h agent and 1.5 h owner, nothing created before the owner decides. 2026-12-10: completed `F-027-T05` ([docs/ideas/blueprints.md](../ideas/blueprints.md), "Evaluation (F-027-T05, 2026-12-10)"): create 🏗️ Blueprints small first (data and read tools before the page), text in a private repository and files outside Git by hash, F-121 stays in NERV with its part data read from Blueprints, notes and sketches from 🗿 Clay; first records proposed for six repositories, 34.5 h agent and 2.5 h owner, nothing created before the owner decides. 2026-12-05: owner in a NERV chat, "this will be the right moment to create Blueprints project": F-027-T05 (evaluate Blueprints) starts now, AOS 5 v5.1 with three builds as its first case. 2026-12-02, owner in chat: split the ideas into (a) manual and autonomous flying wing, (b) solar maybe later, (d) robot duck, (e) self-balancing wheeled-leg robot; the water drone is underwater (like the CPS drone 5). The per-idea decision (build, keep, drop) is still F-027-T03. 2026-12-02: completed `F-027-T01` (`docs/ideas/water-drone.md`), `F-027-T02` (`docs/ideas/solar-patrol-wing.md`, covering Stage 1 simple Gremlin 640 mm + DJI O3/O4 vs WiFiLink 2, full brief physics/packing/FC-flash audit, airframe comparison including wider 360 mm center pod, and ENAC/EASA rules), and `F-027-T04` (`docs/ideas/camera-robots.md`, Beni, Diablo, Printables #1533590, XGO-Duck / Open Duck Mini v2). Remaining: `F-027-T03` owner decisions (plus confirming "CPS drone 5" = CPSdrone CPS 5 / CPS 3 and whether the solar wing brief had sections after section 5). PR / evidence: [#161](https://github.com/voidbrain/coordinator/pull/161) (plan); [#157](https://github.com/voidbrain/coordinator/pull/157) (F-027-T01, T02, T04 evaluations); [#149](https://github.com/voidbrain/coordinator/pull/149) (robots, simple wing); Plan: [#146](https://github.com/voidbrain/coordinator/pull/146); [#261](https://github.com/voidbrain/coordinator/pull/261); [#331](https://github.com/voidbrain/coordinator/pull/331) (F-027-T05 evaluation); [#339](https://github.com/voidbrain/coordinator/pull/339) (F-027-T06 evaluation); [#389](https://github.com/voidbrain/coordinator/pull/389)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-29 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
 
