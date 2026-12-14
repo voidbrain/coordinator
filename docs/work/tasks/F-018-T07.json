@@ -9,7 +9,7 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "implemented",
+  "status": "closed",
   "id": "F-018-T07",
   "title": "Add the timer: row to the night-class table with the owner's class",
   "goal": "A Grover switch-timer alert reaches the owner at the night class the owner chose, not the Serious fallback",
@@ -31,7 +31,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-06 at agent speed (split from F-018-T06 2026-12-14). Not a measurement.",
+    "basis": "Estimated 2026-12-06 at agent speed (split from F-018-T06 2026-12-14). Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-12-14",
     "agentHours": 0,
     "baselineAgentHours": 0.5,
