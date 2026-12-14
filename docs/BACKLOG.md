@@ -1,63 +1,15 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 14 December 2026 against main `810cfe7`. PRs #388, #389, #390 merged on green CI. #388: no record; #389: F-018, F-027, F-028; #390: F-046. Records PR #392: F-027-T03 and F-027 close, every idea decided.
+Current work ledger, reviewed 14 December 2026 against main `78a1af1`. Coordinator queue closing sweep [#394](https://github.com/voidbrain/coordinator/pull/394), records only. PRs #391, #392, #393 merged on green CI (main CI green at 78a1af1); #391: F-047; #392: F-027; #393: named in the entry above.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 19.5 h agent + 2 h owner across 18 open steps of 9 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 19.5 h agent + 2 h owner across 16 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
-
-### <a id="b-016"></a>[🐞 B-016](#top)
-
-**check:archive-recap fails on main, and CI does not run it**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | 2026-12-07, seen while checking F-033-T30: `npm run check:archive-recap` reports "Archive recaps differ in 1 file(s)" on main; no workflow runs it, so main stays green. |
-| **Reproduce** | On main: `npm run check:archive-recap`. |
-| **Check** | B-016-T01: the recap is regenerated with `node tools/archive-recap.mjs`, the check passes, and CI runs it so drift fails a PR. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-016-t01"></a>B-016-T01 — Regenerate the archive recap and run its check in CI | 0.5 h | 0 h | Verified | [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-016.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-016-T01: [PR #281](https://github.com/voidbrain/coordinator/pull/281); [PR #308](https://github.com/voidbrain/coordinator/pull/308); [PR #319](https://github.com/voidbrain/coordinator/pull/319) batch 9; [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-07 |
-| Verification | Pending |
-| Reviewed | 2026-12-07 |
-
-</details>
-
----
 
 ### <a id="f-006"></a>[✨ F-006](#top)
 
@@ -161,9 +113,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | 🤖 | — | 🤔 |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
 
-💻 **→** Next: F-018-T06 — Night class for Grover timer: alerts (Planned).
+🧑 **→** Next: [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) F-018-T06 — Owner: choose the night class for Grover timer: alerts (Planned).
 
 | | |
 |---|---|
@@ -173,10 +125,11 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-018-t06"></a>F-018-T06 — Night class for Grover timer: alerts | 0.5 h | 0 h | 0.5 h agent + 0.25 h owner | Planned | grover-alerts | 🤖 [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) | — |
-| 🟢 Small | **Total** | 5 h | 0 h (0 of 6 steps recorded) | 0.5 h agent + 0.25 h owner | 5 of 6 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-018-t06"></a>F-018-T06 — Owner: choose the night class for Grover timer: alerts | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-018-T07](#f-018-t07) | grover-alerts | [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) | — |
+| 🟢 Small | <a id="f-018-t07"></a>F-018-T07 — Add the timer: row to the night-class table with the owner's class | 0.5 h | 0 h | 0.5 h | Planned | [F-018-T06](#f-018-t06) | — | grover-alerts | ⏳ 🤖 | — |
+| 🟢 Small | **Total** | 5 h | 0 h (0 of 7 steps recorded) | 0.5 h agent + 0.25 h owner | 5 of 7 completed | | | | | |
 
 <details><summary>Done steps (5)</summary>
 
@@ -381,14 +334,14 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | PRs |
 |---|---|---|---|---|---|---|
-| 🟢 Small | **Total** | 5 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
+| — | **Total** | 5 h | 0 h (0 of 3 steps recorded) | 0 h | 3 of 3 completed | |
 
 <details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — The cross-project audit and gap review have an interval and come due | 0.5 h | 0 h | Verified | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review; [PR #369](https://github.com/voidbrain/coordinator/pull/369) full audit |
-| 🟢 Small | <a id="f-039-t02"></a>F-039-T02 — Run the cross-project audit and gap review now | 2.5 h | 0 h | Verified | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile |
+| — | <a id="f-039-t01"></a>F-039-T01 — The cross-project audit and gap review have an interval and come due | 0.5 h | 0 h | Completed | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review; [PR #369](https://github.com/voidbrain/coordinator/pull/369) full audit; [PR #394](https://github.com/voidbrain/coordinator/pull/394) closing sweep |
+| — | <a id="f-039-t02"></a>F-039-T02 — Run the cross-project audit and gap review now | 2.5 h | 0 h | Completed | [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #394](https://github.com/voidbrain/coordinator/pull/394) closing sweep |
 | — | <a id="f-039-t03"></a>F-039-T03 — Run the cross-project audit and gap review of 2026-12-13 | 2 h | 0 h | Completed | [PR #364](https://github.com/voidbrain/coordinator/pull/364); [PR #365](https://github.com/voidbrain/coordinator/pull/365) proposal 8 answered; [PR #366](https://github.com/voidbrain/coordinator/pull/366) queue sweep: proposals 17 and the rest answered, closed |
 
 </details>
@@ -400,7 +353,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-039-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review; [PR #369](https://github.com/voidbrain/coordinator/pull/369) full audit · F-039-T02: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile · F-039-T03: [PR #364](https://github.com/voidbrain/coordinator/pull/364); [PR #365](https://github.com/voidbrain/coordinator/pull/365) proposal 8 answered; [PR #366](https://github.com/voidbrain/coordinator/pull/366) queue sweep: proposals 17 and the rest answered, closed. — |
+| PR / evidence | Steps: F-039-T01: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #284](https://github.com/voidbrain/coordinator/pull/284); [PR #290](https://github.com/voidbrain/coordinator/pull/290); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #351](https://github.com/voidbrain/coordinator/pull/351) 2026-12-11 fresh-context review; [PR #369](https://github.com/voidbrain/coordinator/pull/369) full audit; [PR #394](https://github.com/voidbrain/coordinator/pull/394) closing sweep · F-039-T02: [PR #282](https://github.com/voidbrain/coordinator/pull/282); [PR #283](https://github.com/voidbrain/coordinator/pull/283); [PR #286](https://github.com/voidbrain/coordinator/pull/286); [PR #291](https://github.com/voidbrain/coordinator/pull/291); [PR #350](https://github.com/voidbrain/coordinator/pull/350) Queue A batch 22 reconcile; [PR #394](https://github.com/voidbrain/coordinator/pull/394) closing sweep · F-039-T03: [PR #364](https://github.com/voidbrain/coordinator/pull/364); [PR #365](https://github.com/voidbrain/coordinator/pull/365) proposal 8 answered; [PR #366](https://github.com/voidbrain/coordinator/pull/366) queue sweep: proposals 17 and the rest answered, closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-07 |
