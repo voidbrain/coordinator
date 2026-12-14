@@ -324,3 +324,7 @@ Docs only ([#403](https://github.com/voidbrain/coordinator/pull/403)): the row's
 ## 2026-12-14 — Instructed reorders: areas, Workshop pin, Blocks after Bricks
 
 Docs only, owner in chat 2026-12-14, no coordinator record changes: [#405](https://github.com/voidbrain/coordinator/pull/405) moves project-harness:templates-and-rules before nerv:workshop-and-planning ("7 9 10 if they are not blocked"; coordinator:live-index-migration stays, every open step waits on 15 Dec or the owner); [#406](https://github.com/voidbrain/coordinator/pull/406) pins nerv:F-174-T11, the Coding page (nerv#1703), first in `now` ("coding page up"); [#407](https://github.com/voidbrain/coordinator/pull/407) puts the 🧊 Blocks areas right after 🧱 Bricks (after F-050, #404).
+
+## 2026-12-14 — merge train #409
+
+Merge train #409: #404, #405, #406, #407, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
