@@ -3,6 +3,8 @@
 // three kinds that read record text (record prose, a step's page and prerequisites met elsewhere) take it from
 // `texts`, read from the index's local clones (read-tools recordTexts); the rules were copied here from the template's
 // tools/solution.mjs, which dropped them in v12.0.0 (F-122).
+import { groupBy } from './work-graph.mjs';
+
 const NEED =
   /\b(?:wait|waits|waiting|request|requests|requested|need|needs|needed|depend|depends|dependency|requires|required|blocked|tracked|recorded in|from that repository)\b/i;
 const OWNER_HUMAN = new Set(['Procedure', 'Decision', 'Both']);
@@ -29,6 +31,10 @@ export function gapReview(c, graph, projects, done, texts) {
   const local = (from, target) => (target.startsWith(`${from.split(':')[0]}:`) ? target.split(':')[1] : target);
   const where = (k) => k.split(':')[0];
   const known = new Set([...c.records, ...c.steps].map((x) => `${x.repo}:${x.id}`));
+  // B-030-T06: steps by repo:ID and by their record, grouped once, never scanned per step or record
+  const stepById = groupBy(c.steps, (s) => `${s.repo}:${s.id}`);
+  const stepsByParent = groupBy(c.steps, (s) => `${s.repo}:${s.parent}`);
+  const stepsOf = (r) => stepsByParent.get(`${r.repo}:${r.id}`) ?? [];
   const isOpen = (r) => r.archived !== 1 && !['Closed', 'Verified'].includes(r.status);
   // 0. a sentence in an open record of A naming B with a dependency word, and no open record in B naming A back; a
   // repository is named by its ID or repository name, a name of three characters or fewer only in backticks or as name:ID
@@ -92,8 +98,7 @@ export function gapReview(c, graph, projects, done, texts) {
   // in externalMet nor verified or closed in its own repository; one in another repository waits until externalMet.
   for (const x of c.steps.filter((s) => texts.tasks.has(`${s.repo}:${s.id}`))) {
     const t = texts.tasks.get(`${x.repo}:${x.id}`);
-    const finished = (d) =>
-      ['closed', 'verified'].includes(c.steps.find((s) => s.repo === x.repo && s.id === d)?.status);
+    const finished = (d) => ['closed', 'verified'].includes(stepById.get(`${x.repo}:${d}`)?.[0].status);
     const deps = (t.dependsOn ?? [])
       .filter((d) => !(t.externalMet ?? []).includes(d) && !finished(d))
       .map((d) => (d.includes(':') ? d : `${x.repo}:${d}`));
@@ -121,11 +126,7 @@ export function gapReview(c, graph, projects, done, texts) {
   }
   // a record without steps that waits on the owner and whose action line links no page and gives no command
   for (const r of c.records.filter(
-    (r) =>
-      isOpen(r) &&
-      OWNER_HUMAN.has(r.human_action) &&
-      !/\]\(|`/.test(r.next ?? '') &&
-      !c.steps.some((s) => s.repo === r.repo && s.parent === r.id),
+    (r) => isOpen(r) && OWNER_HUMAN.has(r.human_action) && !/\]\(|`/.test(r.next ?? '') && !stepsOf(r).length,
   ))
     gaps.push({
       kind: "Owner's turn without a page",
@@ -136,7 +137,7 @@ export function gapReview(c, graph, projects, done, texts) {
   // 2. an open record with no open step or, without steps, no next action; and open steps without an estimate
   const unestimated = new Set(graph.gaps.missingEstimate);
   for (const r of c.records.filter((x) => x.archived !== 1 && ['Open', 'Investigate'].includes(x.status))) {
-    const mine = c.steps.filter((s) => s.repo === r.repo && s.parent === r.id);
+    const mine = stepsOf(r);
     const open = mine.filter((s) => !done(`${s.repo}:${s.id}`));
     if ((mine.length && !open.length) || (!mine.length && !r.next?.trim()))
       gaps.push({

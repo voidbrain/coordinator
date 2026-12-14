@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-030-T07",
+  "parent": "B-030",
+  "title": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
+  "goal": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
+  "status": "planned",
+  "acceptance": [
+    "Found by B-030-T06 (CPU profile on a copy of the live cache, 2026-12-14): after the row scans were indexed, project_health still takes ~880 ms, gap_review ~640 ms and trend_stats ~1040 ms on every call, and 0.5-0.9 s of each is spawnSync of git (recordTexts' cat-file per repository, trend_stats' audit reads), not the answer's own computation",
+    "The clone files these answers read are read once per index snapshot (or precomputed by the rebuild worker) and reused; answers stay byte-identical (a test, and a comparison on a copy of the live cache in the PR); each answers in under 300 ms there after the first call"
+  ],
+  "dependsOn": [
+    "B-030-T06"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 381,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, openSync, readSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { buildWorkGraph, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
+import { buildWorkGraph, groupBy, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
@@ -457,6 +457,8 @@ function snapshotOf(db) {
   }
 }
 
+const NONE = Object.freeze([]);
+
 const deepFreeze = (v) => {
   if (v && typeof v === 'object' && !Object.isFrozen(v)) {
     Object.freeze(v);
@@ -487,11 +489,13 @@ export function answer(db, name, args, now = new Date()) {
     return { repo: row.repo, file: row.file, commit: s?.commit_sha ?? null, url };
   };
   const key = (repo, target) => (target.includes(':') ? target : `${repo}:${target}`);
-  const dependsOn = (row) => c.depends.filter((d) => d.repo === row.repo && d.item === row.id).map((d) => d.target);
+  // B-030-T06: prerequisites, PRs and a record's steps by repo:ID, grouped once per answer, never scanned per node.
+  const dependsByItem = groupBy(c.depends, (d) => `${d.repo}:${d.item}`);
+  const prsByItem = groupBy(c.prs, (p) => `${p.repo}:${p.item}`);
+  const stepsByParent = groupBy(c.steps, (s) => `${s.repo}:${s.parent}`);
+  const dependsOn = (row) => (dependsByItem.get(`${row.repo}:${row.id}`) ?? NONE).map((d) => d.target);
   const prs = (row) =>
-    c.prs
-      .filter((p) => p.repo === row.repo && p.item === row.id)
-      .map((p) => ({ number: p.number, state: p.state, ci: p.ci }));
+    (prsByItem.get(`${row.repo}:${row.id}`) ?? NONE).map((p) => ({ number: p.number, state: p.state, ci: p.ci }));
   const stepOut = (s) => ({
     kind: 'step',
     repo: s.repo,
@@ -564,8 +568,7 @@ export function answer(db, name, args, now = new Date()) {
     const of = (id) =>
       c.proposals.filter((p) => p.repo === want.repo && p.item === id).map(({ repo: _repo, item: _item, ...p }) => p);
     if (item) item.proposals = item.kind === 'step' && of(item.id).length ? of(item.id) : of(item.parent ?? item.id);
-    const children =
-      item?.kind === 'record' ? c.steps.filter((x) => x.repo === want.repo && x.parent === want.id).map(stepOut) : [];
+    const children = item?.kind === 'record' ? (stepsByParent.get(k) ?? NONE).map(stepOut) : [];
     return { ...head, ref: k, item, steps: children };
   }
   // F-031-T01: the document itself, read from <data>/clones/<repo>.git (F-030) at the cached commit.
@@ -831,7 +834,7 @@ export function answer(db, name, args, now = new Date()) {
     const records = c.records
       .filter((r) => r.archived !== 1 && (!want.repo || r.repo === want.repo))
       .map((r) => {
-        const own = c.steps.filter((s) => s.repo === r.repo && s.parent === r.id);
+        const own = stepsByParent.get(`${r.repo}:${r.id}`) ?? NONE;
         return {
           id: `${r.repo}:${r.id}`,
           repo: r.repo,
@@ -865,7 +868,7 @@ export function answer(db, name, args, now = new Date()) {
     };
   }
   if (name === 'project_health') {
-    const projects = healthOfProjects(c, now, ownerTurn());
+    const projects = healthOfProjects(c, now, ownerTurn(), prsByItem);
     // F-033-T25: one solution row: the coordinator's stored entries, the gap review's count and the snapshot's age
     const today = now.toISOString().slice(0, 10);
     const entry = (kind, last, state, more = {}) => ({
@@ -920,7 +923,7 @@ export function answer(db, name, args, now = new Date()) {
       gaps: gapReview(
         c,
         buildWorkGraph(c, { today: localDay(now) }),
-        healthOfProjects(c, now, ownerTurn()),
+        healthOfProjects(c, now, ownerTurn(), prsByItem),
         done,
         texts,
       ),
@@ -1057,7 +1060,7 @@ function workGraphPart({ head, graph, sourceProblems, repos, records }, want) {
 // F-033-T09: each repository's harness version, last audit, latest template release and periodic reviews; the
 // project_health answer and (F-033-T10) the gap review's harness gaps.
 // F-033-T24: `turn` (the owner steps waiting) adds the owner queue to each project that has activities.
-function healthOfProjects(c, now, turn) {
+function healthOfProjects(c, now, turn, prsByItem) {
   const at = new Map(c.health.map((h) => [h.repo, h]));
   const current = (s) => {
     const h = at.get(s.repo);
@@ -1109,8 +1112,8 @@ function healthOfProjects(c, now, turn) {
         .map((t) => ({
           file: t.file,
           since:
-            c.prs
-              .filter((p) => p.repo === t.repo && p.item === t.id && p.merged_at)
+            (prsByItem.get(`${t.repo}:${t.id}`) ?? NONE)
+              .filter((p) => p.merged_at)
               .map((p) => p.merged_at.slice(0, 10))
               .sort()[0] ?? null,
         }));
