@@ -4,7 +4,7 @@
   "parent": "B-030",
   "title": "work_graph answers the open part by default and drops the whole answer",
   "goal": "work_graph answers the open part by default and drops the whole answer",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "After 𖣂 nerv:F-214-T02 reads the parts (B-030-T02, #374): work_graph without part answers the open part's first page, the whole unpaged answer is removed with its tests and description, and no NERV reader still asks for it; tests committed first"
   ],
@@ -39,8 +39,8 @@
       "note": "recorded"
     },
     {
-      "pr": 384,
-      "note": "recorded"
+      "pr": 383,
+      "note": "implemented"
     }
   ],
   "areas": [

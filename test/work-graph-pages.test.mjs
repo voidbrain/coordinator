@@ -1,6 +1,6 @@
 // B-030-T02: work_graph answers open work and done work apart (part open or done), each in pages of at most 1000
 // nodes with a cursor; an edge from a done step carries met and its title, so the open view needs no done page. Without
-// part the whole answer stays as it was until NERV's reader (nerv:F-214-T02) switches. Invented data.
+// part the answer is the open part's first page (B-030-T04): the whole unpaged answer is gone. Invented data.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -90,9 +90,8 @@ test('the default page holds open work only, at most 1000 nodes, with a cursor t
   assert.ok(Array.isArray(page.records), 'the first open page carries the records');
 });
 
-test('the cursor walks every node of both parts once, and together they are the whole answer', (t) => {
+test('the cursor walks every node of both parts once, and together they are the whole graph', (t) => {
   const db = bigCache(t);
-  const whole = answer(db, 'work_graph', {}, NOW);
   const open = walk(db, 'open');
   const done = walk(db, 'done');
   assert.deepEqual(
@@ -106,26 +105,25 @@ test('the cursor walks every node of both parts once, and together they are the 
   assert.ok(done.every((p) => p.nodes.every((n) => n.state === 'done')));
   const seen = [...open, ...done].flatMap((p) => p.nodes.map((n) => n.id));
   assert.equal(new Set(seen).size, seen.length, 'no node twice');
-  assert.deepEqual(new Set(seen), new Set(whole.nodes.map((n) => n.id)));
+  assert.deepEqual(new Set(seen), new Set(ids.flatMap((t) => [`alpha:F-001-${t}`, `alpha:F-002-${t}`])));
   assert.equal(open.at(-1).nextCursor, null);
   assert.equal(done.at(-1).nextCursor, null);
   assert.ok(
     [...open.slice(1), ...done.slice(1)].every((p) => p.records === undefined),
     'records come once, on the first open page',
   );
-  // computed on the whole graph, as without part
+  // computed on the whole graph, the same on every page
   for (const p of [...open, ...done]) {
-    assert.deepEqual(p.criticalPath, whole.criticalPath);
-    assert.equal(p.totalHours, whole.totalHours);
+    assert.deepEqual(p.criticalPath, open[0].criticalPath);
+    assert.equal(p.totalHours, open[0].totalHours);
   }
 });
 
 test('an open page carries each edge into its nodes once; an edge from a done step is met and names it', (t) => {
   const db = bigCache(t);
-  const whole = answer(db, 'work_graph', {}, NOW);
   const open = walk(db, 'open');
   const edges = open.flatMap((p) => p.edges);
-  assert.equal(edges.length, whole.edges.length);
+  assert.equal(edges.length, N);
   const e = edges.find((x) => x.to === 'alpha:F-001-T1001');
   assert.deepEqual(e, {
     from: 'alpha:F-002-T1001',
@@ -172,12 +170,19 @@ test('an open prerequisite makes an unmet edge without a title', (t) => {
   );
 });
 
-test('without part the answer is the whole graph, unpaged, as before', (t) => {
-  const whole = answer(bigCache(t), 'work_graph', {}, NOW);
-  assert.equal(whole.nodes.length, 2 * N);
-  assert.equal(whole.part, undefined);
-  assert.equal(whole.nextCursor, undefined);
-  assert.ok(whole.edges.every((e) => e.met === undefined));
+test("without part the answer is the open part's first page, never the whole graph", (t) => {
+  const db = bigCache(t);
+  const page = answer(db, 'work_graph', {}, NOW);
+  assert.equal(page.part, 'open');
+  assert.equal(page.nodes.length, 1000);
+  assert.equal(typeof page.nextCursor, 'string');
+  assert.deepEqual(page, answer(db, 'work_graph', { part: 'open' }, NOW));
+});
+
+test('the description no longer offers the whole answer', () => {
+  const tool = TOOLS.find((x) => x.name === 'work_graph');
+  assert.doesNotMatch(tool.description, /whole graph comes at once/);
+  assert.match(tool.description, /Without part the open part's first page/);
 });
 
 test('part and cursor are checked', (t) => {
