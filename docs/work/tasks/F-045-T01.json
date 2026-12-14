@@ -4,10 +4,11 @@
   "parent": "F-045",
   "title": "Copy the changed files from v14.0.0, carry the adapted diffs, add the archive check to CI, move the stamp",
   "goal": "Copy the changed files from v14.0.0, carry the adapted diffs, add the archive check to CI, move the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "check-harness matches v14.0.0; CI runs check:archive-recap; checks and CI green",
-    "2026-12-14, implemented: 13.2.0 -> 14.0.0 (13.2.1 included); check-harness matches v14.0.0. Changed: docs/agents/audit.md docs/backlog/steps.md tools/archive-recap.mjs tools/backlog-index.mjs tools/behaviour.mjs tools/check-tooling.mjs tools/merge-when-green.mjs tools/new.mjs tools/work-items.mjs: copied files byte for byte from the tag, adapted pages carry the template diff, CI runs check:archive-recap (F-135-T01); the archive check finds no interleaved record block; the live index screen (src/screen.mjs) counts as UI: AGENTS gains the UI bullet and the style guide UI families, and no longer says the coordinator has no UI"
+    "2026-12-14, implemented: 13.2.0 -> 14.0.0 (13.2.1 included); check-harness matches v14.0.0. Changed: docs/agents/audit.md docs/backlog/steps.md tools/archive-recap.mjs tools/backlog-index.mjs tools/behaviour.mjs tools/check-tooling.mjs tools/merge-when-green.mjs tools/new.mjs tools/work-items.mjs: copied files byte for byte from the tag, adapted pages carry the template diff, CI runs check:archive-recap (F-135-T01); the archive check finds no interleaved record block; the live index screen (src/screen.mjs) counts as UI: AGENTS gains the UI bullet and the style guide UI families, and no longer says the coordinator has no UI",
+    "2026-12-14 (backlog reconciliation sweep), closed: #382 merged on green CI; main CI run 49238669007 green at a0f780b, which carries it, which runs check:archive-recap; check:freshness: copied files match v14.0.0"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-14 (backlog reconciliation sweep).",
     "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

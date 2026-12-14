@@ -4,10 +4,11 @@
   "parent": "B-030",
   "title": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
   "goal": "project_health, gap_review and trend_stats read clone files once per snapshot instead of spawning git on every call",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Found by B-030-T06 (CPU profile on a copy of the live cache, 2026-12-14): after the row scans were indexed, project_health still takes ~880 ms, gap_review ~640 ms and trend_stats ~1040 ms on every call, and 0.5-0.9 s of each is spawnSync of git (recordTexts' cat-file per repository, trend_stats' audit reads), not the answer's own computation",
-    "The clone files these answers read are read once per index snapshot (or precomputed by the rebuild worker) and reused; answers stay byte-identical (a test, and a comparison on a copy of the live cache in the PR); each answers in under 300 ms there after the first call"
+    "The clone files these answers read are read once per index snapshot (or precomputed by the rebuild worker) and reused; answers stay byte-identical (a test, and a comparison on a copy of the live cache in the PR); each answers in under 300 ms there after the first call",
+    "2026-12-14 (backlog reconciliation sweep), closed: #381 and #384 merged on green CI; main CI run 49238669007 green at a0f780b, which carries it; live: the service runs a0f780b since 2026-12-14 08:50, second calls: project_health 169 ms, gap_review 128 ms, trend_stats 45 ms"
   ],
   "dependsOn": [
     "B-030-T06"
@@ -27,10 +28,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-14 (backlog reconciliation sweep).",
     "reviewed": "2026-12-14",
-    "agentHours": 2
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
