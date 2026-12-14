@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { write } from '../tools/backlog-index.mjs';
-import { answer } from '../src/read-tools.mjs';
+import { answer, cloneReads } from '../src/read-tools.mjs';
 
 const env = {
   ...process.env,
@@ -176,4 +176,35 @@ test('gap_review answers the kinds that read record text, from the clones at the
   assert.match(r.gaps.find((g) => g.where === 'alpha:F-010').evidence, /^"It waits on beta for the invented export\."/);
   // a repository whose record text the index could not read is named, never read as no gaps
   assert.deepEqual(r.notServed, ['gamma: no local clone, so the kinds that read record text skip it']);
+});
+
+// B-030-T07: gap_review, project_health and trend_stats read the clones once per index snapshot, not on every call.
+test('the clones are read once per snapshot: a second call reads no git and answers the same', (t) => {
+  const db = fixture(t);
+  const now = new Date('2026-12-05T12:00:00Z');
+  const tools = ['gap_review', 'project_health', 'trend_stats'];
+  const first = tools.map((n) => answer(db, n, {}, now));
+  const read = cloneReads;
+  assert.ok(read > 0, 'the first answers read the clones');
+  assert.deepEqual(
+    tools.map((n) => answer(db, n, {}, now)),
+    first,
+  );
+  assert.equal(cloneReads, read, 'no git read on the second call');
+  // a rebuild (a new cache file) is a new snapshot: the clones are read again
+  write(
+    db,
+    'gamma',
+    {
+      repo: 'gamma',
+      owner_name: 'example/gamma',
+      ref: 'main',
+      commit_sha: 'c'.repeat(40),
+      read_at: '2026-12-05T10:00:00.000Z',
+      layout: 'source-owned',
+    },
+    { records: [], steps: [], depends_on: [], prs: [], problems: [] },
+  );
+  answer(db, 'gap_review', {}, now);
+  assert.ok(cloneReads > read);
 });
