@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-029",
-  "kind": "bug",
-  "title": "The serve-loop B-009 test fails when the machine is loaded",
-  "priority": "P3",
-  "opened": "2026-12-13",
-  "reviewed": "2026-12-13"
-}

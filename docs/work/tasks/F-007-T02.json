@@ -4,10 +4,11 @@
   "parent": "F-007",
   "title": "Link a Gauntlet run of the new NERV cases as acceptance",
   "goal": "Link a Gauntlet run of the new NERV cases as acceptance",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Link a Gauntlet run of the new NERV cases as acceptance",
-    "2026-12-13, implemented (coordinator queue): docs/SOLUTION.md's nerv/gauntlet-protocol row links NERV's F-126-T02 report (docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md at nerv 8682a92), the Gauntlet run of the domain-pack cases on 0.11.1, with the ledger's 12b results of nerv:F-120-T04/T07 as reference; documentation only"
+    "2026-12-13, implemented (coordinator queue): docs/SOLUTION.md's nerv/gauntlet-protocol row links NERV's F-126-T02 report (docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md at nerv 8682a92), the Gauntlet run of the domain-pack cases on 0.11.1, with the ledger's 12b results of nerv:F-120-T04/T07 as reference; documentation only",
+    "2026-12-14 (backlog reconciliation sweep), closed: #372 merged on green CI; main CI run 49238669007 green at a0f780b, which carries it; documentation only"
   ],
   "dependsOn": [
     "F-007-T01"
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h",
-    "basis": "Estimated 2026-11-24: find the run in NERV's ledger and link it. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-24: find the run in NERV's ledger and link it. Not a measurement. Closed 2026-12-14 (backlog reconciliation sweep).",
     "reviewed": "2026-11-24",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "ownerHours": 0,
     "estimateAgentHours": 0.5
   },

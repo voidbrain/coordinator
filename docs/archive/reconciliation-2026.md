@@ -280,3 +280,13 @@ Merge train #370: #366, #367, merged together from main and tested by one CI run
 ## 2026-12-13 — merge train #373
 
 Merge train #373: #368, #369, #371, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-14 — main `a0f780b`
+
+Backlog reconciliation sweep [#387](https://github.com/voidbrain/coordinator/pull/387), records only: PRs #365–#385 merged on green CI; 15 implemented steps closed, 7 records archived. Main CI run 49238669007 green at a0f780b.
+
+PRs read: #365 F-039; #370 train (#366, #367: B-029); #372 F-007; #373 train (#368 B-030, #369 audit, #371 F-033), named by its own entry above; #374, #377, #380, #381, #383, #384 B-030; #375 B-028; #376, #385 F-043; #378 F-012; #379 B-028, B-030, F-043; #382 F-045.
+
+Closed, each with its PRs and the green main run on the step: B-028-T01, B-029-T01, B-030-T01 to B-030-T07, F-007-T02, F-012-T02, F-033-T35, F-043-T02, F-043-T05, F-045-T01. The service steps are live: the service runs a0f780b since 2026-12-14 08:50, checked through its MCP tools (work_graph answers the open part; second calls of project_health, gap_review and trend_stats under 300 ms; project_health serves harnessOptIns and the sweep debt). Archived: B-028, B-029, B-030, F-007, F-033, F-043, F-045.
+
+Kept open: B-016-T01 (waits on the owner's clear yes on the order), F-039-T01 (closes when its due run comes up on its own), F-039-T02 (verified, waits with F-039-T01); F-012-T03 is in review in its own PR (#386). The merged branch review/pr246 is still on the remote: not deleted (not created by this sweep), left to the owner.

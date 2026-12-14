@@ -4,11 +4,12 @@
   "parent": "F-012",
   "title": "Design-token contract matching NERV's style guide",
   "goal": "docs/SOLUTION.md defines the shared design tokens (colours, spacing, type) as CSS custom properties, taken from nerv docs/STYLE-GUIDE.md, with each project's current values mapped to them",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A token table (name, value, use) in docs/SOLUTION.md matches nerv docs/STYLE-GUIDE.md on main",
     "Grover's and FPVBuddy's current colours, spacing and type are mapped to the tokens, with the differences listed for the owner",
-    "2026-12-14, implemented in #378: SOLUTION.md \"Design tokens\" names Bricks' semantic tokens as the shared contract, as nerv's style guide on main says (Bricks is the source of tokens), with a table of each token's use, Bricks base and eva values, nerv's workspace token, grover's light and dark values and fpvbuddy's nearest Material 3 role, read 2026-12-14 from the live index's clones; differences listed for the owner: fpvbuddy maps nothing onto Bricks and pins 0.5.0 (its column is a proposal for fpvbuddy:F-008), grover's own accent, face, corners and two local extras, nerv's per-wrapper maps and no info colour"
+    "2026-12-14, implemented in #378: SOLUTION.md \"Design tokens\" names Bricks' semantic tokens as the shared contract, as nerv's style guide on main says (Bricks is the source of tokens), with a table of each token's use, Bricks base and eva values, nerv's workspace token, grover's light and dark values and fpvbuddy's nearest Material 3 role, read 2026-12-14 from the live index's clones; differences listed for the owner: fpvbuddy maps nothing onto Bricks and pins 0.5.0 (its column is a proposal for fpvbuddy:F-008), grover's own accent, face, corners and two local extras, nerv's per-wrapper maps and no info colour",
+    "2026-12-14 (backlog reconciliation sweep), closed: #378 merged on green CI; main CI run 49238669007 green at a0f780b, which carries it; documentation only"
   ],
   "dependsOn": [
     "F-012-T01"
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "2 h",
-    "basis": "Estimated 2026-11-25: read three style sheets and write the mapping. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-25: read three style sheets and write the mapping. Not a measurement. Closed 2026-12-14 (backlog reconciliation sweep).",
     "reviewed": "2026-11-25",
-    "agentHours": 2,
+    "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2,
     "ownerHours": 0

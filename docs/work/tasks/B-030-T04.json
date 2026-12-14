@@ -4,9 +4,10 @@
   "parent": "B-030",
   "title": "work_graph answers the open part by default and drops the whole answer",
   "goal": "work_graph answers the open part by default and drops the whole answer",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "After 𖣂 nerv:F-214-T02 reads the parts (B-030-T02, #374): work_graph without part answers the open part's first page, the whole unpaged answer is removed with its tests and description, and no NERV reader still asks for it; tests committed first"
+    "After 𖣂 nerv:F-214-T02 reads the parts (B-030-T02, #374): work_graph without part answers the open part's first page, the whole unpaged answer is removed with its tests and description, and no NERV reader still asks for it; tests committed first",
+    "2026-12-14 (backlog reconciliation sweep), closed: #374 and #383 merged on green CI; main CI run 49238669007 green at a0f780b, which carries it; live: the service runs a0f780b since 2026-12-14 08:50, work_graph without part answers the open part; 𖣂 NERV's reader passes part (nerv:F-214-T02 implemented, in the installed ~/.nerv-app)"
   ],
   "dependsOn": [
     "B-030-T02",
@@ -27,10 +28,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-14 (backlog reconciliation sweep).",
     "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
