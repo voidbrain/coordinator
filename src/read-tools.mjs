@@ -20,6 +20,8 @@ const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 24000; // NERV's tools process drops structured answers above about 32 KB
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const PAGE = 1000; // B-030-T02: nodes in one work_graph page
+// B-030-T05: work_graph graph builds, counted so a test can tell a reused graph from a rebuilt one.
+export let graphBuilds = 0;
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const ref = {
   type: 'string',
@@ -743,6 +745,7 @@ export function answer(db, name, args, now = new Date()) {
     const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
     const doneSince = new Date(local.getTime() - 6 * 86400000).toISOString().slice(0, 10);
     const graph = buildWorkGraph(c, { ...want, doneSince, today: localDay(now) });
+    graphBuilds++;
     for (const n of graph.nodes ?? [])
       n.rank = rank.get(n.id) ?? (n.parent ? rank.get(`${n.repo}:${n.parent}`) : undefined) ?? null;
     // F-040-T01: a node's queue (1, 2, …) and parked come from its own ref, else its record's, like rank.
