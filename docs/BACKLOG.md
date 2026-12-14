@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `1ce63e8`. Closing s
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 13.75 h agent + 1.75 h owner across 12 open steps of 5 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 14 h agent + 1.75 h owner across 13 open steps of 6 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -306,6 +306,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+### <a id="f-050"></a>[✨ F-050](#top)
+
+**🧊 Blocks joins the solution**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-050-T01 — Add 🧊 Blocks to .solution.json and DOMAINS.md (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Owner on grover:F-008-T09 (chat, 2026-12-14): "a. you create blocks". voidbrain/blocks exists (MIT, harness 14.2.1) with its first package @voidbrain/web-push (blocks:F-001, voidbrain/blocks#1), imported by NERV (nerv:F-230) and Grover (grover:F-008-T07). The manifest and DOMAINS.md did not list it. |
+| **Reproduce** | .solution.json had no blocks repository or logic shared asset; DOMAINS.md said blocks is created with its first package. |
+| **Check** | .solution.json lists blocks (🧊 Blocks, skips of Bricks and Gauntlet with reasons) and the logic shared asset @voidbrain/web-push; DOMAINS.md has the 🧊 blocks section and the Web Push shared-domain row; npm run check:solution passes. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-050-t01"></a>F-050-T01 — Add 🧊 Blocks to .solution.json and DOMAINS.md | — | 0 h | 0.25 h | Implemented; verification pending | one-version | [PR #404](https://github.com/voidbrain/coordinator/pull/404) opened |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-050.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-050-T01: [PR #404](https://github.com/voidbrain/coordinator/pull/404) opened. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
