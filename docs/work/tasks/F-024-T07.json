@@ -37,6 +37,7 @@
     "baselineAgentHours": 0,
     "estimateAgentHours": 0
   },
+  "category": "owner-check",
   "validation": [
     "npm run check:fast; final applicable CI"
   ],

@@ -43,6 +43,7 @@
     "estimateAgentHours": 2,
     "ownerHours": 0
   },
+  "category": "code",
   "areas": [
     "solution-planning"
   ],

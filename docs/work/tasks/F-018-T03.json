@@ -41,6 +41,7 @@
     "estimateAgentHours": 0,
     "ownerKind": "decision"
   },
+  "category": "owner-check",
   "prs": [
     {
       "pr": 85,
