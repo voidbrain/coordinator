@@ -51,6 +51,10 @@
     {
       "pr": 386,
       "note": "implemented"
+    },
+    {
+      "pr": 399,
+      "note": "closed in the 2026-12-14 closing sweep"
     }
   ]
 }
