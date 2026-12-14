@@ -283,7 +283,7 @@ Merge train #373: #368, #369, #371, merged together from main and tested by one 
 
 ## 2026-12-14 — main `a0f780b`
 
-Backlog reconciliation sweep [#PR](https://github.com/voidbrain/coordinator/pull/PR), records only: PRs #365–#385 merged on green CI; 15 implemented steps closed, 7 records archived. Main CI run 49238669007 green at a0f780b.
+Backlog reconciliation sweep [#387](https://github.com/voidbrain/coordinator/pull/387), records only: PRs #365–#385 merged on green CI; 15 implemented steps closed, 7 records archived. Main CI run 49238669007 green at a0f780b.
 
 PRs read: #365 F-039; #370 train (#366, #367: B-029); #372 F-007; #373 train (#368 B-030, #369 audit, #371 F-033), named by its own entry above; #374, #377, #380, #381, #383, #384 B-030; #375 B-028; #376, #385 F-043; #378 F-012; #379 B-028, B-030, F-043; #382 F-045.
 
