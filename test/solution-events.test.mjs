@@ -110,7 +110,17 @@ function index(t) {
     alpha: repo('alpha', [
       ['2026-09-03T10:00:00Z', { '.harness.json': { version: '1.0.0' } }],
       ['2026-12-04T10:00:00Z', { '.harness.json': { version: '1.1.0' } }],
-      ['2026-12-05T10:00:00Z', { '.harness.json': { version: '1.1.0', other: { version: '9' } } }],
+      [
+        '2026-12-05T10:00:00Z',
+        {
+          '.harness.json': { version: '1.1.0', other: { version: '9' } },
+          // F-043-T05: steps that carry marks (project-harness F-138)
+          'docs/work/tasks/F-001-T01.json': { id: 'F-001-T01', marks: { kind: 'rule', label: 'Invented rule' } },
+          'docs/work/tasks/F-001-T02.json': { id: 'F-001-T02', marks: { kind: 'mood', label: 'Invented' } },
+          'docs/work/tasks/F-001-T03.json': { id: 'F-001-T03', marks: { kind: 'tool', label: 'Not closed yet' } },
+          'docs/work/tasks/F-001-T05.json': { id: 'F-001-T05' },
+        },
+      ],
     ]),
   };
   const db = join(work, 'index.sqlite');
@@ -208,4 +218,66 @@ test('trend_stats says when the events file cannot be read', async (t) => {
   assert.deepEqual(answer(db, 'trend_stats', {}, NOW).eventProblems, [
     'docs/solution-events.json could not be read from the coordinator clone',
   ]);
+});
+
+// F-043-T05: a closed step that carries marks is an event on the day it closed, the step its source; an archived
+// step's marks come from the JSON its file last held; an open step's marks wait; a wrong marks is a problem line.
+test('trend_stats serves an event for each closed step that carries marks', async (t) => {
+  const { db } = index(t);
+  const d = new DatabaseSync(db);
+  d.exec('CREATE TABLE step_dates (repo, id, implemented_on, closed_on, task, last_closed_on)');
+  const put = d.prepare('INSERT INTO step_dates VALUES (?, ?, ?, ?, ?, ?)');
+  put.run('alpha', 'F-001-T01', null, '2026-12-06', null, '2026-12-07');
+  put.run('alpha', 'F-001-T02', null, '2026-12-06', null, null);
+  put.run('alpha', 'F-001-T03', '2026-12-06', null, null, null);
+  put.run(
+    'alpha',
+    'F-001-T04',
+    null,
+    '2026-12-08',
+    JSON.stringify({ id: 'F-001-T04', marks: { kind: 'format', label: 'Invented archived format' } }),
+    '2026-12-08',
+  );
+  put.run('alpha', 'F-001-T05', null, '2026-12-08', null, '2026-12-08');
+  d.close();
+  const sha = git(join(db, '..', 'alpha'), ['rev-parse', 'HEAD']);
+  const out = answer(db, 'trend_stats', { weeks: 'all' }, NOW);
+  assert.deepEqual(
+    out.events.filter((e) => e.source.startsWith('alpha:F-')),
+    [
+      {
+        date: '2026-12-07',
+        repo: 'alpha',
+        kind: 'rule',
+        title: 'Invented rule',
+        link: `https://github.com/example/alpha/blob/${sha}/docs/work/tasks/F-001-T01.json`,
+        source: 'alpha:F-001-T01',
+      },
+      {
+        date: '2026-12-08',
+        repo: 'alpha',
+        kind: 'format',
+        title: 'Invented archived format',
+        link: null,
+        source: 'alpha:F-001-T04',
+      },
+    ],
+  );
+  assert.deepEqual(
+    out.eventProblems.filter((p) => p.startsWith('alpha:')),
+    [
+      'alpha:F-001-T02: marks must be {"kind": rule, format, process, release or tool, "label": one line of at most 120 characters}',
+    ],
+  );
+});
+
+test("the coordinator's events file back-fills past rule and process changes, each naming its source", () => {
+  const file = JSON.parse(readFileSync(new URL('../docs/solution-events.json', import.meta.url), 'utf8'));
+  const titles = file.events.map((e) => e.title);
+  for (const t of [
+    'Closed batches: each queue freezes its next 10 ready steps',
+    'Every batch ends with a closing sweep',
+  ])
+    assert.ok(titles.includes(t), t);
+  assert.ok(file.events.every((e) => e.source.trim()));
 });
