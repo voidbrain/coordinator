@@ -4,13 +4,17 @@
   "parent": "F-046",
   "title": "solution.mjs add <owner/name>: write and check the repositories entry, tests first",
   "goal": "solution.mjs add <owner/name>: write and check the repositories entry, tests first",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "node tools/solution.mjs add <owner/name> writes the repositories entry (and a sharedAssets skip with its reason when asked), refuses an invalid or duplicate name, and the solution check passes after it; tests first, including the refused inputs"
+    "node tools/solution.mjs add <owner/name> writes the repositories entry (and a sharedAssets skip with its reason when asked), refuses an invalid or duplicate name, and the solution check passes after it; tests first, including the refused inputs",
+    "2026-12-14, implemented: node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset> --reason=<text>] (logic in src/solution-add.mjs) writes the entry (ID the lowercased name, path ../<name>, ref main, docs/BACKLOG.md, label the name) and the skip; test/solution-add.test.mjs (committed first) covers the refused inputs and runs node tools/solution.mjs check on a fixture checkout after it. Assumption, cheap to undo: the command is its own project tool, not a solution.mjs subcommand, because tools/solution.mjs is a copied harness file (template first); moving it into the template is a 🦺 project-harness step if the owner wants that"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "src/solution-add.mjs",
+    "tools/solution-add.mjs",
+    "test/solution-add.test.mjs"
   ],
   "capabilities": [
     "bounded-edit"
@@ -24,10 +28,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 3
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
