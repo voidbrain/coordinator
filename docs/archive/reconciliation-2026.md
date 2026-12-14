@@ -316,3 +316,7 @@ Closed: B-016-T01 and B-016 (archived): ci.yml runs `check:archive-recap` and it
 ## 2026-12-14 — main `1ce63e8`
 
 Closing sweep, records only ([#402](https://github.com/voidbrain/coordinator/pull/402)): PRs #391–#401 merged on green CI. Closed F-046, F-047, F-048 and F-049.
+
+## 2026-12-14 — DOMAINS "Spares for a BOM"
+
+Docs only ([#403](https://github.com/voidbrain/coordinator/pull/403)): the row's contract is written (blueprints:F-002-T02, merged as Blueprints#35; consumer nerv:F-159-T07, nerv#1695); no coordinator record changes.
