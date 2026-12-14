@@ -297,6 +297,6 @@ Merge train #388: #386, #387, merged together from main and tested by one CI run
 
 ## 2026-12-14 — main `810cfe7`
 
-PRs #388, #389, #390 merged on green CI. #388: no record; #389: F-018, F-027, F-028; #390: F-046. Records PR: F-027-T03 and F-027 close, every idea decided.
+PRs #388, #389, #390 merged on green CI. #388: no record; #389: F-018, F-027, F-028; #390: F-046. Records PR #392: F-027-T03 and F-027 close, every idea decided.
 
 Owner decisions of 2026-12-14 on the last three ideas, all kept as ideas: the small robots read as two ideas (the robot duck, the camera robot), the solar patrol wing after the Gremlin flies, the underwater drone after the CPS 5 design.
