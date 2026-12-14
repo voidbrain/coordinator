@@ -9,8 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 0 |
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 4 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 3 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2050,21 +2049,6 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <a id="archive-week-2026-12-14"></a>
 ## Closed 2026-12-14
 
-### F-028
-
-**Solution architecture (triple loop) and per-project goal lists in docs/SOLUTION.md**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🔵 | ◻️ P3 | Closed | 🟢 Small |
-
-💻 **→ Human action required: No**<br />Closed 2026-12-14: Owner approval in chat 2026-12-14, "ok goals, refresh"; Project goals refreshed in PR #389.
-
-| | |
-|---|---|
-| **Issue** | `docs/SOLUTION.md` listed components and contracts without one concise picture of how the three loops (🦺 harness = rules for all, 🚦 coordinator = the work of all, 𖣂 nerv = doing over MCP; plus 🧱 bricks = shared UI and 🤖 gauntlet = choosing models on evidence) fit together or a short owner-approved goal list per project. |
-| **Reproduce** | `docs/SOLUTION.md` jumped directly from the intro paragraph to the component contract table. |
-| **Check** | `docs/SOLUTION.md` has a concise "The triple loop" architecture section and a short drafted goal list for every repository derived from their active backlog records; the owner approves or edits the goal lists. |
 ### B-028
 
 **Backlog up to date still measures the old BACKLOG.md header or the reconciliation log, so every JSON-record project reads overdue**
@@ -2084,7 +2068,6 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-14: Owner approval in chat 2026-12-14, "ok goals, refresh"; Project goals refreshed in PR #389. 2026-12-14: `F-028-T02` closed: the owner approved the goal lists in chat, "ok goals, refresh"; ["Project goals"](../SOLUTION.md#project-goals) was refreshed the same day from each repository's active records at `origin/main`: 🗿 Clay and 🏗️ Blueprints added, eleven repositories (not nine), NERV's River, Coding page and API jobs and the Harness's UI-reuse check named, 2 to 3 bullets per project citing record IDs, the draft mark replaced by the dated approval line. 2026-12-02: `F-028-T01` added "The triple loop" and "Project goals (draft for owner approval)" to `docs/SOLUTION.md`. Remaining: `F-028-T02` owner approval of the per-project goal lists. PR / evidence: [#158](https://github.com/voidbrain/coordinator/pull/158); [#389](https://github.com/voidbrain/coordinator/pull/389)
 **Next action / closure evidence:** Closed 2026-12-14: Closed 2026-12-14 (backlog reconciliation sweep): every step closed; PRs merged on green CI, main CI run 49238669007 green at a0f780b; service steps live on a0f780b. 2026-12-12: opened; first step B-028-T01. 2026-12-14: B-028-T01 in review ([#375](https://github.com/voidbrain/coordinator/pull/375))
 
 **Estimates:** No remaining effort.
@@ -2094,9 +2077,6 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | PR / evidence | — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-02 |
-| Verification | Pending |
-| Reviewed | 2026-12-02 |
 | Opened | 2026-12-12 |
 | Verification | Pending |
 | Reviewed | 2026-12-12 |
@@ -2316,6 +2296,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-028
+
+**Solution architecture (triple loop) and per-project goal lists in docs/SOLUTION.md**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: Owner approval in chat 2026-12-14, "ok goals, refresh"; Project goals refreshed in PR #389.
+
+| | |
+|---|---|
+| **Issue** | `docs/SOLUTION.md` listed components and contracts without one concise picture of how the three loops (🦺 harness = rules for all, 🚦 coordinator = the work of all, 𖣂 nerv = doing over MCP; plus 🧱 bricks = shared UI and 🤖 gauntlet = choosing models on evidence) fit together or a short owner-approved goal list per project. |
+| **Reproduce** | `docs/SOLUTION.md` jumped directly from the intro paragraph to the component contract table. |
+| **Check** | `docs/SOLUTION.md` has a concise "The triple loop" architecture section and a short drafted goal list for every repository derived from their active backlog records; the owner approves or edits the goal lists. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: Owner approval in chat 2026-12-14, "ok goals, refresh"; Project goals refreshed in PR #389. 2026-12-14: `F-028-T02` closed: the owner approved the goal lists in chat, "ok goals, refresh"; ["Project goals"](../SOLUTION.md#project-goals) was refreshed the same day from each repository's active records at `origin/main`: 🗿 Clay and 🏗️ Blueprints added, eleven repositories (not nine), NERV's River, Coding page and API jobs and the Harness's UI-reuse check named, 2 to 3 bullets per project citing record IDs, the draft mark replaced by the dated approval line. 2026-12-02: `F-028-T01` added "The triple loop" and "Project goals (draft for owner approval)" to `docs/SOLUTION.md`. Remaining: `F-028-T02` owner approval of the per-project goal lists. PR / evidence: [#158](https://github.com/voidbrain/coordinator/pull/158); [#389](https://github.com/voidbrain/coordinator/pull/389)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-02 |
+| Verification | Pending |
+| Reviewed | 2026-12-02 |
 
 </details>
 
