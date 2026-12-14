@@ -9,34 +9,39 @@
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
-  "status": "planned",
+  "status": "implemented",
   "id": "F-018-T07",
   "title": "Add the timer: row to the night-class table with the owner's class",
   "goal": "A Grover switch-timer alert reaches the owner at the night class the owner chose, not the Serious fallback",
   "acceptance": [
-    "After F-018-T06: the night-class table in docs/SOLUTION.md gains the timer: row with that class; a test reads it; nothing is edited in a component from this repository"
+    "After F-018-T06: the night-class table in docs/SOLUTION.md gains the timer: row with that class; a test reads it; nothing is edited in a component from this repository",
+    "2026-12-14, implemented: docs/SOLUTION.md grover table gains timer:<actuatorId> (warn) → Serious; test/night-classes.test.mjs (committed first, failing) reads it. nerv needs no new step: nerv:F-122-T04 (planned) reads the night class from this table, and an unknown shape is already Serious"
   ],
   "dependsOn": [
     "F-018-T06"
   ],
   "resources": [
     "docs/SOLUTION.md",
-    "docs/work/records/F-018.md",
-    "generated:backlog-views"
+    "test/night-classes.test.mjs",
+    "docs/work/records/F-018.md"
   ],
   "validation": [
     "The timer: row exists with the owner's class and a test covers it"
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-06 at agent speed (split from F-018-T06 2026-12-14). Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 0.5,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 396
+    }
+  ],
   "areas": [
     "grover-alerts"
   ]

@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `78a1af1`. Coordinat
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 16.5 h agent + 2 h owner across 16 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 16 h agent + 1.75 h owner across 15 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -113,9 +113,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-🧑 **→** Next: [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) F-018-T06 — Owner: choose the night class for Grover timer: alerts (Planned).
+💻 **→** Next: F-018-T07 — Add the timer: row to the night-class table with the owner's class (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -125,13 +125,12 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-018-t06"></a>F-018-T06 — Owner: choose the night class for Grover timer: alerts | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-018-T07](#f-018-t07) | grover-alerts | [🤔](proposals/alert-contract-side-changes.md#summary-for-the-decision) | — |
-| 🟢 Small | <a id="f-018-t07"></a>F-018-T07 — Add the timer: row to the night-class table with the owner's class | 0.5 h | 0 h | 0.5 h | Planned | [F-018-T06](#f-018-t06) | — | grover-alerts | ⏳ 🤖 | — |
-| 🟢 Small | **Total** | 5 h | 0 h (0 of 7 steps recorded) | 0.5 h agent + 0.25 h owner | 5 of 7 completed | | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-018-t07"></a>F-018-T07 — Add the timer: row to the night-class table with the owner's class | 0.5 h | 0 h | 0 h | Implemented; verification pending | grover-alerts | 🤖 | [PR #396](https://github.com/voidbrain/coordinator/pull/396) |
+| 🟢 Small | **Total** | 5 h | 0 h (0 of 7 steps recorded) | 0 h | 6 of 7 completed | | | |
 
-<details><summary>Done steps (5)</summary>
+<details><summary>Done steps (6)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -140,6 +139,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | — | <a id="f-018-t03"></a>F-018-T03 — Owner: decide which side moves for each alert-contract proposal | 0 h | 0 h | Completed | [PR #85](https://github.com/voidbrain/coordinator/pull/85) split; [PR #309](https://github.com/voidbrain/coordinator/pull/309) recorded; [PR #389](https://github.com/voidbrain/coordinator/pull/389) decided |
 | — | <a id="f-018-t04"></a>F-018-T04 — Add a heartbeat and the producer fallback to the alert contract | 2 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #250](https://github.com/voidbrain/coordinator/pull/250) SOLUTION Heartbeat and producer fallback; no schema change |
 | — | <a id="f-018-t05"></a>F-018-T05 — Write the heartbeat and fallback proposals for the producers and NERV | 0.5 h | 0 h | Completed | [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan |
+| — | <a id="f-018-t06"></a>F-018-T06 — Owner: choose the night class for Grover timer: alerts | 0 h | 0 h | Completed | [PR #396](https://github.com/voidbrain/coordinator/pull/396) |
 
 </details>
 
@@ -150,7 +150,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-018-T01: [PR #77](https://github.com/voidbrain/coordinator/pull/77) plan; [PR #79](https://github.com/voidbrain/coordinator/pull/79) contract; [PR #81](https://github.com/voidbrain/coordinator/pull/81) close · F-018-T02: [PR #77](https://github.com/voidbrain/coordinator/pull/77) plan; [PR #85](https://github.com/voidbrain/coordinator/pull/85) split; [PR #249](https://github.com/voidbrain/coordinator/pull/249) proposals page docs/proposals/alert-contract-side-changes.md · F-018-T03: [PR #85](https://github.com/voidbrain/coordinator/pull/85) split; [PR #309](https://github.com/voidbrain/coordinator/pull/309) recorded; [PR #389](https://github.com/voidbrain/coordinator/pull/389) decided · F-018-T04: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #250](https://github.com/voidbrain/coordinator/pull/250) SOLUTION Heartbeat and producer fallback; no schema change · F-018-T05: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan. — |
+| PR / evidence | Steps: F-018-T01: [PR #77](https://github.com/voidbrain/coordinator/pull/77) plan; [PR #79](https://github.com/voidbrain/coordinator/pull/79) contract; [PR #81](https://github.com/voidbrain/coordinator/pull/81) close · F-018-T02: [PR #77](https://github.com/voidbrain/coordinator/pull/77) plan; [PR #85](https://github.com/voidbrain/coordinator/pull/85) split; [PR #249](https://github.com/voidbrain/coordinator/pull/249) proposals page docs/proposals/alert-contract-side-changes.md · F-018-T03: [PR #85](https://github.com/voidbrain/coordinator/pull/85) split; [PR #309](https://github.com/voidbrain/coordinator/pull/309) recorded; [PR #389](https://github.com/voidbrain/coordinator/pull/389) decided · F-018-T04: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan; [PR #250](https://github.com/voidbrain/coordinator/pull/250) SOLUTION Heartbeat and producer fallback; no schema change · F-018-T05: [PR #92](https://github.com/voidbrain/coordinator/pull/92) plan · F-018-T06: [PR #396](https://github.com/voidbrain/coordinator/pull/396) · F-018-T07: [PR #396](https://github.com/voidbrain/coordinator/pull/396). — |
 | Components | nerv:F-122, nerv:F-101, fpvbuddy:F-013, grover:F-008 |
 | Decisions | — |
 | Opened | 2026-11-26 |
