@@ -107,6 +107,16 @@
       "archives": [],
       "emoji": "🏗️",
       "label": "Blueprints"
+    },
+    {
+      "id": "blocks",
+      "repository": "voidbrain/blocks",
+      "path": "../blocks",
+      "ref": "main",
+      "backlog": "docs/BACKLOG.md",
+      "archives": [],
+      "emoji": "🧊",
+      "label": "Blocks"
     }
   ],
   "htmlTables": true,
@@ -116,13 +126,30 @@
       "component": "bricks",
       "kind": "ui",
       "package": "@voidbrain/bricks",
-      "skips": []
+      "skips": [
+        {
+          "component": "blocks",
+          "reason": "No UI: Blocks holds shared server-side logic only"
+        }
+      ]
     },
     {
       "id": "gauntlet",
       "component": "gauntlet-protocol",
       "kind": "evaluation",
       "package": "@voidbrain/gauntlet-protocol",
+      "skips": [
+        {
+          "component": "blocks",
+          "reason": "Not model-facing: domain logic and typed contracts only (docs/DOMAINS.md, Recorded skips, 2026-11-26, F-016)"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "component": "blocks",
+      "kind": "logic",
+      "package": "@voidbrain/web-push",
       "skips": []
     }
   ]

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-050-T01",
+  "parent": "F-050",
+  "title": "Add 🧊 Blocks to .solution.json and DOMAINS.md",
+  "goal": "Add 🧊 Blocks to .solution.json and DOMAINS.md",
+  "status": "implemented",
+  "acceptance": [
+    ".solution.json lists blocks (🧊 Blocks, skips of Bricks and Gauntlet with reasons) and the logic shared asset @voidbrain/web-push; DOMAINS.md has the 🧊 blocks section and the Web Push shared-domain row; npm run check:solution passes.",
+    "2026-12-14, implemented: node tools/solution-add.mjs voidbrain/blocks --emoji=🧊 --skip=bricks (label Blocks); Gauntlet skip and the logic asset @voidbrain/web-push added; DOMAINS.md shared-assets row, 🧊 blocks section and Web Push row. Not in this change: blocks' place in docs/solution-order.json (the owner's order); NERV codingRepos entry (owner config, join checklist)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 404,
+      "note": "opened"
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}
