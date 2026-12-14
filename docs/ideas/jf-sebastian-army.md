@@ -155,7 +155,7 @@ the bot exists.
 **Recommendation:** worlds written as code in the repository, each with parameters: a flat floor, a ramp (angle), a
 few stairs (step height), an obstacle course and a pool (water density, current). Friction, light and wind are
 parameters too (Gazebo has a wind system; MuJoCo takes friction per surface). Real places come later: both
-simulators take a heightmap image (MuJoCo `hfield`, Gazebo heightmap), made from photos or elevation data. Hobo's trips
+simulators take a heightmap image (MuJoCo `hfield`, Gazebo heightmap), made from photos or elevation data. Superseded 2026-12-14 for real places: they come from 🏚️ OpenBando's site models ([Owner decision, 2026-12-14](#owner-decision-2026-12-14-worlds-as-code-openbando-sites)). Hobo's trips
 give routes, not ground shape.
 
 ### 4. Training
@@ -348,3 +348,11 @@ Proposed (main session, 2026-12-13), for the owner to confirm:
 - **On board or remote: both, by layer.** On board, always: the flight controller (ArduPilot) keeps the bot stable and safe on its own (failsafes, geofence, return home when a link is lost). On board, optional: a companion computer (a Pi Zero 2 W is enough for routing MAVLink, streaming the camera and a small agent that accepts only mission commands and checks the gates; for on-board vision, a Pi 5 with a Coral Edge TPU (owner 2026-12-13), or a Jetson if the models outgrow the Coral). Remote: the captain and any heavy vision, on the Mac.
 - **Links: two, always.** A radio for the human (ExpressLRS or the stock RC link), which wins over everything (gate 3); a data link for MAVLink and the camera: Wi-Fi at home and short range, 4G outside for range (latency is fine for mission orders, not for steering by hand). A telemetry radio (SiK or ELRS MAVLink) is the data link's fallback. The wing flies under the EASA Open category whatever the link: in sight, with a pilot who can take over; 4G adds range for data, not permission to fly beyond sight.
 - **Controlled by NERV, or speaking with NERV: speaking.** 𖣂 NERV never drives a bot and is not a ground station. Steps 1 and 2 use the standard tools (ArduPilot and a ground station), no custom software. In step 3 👺 J. F. Sebastian Army speaks MAVLink to the bot (pymavlink or MAVSDK) and offers MCP tools; 𖣂 NERV talks to it as the captain's office: orders in chat, plans, approval cards and reports. No NERV-specific firmware.
+
+## Owner decision, 2026-12-14: worlds as code, OpenBando sites
+
+Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Worlds as code ok" and "ok sebastian, with openbando sites". The evaluation's choices are confirmed: the simulators of question 1 (MuJoCo for the ground, Gazebo Harmonic with ArduPilot SITL for air and water), the generator of question 2 (MJCF and SDF from one intermediate model fed by 🏗️ Blueprints) and the worlds of question 3 written as code with parameters.
+
+One improvement, for real places: they come from 🏚️ OpenBando's 3D site models, the bando model or a point cloud rebuilt from flight video (openbando:F-053), imported as simulator worlds (a MuJoCo mesh, a Gazebo model), instead of heightmaps from photos or elevation data. OpenBando exports a site as a mesh with its scale, origin and axes: openbando:F-064 ([openbando#327](https://github.com/voidbrain/openbando/pull/327)), created in its own repository. The import into a world is 👺's, once its repository exists (J0). This answers the [owner note of 2026-12-13](#owner-note-2026-12-13-openbando-as-a-source) for the place models; replaying a flight log against the simulated drone stays open.
+
+The other ideas (the small robots, the solar wing, the water drone) are still the owner's to decide in `coordinator:F-027-T03`.

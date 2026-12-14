@@ -41,40 +41,53 @@ The voidbrain solution is organised as **three interlocking loops** supported by
 | **Model evidence** | 🤖 `gauntlet-protocol` | Capability-scoped evaluation packs, deterministic/vision graders, bounded runners, evidence ledger and night-run planner | Evidence only — no automatic promotion; NERV picks per-role/pilot models from reviewed ledger results |
 | **Domain modules** | 🪴 `grover`, 🚁 `fpvbuddy`, 🗺️ `hobo`, 🏚️ `openbando` | Domain-specific apps, hardware controllers and local services | Own their storage, screens and MCP tool contracts; no cross-module code imports until two repos share code (🧊 `blocks` criterion) |
 
-## Project goals (draft for owner approval)
+## Project goals
 
-> Drafted 2026-12-02 from each repository's active backlog records (`coordinator:F-028-T01`) for owner review and approval (`coordinator:F-028-T02`). Edit, trim or reprioritise before treating as standing targets.
+> Owner-approved 2026-12-14 in chat, "ok goals, refresh" (`coordinator:F-028-T02`). Refreshed the same day from each repository's active records at `origin/main`; first drafted 2026-12-02 (`coordinator:F-028-T01`). The solution has eleven repositories: the ten in `.solution.json` and the coordinator. IDs are each repository's own.
 
-- **🦺 `project-harness`**
-  - Keep one clear, coherent rule and verification baseline across every repository, with behaviour checks verifying rules actually hold (`F-111`, `F-112`, `B-126`).
-  - Eliminate generated-backlog merge noise and add stronger template defaults (PR self-naming, dependency vulnerability audit, SBOM, Angular Axe accessibility checks, step `areas` metadata; `F-096`, `F-106`–`F-109`, `F-114`).
-  - Keep solution gap reviews and cadence/evidence dashboards grounded in verifiable repository signals (`F-103`–`F-105`).
-- **🚦 `coordinator`**
-  - Keep the solution coherent: cross-repo contracts (`alerts/1`, live index `work_graph`, reorder), solution-wide data/credential inventories and GitHub security baselines (`F-018`, `F-020`–`F-023`).
-  - Run the read-only live index (`F-024`, `F-026`) and validated PR-backed solution reordering (`F-025`) so the owner steers across all nine repositories from one Workshop view.
-  - Evaluate new build ideas with real EUR budgets and physics/legal checks before opening work (`F-027`).
-- **𖣂 `nerv`**
-  - Operate a reliable local-first multi-base agent runtime (Misato, EVA sandboxes, multi-base failover, macOS companion, scheduled updates and off-host backups; `F-005`, `F-006`, `F-011`, `F-016`, `F-049`, `F-062`, `F-102`).
-  - Integrate domain modules cleanly over deny-by-default MCP (`grover`, `fpvbuddy`, `hobo`, `coordinator`) with unified alert delivery, Workshop work graph, recipes, lists, voice and Fuyutsuki's chronicle (`F-004`, `F-007`, `F-082`, `F-083`, `F-122`, `F-151`, `F-160`).
-  - Select local models per role and pilot strictly from Gauntlet evidence, keeping Italian quality, privacy and cloud budget guard rails enforced (`F-126`, `F-153`–`F-156`, `F-161`, `F-162`).
-- **🧱 `bricks`**
-  - Maintain `@voidbrain/bricks` on npm with semantic versioning, trusted publishing, licence allow-listing and three themes (`base`, `plain`, `eva`; `F-002`, `F-004`, `F-005`, `F-012`).
-  - Deliver demand-driven shared UI components and genUI surfaces (`bx-combobox`, `bx-line-chart`, `bx-work-graph`, sortable list, `image-choice`) adopted by `nerv`, `grover`, `fpvbuddy` and `hobo` (`F-006`–`F-009`, `F-013`, `F-015`–`F-018`).
-- **🤖 `gauntlet-protocol`**
-  - Measure local models honestly across real owner domains: general/Italian quality, structured output, coding, embedded, drone CAD (`cad-3d` v1.1), fixed-wing/solar aero design (`aero-design-v1`), image generation and local 3D mesh generation (`F-021`, `F-037`–`F-039`).
-  - Automate unattended overnight local-model campaigns (`night-plan` / `night-run` / `night-summary`) with strict memory/budget isolation and reviewed ledger updates (`F-036`).
-- **🪴 `grover`**
-  - Run a dependable Raspberry Pi grow-tent controller (hub on Calvary, Pi agent in the tent, calibrated pH/EC probes, automated lighting/feeding/dosing schedules and timed overrides; `F-003`–`F-007`, `F-011`, `F-018`, `F-028`).
-  - Track full plant lifecycles (nursery through harvest or ended-without-harvest), surface readable `bricks` charts and mobile PWA controls, and deliver alerts and MCP tools to NERV with tested backups (`F-008`, `F-013`, `F-014`, `F-019`, `F-020`, `F-026`, `F-027`, `F-029`–`F-031`).
-- **🚁 `fpvbuddy`**
-  - Become the single source of truth for FPV fleet, batteries, spares, crashes, Blackbox analysis and build notes on Angular 22 + `bricks`, retiring NERV's old FPV views (`F-007`, `F-008`, `F-010`, `F-014`, `F-015`, `F-017`, `F-023`, `F-025`).
-  - Expose read-only and approval-gated MCP tools (`fpv_preflight`, batteries, fleet, spares, battery storage alerts) to NERV, backed by automated data backups and a bilingual Gauntlet pack (`F-009`, `F-011`–`F-013`, `F-016`, `F-022`, `F-024`).
-- **🗺️ `hobo`**
-  - Organise places, multi-day trips, leg/day/trip routing totals, what-if stop ordering and A/B trip variants with shareable exports (`F-002`–`F-008`).
-  - Adopt `bricks` UI, expose read and approval-gated write MCP tools (trip queries, adding places, attaching images) to NERV, and optionally support self-hosted routing/geocoding (`F-010`, `F-011`, `F-013`, `F-018`).
-- **🏚️ `openbando`**
-  - Improve 3D bando site modelling, Blackbox/DVR flight replay alignment, point-cloud reconstruction from flight video, and real-device FPV racing/simulator fidelity (`F-001`, `F-009`, `F-021`, `F-024`, `F-040`–`F-043`, `F-053`).
-  - Keep its dedicated racing design system (`F-054` skip of `bricks`), harden quality/security checks (threat map, browser coverage) and qualify its in-browser site-edit AI assistant with a bilingual Gauntlet pack (`F-039`, `F-055`–`F-057`).
+- **🦺 Harness (`project-harness`)**
+  - UI reuse in every project: the shared library first when building, one drawing per thing, and a check that refuses a hand-built copy (`F-139`); an approved mock lives with its feature and every screen step is checked against it (`F-145`).
+  - Records as JSON and built backlog views by default, each step naming its category, with the lander, push guard, archive and `work:close` defects fixed (`F-125`, `F-127`, `F-140`, `B-154`, `B-157`, `B-160`, `B-173`).
+  - A new project starts as a working whole (Bricks shell, CI, a Gauntlet pack, its Coordinator entry), and the rule load stays under budget (`F-142`, `F-133`, `F-112`).
+- **🚦 Coordinator (`coordinator`)**
+  - A live index that keeps answering while it rebuilds, then phase 2 (IDs, derived step closing, decisions pending) and trends, so SOLUTION-DASHBOARD.md can retire (`B-030`, `F-034`, `F-043`, `F-033`).
+  - Cross-repository contracts kept coherent: the producer-neutral alert contract, delivered end to end, and the shared component contract with 🧱 Bricks (`F-018`, `F-006`, `F-012`).
+  - The cross-project audit and gap review on a cadence, and build ideas evaluated before they become work (`F-039`, `F-027`).
+- **𖣂 NERV (`nerv`)**
+  - The River: past, running and queued batches on one page, showing the work really running, readable on the phone (`F-181`, `B-368`, `B-338`, `B-343`, `B-361`).
+  - The Coding page and API jobs: a coding job as a structured timeline with its run trace, web terminals, resumable coding work, and the Claude API credit spent on real API tests and a cheap-model queue before 23 Dec (`F-216`, `F-211`, `F-174`, `F-090`, `F-213`).
+  - A reliable multi-base runtime that delivers module alerts: the watcher of the watcher, backups and restore drills, coordinator relocation, remote workers and the producer-neutral alert poller (`F-135`, `F-136`, `F-062`, `F-016`, `F-005`, `F-122`).
+- **🧱 Bricks (`bricks`)**
+  - `bx-river` and `bx-gantt` fast and correct for NERV's River and planner (`F-033`, `F-029`, `B-053`, `B-056`, `B-049`).
+  - Parts on demand: data table fixes, trace, toolbar, activity timeline, usage meter and the browser terminal (`B-046`, `B-047`, `F-044`, `F-050`, `F-051`, `F-058`, `F-057`, `F-037`).
+  - Adoption in every UI project, with the Blueprint theme and the board surface for 🏗️ Blueprints and 🗿 Clay (`F-006`–`F-009`, `F-043`, `F-053`, `F-054`).
+- **🤖 Gauntlet (`gauntlet-protocol`)**
+  - Packs that grade fairly: free-text by meaning, a passable tool-use pack, a `json-match` grader and a pack checked against a tool table (`B-006`, `B-009`, `F-032`, `F-033`).
+  - New domains measured on the Mac: vision, image and mesh generation, drone CAD and aero design, with night runs and a model scout (`F-035`, `F-021`, `F-038`, `F-037`, `F-039`, `F-036`, `F-040`).
+- **🪴 Grover (`grover`)**
+  - The tent running for real: hardware bring-up, calibrated probes, pumps and the hub and agent on the Pi (`F-003`, `F-004`, `F-018`, `F-005`).
+  - Alerts NERV delivers, with Grover's own notice when NERV stops reading them, and tested backups (`F-008`, `F-026`, `B-026`).
+  - A 🧱 Bricks client with charts, the rig map and a phone web app (`F-020`, `F-029`, `F-015`, `F-019`).
+- **🚁 FPVBuddy (`fpvbuddy`)**
+  - The source of truth for fleet, spares and crashes, with MCP tools and the pre-flight check for NERV (`F-010`, `F-011`, `F-024`, `F-009`).
+  - Storage reminders in the shared alert shape with their own fallback, backups and NERV's FPV data imported (`F-013`, `F-016`, `F-017`, `F-023`).
+  - 🧱 Bricks screens and charts, and drones that point at their 🏗️ blueprint (`F-008`, `F-025`, `F-027`, `F-028`).
+- **🗺️ Hobo (`hobo`)**
+  - Places, trips and routing totals working again, with place search fixed (`B-001`, `F-002`–`F-004`, `F-007`).
+  - What-if stop orders, A/B variants and sharing (`F-005`, `F-006`, `F-008`).
+  - NERV read and approval-gated write tools over MCP, on 🧱 Bricks (`F-011`, `F-018`, `F-010`).
+- **🏚️ OpenBando (`openbando`)**
+  - Replays that match the video and the place: GPS projection, alignment, a stuck frame, automatic alignment (`B-018`, `B-017`, `B-045`, `F-041`).
+  - Sites rebuilt from flight video as point clouds, exported as simulator worlds for 👺 J. F. Sebastian Army (`F-053`, `F-064`).
+  - The move to 🧱 Bricks part by part, racing on real devices and a Gauntlet pack for the site-edit assistant (`F-060`, `F-059`, `F-009`, `F-057`).
+- **🗿 Clay (`clay`)**
+  - Page specs and mocks made of 🧱 Bricks parts with invented data, rendered and compared with the built page, each starting from a brief (`F-001`, `F-007`).
+  - A drawing board, drawings and paper sketches turned into Bricks parts, and prompts for Misato and Claude to change a mock with the owner's approval (`F-002`, `F-003`, `F-004`).
+  - Mocks for the trace view and 🏗️ Blueprints' page (`F-006`, `F-008`).
+- **🏗️ Blueprints (`blueprints`)**
+  - The format, a private data store and files by SHA-256, with AOS 5 v5.1 as the first blueprint and read tools over MCP (`F-001`, `F-002`, `F-003`).
+  - The blueprint page, wiring and top view (`F-004`, `F-005`).
+  - Code CAD, flying-wing aerodynamics, milled parts and the first fixed-wing draft, the Gremlin 640 mm plank (`F-006`–`F-009`).
 
 ## Components and contracts
 
