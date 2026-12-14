@@ -287,7 +287,7 @@ NERV's rules, which bind every producer alike:
 | `message` | the hub's text (`Water tank low (12, alert below 15): refill it. …`) | NERV's wording today, Italian or English: `Metti in storage batteria #3 (charged)` / `Store battery #3 (charged)` |
 | `scope` | the room id (`tent-a`) | left out |
 | `subject` | `{pot, <potId>}` when `potId` is set, else `{probe}` or `{agent}` from the key | `{battery, <batteryId>}` |
-| `context` | `{ roomId, potId }`; the probe kind once the hub adds it, else NERV reads it from `grover_overview` | none |
+| `context` | `{ roomId, potId, probeKind }`: `probeKind` on probe alerts (grover:F-008-T06); NERV reads it from `grover_overview` as the fallback | none |
 | `repeat` | never | absent on the first reminder; `{n: 1, at}` at 21:00 five days later; then `n` + 1 at 21:00 each day |
 | Clear | the hub deletes the row when the condition clears | the battery is stored or retired: the key disappears |
 | `announceClear` | `true` | `false` (the owner stored it) |
@@ -307,7 +307,7 @@ Nothing outside NERV tells the owner that NERV has stopped delivering (practices
 
 | Producer | Its own owner notice path | What it does after N minutes |
 |---|---|---|
-| grover | none today; to build (proposal, coordinator:F-018-T05): a notice from Grover's own client (for example a browser push) and a banner in it | one notice "NERV has not read Grover's alerts since <time>", listing the open serious alerts; a banner in the client while the outage lasts; one notice when reads return |
+| grover | built (grover:F-008-T05): the hub watches NERV's reads; a banner in the client and a system notification while the client runs; Web Push with the app closed is grover:F-008-T07 | one notice "NERV has not read Grover's alerts since <time>", listing the open serious alerts; a banner in the client while the outage lasts; one notice when reads return |
 | fpvbuddy | none today; to build (proposal, coordinator:F-018-T05): a notice from the FPVBuddy app itself | its storage reminders are minor: no outage notice at night; at the next 21:00 the app shows the open storage reminders itself while NERV is not reading; one line when reads return |
 
 The fallback is the producer's; it never sends through NERV's channels (Telegram, NERV's push), which may be the very thing that is down.
@@ -382,7 +382,7 @@ The fallback is the producer's; it never sends through NERV's channels (Telegram
 | 5 | Every clear is announced | `announceClear: false` records the clear in the inbox only | nerv; fpvbuddy:F-013 sets it (owner decides) |
 | 6 | Night class from Grover key shapes only | Night class from the producer's table; unknown producer or shape is serious | nerv |
 | 7 | Delivery line `Grover · <roomId>: …` | `<Producer> · <scope>: …`, scope optional | nerv |
-| 8 | Probe kind read from `grover_overview` | Probe kind may come in `context` (`probeKind`) when the hub adds it; overview stays the fallback | grover (optional), nerv |
+| 8 | Probe kind read from `grover_overview` | Probe kind comes in `context` (`probeKind`); Grover sends it on probe alerts (grover:F-008-T06); overview stays the fallback | grover (done), nerv (nerv:F-122-T07 reads the field) |
 
 ## Security baseline
 

@@ -19,7 +19,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h agent + 0.5 h owner | `grover:F-008-T03`, `nerv:F-122-T02` | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-006-T03 — Update Grover's rows: context.probeKind sent, its own notice path built (Planned).
+💻 **→** Next: F-006-T03 — Update Grover's rows: context.probeKind sent, its own notice path built (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-006-t03"></a>F-006-T03 — Update Grover's rows: context.probeKind sent, its own notice path built | — | 0 h | 0.25 h | Planned | — | — | grover-alerts | 🤖 | [PR #400](https://github.com/voidbrain/coordinator/pull/400) record |
+| 🟢 Small | <a id="f-006-t03"></a>F-006-T03 — Update Grover's rows: context.probeKind sent, its own notice path built | — | 0 h | 0.25 h | Implemented; verification pending | — | — | grover-alerts | 🤖 | [PR #400](https://github.com/voidbrain/coordinator/pull/400) record |
 | 🟢 Small | <a id="f-006-t01"></a>F-006-T01 — Record the grover&#95;alerts contract and its end-to-end check in docs/SOLUTION.md (waits on grover:F-008-T03 and nerv:F-122-T02) | 1 h | 0 h | 1 h | Planned | `grover:F-008-T03`, `nerv:F-122-T02` | [F-006-T02](#f-006-t02) | grover-alerts | ⏳ 🤖 | [PR #38](https://github.com/voidbrain/coordinator/pull/38) dependsOn grover:F-008-T03, nerv:F-122-T02 |
 | 🟢 Small | <a id="f-006-t02"></a>F-006-T02 — Owner sees a Grover alert arrive through NERV | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-006-T01](#f-006-t01) | — | grover-alerts | ⏳ 🧑‍🔧 | — |
 | 🟡 Medium | **Total** | 1 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 1.25 h agent + 0.5 h owner | 0 of 3 completed | | | | | |
