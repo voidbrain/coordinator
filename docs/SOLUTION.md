@@ -261,7 +261,7 @@ NERV's rules, which bind every producer alike:
 |---|---|---|
 | `probe:<id>:below` or `:above`, probe kind `ph` or `ec` | `warn` | Serious |
 | `feed:<pot>` as `bad` (stopped partway, all switched off) | `bad` | Serious |
-| `timer:<actuatorId>` (a switch left on past its timer, grover:F-028-T02; owner 2026-12-14, F-018-T06: a pump or light left on can do damage) | `warn` | Serious |
+| `timer:<actuatorId>` (a switch not where its timer should have put it, on or off, grover:F-028-T02; owner 2026-12-14, F-018-T06: a pump or light left on can do damage) | `warn` | Serious |
 | `probe:<id>:below` or `:above`, kind `air_temperature`, `water_temperature` or `water_level` | `warn` | Minor |
 | `feed:<pot>` as `warn` (an automatic feed refused) | `warn` | Minor |
 | `agent:<id>` (offline) | `bad` | Minor |
@@ -281,9 +281,9 @@ NERV's rules, which bind every producer alike:
 | Field | grover (`grover_alerts`) | fpvbuddy (storage, fpvbuddy:F-013) |
 |---|---|---|
 | `producer` | `grover`; today the tool answers a bare array, read as legacy (below) | `fpvbuddy` |
-| `key` | `probe:<id>:below`, `probe:<id>:above`, `feed:<pot>`, `agent:<id>` | `battery:<batteryId>:storage` |
+| `key` | `probe:<id>:below`, `probe:<id>:above`, `feed:<pot>`, `agent:<id>`, `timer:<actuatorId>` | `battery:<batteryId>:storage` |
 | `since` | when the hub raised it (`Date.now()`, kept in its table) | 21:00 local on the day the battery was left charged (the next day if 21:00 had passed): the first reminder |
-| `level` | `warn`: a probe out of range, an automatic feed refused; `bad`: a feed stopped partway, an agent offline | `warn` |
+| `level` | `warn`: a probe out of range, an automatic feed refused, a switch not where its timer put it; `bad`: a feed stopped partway, an agent offline | `warn` |
 | `message` | the hub's text (`Water tank low (12, alert below 15): refill it. …`) | NERV's wording today, Italian or English: `Metti in storage batteria #3 (charged)` / `Store battery #3 (charged)` |
 | `scope` | the room id (`tent-a`) | left out |
 | `subject` | `{pot, <potId>}` when `potId` is set, else `{probe}` or `{agent}` from the key | `{battery, <batteryId>}` |
