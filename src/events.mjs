@@ -48,9 +48,10 @@ const git = (clone, args) => {
 // Every event, oldest first, and the file's problems. `sources` are the cache's rows, `hub` the coordinator's repo id.
 // They depend only on the indexed commits, so the last answer is kept until a commit changes (review of #376).
 let memo = { key: null, value: null };
-// F-043-T05: `stepDates` are the cache's step_dates rows, also derived from the indexed commits.
+// F-043-T05: `stepDates` are the cache's step_dates rows, also derived from the indexed commits; their count is in the
+// key so an answer read before they were filled is not kept (review of #385).
 export function solutionEvents(clones, sources, hub, stepDates = []) {
-  const key = JSON.stringify([clones, hub, sources.map((s) => [s.repo, s.commit_sha])]);
+  const key = JSON.stringify([clones, hub, sources.map((s) => [s.repo, s.commit_sha]), stepDates.length]);
   if (memo.key !== key) memo = { key, value: readEvents(clones, sources, hub, stepDates) };
   return memo.value;
 }
@@ -90,7 +91,7 @@ function markedSteps(clone, s, dates, problems) {
       !KINDS.includes(marks?.kind) ||
       typeof label !== 'string' ||
       !label.trim() ||
-      label.length > 120 ||
+      [...label].length > 120 ||
       /[|\n]/.test(label)
     ) {
       problems.push(
