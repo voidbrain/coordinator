@@ -37,6 +37,7 @@
     "baselineAgentHours": 3,
     "estimateAgentHours": 3
   },
+  "category": "code",
   "validation": [
     "npm run check:fast; final applicable CI"
   ],

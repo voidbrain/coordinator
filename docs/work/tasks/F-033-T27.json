@@ -36,6 +36,7 @@
     "ownerKind": "procedure",
     "agentHours": 0
   },
+  "category": "owner-check",
   "areas": [
     "live-index-migration"
   ],

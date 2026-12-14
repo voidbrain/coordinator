@@ -37,6 +37,7 @@
     "ownerHours": 0,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/archive/backlog-2026.md",
   "areas": [
     "live-index-migration"

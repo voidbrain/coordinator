@@ -257,7 +257,8 @@
     "repository": "voidbrain/coordinator",
     "estimation": {
       "since": "2026-11-24"
-    }
+    },
+    "categoryRequired": true
   },
   "workUsage": {
     "enabled": true,

@@ -37,6 +37,7 @@
     "ownerHours": 0,
     "estimateAgentHours": 1
   },
+  "category": "code",
   "prs": [
     {
       "pr": 38,

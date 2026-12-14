@@ -27,6 +27,7 @@
     "estimateAgentHours": 0,
     "ownerKind": "decision"
   },
+  "category": "owner-check",
   "capabilities": [
     "bounded-edit",
     "structured-tools"
