@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-006-T03",
+  "parent": "F-006",
+  "title": "Update Grover's rows: context.probeKind sent, its own notice path built",
+  "goal": "SOLUTION.md's alert contract says what Grover now sends and how it reaches the owner when NERV stops reading",
+  "status": "planned",
+  "acceptance": [
+    "Follow-up of 🪴 Grover:F-008-T05 and F-008-T06 (Grover#140; the alert contract's record F-018 is closed, and F-006 owns the grover_alerts contract): Grover's probe alerts carry context.probeKind (the fixture is Grover's docs/contracts/grover-alerts.json), and the hub watches NERV's reads (nerv-watch.ts): a banner and notices from its own client; Web Push with the app closed is Grover:F-008-T07. 𖣂 NERV:F-122-T07 (nerv#1649) reads the field.",
+    "Check: in docs/SOLUTION.md \"How the producers map\" the grover context row reads { roomId, potId, probeKind } (probeKind on probe alerts, overview as NERV's fallback); \"Differences\" row 8 says Grover sends it; the \"Heartbeat and producer fallback\" grover row names the built path (client banner and system notification while the client runs, Web Push in Grover:F-008-T07); the producers' rows are unchanged otherwise"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-14",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "grover-alerts"
+  ]
+}
