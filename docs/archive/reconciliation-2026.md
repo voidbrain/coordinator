@@ -294,3 +294,11 @@ Kept open: B-016-T01 (waits on the owner's clear yes on the order), F-039-T01 (c
 ## 2026-12-14 — merge train #388
 
 Merge train #388: #386, #387, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-14 — main `810cfe7`
+
+PRs #388, #389, #390 merged on green CI. #388: no record; #389: F-018, F-027, F-028; #390: F-046. Records PR #392: F-027-T03 and F-027 close, every idea decided.
+
+Owner decisions of 2026-12-14 on the last three ideas, all kept as ideas: the small robots read as two ideas (the robot duck, the camera robot), the solar patrol wing after the Gremlin flies, the underwater drone after the CPS 5 design.
+
+[#393](https://github.com/voidbrain/coordinator/pull/393): docs only, no product record (F-027 closed in #392). [docs/ideas](../ideas/README.md) gains an "Evaluated tools" table so a turned-down tool is not proposed again: XERJ on trial (𖣂 NERV:F-219), OpenCLI and mcpfs not adopted, with reasons.

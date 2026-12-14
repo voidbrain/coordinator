@@ -87,3 +87,7 @@ Water is strongly conductive (especially seawater): **2.4 GHz ELRS and 5.8 GHz /
   - **Marine Protected Areas (*Aree Marine Protette*, AMP):** Underwater vehicles and filming often require explicit AMP authorization; check local AMP zoning before launching.
   - **Privacy (GDPR / Italian Privacy Code):** Filming identifiable bathers without consent is prohibited on public beaches and in the water.
   - **Aviation rules (ENAC/EASA):** Do **not** apply to purely surface or underwater craft.
+
+## Owner decision, 2026-12-14: keep as an idea
+
+Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Keep as idea; underwater, probably CPS 5 or fork from it". The water drone stays an idea; if built, it is underwater (Path B), probably the CPS 5 design or a fork of it.
