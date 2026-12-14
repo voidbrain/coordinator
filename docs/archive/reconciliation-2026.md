@@ -305,6 +305,6 @@ Owner decisions of 2026-12-14 on the last three ideas, all kept as ideas: the sm
 
 ## 2026-12-14 — main `78a1af1`
 
-Coordinator queue closing sweep, records only. PRs #391, #392, #393 merged on green CI (main CI green at 78a1af1); #391: F-047; #392: F-027; #393: named in the entry above.
+Coordinator queue closing sweep [#394](https://github.com/voidbrain/coordinator/pull/394), records only. PRs #391, #392, #393 merged on green CI (main CI green at 78a1af1); #391: F-047; #392: F-027; #393: named in the entry above.
 
 Closed: B-016-T01 and B-016 (archived): ci.yml runs `check:archive-recap` and it passes at 78a1af1; the order question is settled, the template shipped the check first (🦺 project-harness:F-135-T01, v10.0.0) and this project is on v14.1.0. F-039-T01 and F-039-T02: evidence holds; F-039 stays open until the due run of 2026-12-20 comes up on its own. The remote branch review/pr246 is already gone; its stale tracking ref was pruned.

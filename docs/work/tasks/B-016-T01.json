@@ -57,6 +57,10 @@
     {
       "pr": 351,
       "note": "2026-12-11 fresh-context review"
+    },
+    {
+      "pr": 394,
+      "note": "closing sweep"
     }
   ],
   "areas": [
