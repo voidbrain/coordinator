@@ -4,7 +4,7 @@
   "parent": "F-039",
   "title": "The cross-project audit and gap review have an interval and come due",
   "goal": "They cannot go quiet again",
-  "status": "verified",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-07: \"schedule procedures too\", \"all projects\"",
     "Declared with the harness's existing periodic reviews (reviews.crossProject: days 7, its dir and doc, as maintenance.md \"reviews.<name>.days\" says), no new mechanism: check:freshness and project_health then give its last run, next date, due or overdue like token, architecture and skills; the gap review is declared the same way",
@@ -13,7 +13,8 @@
     "2026-12-08, verified: with the 2026-12-07 audits present check:freshness is quiet; with them moved aside (scratch worktree) it reports cross-project 12 days old (limit 7) and gap-review missing; main CI green (12ecc45a)",
     "2026-12-11 (Queue A batch 22 reconcile): verified above; the P1 record closes after a fresh-context review of #284 (pull requests, Independent review) or the owner's No review",
     "2026-12-11 fresh-context review (main session, origin/main 174a810, full suite 221/221): reviewed #284; stays open until its due run (2026-12-14) comes up on its own. Finding: project_health reads review folders and dates differently from check:freshness, recorded as B-026",
-    "2026-12-13 (coordinator queue, gap review proposal 11): the overdue full coordinator audit ran, docs/audits/2026-12-13-coordinator-full.md (#369); its findings are B-030, B-029 and report-only items"
+    "2026-12-13 (coordinator queue, gap review proposal 11): the overdue full coordinator audit ran, docs/audits/2026-12-13-coordinator-full.md (#369); its findings are B-030, B-029 and report-only items",
+    "2026-12-14 (coordinator queue sweep), closed: evidence holds at 78a1af1 (main CI green): .harness.json declares reviews.cross-project and reviews.gap-review (days 7, docs/audits) and check:freshness reports no due review with the 2026-12-13 runs present. F-039 stays open until the next due run (2026-12-20) comes up on its own"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,7 +36,7 @@
     "size": "small",
     "estimate": "0 remaining",
     "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-07",
+    "reviewed": "2026-12-14",
     "agentHours": 0,
     "estimateAgentHours": 0.5
   },
@@ -63,6 +64,10 @@
     {
       "pr": 369,
       "note": "full audit"
+    },
+    {
+      "pr": 394,
+      "note": "closing sweep"
     }
   ],
   "areas": [
