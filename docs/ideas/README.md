@@ -15,3 +15,13 @@ Owner, 2026-12-02: the solar patrol wing is split into (a) a manual and autonomo
 | [e. Self-balancing wheeled-leg robot](camera-robots.md) | 2026-11-30 | Split 2026-12-02 from the small robots; the Beni camera robot, the Diablo and the Arduino self-balancing robot are its references. Owner 2026-12-14 (F-027-T03): keep the camera robot as an idea, Beni bought or an equivalent (possibly a DIY wheeled-leg like the Diablo); the self-balancing robot stays the cheap build |
 | [🏗️ Blueprints: designs, builds and ideas in one place](blueprints.md) | 2026-12-03 | Evaluated 2026-12-10 (F-027-T05): create it, small first; owner 2026-12-10 "blueprints all yes" (F-027-T03): created as voidbrain/Blueprints and voidbrain/blueprints-data (private) |
 | [👺 J. F. Sebastian Army: simulation and control for the bots](jf-sebastian-army.md) | 2026-12-10 | Owner 2026-12-10: a new standalone project in three phases, after blueprints:F-006; answers recorded. Evaluated 2026-12-10 (F-027-T06): MuJoCo native, Gazebo and ArduPilot in Docker from phase 3; phase 1 the self-balancing robot in simulation; awaiting decisions J0 to J6 (F-027-T03); answered 2026-12-10. 2026-12-13: a house world added, real-world control proposed (Coral Edge TPU on board for vision). 2026-12-14: owner "Worlds as code ok", "ok sebastian, with openbando sites": simulators, generator and worlds as code confirmed; real places from 🏚️ OpenBando site models (openbando:F-064) |
+
+## Evaluated tools
+
+Outside tools the owner asked about, with the verdict and its reason, so a tool already turned down is not proposed again. A trial lives in the repository that runs it.
+
+| Tool | Evaluated | State and reason |
+|---|---|---|
+| [XERJ](https://github.com/xerj-org/xerj) (local BM25, vector, hybrid and facts search; MCP server) | 2026-12-14 | On trial: owner 2026-12-14 "trial xerj". 𖣂 NERV:F-219 measures it against SQLite FTS5 in Italian and English (🤖 Gauntlet:F-079 supplies the search-memory pack); adoption, if any, gets its own records and an owner decision. |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) (browser automation over the logged-in Chrome) | 2026-12-14 | Not adopted. Overlaps Claude in Chrome; it gives agents the owner's logged-in sessions, a prompt-injection risk; its adapters are mostly for Chinese sites. If ever needed: a separate Chrome profile with no logins. |
+| [mcpfs](https://github.com/openai/mcpfs) (MCP servers as a read-only FUSE or virtio-fs filesystem) | 2026-12-14 | Not adopted. Linux only, and its README says "developer demo, not production ready". Watch it for NERV's Linux EVA sandbox VMs. |
