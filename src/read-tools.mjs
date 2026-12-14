@@ -3,7 +3,7 @@
 // names the file and commit it came from. The cache is opened read-only for one answer and closed at once, so a
 // rebuild can move a new cache over it between answers.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { closeSync, existsSync, fstatSync, openSync, readSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildWorkGraph, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
@@ -20,6 +20,11 @@ const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 24000; // NERV's tools process drops structured answers above about 32 KB
 const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const PAGE = 1000; // B-030-T02: nodes in one work_graph page
+// B-030-T05: work_graph graph builds, counted so a test can tell a reused graph from a rebuilt one.
+export let graphBuilds = 0;
+// B-030-T05: the one unfiltered work_graph, { key, value }, reused for the whole answer and every part and page until
+// the snapshot or the local day changes. One graph for every caller: a new key replaces it.
+let graphCache = null;
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const ref = {
   type: 'string',
@@ -434,8 +439,40 @@ export function load(db) {
   }
 }
 
+// B-030-T05: the cache file's snapshot: its identity (a rebuild moves a new file over it) and its SQLite change
+// counter (header bytes 24-27, raised by every write transaction, as noteFetch's in-place write). Read from one open
+// file, before load(): a write that lands between them leaves the cached graph under a key no later read gives.
+// It relies on the default rollback journal (nothing sets journal_mode; WAL does not raise the counter reliably), and
+// it reads the header without a lock: a rolled-back write or a reused inode with a matching counter (not on APFS)
+// could serve a stale graph until the next write, accepted as very unlikely.
+function snapshotOf(db) {
+  const fd = openSync(db, 'r');
+  try {
+    const { dev, ino } = fstatSync(fd);
+    const counter = Buffer.alloc(4);
+    readSync(fd, counter, 0, 4, 24);
+    return `${dev}:${ino}:${counter.readUInt32BE(0)}`;
+  } finally {
+    closeSync(fd);
+  }
+}
+
+const deepFreeze = (v) => {
+  if (v && typeof v === 'object' && !Object.isFrozen(v)) {
+    Object.freeze(v);
+    for (const x of Object.values(v)) deepFreeze(x);
+  }
+  return v;
+};
+
 export function answer(db, name, args, now = new Date()) {
   const want = parse(name, args);
+  // B-030-T05: an unfiltered work_graph is answered from the graph built for this snapshot and day, when there is one.
+  const cacheKey =
+    name === 'work_graph' && !want.repo && !want.lane && !want.area && !want.target && existsSync(db)
+      ? `${snapshotOf(db)}|${localDay(now)}`
+      : null;
+  if (cacheKey && graphCache?.key === cacheKey) return workGraphPart(graphCache.value, want);
   const c = load(db);
   const source = new Map(c.sources.map((s) => [s.repo, s]));
   const unknown = c.sources
@@ -807,33 +844,10 @@ export function answer(db, name, args, now = new Date()) {
           stepsDone: own.filter((s) => finished.has(String(s.status).toLowerCase())).length,
         };
       });
-    if (!want.part) return { ...head, ...graph, sourceProblems, repos, records };
-    // B-030-T02: one part, by id after the cursor, at most PAGE nodes; the edges into them, met ones titled.
-    const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-    const all = graph.nodes
-      .filter((n) => (n.state === 'done') === (want.part === 'done'))
-      .sort((a, b) => (a.id < b.id ? -1 : 1));
-    const rest = want.cursor ? all.filter((n) => n.id > want.cursor) : all;
-    const nodes = rest.slice(0, PAGE);
-    const mine = new Set(nodes.map((n) => n.id));
-    const edges = graph.edges
-      .filter((e) => mine.has(e.to))
-      .map((e) => {
-        const met = byId.get(e.from)?.state === 'done';
-        return met ? { ...e, met, title: byId.get(e.from).title } : { ...e, met };
-      });
-    const page = {
-      ...head,
-      ...graph,
-      part: want.part,
-      total: all.length,
-      nodes,
-      edges,
-      nextCursor: rest.length > PAGE ? nodes.at(-1).id : null,
-      sourceProblems,
-      repos,
-    };
-    return want.part === 'open' && !want.cursor ? { ...page, records } : page;
+    graphBuilds++;
+    const value = { head, graph, sourceProblems, repos, records };
+    if (cacheKey) graphCache = { key: cacheKey, value: deepFreeze(value) };
+    return workGraphPart(value, want);
   }
   if (name === 'runway') {
     const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
@@ -1007,6 +1021,37 @@ export function answer(db, name, args, now = new Date()) {
     else if (records.has(k)) items.push(recordOut(records.get(k)));
   }
   return { ...head, ref: x, items };
+}
+
+// B-030-T05: the whole answer, or one part's page (B-030-T02), from a built work_graph.
+function workGraphPart({ head, graph, sourceProblems, repos, records }, want) {
+  if (!want.part) return { ...head, ...graph, sourceProblems, repos, records };
+  // B-030-T02: one part, by id after the cursor, at most PAGE nodes; the edges into them, met ones titled.
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  const all = graph.nodes
+    .filter((n) => (n.state === 'done') === (want.part === 'done'))
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  const rest = want.cursor ? all.filter((n) => n.id > want.cursor) : all;
+  const nodes = rest.slice(0, PAGE);
+  const mine = new Set(nodes.map((n) => n.id));
+  const edges = graph.edges
+    .filter((e) => mine.has(e.to))
+    .map((e) => {
+      const met = byId.get(e.from)?.state === 'done';
+      return met ? { ...e, met, title: byId.get(e.from).title } : { ...e, met };
+    });
+  const page = {
+    ...head,
+    ...graph,
+    part: want.part,
+    total: all.length,
+    nodes,
+    edges,
+    nextCursor: rest.length > PAGE ? nodes.at(-1).id : null,
+    sourceProblems,
+    repos,
+  };
+  return want.part === 'open' && !want.cursor ? { ...page, records } : page;
 }
 
 // F-033-T09: each repository's harness version, last audit, latest template release and periodic reviews; the
