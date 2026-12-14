@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `78a1af1`. Coordinat
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 19.5 h agent + 2 h owner across 16 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 16.5 h agent + 2 h owner across 16 open steps of 8 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -370,9 +370,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first (Planned).
+💻 **→** Next: F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -384,8 +384,8 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-046-t01"></a>F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first | — | 0 h | 3 h | Planned | solution-planning | [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-046-t01"></a>F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first | — | 0 h | 0 h | Implemented; verification pending | solution-planning | [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded; [PR #395](https://github.com/voidbrain/coordinator/pull/395) |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -394,7 +394,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-046-T01: [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded. — |
+| PR / evidence | Steps: F-046-T01: [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded; [PR #395](https://github.com/voidbrain/coordinator/pull/395). — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
