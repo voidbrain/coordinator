@@ -312,3 +312,7 @@ Closed: B-016-T01 and B-016 (archived): ci.yml runs `check:archive-recap` and it
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#397](https://github.com/voidbrain/coordinator/pull/397), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 13 open steps: 9 code, 4 owner-check. 172 verified and closed steps: 139 code, 23 owner-check, 6 evaluation, 4 docs.
+
+## 2026-12-14 — main `1ce63e8`
+
+Closing sweep, records only: PRs #391–#401 merged on green CI. Closed F-046, F-047, F-048 and F-049.
