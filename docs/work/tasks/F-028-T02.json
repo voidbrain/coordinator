@@ -36,7 +36,12 @@
     "ownerHours": 0,
     "ownerKind": "decision"
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 389,
+      "note": "approved and refreshed"
+    }
+  ],
   "areas": [
     "solution-planning"
   ]
