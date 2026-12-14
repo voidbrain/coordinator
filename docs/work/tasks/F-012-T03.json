@@ -8,7 +8,8 @@
   "acceptance": [
     "Each candidate component names where it exists today in NERV, Grover and FPVBuddy and its inputs, outputs and tokens; one used by a single project is left out",
     "Fleet and battery views name the NERV and FPVBuddy data they show",
-    "2026-12-14, implemented in #386: SOLUTION.md \"Shared components\" lists what really repeats after nerv:F-130-T02, T05 and T09: status row (nerv Health rows, grover's agent line, fpvbuddy's battery rows → bx-status-row), card (nerv-panel, grover's room card, fpvbuddy's panels → bx-card) and stat tile (nerv's glance strip, grover's probe tiles → bx-stat), each with inputs, outputs and tokens; the approval card is left out (only NERV draws approvals) and the battery and fleet views stay FPVBuddy's screens (fpvbuddy:F-008-T07), with the NERV and FPVBuddy data they show; read 2026-12-14 from the live index's clones"
+    "2026-12-14, implemented in #386: SOLUTION.md \"Shared components\" lists what really repeats after nerv:F-130-T02, T05 and T09: status row (nerv Health rows, grover's agent line, fpvbuddy's battery rows → bx-status-row), card (nerv-panel, grover's room card, fpvbuddy's panels → bx-card) and stat tile (nerv's glance strip, grover's probe tiles → bx-stat), each with inputs, outputs and tokens; the approval card is left out (only NERV draws approvals) and the battery and fleet views stay FPVBuddy's screens (fpvbuddy:F-008-T07), with the NERV and FPVBuddy data they show; read 2026-12-14 from the live index's clones",
+    "2026-12-14, fresh-context design review of #386: no blockers; should-fix taken in the same PR: the approval card names NERV's planned move to bx-approval-card (nerv docs/design/ui-families.md, nerv:F-178-T06), the stat tile names bx-stat's missing tone and action slot that Grover's tiles need, and the status row lists its component tokens"
   ],
   "dependsOn": [
     "F-012-T02",
