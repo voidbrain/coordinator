@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import { cache } from './fixture-cache.mjs';
+import { bothParts, cache } from './fixture-cache.mjs';
 import { localReader } from '../src/health.mjs';
 import { addAreas } from '../src/areas.mjs';
 import { addOrder } from '../src/order.mjs';
@@ -99,7 +99,7 @@ test('work_graph nodes carry a placement: Now, then area by area, then the rest 
   const b = checkout(t, { 'docs/areas.json': json({ areas: [{ id: 'core', title: 'Beta core' }] }) });
   await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
   await addAreas(db, 'beta', () => localReader(b.dir, b.sha));
-  const g = answer(db, 'work_graph', {}, NOW);
+  const g = bothParts(db, {}, NOW);
   const placed = g.nodes
     .filter((n) => n.placement !== null)
     .sort((x, y) => x.placement - y.placement)
@@ -127,7 +127,7 @@ test('a malformed positions file is a problem and placements fall back to areas'
       'docs/solution-positions.json: the positions file is not valid JSON',
     ),
   );
-  const g = answer(db, 'work_graph', {}, NOW);
+  const g = bothParts(db, {}, NOW);
   assert.ok(g.nodes.every((n) => typeof n.placement === 'number' && n.pinned === false));
 });
 
@@ -269,7 +269,7 @@ test('solution_order and work_graph serve queue and parked from the positions fi
   await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
   const o = answer(db, 'solution_order', {}, NOW);
   assert.deepEqual([o.queues, o.parked, o.problem], [QUEUED.queues, QUEUED.parked, null]);
-  const g = answer(db, 'work_graph', {}, NOW);
+  const g = bothParts(db, {}, NOW);
   const at = (id) => {
     const n = g.nodes.find((x) => x.id === id);
     return [n.queue, n.parked];
@@ -289,5 +289,5 @@ test('without queues in the positions file, nodes carry none', async (t) => {
   await addAreas(db, 'alpha', () => localReader(a.dir, a.sha));
   const o = answer(db, 'solution_order', {}, NOW);
   assert.deepEqual([o.queues, o.parked], [[], []]);
-  assert.ok(answer(db, 'work_graph', {}, NOW).nodes.every((n) => n.queue === null && n.parked === false));
+  assert.ok(bothParts(db, {}, NOW).nodes.every((n) => n.queue === null && n.parked === false));
 });
