@@ -32,6 +32,7 @@
     "baselineAgentHours": 0.75,
     "estimateAgentHours": 0.75
   },
+  "category": "code",
   "capabilities": [
     "bounded-edit",
     "structured-tools"

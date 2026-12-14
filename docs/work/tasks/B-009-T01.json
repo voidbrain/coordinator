@@ -34,6 +34,7 @@
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
+  "category": "owner-check",
   "ownerLink": "docs/live-index-install.md#update-stop-remove",
   "capabilities": [
     "bounded-edit",

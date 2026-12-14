@@ -37,6 +37,7 @@
     "baselineAgentHours": 2.25,
     "estimateAgentHours": 2.25
   },
+  "category": "evaluation",
   "prs": [
     {
       "pr": 146
