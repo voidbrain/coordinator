@@ -172,3 +172,7 @@ Standard fixed-wing formulas applied to the pasted brief (all numbers suitable a
 ### 6. Connection to `🤖 gauntlet:F-039`
 
 Every calculation above — wing loading ($W/S$), $L/D$-based cruise power ($P = W V / (L/D \cdot \eta)$), real solar yield derating vs STC, linear cell packing on a finite chord/span, STM32F722 512 KB flash vs ArduPilot 1 MB minimum, and EASA/ENAC Open vs Specific BVLOS rules — provides crisp, verifiable numerical and constraint test cases for **`🤖 gauntlet:F-039`** (aero and solar design pack) to measure whether local models catch the same blockers instead of agreeing with an optimistic brief.
+
+## Owner decision, 2026-12-14: keep as an idea
+
+Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Keep as idea: the Gremlin is Stage 1; revisit solar after it flies". The Gremlin 640 being built (blueprints:F-009) is Stage 1; the solar wing (Stage 2) stays an idea and is revisited after the Gremlin flies.
