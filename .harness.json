@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.0.0",
+  "version": "14.1.0",
   "stacks": [
     "core",
     "solution"
@@ -81,7 +81,10 @@
     "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
     "tools/new.mjs": "core/tools/new.mjs",
     ".github/dependabot.yml": "core/.github/dependabot.yml",
-    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
+    "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
+    "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
   },
   "forked": {},
   "freshness": {
@@ -162,7 +165,8 @@
     "eslint.config.mjs": "core/eslint.config.mjs",
     ".prettierignore": "core/prettierignore.txt",
     ".prettierrc.json": "core/.prettierrc.json",
-    "docs/decisions/README.md": "core/docs/decisions/README.md"
+    "docs/decisions/README.md": "core/docs/decisions/README.md",
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -187,6 +191,7 @@
       "docs/backlog/review.md",
       "docs/backlog/ledger-header.md",
       "docs/backlog/steps.md",
+      "docs/backlog/step-fields.md",
       "docs/backlog/feature-plans.md",
       "docs/backlog/outcomes.md",
       "docs/agents/areas.md",
@@ -199,7 +204,10 @@
       "docs/agents/skills.md",
       "docs/agents/skills-discovery.md",
       "docs/agents/audit.md",
+      "docs/agents/audit-outputs.md",
       "docs/agents/parallel-work.md",
+      "docs/agents/parallel-work-queues.md",
+      "docs/agents/parallel-work-landing.md",
       "docs/agents/parallel-work-plans.md",
       "docs/agents/architecture-review.md",
       "docs/agents/procedures.md",
