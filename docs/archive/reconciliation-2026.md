@@ -290,3 +290,7 @@ PRs read: #365 F-039; #370 train (#366, #367: B-029); #372 F-007; #373 train (#3
 Closed, each with its PRs and the green main run on the step: B-028-T01, B-029-T01, B-030-T01 to B-030-T07, F-007-T02, F-012-T02, F-033-T35, F-043-T02, F-043-T05, F-045-T01. The service steps are live: the service runs a0f780b since 2026-12-14 08:50, checked through its MCP tools (work_graph answers the open part; second calls of project_health, gap_review and trend_stats under 300 ms; project_health serves harnessOptIns and the sweep debt). Archived: B-028, B-029, B-030, F-007, F-033, F-043, F-045.
 
 Kept open: B-016-T01 (waits on the owner's clear yes on the order), F-039-T01 (closes when its due run comes up on its own), F-039-T02 (verified, waits with F-039-T01); F-012-T03 is in review in its own PR (#386). The merged branch review/pr246 is still on the remote: not deleted (not created by this sweep), left to the owner.
+
+## 2026-12-14 — merge train #388
+
+Merge train #388: #386, #387, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
