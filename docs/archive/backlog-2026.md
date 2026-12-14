@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 3 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 6 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2368,6 +2368,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-11-29 |
 | Verification | Pending |
 | Reviewed | 2026-12-02 |
+
+</details>
+
+---
+
+### B-016
+
+**check:archive-recap fails on main, and CI does not run it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: #281, #308 and #319 merged on green CI; ci.yml runs npm run check:archive-recap and it passes at 78a1af1 (main CI green); the order question is settled: the template shipped the check first (🦺 project-harness:F-135-T01, v10.0.0) and this project is on v14.1.0.
+
+| | |
+|---|---|
+| **Issue** | 2026-12-07, seen while checking F-033-T30: `npm run check:archive-recap` reports "Archive recaps differ in 1 file(s)" on main; no workflow runs it, so main stays green. |
+| **Reproduce** | On main: `npm run check:archive-recap`. |
+| **Check** | B-016-T01: the recap is regenerated with `node tools/archive-recap.mjs`, the check passes, and CI runs it so drift fails a PR. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: #281, #308 and #319 merged on green CI; ci.yml runs npm run check:archive-recap and it passes at 78a1af1 (main CI green); the order question is settled: the template shipped the check first (🦺 project-harness:F-135-T01, v10.0.0) and this project is on v14.1.0. 2026-12-11: fresh-context review (main session, origin/main 174a810, full suite 221/221): no code findings on #281, #308 and #319. Stays open: the owner's answer on the order (template 🦺 project-harness:F-135 first) was "ok? dunno", not a clear yes; closing waits for the owner to confirm the Coordinator going first ([#351](https://github.com/voidbrain/coordinator/pull/351)). 2026-12-10: owner asked about the assumption below ("its CI step before. ok? dunno"); it stays: the check runs here a little early, nothing else changes, and the reconcile to 🦺 project-harness:F-135-T01 keeps it; undo is one line of ci.yml. 2026-12-10: B-016-T01 implemented: CI runs `check:archive-recap` (committed first, failing on main), then the recap regenerated. Assumption, cheap to undo: the step goes in this project's adapted `ci.yml` now instead of waiting for 🦺 project-harness:F-135-T01; the reconcile to that release keeps it. 2026-12-07: opened; first step B-016-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 

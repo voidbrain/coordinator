@@ -4,7 +4,7 @@
   "parent": "B-016",
   "title": "Regenerate the archive recap and run its check in CI",
   "goal": "Archive recap drift fails a PR instead of going unnoticed",
-  "status": "verified",
+  "status": "closed",
   "dependsOn": [],
   "acceptance": [
     "node tools/archive-recap.mjs regenerates the recap; npm run check:archive-recap passes",
@@ -34,7 +34,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-07 at agent speed. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-12-07",
     "agentHours": 0,
     "estimateAgentHours": 0.5
