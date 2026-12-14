@@ -4,9 +4,10 @@
   "parent": "F-043",
   "title": "Solution events: back-fill from records and logs, and steps that carry the marks field",
   "goal": "Solution events: back-fill from records and logs, and steps that carry the marks field",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Split from F-043-T02 (2026-12-14): past rule and format changes are back-filled into docs/solution-events.json from the records and the reconciliation logs (queues and closed batches among them, and a dated record or log entry for economy mode), each entry naming its source; once 🦺 project-harness:F-138-T01 gives steps a marks field, trend_stats events also come from each step that carries it, dated the day the step closed, with the step as source; tests committed first for the marks source"
+    "Split from F-043-T02 (2026-12-14): past rule and format changes are back-filled into docs/solution-events.json from the records and the reconciliation logs (queues and closed batches among them, and a dated record or log entry for economy mode), each entry naming its source; once 🦺 project-harness:F-138-T01 gives steps a marks field, trend_stats events also come from each step that carries it, dated the day the step closed, with the step as source; tests committed first for the marks source",
+    "2026-12-14, implemented: tests committed failing first (test/solution-events.test.mjs); src/events.mjs reads each closed step's marks from its task file at the indexed commit (git grep for \"marks\" in docs/work/tasks) or from the JSON an archived step last held (step_dates.task), dated last_closed_on (else closed_on), the step as source, its task file as link; a wrong marks is an eventProblems line. Back-filled into docs/solution-events.json from nerv:F-164-T12's dated owner entries: closed batches (2026-12-05), the closing sweep rule (2026-12-06), NERV queues (2026-12-08). Economy mode keeps its 2026-12-06 entry, whose source is the dated owner list in F-043-T02's acceptance; no other record or log dates it. On a copy of the live cache no step carries marks yet: 0 marked events, no problems"
   ],
   "dependsOn": [
     "F-043-T02",

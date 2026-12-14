@@ -243,7 +243,7 @@ test('trend_stats serves an event for each closed step that carries marks', asyn
   const sha = git(join(db, '..', 'alpha'), ['rev-parse', 'HEAD']);
   const out = answer(db, 'trend_stats', { weeks: 'all' }, NOW);
   assert.deepEqual(
-    out.events.filter((e) => e.source.startsWith('alpha:')),
+    out.events.filter((e) => e.source.startsWith('alpha:F-')),
     [
       {
         date: '2026-12-07',

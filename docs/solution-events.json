@@ -18,12 +18,36 @@
       "source": "coordinator commit b345798 (first docs/work/records file)"
     },
     {
+      "date": "2026-12-05",
+      "repo": "all",
+      "kind": "process",
+      "title": "Closed batches: each queue freezes its next 10 ready steps",
+      "link": "https://github.com/voidbrain/nerv/pull/1065",
+      "source": "nerv:F-164-T12 acceptance (owner 2026-12-05, \"closed batches that refill\"; PR #1065)"
+    },
+    {
       "date": "2026-12-06",
       "repo": "all",
       "kind": "process",
       "title": "Economy mode",
       "link": null,
       "source": "coordinator:F-043-T02 acceptance (owner list, 2026-12-09)"
+    },
+    {
+      "date": "2026-12-06",
+      "repo": "all",
+      "kind": "rule",
+      "title": "Every batch ends with a closing sweep",
+      "link": null,
+      "source": "nerv:F-164-T12 acceptance (owner 2026-12-06, every agent batch and NERV queue ends with a closing sweep)"
+    },
+    {
+      "date": "2026-12-08",
+      "repo": "nerv",
+      "kind": "tool",
+      "title": "NERV queues: N agent queues with closed batches (src/queues.ts)",
+      "link": "https://github.com/voidbrain/nerv/pull/1258",
+      "source": "nerv:F-164-T12 acceptance (implemented 2026-12-08; PRs #1258, #1259)"
     },
     {
       "date": "2026-12-09",
