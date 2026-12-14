@@ -4,7 +4,7 @@
   "parent": "F-046",
   "title": "solution.mjs add <owner/name>: write and check the repositories entry, tests first",
   "goal": "solution.mjs add <owner/name>: write and check the repositories entry, tests first",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "node tools/solution.mjs add <owner/name> writes the repositories entry (and a sharedAssets skip with its reason when asked), refuses an invalid or duplicate name, and the solution check passes after it; tests first, including the refused inputs",
     "2026-12-14, implemented: node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset> --reason=<text>] (logic in src/solution-add.mjs) writes the entry (ID the lowercased name, path ../<name>, ref main, docs/BACKLOG.md, label the name) and the skip; test/solution-add.test.mjs (committed first) covers the refused inputs and runs node tools/solution.mjs check on a fixture checkout after it. Assumption, cheap to undo: the command is its own project tool, not a solution.mjs subcommand, because tools/solution.mjs is a copied harness file (template first); moving it into the template is a 🦺 project-harness step if the owner wants that"
@@ -29,7 +29,7 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-14.",
     "reviewed": "2026-12-14",
     "agentHours": 0
   },
