@@ -60,3 +60,20 @@ Written 2026-12-05 (`coordinator:F-018-T05`) for [SOLUTION, "Heartbeat and produ
 | 12 | nerv (in F-122-T04; one line in F-135) | yes: nerv has built nothing yet |
 
 The heartbeat and producer fallback (coordinator:F-018-T04) and their proposals (10 to 12, F-018-T05) are decided in the same owner step.
+
+## Owner decision (2026-12-14)
+
+Owner 2026-12-14 in chat, `coordinator:F-018-T03`: "alert-contract ok", to the offer "ok alerts = all the recommendations, with yes on 4 and 5"; then, asked about proposal 8 ("why 8 no?"), "8 yes". Every proposal is decided; none is rejected. Each accepted change is created in its own repository, never edited from here:
+
+| # | Decision | Created in its repository |
+|---|---|---|
+| 1, 2, 3, 6, 7, 12 | yes | nerv:F-122-T04, producer-neutral poller ([nerv#1624](https://github.com/voidbrain/nerv/pull/1624)); proposal 12's watcher line is nerv:F-135's Check and nerv:F-135-T07 |
+| 4 | yes | nerv:F-122-T05, an escalation delivered once |
+| 5 | yes | nerv:F-122-T06, silent clears |
+| 1 (producer side) | no grover step: nerv reads Grover's bare array as the legacy form | none |
+| 8 | yes ("8 yes") | grover:F-008-T06, probe alerts carry `context.probeKind`; nerv keeps `grover_overview` as the fallback ([Grover#126](https://github.com/voidbrain/Grover/pull/126)) |
+| 9 | yes: fpvbuddy moves, the contract stays | fpvbuddy:F-013-T04, storage alerts in the `alerts/1` shape ([FPVBuddy#86](https://github.com/voidbrain/FPVBuddy/pull/86)) |
+| 10 | yes | grover:F-008-T05, tell the owner when NERV stops reading alerts |
+| 11 | yes | fpvbuddy:F-013-T05, show storage reminders when NERV stops reading them |
+
+nerv:F-122-T02 and nerv:F-101-T09 wait on nerv:F-122-T04; nerv:F-101-T09 also waits on fpvbuddy:F-013-T04.
