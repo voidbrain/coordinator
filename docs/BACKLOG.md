@@ -4,7 +4,7 @@ Current work ledger, reviewed 14 December 2026 against main `a0f780b`. Backlog r
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 16 h agent + 2.25 h owner across 17 open steps of 8 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 19 h agent + 2.25 h owner across 18 open steps of 9 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -459,6 +459,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+### <a id="f-046"></a>[✨ F-046](#top)
+
+**solution.mjs add <owner/name> writes and checks a repositories entry**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14 in chat: "F-142 all", accepting the five proposed steps of project-harness:F-142 (evaluation docs/evaluations/2026-12-14-new-project-wiring.md in voidbrain/project-harness, step 2). A new ecosystem repository joins the solution by a hand edit of the manifest's repositories entry (and a sharedAssets skip when it has none), which the live index misses when forgotten. One command makes Harness's join-the-ecosystem checklist (project-harness:F-142) one line. |
+| **Reproduce** | Add a new repository to the solution: today it is a hand edit of the manifest's repositories entry and, when asked, a sharedAssets skip |
+| **Check** | node tools/solution.mjs add <owner/name> writes the repositories entry (and a sharedAssets skip with its reason when asked), refuses an invalid or duplicate name, and the solution check passes after it; tests first, including the refused inputs |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-046-t01"></a>F-046-T01 — solution.mjs add &lt;owner/name&gt;: write and check the repositories entry, tests first | — | 0 h | 3 h | Planned | solution-planning | [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-046.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-046-T01: [PR #390](https://github.com/voidbrain/coordinator/pull/390) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
