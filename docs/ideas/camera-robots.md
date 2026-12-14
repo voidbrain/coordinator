@@ -87,3 +87,12 @@ Two closely related open-source 3D-printed bipedal ducks inspired by Disney's BD
 2. **Pick one DIY build to start:**
    - Want a **quick €100–€150 weekend build** → **Printables #1533590 Arduino Self-Balancing Robot**.
    - Want the **most impressive, open, NERV-controllable robot** → **Open Duck Mini v2 / MicroDuck** (€330–€415, 20–35 h).
+
+## Owner decision, 2026-12-14: two ideas, both kept
+
+Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Duck and beni 2 different ideas so choosing duck dont dump beni or equivalent." Read as (an interpretation, cheap to change): the page holds two separate ideas, and both stay as ideas; nothing is dropped.
+
+- **The robot duck** (Open Duck Mini v2 or XGO-Duck): kept as an idea, a future 👺 J. F. Sebastian Army simulator project ([jf-sebastian-army.md](jf-sebastian-army.md)).
+- **The camera robot**: kept as an idea, either Beni bought or an equivalent, which may be a DIY wheeled-leg robot like the Diablo reference. The Printables #1533590 self-balancing robot stays listed as the cheap build.
+
+The recommendation above to skip Beni is superseded: choosing the duck does not drop the camera robot.
