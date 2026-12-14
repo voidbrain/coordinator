@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T08:34:33.172Z",
+  "reviewed": "2026-12-14T09:55:33.426Z",
   "policy": "c50cdd8a8ec26a97b4f7468a9afa31723943db2d9260b2c1a50fd84c878f925e",
   "inputs": {
-    "AGENTS.md": "a0a957c35627639e89aff603282d060d48ed89f889174091f51e28e9d899a38b",
+    "AGENTS.md": "0a91e5eb3c774a5b127449536f323167ae384068745f24362fea62f88f546bd8",
     "docs/BACKLOG-RULES.md": "82c3ea5e3f316d5cb60ebe250032c397865a49ee213b9e46b502209c21abd749",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
@@ -99,10 +99,10 @@
   },
   "outcomes": [
     {
-      "kind": "tool",
+      "kind": "rule",
       "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-14 (F-047-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md."
+      "target": "AGENTS.md",
+      "evidence": "2026-12-14 (F-046-T01): AGENTS.md \"Adding things\" gains a project line naming node tools/solution-add.mjs for a new component's manifest entry; no rule changed, the existing component steps and check:solution stay; test/solution-add.test.mjs covers the command."
     }
   ]
 }
