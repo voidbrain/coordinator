@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "F-046",
-  "kind": "feature",
-  "title": "solution.mjs add <owner/name> writes and checks a repositories entry",
-  "priority": "P3",
-  "opened": "2026-12-14",
-  "reviewed": "2026-12-14"
-}
