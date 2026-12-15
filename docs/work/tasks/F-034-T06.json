@@ -4,9 +4,10 @@
   "parent": "F-034",
   "title": "Owner: decide phase 2 (S9 ID reservation, S10 derived closing, S11 decisions pending) from the F-024-T08 measurements",
   "goal": "Phase 2 starts, in part or whole, or stays unbuilt, on a recorded owner answer",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner reads the two weeks of measurements (docs/reviews/live-index/2026-12-15.md) and the decision page (docs/decisions/live-index.md, \"Steps, if approved\") and answers in chat one of: \"F-034: all\" (build S9, S10 and S11; they change the rules on naming PRs by hand, closing after green CI and choosing IDs, and S9 and S11 add the first writes to a read-only index), \"F-034: S9\" (ID reservation only), \"F-034: S9 S11\", or \"F-034: no\" (phase 2 stays unbuilt). Expected: the answer and its date are recorded on F-034 and the chosen steps lose this dependency"
+    "The owner reads the two weeks of measurements (docs/reviews/live-index/2026-12-15.md) and the decision page (docs/decisions/live-index.md, \"Steps, if approved\") and answers in chat one of: \"F-034: all\" (build S9, S10 and S11; they change the rules on naming PRs by hand, closing after green CI and choosing IDs, and S9 and S11 add the first writes to a read-only index), \"F-034: S9\" (ID reservation only), \"F-034: S9 S11\", or \"F-034: no\" (phase 2 stays unbuilt). Expected: the answer and its date are recorded on F-034 and the chosen steps lose this dependency",
+    "Closed 2026-12-15 on the owner's answer in chat (~22:30 CET), recorded on main via #422: \"all first 2 ok\": S9 (F-034-T01) and S10 (F-034-T02) accepted, S11 (F-034-T04) closed, not built (𖣂 NERV's Your turn tab)."
   ],
   "dependsOn": [
     "F-024-T08"
@@ -33,7 +34,7 @@
     "agentHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
@@ -45,6 +46,10 @@
     {
       "pr": 418,
       "note": "recorded"
+    },
+    {
+      "pr": 426,
+      "note": "closed on the owner's answer"
     }
   ]
 }

@@ -4,18 +4,22 @@
   "parent": "F-034",
   "title": "S9: ID reservation tool, with expiry",
   "goal": "Parallel agents stop colliding on IDs",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A tool reserves the next free ID in a repository for a branch, with expiry; check:backlog still refuses duplicates; tests committed first",
-    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S9 accepted; this step may start (the F-034-T06 dependency is answered)."
+    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S9 accepted; this step may start (the F-034-T06 dependency is answered).",
+    "2026-12-15, implemented (owner accepted S9 on 2026-12-15, recorded on #422): the live index's MCP tool reserve_id (src/reservations.mjs, wired in serve) reserves the next free B- or F- number for a repository id of .solution.json and a branch, for 72 hours, idempotent by a request id. Next free = one past the highest of main's record and step files, ledger and archive headings, branches pushed in the last 30 days (as new.mjs reads them, from shallow clones of its own in <data>/reserve) and unexpired reservations, in one BEGIN IMMEDIATE transaction on its own store <data>/reservations.sqlite (the cache stays read-only, F-025 b). Behind B-031's index token (#418) on loopback, like every tool; at most 20 unexpired reservations per repository; numbers read exactly as new.mjs reads them (slice(2, 5), non-recursive folder listing, \\d{3}\\b headings); the reserve clones keep branch tips only and run git gc --auto after each fetch. Fork PRs are not seen. check:backlog's duplicate refusal is unchanged. test/reservations.test.mjs committed failing first, including two concurrent processes getting different IDs. Follow-ups: 🦺 Harness:F-150 (project-harness#582, new.mjs asks reserve_id) and B-033 (leftover .next files in the live data folder)."
   ],
   "dependsOn": [
     "F-024-T08",
     "F-034-T06"
   ],
   "resources": [
-    "src/read-tools.mjs",
+    "src/reservations.mjs",
+    "src/mcp.mjs",
+    "src/cli.mjs",
     "test/**",
+    "docs/live-index-install.md",
     "docs/work/records/F-034.md",
     "generated:backlog-views"
   ],
@@ -49,6 +53,10 @@
     {
       "pr": 418,
       "note": "skipped: waits on F-034-T06"
+    },
+    {
+      "pr": 426,
+      "note": "reserve_id"
     }
   ]
 }
