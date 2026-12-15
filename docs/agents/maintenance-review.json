@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T15:15:30.932Z",
+  "reviewed": "2026-12-15T08:35:48.505Z",
   "policy": "c50cdd8a8ec26a97b4f7468a9afa31723943db2d9260b2c1a50fd84c878f925e",
   "inputs": {
-    "AGENTS.md": "0a91e5eb3c774a5b127449536f323167ae384068745f24362fea62f88f546bd8",
+    "AGENTS.md": "8ddf106145cd1a77584c0f5b30befe89c0cc68187c383c0684ca2678d0f29f0d",
     "docs/BACKLOG-RULES.md": "82c3ea5e3f316d5cb60ebe250032c397865a49ee213b9e46b502209c21abd749",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
@@ -115,6 +115,12 @@
       "disposition": "no-change",
       "target": "tools/work-items.mjs",
       "evidence": "F-049-T01: Harness 14.2.0 -> 14.2.1 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc) and docs/agents/pull-requests.md byte for byte; no project rule changes."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "AGENTS.md",
+      "evidence": "F-052-T01: Harness 14.2.2 -> 14.4.0 copied tools/guard.mjs (Claude Code adapter refuses an unbriefed agent, a PR update and a manual merge, B-178/B-179), tools/new.mjs (B-181), tools/ci-status.mjs and tools/check-freshness.mjs (mainWorkflows, F-146), tools/merge-when-green.mjs (B-180) byte for byte; AGENTS push-guard line takes the template wording; no project rule changes."
     }
   ]
 }
