@@ -91,7 +91,7 @@ test('the server answers the screen at / beside the MCP tools', async (t) => {
   const s = mcpServer(cache(t), () => '<!doctype html><p>screen</p>', 'invented-token');
   await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
-  const r = await fetch(`http://127.0.0.1:${s.address().port}/?token=invented-token`);
+  const r = await fetch(`http://127.0.0.1:${s.address().port}/`, { headers: { cookie: 'index_token=invented-token' } });
   assert.equal(r.status, 200);
   assert.match(r.headers.get('content-type'), /^text\/html; charset=utf-8/);
   assert.equal(await r.text(), '<!doctype html><p>screen</p>');

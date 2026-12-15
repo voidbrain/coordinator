@@ -68,7 +68,7 @@ Expected: one line of JSON that starts with `{"jsonrpc":"2.0","id":1,"result":{"
 
 ## 6. Open the screen
 
-In Terminal on NERV-01, `open "http://127.0.0.1:7380/?token=$(cat ~/.coordinator-index/index-token)"` (it answers on that machine only; the address holds the token, so do not share it, and bookmark it if you like). Without the token the page answers `401`.
+In Terminal on NERV-01, once per browser, `open "http://127.0.0.1:7380/?token=$(cat ~/.coordinator-index/index-token)"` (it answers on that machine only). The index keeps the token in a private browser cookie and moves the page at once to the plain `http://127.0.0.1:7380/`, so the token stays out of the address bar, history and bookmarks: bookmark that plain address. Without the token or the cookie the page answers `401`.
 
 Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minutes old and nine rows under Sources. After the next merge on any of the nine repositories, reload within 10 minutes: that repository's Commit cell shows the new merge commit (compare with `git ls-remote https://github.com/voidbrain/coordinator main` for the coordinator).
 
@@ -91,7 +91,9 @@ nerv tools token coordinator --stdin < ~/.coordinator-index/index-token
 nerv tools token coordinator status
 ```
 
-Expected: the second line says a token is set; NERV's Workshop and live index card read the index again within a minute. The screen link on NERV's card opens without the token and answers `401`: open it as section 6 says.
+Expected: the second line says a token is set; NERV's Workshop and live index card read the index again within a minute.
+
+**The screen.** Open it once with the token as section 6 says: the address bar then shows the plain `http://127.0.0.1:7380/`. Bookmark that plain address. From then on that browser opens the screen, and the screen link on NERV's card, without the token; a browser that never opened `?token=` gets `401`.
 
 **Claude Code.** Register the index once for your user, with a headers helper that reads the file at each connection, so the token is never copied into Claude Code's configuration:
 

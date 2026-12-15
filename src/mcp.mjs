@@ -3,7 +3,7 @@
 // the loopback address only, and a browser page from another origin is refused (DNS rebinding). B-031: every request
 // needs the index's token, so a process on the base that cannot read the token file (a NERV job) reads nothing.
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { answer, TOOLS, VERSION } from './read-tools.mjs';
 
@@ -49,26 +49,44 @@ function handle(db, m) {
 }
 
 // B-031: the index's token, made once (64 hex characters, mode 600) in a file outside every NERV job's sandbox.
+// A file found there is used only if it is a plain file, private to the owner, holding a token of that form.
 export function indexToken(file) {
   try {
     writeFileSync(file, `${randomBytes(32).toString('hex')}\n`, { flag: 'wx', mode: 0o600 });
   } catch (e) {
     if (e.code !== 'EEXIST') throw e;
   }
+  const refuse = (why) => Error(`index token file ${file} ${why}: delete it and restart, and a new one is made`);
+  const stat = lstatSync(file);
+  if (stat.isSymbolicLink()) throw refuse('is a symbolic link');
+  if (!stat.isFile()) throw refuse('is not a plain file');
+  if (stat.mode & 0o077) throw refuse(`has mode ${(stat.mode & 0o777).toString(8)}, not 600`);
   const token = readFileSync(file, 'utf8').trim();
-  if (!token) throw Error(`no index token in ${file}: the file is empty (delete it and restart)`);
+  if (!/^[0-9a-f]{64,}$/i.test(token)) throw refuse('does not hold a token of at least 64 hex characters');
   return token;
 }
 
 const digest = (text) => createHash('sha256').update(text).digest();
 
 // F-024-T05: `screen()` returns the live screen's HTML, answered at GET /. B-031: `token` is asked of every request,
-// as `Authorization: Bearer <token>`, or for the screen in a browser as `/?token=<token>`.
+// as `Authorization: Bearer <token>`; the screen in a browser also takes it once as `/?token=<token>`, trades it for
+// an HttpOnly cookie and sends the browser on to the plain '/', so the token stays out of history and bookmarks.
+const COOKIE = 'index_token';
+const cookie = (req) =>
+  (req.headers.cookie ?? '')
+    .split(';')
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(`${COOKIE}=`))
+    ?.slice(COOKIE.length + 1) ?? null;
+
 export function mcpServer(db, screen, token) {
   const expected = digest(token);
+  const screenGet = (req, url) => url.pathname === '/' && req.method === 'GET';
   const sent = (req, url) => {
-    const bearer = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '')?.[1];
-    return bearer ?? (url.pathname === '/' && req.method === 'GET' ? url.searchParams.get('token') : null);
+    const bearer = /^Bearer (\S+)$/i.exec(req.headers.authorization ?? '')?.[1];
+    if (bearer !== undefined) return bearer;
+    if (!screenGet(req, url)) return null;
+    return url.searchParams.has('token') ? url.searchParams.get('token') : cookie(req);
   };
   return createServer((req, res) => {
     const reply = (status, body) => {
@@ -83,8 +101,16 @@ export function mcpServer(db, screen, token) {
       return reply(401);
     }
     const path = url.pathname;
+    if (screenGet(req, url) && url.searchParams.has('token')) {
+      res.writeHead(303, {
+        location: '/',
+        'set-cookie': `${COOKIE}=${given}; HttpOnly; SameSite=Strict; Path=/`,
+        'referrer-policy': 'no-referrer',
+      });
+      return res.end();
+    }
     if (path === '/' && req.method === 'GET' && screen) {
-      // The address holds the token: a link followed from the screen never sends it on.
+      // A link followed from the screen never sends its address on.
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer' });
       return res.end(screen());
     }
