@@ -51,6 +51,7 @@
     "work:close": "node tools/work-items.mjs close",
     "new": "node tools/new.mjs",
     "deps:install": "node tools/install-deps.mjs",
+    "worktree:sweep": "node tools/worktree-sweep.mjs",
     "deps:audit": "node tools/dependency-audit.mjs",
     "check:source-sizes": "node tools/check-source-sizes.mjs",
     "check:pr-record": "node tools/check-pr-record.mjs",
