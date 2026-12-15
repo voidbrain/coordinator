@@ -38,5 +38,11 @@
   "ownerLink": "docs/live-index-install.md",
   "areas": [
     "security-baseline"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "recorded"
+    }
   ]
 }

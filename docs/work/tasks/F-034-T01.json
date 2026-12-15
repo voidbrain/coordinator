@@ -43,5 +43,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "skipped: waits on F-034-T06"
+    }
   ]
 }
