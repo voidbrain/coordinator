@@ -4,12 +4,53 @@ Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 14.25 h agent + 1.75 h owner across 14 open steps of 7 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 17.25 h agent + 1.75 h owner across 15 open steps of 7 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, most urgent first.
+
+### <a id="b-031"></a>[🐞 B-031](#top)
+
+**A NERV coding job's code reads the live index on 127.0.0.1:7380 without authentication**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-031-T01 — Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read (Planned).
+
+| | |
+|---|---|
+| **Issue** | The live index (F-024-T04) answers its MCP read tools and screen on 127.0.0.1:7380 with no authentication, by design (loopback only). NERV's coding jobs keep loopback open in their sandbox (owner decision nerv:B-378-T03, C: NERV's own loopback services get a token, the rest stays open), so a job's code can call record_lookup, waiting_on_me or blocked_by and read every repository's record titles, private ones included, and commit them to its branch. Found by the security review of NERV PR #1758 (nerv:B-378), 2026-12-15. |
+| **Reproduce** | From any local process (as a job's sandboxed code is): curl -s -X POST http://127.0.0.1:7380/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' answers the tool list without a token |
+| **Check** | A call to /mcp or / without the index's token is refused; NERV and the owner's Claude Code still read it with the token, kept in a file a NERV job cannot read (outside its sandbox allow list); failing-first tests for no token, a wrong one and the right one |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-031-t01"></a>B-031-T01 — Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read | — | 0 h | 3 h | Planned | security-baseline | [PR #415](https://github.com/voidbrain/coordinator/pull/415) recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-031.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-031-T01: [PR #415](https://github.com/voidbrain/coordinator/pull/415) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
 
 ### <a id="f-006"></a>[✨ F-006](#top)
 
@@ -114,9 +155,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | ⏳ | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | 🤖 | — | — |
 
-💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Planned).
+💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -128,7 +169,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Planned | not before 2026-12-15 | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | live-index-migration | ⏳ 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15 |
+| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements |
 | 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -153,7 +194,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-024-T01: [PR #115](https://github.com/voidbrain/coordinator/pull/115) · F-024-T02: [PR #123](https://github.com/voidbrain/coordinator/pull/123) · F-024-T03: [PR #125](https://github.com/voidbrain/coordinator/pull/125) · F-024-T04: [PR #127](https://github.com/voidbrain/coordinator/pull/127) · F-024-T05: [PR #128](https://github.com/voidbrain/coordinator/pull/128) · F-024-T06: [PR #115](https://github.com/voidbrain/coordinator/pull/115) · F-024-T08: [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15 · F-024-T09: [PR #130](https://github.com/voidbrain/coordinator/pull/130). — |
+| PR / evidence | Steps: F-024-T01: [PR #115](https://github.com/voidbrain/coordinator/pull/115) · F-024-T02: [PR #123](https://github.com/voidbrain/coordinator/pull/123) · F-024-T03: [PR #125](https://github.com/voidbrain/coordinator/pull/125) · F-024-T04: [PR #127](https://github.com/voidbrain/coordinator/pull/127) · F-024-T05: [PR #128](https://github.com/voidbrain/coordinator/pull/128) · F-024-T06: [PR #115](https://github.com/voidbrain/coordinator/pull/115) · F-024-T08: [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements · F-024-T09: [PR #130](https://github.com/voidbrain/coordinator/pull/130). — |
 | Components | nerv:F-016, nerv:F-132 |
 | Decisions | — |
 | Opened | 2026-11-26 |
