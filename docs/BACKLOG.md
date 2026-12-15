@@ -1,6 +1,6 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 15 December 2026 against main `581db02`. Closed F-052 (F-052-T01) on its merged PR #411 and green CI: the 14.4.0 reconcile is on main. Closed in the 14.5.0 reconcile (F-053), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `28d969a`. Closed F-053 (F-053-T01) on its merged PR #412: the 14.5.0 reconcile is on main. Closed in the 14.5.1 reconcile (F-054), because `check:overlap` reads the two reconcile steps as alike.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -352,37 +352,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-053"></a>[✨ F-053](#top)
+### <a id="f-054"></a>[✨ F-054](#top)
 
-**Reconcile Harness 14.4.0 -> 14.5.0**
+**Reconcile Harness 14.5.0 -> 14.5.1**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-053-T01 — Copy the changed files from v14.5.0 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-054-T01 — Copy the changed files from v14.5.1 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.5.0 (2026-12-15) is a minor released at agent speed: agent lanes free their installs (parallel-work.md "Free the lane's disk", the brief rule in tools/new.mjs), a new tools/worktree-sweep.mjs (npm run worktree:sweep; --check-disk is the free-disk guard), tools/install-deps.mjs refuses below disk.minFreeGB of free disk, and tools/check-freshness.mjs lists other worktrees holding installs (F-147). This repository is on 14.4.0 |
+| **Issue** | Harness v14.5.1 (2026-12-15) is a patch released at agent speed: the lander (tools/merge-when-green.mjs) lands ready PRs within ten rounds even while other listed PRs keep getting new heads, and docs/agents/parallel-work-landing.md says so (B-184). This repository is on 14.5.0 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.0; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.1; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-053-t01"></a>F-053-T01 — Copy the changed files from v14.5.0 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #412](https://github.com/voidbrain/coordinator/pull/412) recorded |
+| 🟢 Small | <a id="f-054-t01"></a>F-054-T01 — Copy the changed files from v14.5.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #413](https://github.com/voidbrain/coordinator/pull/413) recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-053.md)
+[Full notes & evidence](work/records/F-054.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-053-T01: [PR #412](https://github.com/voidbrain/coordinator/pull/412) recorded. — |
+| PR / evidence | Steps: F-054-T01: [PR #413](https://github.com/voidbrain/coordinator/pull/413) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
