@@ -9,7 +9,8 @@
     "A tool reserves the next free ID in a repository for a branch, with expiry; check:backlog still refuses duplicates; tests committed first"
   ],
   "dependsOn": [
-    "F-024-T08"
+    "F-024-T08",
+    "F-034-T06"
   ],
   "resources": [
     "src/read-tools.mjs",
