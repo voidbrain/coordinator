@@ -12,7 +12,7 @@ import { backfillMerged } from './merged-prs.mjs';
 import { rebuild, sources } from './live-index.mjs';
 import { noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
-import { mcpServer } from './mcp.mjs';
+import { indexToken, mcpServer } from './mcp.mjs';
 import { bricksCss, screen } from './screen.mjs';
 import { poller, readToken } from './poller.mjs';
 
@@ -23,7 +23,8 @@ const USAGE =
   '  --remote    rebuild: read GitHub instead of local checkouts; set GH_TOKEN (node tools/with-gh-token.mjs …)\n' +
   '  --token     serve, backfill-merged: the read-only GitHub token file (default <data>/github-token)\n' +
   '  --days      backfill-merged: how far back to read merged PRs once (1-92, default 92)\n' +
-  '  --port      serve: the MCP read tools at http://127.0.0.1:<n>/mcp and the screen at / (default 7380)';
+  '  --port      serve: the MCP read tools at http://127.0.0.1:<n>/mcp and the screen at / (default 7380), both asking\n' +
+  '              for the index token in <data>/index-token (made on the first serve; B-031)';
 const EVERY_MS = 5 * 60 * 1000;
 
 function options(argv) {
@@ -100,13 +101,22 @@ if (o.command === 'rebuild') {
   }
   const db = join(o.data, 'index.sqlite');
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
-  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)));
+  let access;
+  try {
+    access = indexToken(join(o.data, 'index-token'));
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access);
   mcp.on('error', (e) => {
     log(`MCP server: ${e.message}`);
     process.exit(1);
   });
   mcp.listen(o.port, '127.0.0.1', () =>
-    log(`MCP read tools at http://127.0.0.1:${o.port}/mcp, the screen at http://127.0.0.1:${o.port}/`),
+    log(
+      `MCP read tools at http://127.0.0.1:${o.port}/mcp, the screen at http://127.0.0.1:${o.port}/?token=<index-token>, both with the token in ${join(o.data, 'index-token')}`,
+    ),
   );
   const poll = poller({
     list: sources(o.checkout),

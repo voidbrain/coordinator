@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-032-T01",
+  "parent": "B-032",
+  "title": "record_document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01)",
+  "goal": "record_document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01)",
+  "status": "implemented",
+  "acceptance": [
+    "record_document also returns the record's note fragments (docs/work/notes/<ID>/*, in the order the harness defines); a test across the index build and the tool"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 423,
+      "note": "record and fix"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
