@@ -165,6 +165,8 @@ const PROSE =
   '2026-12-14: An inline note.\n';
 const PROSE_PLAIN = PROSE.replace('B-001', 'B-002');
 const PROSE_NO_NOTES = PROSE.replace('B-001', 'B-003').split('## Notes')[0];
+const PROSE_ORDER = `${PROSE_NO_NOTES.replace('B-003', 'B-004')}## Notes\n`;
+const PROSE_LONG = `${PROSE_NO_NOTES.replace('B-003', 'B-005')}## Notes\n\n${'x'.repeat(23850)}\n`;
 const JSON_RECORD = (id) =>
   JSON.stringify({
     version: 1,
@@ -228,6 +230,18 @@ async function built(t) {
     'docs/work/records/B-003.md': PROSE_NO_NOTES,
     'docs/work/tasks/B-003-T01.json': STEP_OF('B-003'),
     'docs/work/notes/B-003/2026-12-15-untimed.md': 'An untimed fragment.\n',
+    'docs/work/records/B-004.json': JSON_RECORD('B-004'),
+    'docs/work/records/B-004.md': PROSE_ORDER,
+    'docs/work/tasks/B-004-T01.json': STEP_OF('B-004'),
+    'docs/work/notes/B-004/0-older/2026-12-01-0000-in-a-subfolder.md': 'Not a note of the record.\n',
+    'docs/work/notes/B-004/2026-12-15-untimed.md': 'Untimed.\n',
+    'docs/work/notes/B-004/2026-12-15-0800-b-tie.md': 'Second of the tie.\n',
+    'docs/work/notes/B-004/2026-12-15-0800-a-tie.md': 'First of the tie.\n',
+    'docs/work/notes/B-004/Misnamed note.md': 'Skipped.\n',
+    'docs/work/records/B-005.json': JSON_RECORD('B-005'),
+    'docs/work/records/B-005.md': PROSE_LONG,
+    'docs/work/tasks/B-005-T01.json': STEP_OF('B-005'),
+    'docs/work/notes/B-005/2026-12-15-0900-a-long-tail.md': `${'y'.repeat(100)}\n`,
     'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
     'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
   };
@@ -272,4 +286,21 @@ test('B-032-T01: a record with fragments and no ## Notes section gains one at it
     answer(db, 'record_document', { ref: 'alpha:B-003' }).document.text,
     `${PROSE_NO_NOTES}## Notes\n\n2026-12-15: An untimed fragment.\n`,
   );
+});
+
+test('B-032-T01: same-day notes: timed before untimed, a time tie by file name; a misnamed file and a subfolder are skipped', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-004' }).document.text,
+    `${PROSE_ORDER}\n2026-12-15: First of the tie.\n\n2026-12-15: Second of the tie.\n\n2026-12-15: Untimed.\n`,
+  );
+});
+
+test('B-032-T01: the 24,000-character cap applies to the merged text', async (t) => {
+  const db = await built(t);
+  assert.ok(PROSE_LONG.length < 24000);
+  const d = answer(db, 'record_document', { ref: 'alpha:B-005' }).document;
+  assert.equal(d.truncated, true);
+  assert.equal(d.text.length, 24000);
+  assert.ok(d.text.endsWith(`x\n\n2026-12-15: ${'y'.repeat(24000 - PROSE_LONG.length - 13)}`));
 });
