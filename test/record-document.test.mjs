@@ -195,6 +195,11 @@ const STEP_OF = (id) =>
     effort: { size: 'small', estimate: '1 h', basis: 'Fixture', reviewed: '2026-12-01', agentHours: 1 },
   });
 
+const LINKED_NOTE =
+  'See [the source](../../../../src/a.txt?plain=1#L2), [the check](../../records/B-006.md#check), ' +
+  '[a sibling](2026-12-01-x.md), [the site](https://example.invalid/a) and [root](/README.md); ' +
+  '`[code](kept.md)` stays.\n';
+
 async function built(t) {
   const dir = mkdtempSync(join(tmpdir(), 'record document build '));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -238,10 +243,16 @@ async function built(t) {
     'docs/work/notes/B-004/2026-12-15-0800-b-tie.md': 'Second of the tie.\n',
     'docs/work/notes/B-004/2026-12-15-0800-a-tie.md': 'First of the tie.\n',
     'docs/work/notes/B-004/Misnamed note.md': 'Skipped.\n',
+    'docs/work/notes/B-004/2026-12-14-empty.md': '',
+    'docs/work/notes/B-004/.DS_Store': 'Not a note, not named.\n',
     'docs/work/records/B-005.json': JSON_RECORD('B-005'),
     'docs/work/records/B-005.md': PROSE_LONG,
     'docs/work/tasks/B-005-T01.json': STEP_OF('B-005'),
     'docs/work/notes/B-005/2026-12-15-0900-a-long-tail.md': `${'y'.repeat(100)}\n`,
+    'docs/work/records/B-006.json': JSON_RECORD('B-006'),
+    'docs/work/records/B-006.md': PROSE_NO_NOTES.replace('B-003', 'B-006'),
+    'docs/work/tasks/B-006-T01.json': STEP_OF('B-006'),
+    'docs/work/notes/B-006/2026-12-15-links.md': LINKED_NOTE,
     'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
     'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
   };
@@ -303,4 +314,33 @@ test('B-032-T01: the 24,000-character cap applies to the merged text', async (t)
   assert.equal(d.truncated, true);
   assert.equal(d.text.length, 24000);
   assert.ok(d.text.endsWith(`x\n\n2026-12-15: ${'y'.repeat(24000 - PROSE_LONG.length - 13)}`));
+});
+
+// B-032-T02: a note fragment's relative links are rewritten from the note's folder to the record's, as the harness's
+// relocateLinks does; a misnamed or empty note file is named in the answer's unknown list instead of skipped silently.
+test('B-032-T02: relative links in a note fragment point from the record file', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-006' }).document.text,
+    `${PROSE_NO_NOTES.replace('B-003', 'B-006')}## Notes\n\n2026-12-15: See [the source](../../../src/a.txt?plain=1#L2), ` +
+      '[the check](#check), [a sibling](../notes/B-006/2026-12-01-x.md), [the site](https://example.invalid/a) and ' +
+      '[root](/README.md); `[code](kept.md)` stays.\n',
+  );
+});
+
+test('B-032-T02: a misnamed or empty note file and a subfolder are named in unknown; a dotfile is ignored', async (t) => {
+  const db = await built(t);
+  const r = answer(db, 'record_document', { ref: 'alpha:B-004' });
+  assert.deepEqual(r.unknown, [
+    {
+      repo: 'alpha',
+      message: 'docs/work/notes/B-004/0-older: not a note file (<YYYY-MM-DD>-<HHMM>-<slug>.md), skipped',
+    },
+    { repo: 'alpha', message: 'docs/work/notes/B-004/2026-12-14-empty.md: the note is empty, skipped' },
+    {
+      repo: 'alpha',
+      message: 'docs/work/notes/B-004/Misnamed note.md: not a note file (<YYYY-MM-DD>-<HHMM>-<slug>.md), skipped',
+    },
+  ]);
+  assert.deepEqual(answer(db, 'record_document', { ref: 'alpha:B-001' }).unknown, []);
 });
