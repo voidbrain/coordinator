@@ -239,7 +239,7 @@ test('F-026-T03: work_graph MCP tool is additive (version stays 1, existing tool
   assert.equal(answer(db, 'waiting_on_me', {}).steps[0].id, 'F-001-T02');
   assert.equal(answer(db, 'blocked_by', { ref: 'beta:F-003-T01' }).items.length, 2);
 
-  const s = mcpServer(db);
+  const s = mcpServer(db, undefined, 'invented-token');
   await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
   const url = `http://127.0.0.1:${s.address().port}/mcp`;
@@ -247,7 +247,7 @@ test('F-026-T03: work_graph MCP tool is additive (version stays 1, existing tool
     (
       await fetch(url, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', authorization: 'Bearer invented-token' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
       })
     ).json();
