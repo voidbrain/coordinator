@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFile, execFileSync } from 'node:child_process';
 import { request } from 'node:http';
-import { reservations, takenNames, TTL_MS } from '../src/reservations.mjs';
+import { MAX_ACTIVE, reservations, takenNames, TTL_MS } from '../src/reservations.mjs';
 import { mcpServer } from '../src/mcp.mjs';
 import { cache } from './fixture-cache.mjs';
 
@@ -104,6 +104,25 @@ test('an unused reservation expires and its number is free again; a used one sta
   assert.equal((await r.reserve({ ...ask, request: 'req-expire-03' })).id, 'B-005');
 });
 
+test('numbers are read as the harness new.mjs reads them: three digits after the prefix', async () => {
+  // new.mjs: Number(id.slice(2, 5)); a four-digit name such as F-1000 counts as F-100 there, so it does here too.
+  const r = reservations(file(), {
+    repos: REPOS,
+    taken: async () => ['F-1000.md', 'F-099-T01.json', 'B-12.md', 'B-0x.md'],
+  });
+  assert.equal((await r.reserve({ ...ask, kind: 'F', request: 'req-digits-01' })).id, 'F-101');
+  assert.equal((await r.reserve({ ...ask, request: 'req-digits-02' })).id, 'B-013');
+});
+
+test('a repository holds at most MAX_ACTIVE unexpired reservations; past it a request is refused', async () => {
+  const r = reservations(file(), { repos: REPOS, taken: async () => [] });
+  for (let i = 0; i < MAX_ACTIVE; i++)
+    await r.reserve({ ...ask, kind: i % 2 ? 'B' : 'F', request: `req-cap-${String(i).padStart(4, '0')}` });
+  await assert.rejects(r.reserve({ ...ask, request: 'req-cap-over' }), /already holds 20/);
+  assert.equal((await r.reserve({ ...ask, request: 'req-cap-0001' })).id, 'B-001', 'a repeated request still answers');
+  assert.equal((await r.reserve({ ...ask, repo: 'beta', request: 'req-cap-beta' })).id, 'B-001');
+});
+
 test('input is validated: repository from the manifest, kind B or F, request id and branch shapes', async () => {
   const r = reservations(file(), { repos: REPOS, taken: async () => [] });
   const bad = [
@@ -141,6 +160,7 @@ function repository(name) {
   put('docs/BACKLOG.md', '# Invented backlog\n\n### B-001\n');
   put('docs/archive/backlog-2026.md', '# Archive\n\n## F-020\n');
   put('docs/reviews/B-900-note.md', 'not a record\n');
+  put('docs/work/records/old/B-800.md', 'nested: new.mjs does not list it\n');
   git('init', '-q', '-b', 'main');
   git('add', '.');
   git('commit', '-qm', 'fixture');
@@ -173,6 +193,7 @@ test('taken names: main records, steps, ledger and archive headings, and recent 
     );
   assert.ok(!names.some((x) => x.startsWith('F-050')), 'a branch untouched for 30 days does not count');
   assert.ok(!names.some((x) => x.startsWith('B-900')), 'only record and step folders count');
+  assert.ok(!names.some((x) => x.startsWith('B-800')), 'the listing is not recursive, as in new.mjs');
   // A branch deleted upstream (merged and removed) no longer counts on the next read.
   r.git('push', '-q', 'origin', '--delete', 'queue/recent');
   const again = await takenNames(join(root, 'data'), s, { now: Date.parse('2026-12-15T00:00:00Z') });
