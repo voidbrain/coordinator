@@ -1,5 +1,5 @@
 // F-024-T04: the read tools as an MCP server over streamable HTTP (JSON-RPC by POST to /mcp, answered as JSON), for
-// NERV (nerv:F-147) and agents on the same base; F-024-T05 adds the live screen at /. Stateless and read-only: no session, no tool writes. It listens on
+// NERV (nerv:F-147) and agents on the same base; F-024-T05 adds the live screen at /. Stateless and read-only: no session, no tool writes but F-034-T01's reserve_id, into its own store. It listens on
 // the loopback address only, and a browser page from another origin is refused (DNS rebinding). B-031: every request
 // needs the index's token, so a process on the base that cannot read the token file (a NERV job) reads nothing.
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -24,7 +24,26 @@ export function toolReply(a) {
   return { content: [{ type: 'text', text }], structuredContent: a };
 }
 
-function handle(db, m) {
+// F-034-T01: the one tool that writes, and only to the reservation store (src/reservations.mjs), never to the cache or git.
+const RESERVE = {
+  name: 'reserve_id',
+  description:
+    'Reserves the next free B- or F- number in a repository for a branch, for 72 hours: one past the highest that main, ledger and archive headings, branches pushed in the last 30 days and unexpired reservations hold. At most 20 unexpired per repository. The same request id answers the same reservation. Write the record in your PR; check:backlog still refuses a duplicate.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      repo: { type: 'string', description: 'a repository id of the solution manifest' },
+      kind: { type: 'string', enum: ['B', 'F'] },
+      branch: { type: 'string', maxLength: 200 },
+      request: { type: 'string', minLength: 8, maxLength: 100, description: 'an id of your own, for retries' },
+    },
+    required: ['repo', 'kind', 'branch', 'request'],
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+};
+
+async function handle(db, m, reserve) {
   const { method, params } = m;
   if (method === 'initialize')
     return {
@@ -35,7 +54,13 @@ function handle(db, m) {
       },
     };
   if (method === 'ping') return { result: {} };
-  if (method === 'tools/list') return { result: { tools: TOOLS } };
+  if (method === 'tools/list') return { result: { tools: reserve ? [...TOOLS, RESERVE] : TOOLS } };
+  if (method === 'tools/call' && reserve && params?.name === RESERVE.name)
+    try {
+      return { result: toolReply(await reserve(params.arguments ?? {})) };
+    } catch (e) {
+      return { result: { content: [{ type: 'text', text: e.message }], isError: true } };
+    }
   if (method === 'tools/call') {
     if (!TOOLS.some((t) => t.name === params?.name))
       return { error: { code: -32602, message: `unknown tool ${params?.name}` } };
@@ -79,7 +104,8 @@ const cookie = (req) =>
     .find((c) => c.startsWith(`${COOKIE}=`))
     ?.slice(COOKIE.length + 1) ?? null;
 
-export function mcpServer(db, screen, token) {
+// F-034-T01: `reserve`, when given, answers the reserve_id tool, behind the same token.
+export function mcpServer(db, screen, token, { reserve } = {}) {
   const expected = digest(token);
   const screenGet = (req, url) => url.pathname === '/' && req.method === 'GET';
   const sent = (req, url) => {
@@ -129,7 +155,7 @@ export function mcpServer(db, screen, token) {
         req.destroy();
       } else chunks.push(chunk);
     });
-    req.on('end', () => {
+    req.on('end', async () => {
       let m;
       try {
         m = JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -139,7 +165,7 @@ export function mcpServer(db, screen, token) {
       if (!m || typeof m !== 'object' || Array.isArray(m) || m.jsonrpc !== '2.0')
         return reply(400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'invalid request' } });
       if (m.id === undefined || m.method === undefined) return reply(202); // a notification or a response
-      reply(200, { jsonrpc: '2.0', id: m.id, ...handle(db, m) });
+      reply(200, { jsonrpc: '2.0', id: m.id, ...(await handle(db, m, reserve)) });
     });
   });
 }
