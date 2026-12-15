@@ -132,6 +132,8 @@ Phase 2 changes rules (naming PRs by hand, closing after CI, choosing IDs), so i
 
 Baseline 2026-11-26 and target after two weeks of phase 1: mechanical bookkeeping PRs 40 of 228 (18%), target under 5%; "name PR" commits 130 in three repositories; dashboard age after a merge up to 6 h 19 min, target under 10 min; ID collisions per week (three reported on 2026-11-26, one renumber commit), target 0.
 
+Measured 2026-12-15 for 2026-12-01 to 12-14 (F-024-T08): [two weeks of measurements](../reviews/live-index/2026-12-15.md).
+
 ## Recommendation
 
 B, phase 1 only for now (layer 1, status): a read-only index, its builder a harness tool, its service owned by the coordinator and hosted on the base holding NERV's coordinator role, with git kept as the truth. It removes the staleness and the nine-clone queries without changing a rule, and gives the numbers to decide phase 2 inside F-020; layer 2 follows as phase 3, as the owner directed. Owner of the service: (ii), the coordinator, because the live cross-project view is the dashboard it already generates, and (i) would make NERV hold copies of other projects' state against the domain rules; (iii) adds a repository for no new domain. Not C: it trades away review by PR and offline work for gains B already gives.
