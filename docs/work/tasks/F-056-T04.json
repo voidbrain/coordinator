@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-056-T04",
+  "parent": "F-056",
+  "title": "Owner: fit the chosen GPS module to the Mosaico's expansion connector",
+  "goal": "The spike can read the pilot's live position from the Mosaico's own GPS",
+  "status": "planned",
+  "acceptance": [
+    "🧑 The owner fits the GPS module chosen in F-056-T01 to the expansion connector, following the wiring the agent writes in docs/ideas/mosaico.md, and reports that the device powers on with it; the agent records it in docs/ideas/mosaico.md"
+  ],
+  "dependsOn": [
+    "F-056-T01"
+  ],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The result is recorded in docs/ideas/mosaico.md"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h owner",
+    "basis": "Estimated 2026-12-15: four wires or a ready connector. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0,
+    "ownerHours": 0.5,
+    "ownerKind": "procedure"
+  },
+  "category": "hardware",
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ],
+  "ownerLink": "docs/ideas/mosaico.md#fit-the-gps-module-f-056-t04"
+}

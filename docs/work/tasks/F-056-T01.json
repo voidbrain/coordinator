@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-056-T01",
+  "parent": "F-056",
+  "title": "Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module",
+  "goal": "The owner has chosen the firmware home, the first use and the GPS module, so the spike and later records know where they go",
+  "status": "planned",
+  "acceptance": [
+    "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV), which use comes first (compass or companion), and which GPS module goes on the Mosaico and how it attaches to the expansion connector; the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The decision is recorded on F-056"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-15: one choice among written options. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ],
+  "ownerLink": "docs/ideas/mosaico.md#owner-decision-f-056-t01"
+}
