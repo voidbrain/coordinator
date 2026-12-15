@@ -4,7 +4,7 @@
   "parent": "B-032",
   "title": "record_document rewrites relative links inside note fragments and names skipped note files",
   "goal": "Note fragments read through record_document keep working links and no note file is dropped silently",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A relative link inside a note fragment is rewritten from the note's folder to the record's, as the harness's relocateLinks does, with a test",
     "A misnamed or empty file in docs/work/notes/<ID>/ is named in the answer's unknown list instead of being skipped silently, with a test"
@@ -31,7 +31,12 @@
     "agentHours": 1.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 429,
+      "note": "tests and fix"
+    }
+  ],
   "areas": [
     "live-index-migration"
   ]

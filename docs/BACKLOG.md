@@ -59,7 +59,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-032-T01 — record&#95;document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01) (Implemented; verification pending).
 
@@ -74,7 +74,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟡 Medium | <a id="b-032-t01"></a>B-032-T01 — record&#95;document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01) | — | 0 h | 2 h | Implemented; verification pending | live-index-migration | [PR #423](https://github.com/voidbrain/coordinator/pull/423) record and fix |
-| 🟡 Medium | <a id="b-032-t02"></a>B-032-T02 — record&#95;document rewrites relative links inside note fragments and names skipped note files | — | 0 h | 1.5 h | Planned | live-index-migration | — |
+| 🟡 Medium | <a id="b-032-t02"></a>B-032-T02 — record&#95;document rewrites relative links inside note fragments and names skipped note files | — | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #429](https://github.com/voidbrain/coordinator/pull/429) tests and fix |
 | 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 3.5 h | 0 of 2 completed | | |
 
 <details>
@@ -84,7 +84,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-032-T01: [PR #423](https://github.com/voidbrain/coordinator/pull/423) record and fix. — |
+| PR / evidence | Steps: B-032-T01: [PR #423](https://github.com/voidbrain/coordinator/pull/423) record and fix · B-032-T02: [PR #429](https://github.com/voidbrain/coordinator/pull/429) tests and fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
@@ -101,9 +101,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-033-T01 — Failing test, then remove .next copies of stopped rebuilds (Planned).
+💻 **→** Next: B-033-T01 — Failing test, then remove .next copies of stopped rebuilds (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -115,7 +115,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-033-t01"></a>B-033-T01 — Failing test, then remove .next copies of stopped rebuilds | — | 0 h | 1.5 h | Planned | live-index-migration | [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only |
+| 🟡 Medium | <a id="b-033-t01"></a>B-033-T01 — Failing test, then remove .next copies of stopped rebuilds | — | 0 h | 1.5 h | Implemented; verification pending | live-index-migration | [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only; [PR #431](https://github.com/voidbrain/coordinator/pull/431) implemented |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -125,7 +125,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-033-T01: [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only. — |
+| PR / evidence | Steps: B-033-T01: [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only; [PR #431](https://github.com/voidbrain/coordinator/pull/431) implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
