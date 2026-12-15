@@ -6,7 +6,8 @@
   "goal": "The owner has chosen the firmware home, the first use and the GPS module, so the spike and later records know where they go",
   "status": "planned",
   "acceptance": [
-    "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV), which use comes first (compass or companion), and which GPS module goes on the Mosaico and how it attaches to the expansion connector; the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md"
+    "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV), which use comes first (compass or companion), and which GPS module goes on the Mosaico and how it attaches to the expansion connector; the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md",
+    "2026-12-15 ~22:00, owner in chat: \"wait it arrived\": the choice (firmware home, first use, GPS module) waits until the Mosaico device arrives; nothing else changes"
   ],
   "dependsOn": [],
   "resources": [
