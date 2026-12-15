@@ -4,7 +4,7 @@
 // rebuild can move a new cache over it between answers.
 import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, openSync, readSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { buildWorkGraph, groupBy, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
@@ -44,7 +44,7 @@ export const TOOLS = [
   {
     name: 'record_document',
     description:
-      "One record's Markdown (its own section of a ledger or archive) or one step's JSON by repo:ID, from the index's local clone at the commit it was read from; text is cut at 24,000 characters (truncated).",
+      "One record's Markdown (its own section of a ledger or archive) or one step's JSON by repo:ID, from the index's local clone at the commit it was read from (B-032: a record's note files, docs/work/notes/<ID>/, merged into its ## Notes, their relative links pointing from the record; a misnamed or empty note file is named in unknown); text is cut at 24,000 characters (truncated).",
     inputSchema: { type: 'object', properties: { ref }, required: ['ref'], additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -307,25 +307,45 @@ function ideaFiles(clone, commit) {
 // the timed ones of its day), then file name; each before the first dated paragraph of the record's own notes older
 // than it, the rest after them; one "<date>: <text>" paragraph each. A record without a notes folder is unchanged.
 const NOTE_FILE = /^(\d{4}-\d{2}-\d{2})-(?:(\d{4})-)?[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+// B-032-T02: a relative inline link outside code is rewritten from the note's folder to the record's, as the harness's
+// relocateLinks does; a link with a scheme or from the root is kept.
+function relocated(text, from, to) {
+  const change = (url) => {
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) || url.startsWith('/')) return url;
+    const [, path, suffix] = /^([^?#]*)(.*)$/.exec(url);
+    const target = path ? posix.join(posix.dirname(from), path) : from;
+    return (target === to ? '' : posix.relative(posix.dirname(to), target)) + suffix;
+  };
+  return text
+    .split(/(`+[^`]*?`+)/)
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/\[([^\]]+)\]\(([^()\s]*)\)/g, (_, l, url) => `[${l}](${change(url)})`),
+    )
+    .join('');
+}
+// The merged text and the note files skipped (B-032-T02: each named, never dropped silently; a dotfile is no note).
 function withNotes(clone, commit, file, id, text) {
   const folder = `${dirname(dirname(file))}/notes/${id}/`;
-  const names = cloneGit(clone, ['ls-tree', '--name-only', commit, folder])
+  const listed = cloneGit(clone, ['ls-tree', '--name-only', commit, folder])
     .toString('utf8')
     .split('\n')
-    .filter((path) => NOTE_FILE.test(path.slice(folder.length))); // a subfolder or misnamed file is no note
+    .filter((path) => path && !path.slice(folder.length).startsWith('.'));
+  const names = listed.filter((path) => NOTE_FILE.test(path.slice(folder.length))); // a subfolder or misnamed file is no note
+  const skipped = listed
+    .filter((path) => !names.includes(path))
+    .map((path) => `${path}: not a note file (<YYYY-MM-DD>-<HHMM>-<slug>.md), skipped`);
   const files = filesAt(clone, commit, names);
   const notes = names
     .map((path) => {
       const [, date, time = ''] = NOTE_FILE.exec(path.slice(folder.length)) ?? [];
-      const note = files
-        .get(path)
-        ?.trim()
-        .replace(/\s*\n\s*/g, ' ');
+      const note = relocated(files.get(path)?.trim() ?? '', path, file).replace(/\s*\n\s*/g, ' ');
+      if (!note) skipped.push(`${path}: the note is empty, skipped`);
       return date && note ? { date, key: `${date} ${time}`, path, text: `${date}: ${note}` } : null;
     })
     .filter(Boolean)
     .sort((a, b) => (a.key === b.key ? (a.path < b.path ? -1 : 1) : a.key < b.key ? 1 : -1));
-  if (!notes.length) return text;
+  skipped.sort();
+  if (!notes.length) return { text, skipped };
   const HEAD = /^## Notes\s*$/;
   const lines = (text.split('\n').some((l) => HEAD.test(l)) ? text : `${text.trimEnd()}\n\n## Notes\n`).split('\n');
   const at = lines.findIndex((l) => HEAD.test(l));
@@ -342,7 +362,7 @@ function withNotes(clone, commit, file, id, text) {
   }
   out.push(...notes.map((n) => n.text));
   const after = end < 0 ? [] : ['', ...lines.slice(end)];
-  return [...lines.slice(0, at + 1), '', out.join('\n\n'), ...after].join('\n').trimEnd() + '\n';
+  return { text: [...lines.slice(0, at + 1), '', out.join('\n\n'), ...after].join('\n').trimEnd() + '\n', skipped };
 }
 
 // F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
@@ -652,7 +672,9 @@ export function answer(db, name, args, now = new Date()) {
       },
     );
     const own = row.file.endsWith(`/${want.id}.md`) || row.file.endsWith(`/${want.id}.json`);
-    if (own && !steps.has(k)) text = withNotes(clone, source.get(want.repo).commit_sha, row.file, want.id, text);
+    let skipped = [];
+    if (own && !steps.has(k))
+      ({ text, skipped } = withNotes(clone, source.get(want.repo).commit_sha, row.file, want.id, text));
     if (!own) {
       const lines = text.split('\n');
       const at = lines.indexOf(`### ${want.id}`);
@@ -668,6 +690,7 @@ export function answer(db, name, args, now = new Date()) {
     const truncated = text.length > MAX_TEXT;
     return {
       ...head,
+      unknown: [...unknown, ...skipped.map((message) => ({ repo: want.repo, message }))],
       ref: k,
       document: {
         kind: steps.has(k) ? 'step' : 'record',
