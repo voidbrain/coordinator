@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-033",
+  "kind": "bug",
+  "title": "Rebuilds leave index.sqlite.*.next files in the live data folder",
+  "priority": "P3",
+  "opened": "2026-12-15",
+  "reviewed": "2026-12-15"
+}

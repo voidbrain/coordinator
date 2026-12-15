@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "kind": "board",
+  "id": "ecosystem",
+  "title": "Ecosystem",
+  "readOnly": false,
+  "items": [
+    {
+      "id": "coordinator",
+      "kind": "project",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "h": 140,
+      "label": "Coordinator",
+      "icon": "🚦",
+      "description": ""
+    },
+    {
+      "id": "nerv",
+      "kind": "project",
+      "x": 280,
+      "y": 0,
+      "w": 240,
+      "h": 140,
+      "label": "NERV",
+      "icon": "𖣂",
+      "description": ""
+    },
+    {
+      "id": "gauntlet-protocol",
+      "kind": "project",
+      "x": 560,
+      "y": 0,
+      "w": 240,
+      "h": 140,
+      "label": "Gauntlet",
+      "icon": "🤖",
+      "description": ""
+    },
+    {
+      "id": "project-harness",
+      "kind": "project",
+      "x": 840,
+      "y": 0,
+      "w": 240,
+      "h": 140,
+      "label": "Harness",
+      "icon": "🦺",
+      "description": ""
+    },
+    {
+      "id": "fpvbuddy",
+      "kind": "project",
+      "x": 0,
+      "y": 180,
+      "w": 240,
+      "h": 140,
+      "label": "FPVBuddy",
+      "icon": "🚁",
+      "description": ""
+    },
+    {
+      "id": "grover",
+      "kind": "project",
+      "x": 280,
+      "y": 180,
+      "w": 240,
+      "h": 140,
+      "label": "Grover",
+      "icon": "🪴",
+      "description": ""
+    },
+    {
+      "id": "openbando",
+      "kind": "project",
+      "x": 560,
+      "y": 180,
+      "w": 240,
+      "h": 140,
+      "label": "OpenBando",
+      "icon": "🏚️",
+      "description": ""
+    },
+    {
+      "id": "hobo",
+      "kind": "project",
+      "x": 840,
+      "y": 180,
+      "w": 240,
+      "h": 140,
+      "label": "Hobo",
+      "icon": "🗺️",
+      "description": ""
+    },
+    {
+      "id": "bricks",
+      "kind": "project",
+      "x": 0,
+      "y": 360,
+      "w": 240,
+      "h": 140,
+      "label": "Bricks",
+      "icon": "🧱",
+      "description": ""
+    },
+    {
+      "id": "clay",
+      "kind": "project",
+      "x": 280,
+      "y": 360,
+      "w": 240,
+      "h": 140,
+      "label": "Clay",
+      "icon": "🗿",
+      "description": ""
+    },
+    {
+      "id": "blueprints",
+      "kind": "project",
+      "x": 560,
+      "y": 360,
+      "w": 240,
+      "h": 140,
+      "label": "Blueprints",
+      "icon": "🏗️",
+      "description": ""
+    },
+    {
+      "id": "blocks",
+      "kind": "project",
+      "x": 840,
+      "y": 360,
+      "w": 240,
+      "h": 140,
+      "label": "Blocks",
+      "icon": "🧊",
+      "description": ""
+    }
+  ],
+  "links": []
+}

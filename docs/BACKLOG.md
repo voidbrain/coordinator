@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23.75 h agent + 3.25 h owner across 22 open steps of 8 features and 2 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 25.25 h agent + 3 h owner across 22 open steps of 8 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -85,6 +85,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-032-T01: [PR #423](https://github.com/voidbrain/coordinator/pull/423) record and fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### <a id="b-033"></a>[🐞 B-033](#top)
+
+**Rebuilds leave index.sqlite.*.next files in the live data folder**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-033-T01 — Failing test, then remove .next copies of stopped rebuilds (Planned).
+
+| | |
+|---|---|
+| **Issue** | On 2026-12-15 the live index's data folder held 15 index.sqlite.<uuid>.next files (about 3 MB each, dated 2026-12-13 to 12-14): rebuild copies that were never moved over the cache nor removed. Likely cause, unconfirmed: a rebuild stopped by the B-030 timeout (the worker is terminated) never reaches rebuildOne's finally that removes its .next copy. |
+| **Reproduce** | ls ~/.coordinator-index/*.next on the base that runs the index (read only; never touch the live folder from a session). |
+| **Check** | A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-033-t01"></a>B-033-T01 — Failing test, then remove .next copies of stopped rebuilds | — | 0 h | 1.5 h | Planned | live-index-migration | [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-033.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-033-T01: [PR #426](https://github.com/voidbrain/coordinator/pull/426) record only. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
@@ -198,7 +239,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05), [F-034-T06](#f-034-t06) | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05) | 🤖 | — | — |
 
 💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Implemented; verification pending).
 
@@ -212,7 +253,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05), [F-034-T06](#f-034-t06) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements |
+| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements |
 | 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -306,9 +347,9 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h agent + 0.75 h owner | [F-024-T08](#f-024-t08) | — | ⏳ | ⏳ 🧑‍🔧 | ⏳ 🤔 |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h agent + 0.5 h owner | [F-024-T08](#f-024-t08) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-034-T01 — S9: ID reservation tool, with expiry (Planned).
+💻 **→** Next: F-034-T01 — S9: ID reservation tool, with expiry (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -320,18 +361,18 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 | — |
-| 🟢 Small | <a id="f-034-t06"></a>F-034-T06 — Owner: decide phase 2 (S9 ID reservation, S10 derived closing, S11 decisions pending) from the F-024-T08 measurements | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-024-T08](#f-024-t08) | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02) | live-index-migration | ⏳ 🤔 | [PR #418](https://github.com/voidbrain/coordinator/pull/418) recorded |
-| 🟡 Medium | <a id="f-034-t01"></a>F-034-T01 — S9: ID reservation tool, with expiry | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08), [F-034-T06](#f-034-t06) | — | live-index-migration | ⏳ 🤖 | [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 |
-| 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08), [F-034-T06](#f-034-t06) | [F-034-T03](#f-034-t03) | live-index-migration | ⏳ 🤖 | [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 |
+| 🟡 Medium | <a id="f-034-t01"></a>F-034-T01 — S9: ID reservation tool, with expiry | 3 h | 0 h | 3 h | Implemented; verification pending | [F-024-T08](#f-024-t08) | — | live-index-migration | 🤖 | [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06; [PR #426](https://github.com/voidbrain/coordinator/pull/426) reserve&#95;id |
+| 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08) | [F-034-T03](#f-034-t03) | live-index-migration | ⏳ 🤖 | [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 |
 | 🟢 Small | <a id="f-034-t03"></a>F-034-T03 — Owner: write token for the bot PRs | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-034-T02](#f-034-t02) | — | live-index-migration | ⏳ 🧑‍🔧 | [PR #422](https://github.com/voidbrain/coordinator/pull/422) S10 accepted; token setup stays here |
-| 🔴 Large | **Total** | 10.5 h | 0 h (0 of 6 steps recorded) | 7.5 h agent + 0.75 h owner | 1 of 6 completed | | | | | |
+| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 10.5 h | 0 h (0 of 6 steps recorded) | 7.5 h agent + 0.5 h owner | 2 of 6 completed | | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-034-t04"></a>F-034-T04 — S11: decisions-pending tool, cleared when a PR records the decision | 3 h | 0 h | Completed | [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 |
+| — | <a id="f-034-t06"></a>F-034-T06 — Owner: decide phase 2 (S9 ID reservation, S10 derived closing, S11 decisions pending) from the F-024-T08 measurements | 0 h | 0 h | Completed | [PR #418](https://github.com/voidbrain/coordinator/pull/418) recorded; [PR #426](https://github.com/voidbrain/coordinator/pull/426) closed on the owner's answer |
 
 </details>
 
@@ -342,7 +383,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-034-T01: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 · F-034-T02: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 · F-034-T03: [PR #422](https://github.com/voidbrain/coordinator/pull/422) S10 accepted; token setup stays here · F-034-T04: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 · F-034-T06: [PR #418](https://github.com/voidbrain/coordinator/pull/418) recorded. — |
+| PR / evidence | Steps: F-034-T01: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06; [PR #426](https://github.com/voidbrain/coordinator/pull/426) reserve&#95;id · F-034-T02: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 · F-034-T03: [PR #422](https://github.com/voidbrain/coordinator/pull/422) S10 accepted; token setup stays here · F-034-T04: [PR #418](https://github.com/voidbrain/coordinator/pull/418) skipped: waits on F-034-T06 · F-034-T06: [PR #418](https://github.com/voidbrain/coordinator/pull/418) recorded; [PR #426](https://github.com/voidbrain/coordinator/pull/426) closed on the owner's answer. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |
