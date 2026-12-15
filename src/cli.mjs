@@ -101,7 +101,7 @@ if (o.command === 'rebuild') {
     process.exit(1);
   }
   const db = join(o.data, 'index.sqlite');
-  removeStaleCopies(db); // B-033: copies left by rebuilds a restart cut short
+  removeStaleCopies(db, log); // B-033: copies left by rebuilds a restart cut short
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
   let access;
   try {

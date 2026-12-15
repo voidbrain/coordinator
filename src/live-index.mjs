@@ -77,13 +77,23 @@ export async function rebuildOne(db, build, next = `${db}.${randomUUID()}.next`)
 
 // B-033: copies left by rebuilds a restart cut short (`<db>.<uuid>.next` and its journal), removed when serve starts.
 // Only those older than a day: a younger one may still belong to a rebuild that is running.
-export function removeStaleCopies(db) {
+export function removeStaleCopies(db, log) {
   const dir = dirname(db);
-  for (const f of readdirSync(dir))
-    if (
-      f.startsWith(`${basename(db)}.`) &&
-      /\.next(-journal)?$/.test(f) &&
-      Date.now() - statSync(join(dir, f)).mtimeMs > 24 * 60 * 60 * 1000
-    )
-      rmSync(join(dir, f), { force: true });
+  // review of #431: one odd entry (a folder, a dangling link, a copy renamed meanwhile, no permission) is logged
+  // and skipped, so serve always starts; only <db>.<uuid>.next and its journal are copies.
+  const copy = /^\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.next(-journal)?$/;
+  let names;
+  try {
+    names = readdirSync(dir);
+  } catch (e) {
+    return log(`stale cache copies not removed: ${e.message}`);
+  }
+  for (const f of names) {
+    if (!f.startsWith(basename(db)) || !copy.test(f.slice(basename(db).length))) continue;
+    try {
+      if (Date.now() - statSync(join(dir, f)).mtimeMs > 24 * 60 * 60 * 1000) rmSync(join(dir, f));
+    } catch (e) {
+      log(`stale cache copy ${f} not removed: ${e.message}`);
+    }
+  }
 }
