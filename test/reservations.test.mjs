@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { request } from 'node:http';
 import { reservations, takenNames, TTL_MS } from '../src/reservations.mjs';
 import { mcpServer } from '../src/mcp.mjs';
@@ -53,6 +53,30 @@ test('two concurrent reservations get different IDs, also through two handles on
     one.reserve({ ...ask, request: 'req-concurrent-3' }),
   ]);
   assert.deepEqual(got.map((g) => g.id).sort(), ['B-011', 'B-012', 'B-013']);
+});
+
+test('two processes reserving at once on one store never share an ID', async () => {
+  const f = file();
+  const module = new URL('../src/reservations.mjs', import.meta.url).href;
+  const script = (who) =>
+    `import { reservations } from ${JSON.stringify(module)};
+     const r = reservations(${JSON.stringify(f)}, { repos: ['alpha'], taken: async () => ['B-001.md'] });
+     const ids = [];
+     for (let i = 0; i < 10; i++) ids.push((await r.reserve({ repo: 'alpha', kind: 'B', branch: 'b/${who}', request: 'req-${who}-' + String(i).padStart(4, '0') })).id);
+     console.log(JSON.stringify(ids));`;
+  const child = (who) =>
+    new Promise((resolve, reject) =>
+      execFile(process.execPath, ['--input-type=module', '-e', script(who)], (e, out) =>
+        e ? reject(e) : resolve(JSON.parse(out)),
+      ),
+    );
+  const [a, b] = await Promise.all([child('one'), child('two')]);
+  const all = [...a, ...b];
+  assert.equal(new Set(all).size, 20, all.join(' '));
+  assert.deepEqual(
+    all.sort(),
+    Array.from({ length: 20 }, (_, i) => `B-${String(i + 2).padStart(3, '0')}`),
+  );
 });
 
 test('the same request id gets the same reservation; reused with other input it is refused', async () => {

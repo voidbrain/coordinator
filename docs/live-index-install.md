@@ -65,6 +65,8 @@ curl -s http://127.0.0.1:7380/mcp -H 'content-type: application/json' \
 
 Expected: one line of JSON that starts with `{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"{\"version\":1,\"snapshot\":` and names `Live index, phase 1`. NERV connects to this same address (nerv:F-147-T01).
 
+The same address answers `reserve_id` (F-034-T01): the next free B- or F- number in a repository for a branch, held 72 hours. It writes only `~/.coordinator-index/reservations.sqlite` and reads branches through shallow clones of its own in `~/.coordinator-index/reserve/`; unlike the cache, the reservations file is not disposable while reservations are open (deleting it frees every unused number).
+
 ## 6. Open the screen
 
 Open <http://127.0.0.1:7380/> in a browser on NERV-01 (it answers on that machine only).

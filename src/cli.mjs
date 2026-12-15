@@ -13,6 +13,7 @@ import { rebuild, sources } from './live-index.mjs';
 import { noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { mcpServer } from './mcp.mjs';
+import { reservations, takenNames } from './reservations.mjs';
 import { bricksCss, screen } from './screen.mjs';
 import { poller, readToken } from './poller.mjs';
 
@@ -23,7 +24,7 @@ const USAGE =
   '  --remote    rebuild: read GitHub instead of local checkouts; set GH_TOKEN (node tools/with-gh-token.mjs …)\n' +
   '  --token     serve, backfill-merged: the read-only GitHub token file (default <data>/github-token)\n' +
   '  --days      backfill-merged: how far back to read merged PRs once (1-92, default 92)\n' +
-  '  --port      serve: the MCP read tools at http://127.0.0.1:<n>/mcp and the screen at / (default 7380)';
+  '  --port      serve: the MCP read tools (and reserve_id, F-034-T01) at http://127.0.0.1:<n>/mcp and the screen at / (default 7380)';
 const EVERY_MS = 5 * 60 * 1000;
 
 function options(argv) {
@@ -100,7 +101,18 @@ if (o.command === 'rebuild') {
   }
   const db = join(o.data, 'index.sqlite');
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
-  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)));
+  // F-034-T01: ID reservations in a store of their own, never in the disposable cache.
+  const list = sources(o.checkout);
+  const { reserve } = reservations(join(o.data, 'reservations.sqlite'), {
+    repos: list.map((s) => s.repo),
+    taken: (repo) =>
+      takenNames(
+        o.data,
+        list.find((s) => s.repo === repo),
+        { token },
+      ),
+  });
+  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), { reserve });
   mcp.on('error', (e) => {
     log(`MCP server: ${e.message}`);
     process.exit(1);
