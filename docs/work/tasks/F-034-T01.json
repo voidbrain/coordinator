@@ -6,7 +6,8 @@
   "goal": "Parallel agents stop colliding on IDs",
   "status": "planned",
   "acceptance": [
-    "A tool reserves the next free ID in a repository for a branch, with expiry; check:backlog still refuses duplicates; tests committed first"
+    "A tool reserves the next free ID in a repository for a branch, with expiry; check:backlog still refuses duplicates; tests committed first",
+    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S9 accepted; this step may start (the F-034-T06 dependency is answered)."
   ],
   "dependsOn": [
     "F-024-T08"
