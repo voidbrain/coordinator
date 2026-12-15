@@ -6,10 +6,12 @@
   "goal": "No hand-written close-after-CI commits",
   "status": "planned",
   "acceptance": [
-    "From the cache: a step whose implementing PR merged on green CI and whose acceptance is automated is proposed closed; one bot PR per repository per day; tests committed first"
+    "From the cache: a step whose implementing PR merged on green CI and whose acceptance is automated is proposed closed; one bot PR per repository per day; tests committed first",
+    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S10 accepted; this step may start. If the bot PRs need a write token or GitHub App, its setup stays the owner step F-034-T03."
   ],
   "dependsOn": [
-    "F-024-T08"
+    "F-024-T08",
+    "F-034-T06"
   ],
   "resources": [
     "src/**",
@@ -42,5 +44,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "skipped: waits on F-034-T06"
+    }
   ]
 }

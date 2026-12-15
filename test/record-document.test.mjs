@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { write } from '../tools/backlog-index.mjs';
+import { buildLocal, write } from '../tools/backlog-index.mjs';
 import { answer, TOOLS } from '../src/read-tools.mjs';
 
 const env = {
@@ -154,4 +154,153 @@ test('unknown IDs answer null; unknown or unreadable repositories and a missing 
   assert.throws(() => answer(db, 'record_document', { ref: 'alpha:F-001', x: 1 }), /unknown argument x/);
   const bare = fixture(t, { clone: false });
   assert.throws(() => answer(bare.db, 'record_document', { ref: 'alpha:F-001' }), /no local clone of alpha/);
+});
+
+// B-032-T01: since 🦺 Harness 14.6.0 (B-189) a record's notes may be one file each under docs/work/notes/<ID>/. Built by
+// the index from a fixture repository, record_document merges them into the record's ## Notes in the harness order:
+// newest first by day, then time (an untimed note after the timed ones of its day), then file name; each before the
+// first dated paragraph of the record's own notes older than it, the rest after them.
+const PROSE =
+  '# B-001\n\n## Issue\n\nAn invented issue.\n\n## Reproduce\n\nSteps.\n\n## Check\n\nA check.\n\n## Notes\n\n' +
+  '2026-12-14: An inline note.\n';
+const PROSE_PLAIN = PROSE.replace('B-001', 'B-002');
+const PROSE_NO_NOTES = PROSE.replace('B-001', 'B-003').split('## Notes')[0];
+const PROSE_ORDER = `${PROSE_NO_NOTES.replace('B-003', 'B-004')}## Notes\n`;
+const PROSE_LONG = `${PROSE_NO_NOTES.replace('B-003', 'B-005')}## Notes\n\n${'x'.repeat(23850)}\n`;
+const JSON_RECORD = (id) =>
+  JSON.stringify({
+    version: 1,
+    id,
+    kind: 'bug',
+    title: `Invented ${id}`,
+    priority: 'P2',
+    opened: '2026-12-01',
+    reviewed: '2026-12-01',
+  });
+const STEP_OF = (id) =>
+  JSON.stringify({
+    version: 1,
+    id: `${id}-T01`,
+    parent: id,
+    title: 'Invented step',
+    goal: 'An invented outcome',
+    status: 'planned',
+    acceptance: ['Observable result'],
+    dependsOn: [],
+    resources: ['src/a.txt'],
+    capabilities: ['bounded-edit'],
+    privacy: 'Invented fixture',
+    validation: ['node --test'],
+    escalation: ['Stop on ambiguity'],
+    effort: { size: 'small', estimate: '1 h', basis: 'Fixture', reviewed: '2026-12-01', agentHours: 1 },
+  });
+
+async function built(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'record document build '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const work = join(dir, 'alpha');
+  const files = {
+    '.harness.json': JSON.stringify({
+      workItems: {
+        enabled: true,
+        layout: 'docs/work/layout.json',
+        records: 'docs/work/records',
+        tasks: 'docs/work/tasks',
+        profiles: 'docs/agents/model-profiles.json',
+        featurePlans: true,
+      },
+    }),
+    'docs/work/layout.json': JSON.stringify({
+      version: 1,
+      segments: [{ text: '# Invented\n\n## Work items\n\n' }, { records: 'all' }],
+    }),
+    'docs/agents/model-profiles.json': JSON.stringify({
+      version: 1,
+      profiles: [
+        { id: 'fixture', model: 'invented', status: 'candidate', capabilities: ['bounded-edit'], evidence: [] },
+      ],
+    }),
+    'docs/work/records/B-001.json': JSON_RECORD('B-001'),
+    'docs/work/records/B-001.md': PROSE,
+    'docs/work/records/B-002.json': JSON_RECORD('B-002'),
+    'docs/work/records/B-002.md': PROSE_PLAIN,
+    'docs/work/tasks/B-001-T01.json': STEP_OF('B-001'),
+    'docs/work/tasks/B-002-T01.json': STEP_OF('B-002'),
+    'docs/work/records/B-003.json': JSON_RECORD('B-003'),
+    'docs/work/records/B-003.md': PROSE_NO_NOTES,
+    'docs/work/tasks/B-003-T01.json': STEP_OF('B-003'),
+    'docs/work/notes/B-003/2026-12-15-untimed.md': 'An untimed fragment.\n',
+    'docs/work/records/B-004.json': JSON_RECORD('B-004'),
+    'docs/work/records/B-004.md': PROSE_ORDER,
+    'docs/work/tasks/B-004-T01.json': STEP_OF('B-004'),
+    'docs/work/notes/B-004/0-older/2026-12-01-0000-in-a-subfolder.md': 'Not a note of the record.\n',
+    'docs/work/notes/B-004/2026-12-15-untimed.md': 'Untimed.\n',
+    'docs/work/notes/B-004/2026-12-15-0800-b-tie.md': 'Second of the tie.\n',
+    'docs/work/notes/B-004/2026-12-15-0800-a-tie.md': 'First of the tie.\n',
+    'docs/work/notes/B-004/Misnamed note.md': 'Skipped.\n',
+    'docs/work/records/B-005.json': JSON_RECORD('B-005'),
+    'docs/work/records/B-005.md': PROSE_LONG,
+    'docs/work/tasks/B-005-T01.json': STEP_OF('B-005'),
+    'docs/work/notes/B-005/2026-12-15-0900-a-long-tail.md': `${'y'.repeat(100)}\n`,
+    'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
+    'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
+  };
+  for (const [f, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(work, f)), { recursive: true });
+    writeFileSync(join(work, f), text);
+  }
+  git(work, 'init', '-q', '-b', 'main');
+  git(work, 'remote', 'add', 'origin', 'https://github.com/example/alpha.git');
+  git(work, 'add', '.');
+  git(work, 'commit', '-qm', 'fixture');
+  const data = join(dir, 'data');
+  mkdirSync(join(data, 'clones'), { recursive: true });
+  execFileSync('git', ['clone', '-q', '--bare', work, join(data, 'clones', 'alpha.git')], { env });
+  const db = join(data, 'index.sqlite');
+  await buildLocal(db, 'alpha', work);
+  return db;
+}
+
+test('B-032-T01: a record built by the index answers with its note fragments merged in the harness order', async (t) => {
+  const db = await built(t);
+  const d = answer(db, 'record_document', { ref: 'alpha:B-001' }).document;
+  assert.equal(d.source.file, 'docs/work/records/B-001.md');
+  assert.equal(
+    d.text,
+    PROSE.replace(
+      '2026-12-14: An inline note.\n',
+      '2026-12-15: A newer fragment.\n\n2026-12-14: An inline note.\n\n2026-12-13: An older fragment.\n',
+    ),
+  );
+  assert.equal(d.truncated, false);
+});
+
+test('B-032-T01: a record without a notes folder answers its file unchanged', async (t) => {
+  const db = await built(t);
+  assert.equal(answer(db, 'record_document', { ref: 'alpha:B-002' }).document.text, PROSE_PLAIN);
+});
+
+test('B-032-T01: a record with fragments and no ## Notes section gains one at its end', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-003' }).document.text,
+    `${PROSE_NO_NOTES}## Notes\n\n2026-12-15: An untimed fragment.\n`,
+  );
+});
+
+test('B-032-T01: same-day notes: timed before untimed, a time tie by file name; a misnamed file and a subfolder are skipped', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-004' }).document.text,
+    `${PROSE_ORDER}\n2026-12-15: First of the tie.\n\n2026-12-15: Second of the tie.\n\n2026-12-15: Untimed.\n`,
+  );
+});
+
+test('B-032-T01: the 24,000-character cap applies to the merged text', async (t) => {
+  const db = await built(t);
+  assert.ok(PROSE_LONG.length < 24000);
+  const d = answer(db, 'record_document', { ref: 'alpha:B-005' }).document;
+  assert.equal(d.truncated, true);
+  assert.equal(d.text.length, 24000);
+  assert.ok(d.text.endsWith(`x\n\n2026-12-15: ${'y'.repeat(24000 - PROSE_LONG.length - 13)}`));
 });

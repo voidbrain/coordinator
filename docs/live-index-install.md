@@ -54,12 +54,13 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.voidbrain.coordinator
 sleep 120; tail -n 3 ~/.coordinator-index/logs/index.log
 ```
 
-Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks from local clones`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
+Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/?token=<index-token>, both with the token in …/.coordinator-index/index-token` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks from local clones`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
 
 ## 5. Check the MCP read tools
 
 ```bash
 curl -s http://127.0.0.1:7380/mcp -H 'content-type: application/json' \
+  -H "Authorization: Bearer $(cat ~/.coordinator-index/index-token)" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"record_lookup","arguments":{"ref":"coordinator:F-024"}}}' | head -c 300; echo
 ```
 
@@ -69,9 +70,44 @@ The same address answers `reserve_id` (F-034-T01): the next free B- or F- number
 
 ## 6. Open the screen
 
-Open <http://127.0.0.1:7380/> in a browser on NERV-01 (it answers on that machine only).
+In Terminal on NERV-01, once per browser, `open "http://127.0.0.1:7380/?token=$(cat ~/.coordinator-index/index-token)"` (it answers on that machine only). The index keeps the token in a private browser cookie and moves the page at once to the plain `http://127.0.0.1:7380/`, so the token stays out of the address bar, history and bookmarks: bookmark that plain address. Without the token or the cookie the page answers `401`.
 
 Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minutes old and nine rows under Sources. After the next merge on any of the nine repositories, reload within 10 minutes: that repository's Commit cell shows the new merge commit (compare with `git ls-remote https://github.com/voidbrain/coordinator main` for the coordinator).
+
+## 7. The index token (B-031)
+
+The first `serve` makes `~/.coordinator-index/index-token` (mode 600), and from then on the read tools and the screen answer only a request that carries it; the file stays outside every NERV job's sandbox allow list (the home folder is denied to job code, nerv:B-378), so job code cannot read the index. Agents never run these steps. After the update that brings B-031, once the service restarted:
+
+```bash
+ls -l ~/.coordinator-index/index-token
+curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:7380/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Expected: one line that starts with `-rw-------` and ends with `index-token`, then `401` (no token, refused).
+
+**NERV.** Paste the token into NERV's private key store (it is not shown), then check:
+
+```bash
+nerv tools token coordinator --stdin < ~/.coordinator-index/index-token
+nerv tools token coordinator status
+```
+
+Expected: the second line says a token is set; NERV's Workshop and live index card read the index again within a minute.
+
+**The screen.** Open it once with the token as section 6 says: the address bar then shows the plain `http://127.0.0.1:7380/`. Bookmark that plain address. From then on that browser opens the screen, and the screen link on NERV's card, without the token; a browser that never opened `?token=` gets `401`.
+
+**Claude Code.** Register the index once for your user, with a headers helper that reads the file at each connection, so the token is never copied into Claude Code's configuration:
+
+```bash
+claude mcp remove coordinator -s user 2>/dev/null
+claude mcp add-json coordinator -s user '{"type":"http","url":"http://127.0.0.1:7380/mcp","headersHelper":"printf '"'"'{\"Authorization\":\"Bearer %s\"}'"'"' \"$(cat ~/.coordinator-index/index-token)\""}'
+claude mcp list | grep coordinator
+```
+
+Expected: `coordinator: http://127.0.0.1:7380/mcp (HTTP) - ✓ Connected`. Anything else that read the index (the herdr mod of F-026-T06, a script) gets `401` until it sends `Authorization: Bearer` with the file's contents.
+
+A new token: stop the service, `rm ~/.coordinator-index/index-token`, start it, and repeat this section.
 
 ## Update, stop, remove
 

@@ -1,6 +1,9 @@
 // F-024-T04: the read tools as an MCP server over streamable HTTP (JSON-RPC by POST to /mcp, answered as JSON), for
-// NERV (nerv:F-147) and agents on the same base; F-024-T05 adds the live screen at /. Stateless and read-only: no session, no tool writes, but for F-034-T01's reserve_id, which writes only its own store. It listens on
-// the loopback address only, and a browser page from another origin is refused (DNS rebinding).
+// NERV (nerv:F-147) and agents on the same base; F-024-T05 adds the live screen at /. Stateless and read-only: no session, no tool writes but F-034-T01's reserve_id, into its own store. It listens on
+// the loopback address only, and a browser page from another origin is refused (DNS rebinding). B-031: every request
+// needs the index's token, so a process on the base that cannot read the token file (a NERV job) reads nothing.
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { answer, TOOLS, VERSION } from './read-tools.mjs';
 
@@ -70,18 +73,71 @@ async function handle(db, m, reserve) {
   return { error: { code: -32601, message: `method not found: ${method}` } };
 }
 
-// F-024-T05: `screen()` returns the live screen's HTML, answered at GET /. F-034-T01: `reserve`, when given, answers
-// the reserve_id tool.
-export function mcpServer(db, screen, { reserve } = {}) {
+// B-031: the index's token, made once (64 hex characters, mode 600) in a file outside every NERV job's sandbox.
+// A file found there is used only if it is a plain file, private to the owner, holding a token of that form.
+export function indexToken(file) {
+  try {
+    writeFileSync(file, `${randomBytes(32).toString('hex')}\n`, { flag: 'wx', mode: 0o600 });
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+  }
+  const refuse = (why) => Error(`index token file ${file} ${why}: delete it and restart, and a new one is made`);
+  const stat = lstatSync(file);
+  if (stat.isSymbolicLink()) throw refuse('is a symbolic link');
+  if (!stat.isFile()) throw refuse('is not a plain file');
+  if (stat.mode & 0o077) throw refuse(`has mode ${(stat.mode & 0o777).toString(8)}, not 600`);
+  const token = readFileSync(file, 'utf8').trim();
+  if (!/^[0-9a-f]{64,}$/i.test(token)) throw refuse('does not hold a token of at least 64 hex characters');
+  return token;
+}
+
+const digest = (text) => createHash('sha256').update(text).digest();
+
+// F-024-T05: `screen()` returns the live screen's HTML, answered at GET /. B-031: `token` is asked of every request,
+// as `Authorization: Bearer <token>`; the screen in a browser also takes it once as `/?token=<token>`, trades it for
+// an HttpOnly cookie and sends the browser on to the plain '/', so the token stays out of history and bookmarks.
+const COOKIE = 'index_token';
+const cookie = (req) =>
+  (req.headers.cookie ?? '')
+    .split(';')
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(`${COOKIE}=`))
+    ?.slice(COOKIE.length + 1) ?? null;
+
+// F-034-T01: `reserve`, when given, answers the reserve_id tool, behind the same token.
+export function mcpServer(db, screen, token, { reserve } = {}) {
+  const expected = digest(token);
+  const screenGet = (req, url) => url.pathname === '/' && req.method === 'GET';
+  const sent = (req, url) => {
+    const bearer = /^Bearer (\S+)$/i.exec(req.headers.authorization ?? '')?.[1];
+    if (bearer !== undefined) return bearer;
+    if (!screenGet(req, url)) return null;
+    return url.searchParams.has('token') ? url.searchParams.get('token') : cookie(req);
+  };
   return createServer((req, res) => {
     const reply = (status, body) => {
       res.writeHead(status, body === undefined ? {} : { 'content-type': 'application/json' });
       res.end(body === undefined ? undefined : JSON.stringify(body));
     };
     if (!LOCAL_HOST.test(req.headers.host ?? '')) return reply(421);
-    const path = new URL(req.url, 'http://localhost').pathname;
+    const url = new URL(req.url, 'http://localhost');
+    const given = sent(req, url);
+    if (given === null || !timingSafeEqual(digest(given), expected)) {
+      res.setHeader('www-authenticate', 'Bearer');
+      return reply(401);
+    }
+    const path = url.pathname;
+    if (screenGet(req, url) && url.searchParams.has('token')) {
+      res.writeHead(303, {
+        location: '/',
+        'set-cookie': `${COOKIE}=${given}; HttpOnly; SameSite=Strict; Path=/`,
+        'referrer-policy': 'no-referrer',
+      });
+      return res.end();
+    }
     if (path === '/' && req.method === 'GET' && screen) {
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      // A link followed from the screen never sends its address on.
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer' });
       return res.end(screen());
     }
     if (path !== '/mcp') return reply(404);

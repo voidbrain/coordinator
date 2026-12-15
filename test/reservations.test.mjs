@@ -200,32 +200,32 @@ test('taken names: main records, steps, ledger and archive headings, and recent 
   assert.ok(!again.some((x) => x.startsWith('B-007')));
 });
 
-const call = (port, body) =>
+const TOKEN = 'a'.repeat(64); // invented
+const call = (port, body, token = TOKEN) =>
   new Promise((resolve, reject) => {
-    const r = request(
-      {
-        host: '127.0.0.1',
-        port,
-        method: 'POST',
-        path: '/mcp',
-        headers: { host: `127.0.0.1:${port}`, 'content-type': 'application/json' },
-      },
-      (res) => {
-        const chunks = [];
-        res.on('data', (c) => chunks.push(c));
-        res.on('end', () => resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))));
-      },
-    );
+    const headers = { host: `127.0.0.1:${port}`, 'content-type': 'application/json' };
+    if (token) headers.authorization = `Bearer ${token}`;
+    const r = request({ host: '127.0.0.1', port, method: 'POST', path: '/mcp', headers }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        resolve(res.statusCode === 200 ? JSON.parse(text) : { status: res.statusCode });
+      });
+    });
     r.on('error', reject);
     r.end(JSON.stringify(body));
   });
+const started = async (t, options) => {
+  const s = mcpServer(cache(t), undefined, TOKEN, options);
+  await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
+  t.after(() => s.close());
+  return s.address().port;
+};
 
 test('the MCP server lists reserve_id and answers it; invalid input is a tool error', async (t) => {
   const r = reservations(file(), { repos: REPOS, taken: async () => ['F-041.md'] });
-  const s = mcpServer(cache(t), undefined, { reserve: r.reserve });
-  await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
-  t.after(() => s.close());
-  const port = s.address().port;
+  const port = await started(t, { reserve: r.reserve });
   const list = await call(port, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
   assert.ok(list.result.tools.some((x) => x.name === 'reserve_id'));
   const args = { repo: 'alpha', kind: 'F', branch: 'queue/invented-2', request: 'req-mcp-00001' };
@@ -246,11 +246,24 @@ test('the MCP server lists reserve_id and answers it; invalid input is a tool er
   assert.match(bad.result.content[0].text, /kind/);
 });
 
+test('reserve_id needs the index token (B-031): without it or with a wrong one, 401 and nothing reserved', async (t) => {
+  const r = reservations(file(), { repos: REPOS, taken: async () => [] });
+  const port = await started(t, { reserve: r.reserve });
+  const args = { repo: 'alpha', kind: 'B', branch: 'queue/invented-3', request: 'req-token-0001' };
+  const body = (id, request) => ({
+    jsonrpc: '2.0',
+    id,
+    method: 'tools/call',
+    params: { name: 'reserve_id', arguments: { ...args, request } },
+  });
+  assert.equal((await call(port, body(1, 'req-token-0001'), null)).status, 401);
+  assert.equal((await call(port, body(2, 'req-token-0002'), 'b'.repeat(64))).status, 401);
+  const ok = await call(port, body(3, 'req-token-0003'));
+  assert.equal(ok.result.structuredContent.id, 'B-001', 'the refused calls reserved nothing');
+});
+
 test('without a reservation store the server lists no reserve_id and refuses the call', async (t) => {
-  const s = mcpServer(cache(t), undefined);
-  await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
-  t.after(() => s.close());
-  const port = s.address().port;
+  const port = await started(t);
   const list = await call(port, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
   assert.ok(!list.result.tools.some((x) => x.name === 'reserve_id'));
   const no = await call(port, { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'reserve_id' } });

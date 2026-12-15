@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "B-032-T02",
+  "parent": "B-032",
+  "title": "record_document rewrites relative links inside note fragments and names skipped note files",
+  "goal": "Note fragments read through record_document keep working links and no note file is dropped silently",
+  "status": "planned",
+  "acceptance": [
+    "A relative link inside a note fragment is rewritten from the note's folder to the record's, as the harness's relocateLinks does, with a test",
+    "A misnamed or empty file in docs/work/notes/<ID>/ is named in the answer's unknown list instead of being skipped silently, with a test"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}
