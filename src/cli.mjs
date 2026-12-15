@@ -9,7 +9,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
-import { rebuild, sources } from './live-index.mjs';
+import { rebuild, removeStaleCopies, sources } from './live-index.mjs';
 import { noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { indexToken, mcpServer } from './mcp.mjs';
@@ -101,6 +101,7 @@ if (o.command === 'rebuild') {
     process.exit(1);
   }
   const db = join(o.data, 'index.sqlite');
+  removeStaleCopies(db, log); // B-033: copies left by rebuilds a restart cut short
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
   let access;
   try {
