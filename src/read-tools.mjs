@@ -312,7 +312,7 @@ function withNotes(clone, commit, file, id, text) {
   const names = cloneGit(clone, ['ls-tree', '--name-only', commit, folder])
     .toString('utf8')
     .split('\n')
-    .filter(Boolean);
+    .filter((path) => NOTE_FILE.test(path.slice(folder.length))); // a subfolder or misnamed file is no note
   const files = filesAt(clone, commit, names);
   const notes = names
     .map((path) => {
