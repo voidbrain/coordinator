@@ -25,7 +25,7 @@ export function toolReply(a) {
 const RESERVE = {
   name: 'reserve_id',
   description:
-    'Reserves the next free B- or F- number in a repository for a branch, for 72 hours: one past the highest that main, ledger and archive headings, branches pushed in the last 30 days and unexpired reservations hold. The same request id answers the same reservation. Write the record in your PR; check:backlog still refuses a duplicate.',
+    'Reserves the next free B- or F- number in a repository for a branch, for 72 hours: one past the highest that main, ledger and archive headings, branches pushed in the last 30 days and unexpired reservations hold. At most 20 unexpired per repository. The same request id answers the same reservation. Write the record in your PR; check:backlog still refuses a duplicate.',
   inputSchema: {
     type: 'object',
     properties: {

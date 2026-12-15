@@ -19,7 +19,8 @@ const FIELDS = ['repo', 'kind', 'request', 'branch'];
 const REQUEST = /^[A-Za-z0-9._:-]{8,100}$/;
 // A branch name git accepts, kept to the characters agents use; no leading dash, no "..", no ending ".lock".
 const BRANCH = /^(?!-)(?!.*\.\.)(?!.*\.lock$)(?!.*\/\/)[A-Za-z0-9._/-]{1,200}(?<![/.])$/;
-const NUMBER = /^([BF])-(\d{3,})/;
+// A repository's unexpired reservations, at most: a runaway caller cannot burn its numbers.
+export const MAX_ACTIVE = 20;
 
 function validate(input, repos) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('arguments must be an object');
@@ -33,10 +34,12 @@ function validate(input, repos) {
   return { repo, kind, request, branch };
 }
 
+// The harness's new.mjs rule, kept the same so both tools agree: a name that starts with "B-" or "F-" counts as the
+// number of its next three characters (F-1000 counts as 100); a name whose three characters are no number is skipped.
 const highest = (names, kind) =>
   names.reduce((max, name) => {
-    const m = NUMBER.exec(String(name));
-    return m && m[1] === kind ? Math.max(max, Number(m[2])) : max;
+    const n = String(name).startsWith(kind + '-') ? Number(String(name).slice(2, 5)) : NaN;
+    return Number.isNaN(n) ? max : Math.max(max, n);
   }, 0);
 
 const shape = (row) => ({
@@ -74,6 +77,9 @@ export function reservations(file, { repos, taken, now = Date.now }) {
           const had = d.prepare('SELECT * FROM reservations WHERE repo = ? AND request = ?').get(v.repo, v.request);
           if (had && (had.kind !== v.kind || had.branch !== v.branch))
             throw Error(`request ${v.request} already reserved ${shape(had).id} for ${had.branch}`);
+          const active = d.prepare('SELECT COUNT(*) AS n FROM reservations WHERE repo = ?').get(v.repo).n;
+          if (!had && active >= MAX_ACTIVE)
+            throw Error(`${v.repo} already holds ${active} unexpired reservations: wait for one to expire`);
           const row =
             had ??
             (() => {
@@ -147,6 +153,8 @@ export function takenNames(data, s, { token = '', now = Date.now(), timeout = 60
             .pop();
       throw Error(`git fetch failed for ${s.repo}: ${(why || e.message).slice(0, 200)}`);
     }
+    // Each fetch keeps only branch tips; the objects of moved and deleted branches go at git's own pace.
+    await git('gc', '--auto', '--quiet');
     const main = `refs/heads/${s.ref}`;
     let items = {};
     try {
@@ -154,8 +162,9 @@ export function takenNames(data, s, { token = '', now = Date.now(), timeout = 60
     } catch {
       // no stamp: the harness defaults
     }
-    const folders = [items.records ?? 'docs/work/records', items.tasks ?? 'docs/work/tasks'].map((f) =>
-      posix.normalize(String(f)).replace(/\/$/, ''),
+    // As new.mjs: the folders' own entries, not recursive (a trailing slash lists a folder's children).
+    const folders = [items.records ?? 'docs/work/records', items.tasks ?? 'docs/work/tasks'].map(
+      (f) => posix.normalize(String(f)).replace(/\/$/, '') + '/',
     );
     const refs = (await git('for-each-ref', '--format=%(committerdate:unix) %(refname)', 'refs/heads'))
       .split('\n')
@@ -166,7 +175,7 @@ export function takenNames(data, s, { token = '', now = Date.now(), timeout = 60
     const names = [];
     for (const ref of refs)
       names.push(
-        ...(await git('ls-tree', '-r', '--name-only', ref, '--', ...folders))
+        ...(await git('ls-tree', '--name-only', ref, '--', ...folders))
           .split('\n')
           .filter(Boolean)
           .map((f) => posix.basename(f)),
@@ -180,9 +189,9 @@ export function takenNames(data, s, { token = '', now = Date.now(), timeout = 60
         main,
         '--',
         'docs/BACKLOG.md',
-        'docs/archive',
+        ':(glob)docs/archive/*.md',
       );
-      for (const m of text.matchAll(/^#{2,4} ([BF]-\d{3,})/gm)) names.push(m[1]);
+      for (const m of text.matchAll(/^#{2,4} ([BF]-\d{3})\b/gm)) names.push(m[1]);
     } catch (e) {
       if (e.code !== 1) throw e; // 1: no heading matched
     }
