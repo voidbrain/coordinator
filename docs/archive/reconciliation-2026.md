@@ -348,3 +348,7 @@ Closed F-054 (F-054-T01) on its merged PR #413: the 14.5.1 reconcile is on main.
 ## 2026-12-15 — merge train #417
 
 Merge train #417: #416, #415, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-15 — merge train #424
+
+Merge train #424: #421, #422, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.

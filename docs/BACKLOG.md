@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 23.25 h agent + 2.75 h owner across 19 open steps of 8 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 20.25 h agent + 2.75 h owner across 18 open steps of 8 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -155,7 +155,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05) | 🤖 | — | — |
 
 💻 **→** Next: F-024-T08 — S8: two weeks of measurements, report to F-020 (Implemented; verification pending).
 
@@ -169,7 +169,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T04](#f-034-t04), [F-034-T05](#f-034-t05) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements |
+| 🟢 Small | <a id="f-024-t08"></a>F-024-T08 — S8: two weeks of measurements, report to F-020 | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-034-T01](#f-034-t01), [F-034-T02](#f-034-t02), [F-034-T05](#f-034-t05) | live-index-migration | 🤖 | [PR #241](https://github.com/voidbrain/coordinator/pull/241) not before 2026-12-15; [PR #416](https://github.com/voidbrain/coordinator/pull/416) measurements |
 | 🟢 Small | **Total** | 13.75 h | 0 h (0 of 9 steps recorded) | 1 h | 8 of 9 completed | | | | | |
 
 <details><summary>Done steps (8)</summary>
@@ -263,7 +263,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-024-T08](#f-024-t08) | — | ⏳ | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h agent + 0.5 h owner | [F-024-T08](#f-024-t08) | — | ⏳ | ⏳ 🧑‍🔧 | — |
 
 💻 **→** Next: F-034-T01 — S9: ID reservation tool, with expiry (Planned).
 
@@ -271,18 +271,25 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 |---|---|
 | **Issue** | Planned in the decision page (decisions/live-index.md, "Steps, if approved", S9 to S11) but not a record yet. Owner 2026-12-03 in a 𖣂 nerv session agreed to record it, with one addition: the backlog header move and reconciliation log, bookkeeping the phase-1 measurements count, are not covered by S9 to S11. |
 | **Reproduce** | Read decisions/live-index.md: phase 2 is a table row with no record; 𖣂 nerv's 2026-12-03 reconciliation still moved the header and listed 48 PRs by hand. |
-| **Check** | S9 ID reservation, S10 derived step closing with one batched bot PR per repository per day, S11 decisions pending, and the header rule (freshness warns only on a merged PR whose step is still open; project-harness:F-123), each released and in use; starts after F-024-T08's measurements and F-020-T04/T05 accept the rule changes. |
+| **Check** | S9 ID reservation, S10 derived step closing with one batched bot PR per repository per day, and the header rule (freshness warns only on a merged PR whose step is still open; project-harness:F-123), each released and in use; starts after F-024-T08's measurements and F-020-T04/T05 accept the rule changes. S11 (decisions pending) is not built: 𖣂 NERV's Your turn tab is the place (owner, 2026-12-15). |
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟡 Medium | <a id="f-034-t01"></a>F-034-T01 — S9: ID reservation tool, with expiry | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08) | [F-034-T03](#f-034-t03) | live-index-migration | ⏳ 🤖 |
-| 🟢 Small | <a id="f-034-t03"></a>F-034-T03 — Owner: write token for the bot PRs | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-034-T02](#f-034-t02) | — | live-index-migration | ⏳ 🧑‍🔧 |
-| 🟡 Medium | <a id="f-034-t04"></a>F-034-T04 — S11: decisions-pending tool, cleared when a PR records the decision | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 |
-| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 |
-| 🟣 Very large | **Total** | 10.5 h | 0 h (0 of 5 steps recorded) | 10.5 h agent + 0.5 h owner | 0 of 5 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-034-t01"></a>F-034-T01 — S9: ID reservation tool, with expiry | 3 h | 0 h | 3 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-034-t02"></a>F-034-T02 — S10: derived step closing on green merge, one batched bot PR per repository per day | 4 h | 0 h | 4 h | Planned | [F-024-T08](#f-024-t08) | [F-034-T03](#f-034-t03) | live-index-migration | ⏳ 🤖 | — |
+| 🟢 Small | <a id="f-034-t03"></a>F-034-T03 — Owner: write token for the bot PRs | 0 h | 0 h | 0 h agent + 0.5 h owner | Planned | [F-034-T02](#f-034-t02) | — | live-index-migration | ⏳ 🧑‍🔧 | [PR #422](https://github.com/voidbrain/coordinator/pull/422) S10 accepted; token setup stays here |
+| 🟢 Small | <a id="f-034-t05"></a>F-034-T05 — Header rule: no header catch-up for projects on the live index | 0.5 h | 0 h | 0.5 h | Planned | [F-024-T08](#f-024-t08) | — | live-index-migration | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 10.5 h | 0 h (0 of 5 steps recorded) | 7.5 h agent + 0.5 h owner | 1 of 5 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-034-t04"></a>F-034-T04 — S11: decisions-pending tool, cleared when a PR records the decision | 3 h | 0 h | Completed | — |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -291,7 +298,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-034-T03: [PR #422](https://github.com/voidbrain/coordinator/pull/422) S10 accepted; token setup stays here. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-03 |
@@ -454,7 +461,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-056-T02](#f-056-t02), [F-056-T04](#f-056-t04) | solution-planning | [🤔](ideas/mosaico.md#owner-decision-f-056-t01) | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
+| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-056-T02](#f-056-t02), [F-056-T04](#f-056-t04) | solution-planning | [🤔](ideas/mosaico.md#owner-decision-f-056-t01) | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded; [PR #421](https://github.com/voidbrain/coordinator/pull/421) owner answer 2026-12-15 |
 | 🟢 Small | <a id="f-056-t04"></a>F-056-T04 — Owner: fit the chosen GPS module to the Mosaico's expansion connector | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-056-T01](#f-056-t01) | [F-056-T02](#f-056-t02) | solution-planning | ⏳ 🧑‍🔧 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
 | 🔴 Large | <a id="f-056-t02"></a>F-056-T02 — Spike on the device: flash esp-claw, receive telemetry over UDP and ESP-NOW with BLE to an iPhone, read the GPS, measure the battery, report | — | 0 h | 6 h | Planned | [F-056-T01](#f-056-t01), [F-056-T04](#f-056-t04) | [F-056-T03](#f-056-t03) | solution-planning | ⏳ 🤖 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
 | 🟢 Small | <a id="f-056-t03"></a>F-056-T03 — Owner: radio check, the device receives the ELRS backpack's telemetry over UDP and ESP-NOW | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-056-T02](#f-056-t02) | — | solution-planning | ⏳ 🧑‍🔧 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
@@ -467,7 +474,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-056-T01: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T02: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T03: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T04: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded. — |
+| PR / evidence | Steps: F-056-T01: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded; [PR #421](https://github.com/voidbrain/coordinator/pull/421) owner answer 2026-12-15 · F-056-T02: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T03: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T04: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
