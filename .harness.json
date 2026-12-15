@@ -82,7 +82,6 @@
     "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
     "tools/new.mjs": "core/tools/new.mjs",
     ".github/dependabot.yml": "core/.github/dependabot.yml",
-    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
     "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
     "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
@@ -249,7 +248,7 @@
   },
   "workItems": {
     "enabled": true,
-    "views": "built",
+    "views": "live",
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",

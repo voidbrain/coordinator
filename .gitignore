@@ -14,5 +14,5 @@ node_modules
 # The complete test report the quiet reporter pairs with (tools/quiet-reporter.mjs).
 .test-report.txt
 
-# Built backlog views (Harness 13.0.0, coordinator:B-027): npm run work:build writes the ledger; CI publishes it on backlog-views.
+# Backlog views (Harness 13.0.0, coordinator:B-027; live since F-034-T05): npm run work:build writes the ledger locally; it is never committed or published.
 docs/BACKLOG.md
