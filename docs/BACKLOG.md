@@ -1,10 +1,10 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 14 December 2026 against main `1ce63e8`. Closing sweep, records only ([#402](https://github.com/voidbrain/coordinator/pull/402)): PRs #391–#401 merged on green CI. Closed F-046, F-047, F-048 and F-049.
+Current work ledger, reviewed 15 December 2026 against main `89871fe`. Closed F-051 (F-051-T01) on its merged PR #410 and green CI: the 14.2.2 reconcile is on main. Closed in #411, the 14.4.0 reconcile, because `check:overlap` read the two reconcile steps as alike.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 14.25 h agent + 1.75 h owner across 14 open steps of 7 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 14.5 h agent + 1.75 h owner across 14 open steps of 7 features. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -352,42 +352,42 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-051"></a>[✨ F-051](#top)
+### <a id="f-052"></a>[✨ F-052](#top)
 
-**Reconcile Harness 14.2.1 -> 14.2.2**
+**Reconcile Harness 14.2.2 -> 14.4.0**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-051-T01 — Copy the changed files from v14.2.2 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-052-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Issue** | Harness v14.3.0 and v14.4.0 (2026-12-15) are agent-speed releases: the Claude Code guard refuses an unbriefed agent, a PR update and a manual merge (B-178, B-179); ci-status and check-freshness read optional mainWorkflows (F-146); merge-when-green reads a conflict again before the PR goes back (B-180); new.mjs skips IDs on unmerged pushed branches, about 5x faster (B-181); check-conventions treats a declared public API as used (B-182). This repository is on 14.2.2 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+| **Check** | check-harness --strict matches v14.4.0; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-051-t01"></a>F-051-T01 — Copy the changed files from v14.2.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #410](https://github.com/voidbrain/coordinator/pull/410) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="f-052-t01"></a>F-052-T01 — Copy the changed files from v14.4.0, reconcile AGENTS and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | [PR #411](https://github.com/voidbrain/coordinator/pull/411) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-051.md)
+[Full notes & evidence](work/records/F-052.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-051-T01: [PR #410](https://github.com/voidbrain/coordinator/pull/410) recorded. — |
+| PR / evidence | Steps: F-052-T01: [PR #411](https://github.com/voidbrain/coordinator/pull/411) recorded. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-14 |
+| Opened | 2026-12-15 |
 | Verification | Pending |
-| Reviewed | 2026-12-14 |
+| Reviewed | 2026-12-15 |
 
 </details>
 
