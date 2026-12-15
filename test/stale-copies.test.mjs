@@ -72,7 +72,6 @@ const freePort = () =>
 
 test('serve removes leftover cache copies older than a day when it starts, and keeps newer ones', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'stale-copies-serve-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
   const checkout = join(root, 'checkout');
   mkdirSync(checkout, { recursive: true });
   writeFileSync(
@@ -114,8 +113,9 @@ test('serve removes leftover cache copies older than a day when it starts, and k
   );
   const exited = new Promise((done) => child.on('exit', done));
   t.after(async () => {
-    child.kill();
+    child.kill('SIGKILL');
     await exited;
+    rmSync(root, { recursive: true, force: true });
   });
   let stderr = '';
   child.stderr.on('data', (d) => (stderr += d));
