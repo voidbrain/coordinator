@@ -307,21 +307,48 @@ function ideaFiles(clone, commit) {
 // the timed ones of its day), then file name; each before the first dated paragraph of the record's own notes older
 // than it, the rest after them; one "<date>: <text>" paragraph each. A record without a notes folder is unchanged.
 const NOTE_FILE = /^(\d{4}-\d{2}-\d{2})-(?:(\d{4})-)?[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
-// B-032-T02: a relative inline link outside code is rewritten from the note's folder to the record's, as the harness's
-// relocateLinks does; a link with a scheme or from the root is kept.
-function relocated(text, from, to) {
-  const change = (url) => {
-    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) || url.startsWith('/')) return url;
+// B-032-T02: a relative inline link outside code (fenced blocks tracked line by line, code spans of any backtick
+// length) is rewritten from the note's folder to the record's, as the harness's relocateLinks does; a link with a
+// scheme or from the root is kept. A link that rule refuses (a space, <, >, \\ or parentheses in the URL; a relative
+// reference definition) is kept as written and named in refused.
+function relocated(text, from, to, refused) {
+  const change = (whole, label, url) => {
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) || url.startsWith('/')) return whole;
+    if (/[\s<>\\()]/.test(url)) return refused.push(`link ${url} cannot be relocated`) && whole;
     const [, path, suffix] = /^([^?#]*)(.*)$/.exec(url);
     const target = path ? posix.join(posix.dirname(from), path) : from;
-    return (target === to ? '' : posix.relative(posix.dirname(to), target)) + suffix;
+    return `[${label}](${target === to ? '' : posix.relative(posix.dirname(to), target)}${suffix})`;
   };
-  return text
-    .split(/(`+[^`]*?`+)/)
-    .map((part, i) =>
-      i % 2 ? part : part.replace(/\[([^\]]+)\]\(([^()\s]*)\)/g, (_, l, url) => `[${l}](${change(url)})`),
-    )
-    .join('');
+  const links = (chunk) => {
+    if (/^ {0,3}\[[^\]]+\]:\s*(?![a-zA-Z][a-zA-Z0-9+.-]*:|\/)[^\n]+/m.test(chunk))
+      refused.push('a relative reference definition cannot be relocated');
+    return chunk.replace(/\[([^\]]+)\]\(([\s\S]*?)\)/g, change);
+  };
+  const prose = (part) => {
+    const code = /(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
+    let out = '',
+      cursor = 0;
+    for (const match of part.matchAll(code)) {
+      out += links(part.slice(cursor, match.index)) + match[0];
+      cursor = match.index + match[0].length;
+    }
+    return out + links(part.slice(cursor));
+  };
+  let out = '',
+    pending = '',
+    fence = null;
+  for (const line of text.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*?)\n?$/.exec(line);
+    if (fence) {
+      out += line;
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = null;
+    } else if (marker) {
+      out += prose(pending) + line;
+      pending = '';
+      fence = marker[1];
+    } else pending += line;
+  }
+  return out + prose(pending);
 }
 // The merged text and the note files skipped (B-032-T02: each named, never dropped silently; a dotfile is no note).
 function withNotes(clone, commit, file, id, text) {
@@ -338,8 +365,10 @@ function withNotes(clone, commit, file, id, text) {
   const notes = names
     .map((path) => {
       const [, date, time = ''] = NOTE_FILE.exec(path.slice(folder.length)) ?? [];
-      const note = relocated(files.get(path)?.trim() ?? '', path, file).replace(/\s*\n\s*/g, ' ');
+      const refused = [];
+      const note = relocated(files.get(path)?.trim() ?? '', path, file, refused).replace(/\s*\n\s*/g, ' ');
       if (!note) skipped.push(`${path}: the note is empty, skipped`);
+      skipped.push(...refused.map((why) => `${path}: ${why}, kept unchanged`));
       return date && note ? { date, key: `${date} ${time}`, path, text: `${date}: ${note}` } : null;
     })
     .filter(Boolean)
