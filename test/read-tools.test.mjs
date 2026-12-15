@@ -95,7 +95,7 @@ test('without a cache the tools say so, never answer no work', (t) => {
 
 // The MCP side: streamable HTTP, JSON answers, on a port of the test's own.
 async function server(t, db) {
-  const s = mcpServer(db);
+  const s = mcpServer(db, undefined, 'invented-token');
   await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
   const url = `http://127.0.0.1:${s.address().port}/mcp`;
@@ -103,7 +103,12 @@ async function server(t, db) {
   const post = (body, headers = {}) =>
     fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+        authorization: 'Bearer invented-token',
+        ...headers,
+      },
       body: typeof body === 'string' ? body : JSON.stringify(body),
     });
   const rpc = async (method, params = {}) => (await post({ jsonrpc: '2.0', id: ++id, method, params })).json();
@@ -155,8 +160,9 @@ test('MCP: unknown methods and tools are JSON-RPC errors; other HTTP uses and fo
   assert.equal((await rpc('tools/call', { name: 'write_record', arguments: {} })).error.code, -32602);
   assert.equal((await post('{not json')).status, 400);
   assert.equal((await post([{ jsonrpc: '2.0', id: 1, method: 'ping' }])).status, 400);
-  assert.equal((await fetch(url)).status, 405);
-  assert.equal((await fetch(url.replace('/mcp', '/other'), { method: 'POST' })).status, 404);
+  const auth = { authorization: 'Bearer invented-token' };
+  assert.equal((await fetch(url, { headers: auth })).status, 405);
+  assert.equal((await fetch(url.replace('/mcp', '/other'), { method: 'POST', headers: auth })).status, 404);
   assert.equal((await post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'https://evil.example' })).status, 403);
   assert.equal(
     (await post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'http://localhost:4200' })).status,

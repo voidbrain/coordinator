@@ -1,6 +1,9 @@
 // F-024-T04: the read tools as an MCP server over streamable HTTP (JSON-RPC by POST to /mcp, answered as JSON), for
 // NERV (nerv:F-147) and agents on the same base; F-024-T05 adds the live screen at /. Stateless and read-only: no session, no tool writes. It listens on
-// the loopback address only, and a browser page from another origin is refused (DNS rebinding).
+// the loopback address only, and a browser page from another origin is refused (DNS rebinding). B-031: every request
+// needs the index's token, so a process on the base that cannot read the token file (a NERV job) reads nothing.
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { answer, TOOLS, VERSION } from './read-tools.mjs';
 
@@ -45,17 +48,44 @@ function handle(db, m) {
   return { error: { code: -32601, message: `method not found: ${method}` } };
 }
 
-// F-024-T05: `screen()` returns the live screen's HTML, answered at GET /.
-export function mcpServer(db, screen) {
+// B-031: the index's token, made once (64 hex characters, mode 600) in a file outside every NERV job's sandbox.
+export function indexToken(file) {
+  try {
+    writeFileSync(file, `${randomBytes(32).toString('hex')}\n`, { flag: 'wx', mode: 0o600 });
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e;
+  }
+  const token = readFileSync(file, 'utf8').trim();
+  if (!token) throw Error(`no index token in ${file}: the file is empty (delete it and restart)`);
+  return token;
+}
+
+const digest = (text) => createHash('sha256').update(text).digest();
+
+// F-024-T05: `screen()` returns the live screen's HTML, answered at GET /. B-031: `token` is asked of every request,
+// as `Authorization: Bearer <token>`, or for the screen in a browser as `/?token=<token>`.
+export function mcpServer(db, screen, token) {
+  const expected = digest(token);
+  const sent = (req, url) => {
+    const bearer = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '')?.[1];
+    return bearer ?? (url.pathname === '/' && req.method === 'GET' ? url.searchParams.get('token') : null);
+  };
   return createServer((req, res) => {
     const reply = (status, body) => {
       res.writeHead(status, body === undefined ? {} : { 'content-type': 'application/json' });
       res.end(body === undefined ? undefined : JSON.stringify(body));
     };
     if (!LOCAL_HOST.test(req.headers.host ?? '')) return reply(421);
-    const path = new URL(req.url, 'http://localhost').pathname;
+    const url = new URL(req.url, 'http://localhost');
+    const given = sent(req, url);
+    if (given === null || !timingSafeEqual(digest(given), expected)) {
+      res.setHeader('www-authenticate', 'Bearer');
+      return reply(401);
+    }
+    const path = url.pathname;
     if (path === '/' && req.method === 'GET' && screen) {
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      // The address holds the token: a link followed from the screen never sends it on.
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'no-referrer' });
       return res.end(screen());
     }
     if (path !== '/mcp') return reply(404);

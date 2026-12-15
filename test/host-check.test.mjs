@@ -8,7 +8,13 @@ import { cache } from './fixture-cache.mjs';
 const ask = (port, host, method = 'GET', path = '/', body) =>
   new Promise((resolve, reject) => {
     const r = request(
-      { host: '127.0.0.1', port, method, path, headers: { host, 'content-type': 'application/json' } },
+      {
+        host: '127.0.0.1',
+        port,
+        method,
+        path,
+        headers: { host, 'content-type': 'application/json', authorization: 'Bearer invented-token' },
+      },
       (res) => {
         res.resume();
         res.on('end', () => resolve(res.statusCode));
@@ -19,7 +25,7 @@ const ask = (port, host, method = 'GET', path = '/', body) =>
   });
 
 const started = async (t) => {
-  const s = mcpServer(cache(t), () => '<!doctype html><p>screen</p>');
+  const s = mcpServer(cache(t), () => '<!doctype html><p>screen</p>', 'invented-token');
   await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
   return s.address().port;

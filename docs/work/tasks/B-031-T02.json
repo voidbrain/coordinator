@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-031-T02",
+  "parent": "B-031",
+  "title": "Owner: give NERV and Claude Code the live index token after the update",
+  "goal": "NERV and the owner's Claude Code read the live index again, with its token",
+  "status": "planned",
+  "acceptance": [
+    "After the coordinator service is updated past B-031-T01 and restarted, the owner runs docs/live-index-install.md section 7. Expected: index-token is -rw-------; a tools/list without the token answers 401; nerv tools token coordinator status says a token is set and the Workshop reads the index; claude mcp list shows coordinator Connected. Reply ok"
+  ],
+  "dependsOn": [
+    "B-031-T01"
+  ],
+  "resources": [
+    "docs/live-index-install.md",
+    "docs/work/records/B-031.md"
+  ],
+  "capabilities": [
+    "owner"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "Owner check, recorded on B-031"
+  ],
+  "escalation": [
+    "The owner decides; the agent records the result"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent, 0.25 h owner",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "ownerLink": "docs/live-index-install.md",
+  "areas": [
+    "security-baseline"
+  ]
+}
