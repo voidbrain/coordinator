@@ -4,7 +4,7 @@
   "parent": "B-032",
   "title": "record_document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01)",
   "goal": "record_document returns the record's note fragments in harness order, with a test across the index build and the tool (consumer nerv:B-425-T01)",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "record_document also returns the record's note fragments (docs/work/notes/<ID>/*, in the order the harness defines); a test across the index build and the tool"
   ],
@@ -30,7 +30,12 @@
     "agentHours": 2
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 423,
+      "note": "record and fix"
+    }
+  ],
   "areas": [
     "live-index-migration"
   ]

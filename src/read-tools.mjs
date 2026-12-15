@@ -301,6 +301,50 @@ function ideaFiles(clone, commit) {
   return filesAt(clone, commit, names);
 }
 
+// B-032-T01: 🦺 Harness 14.6.0 (B-189-T03) keeps a record's notes one file each, <notes>/<ID>/<YYYY-MM-DD>-<HHMM>-<slug>.md
+// (time optional), the notes folder beside the records folder. They join the record's ## Notes as the harness's record
+// view merges them (work-items.mjs noteFragments, mergedNotes): newest first by day, then time (an untimed note after
+// the timed ones of its day), then file name; each before the first dated paragraph of the record's own notes older
+// than it, the rest after them; one "<date>: <text>" paragraph each. A record without a notes folder is unchanged.
+const NOTE_FILE = /^(\d{4}-\d{2}-\d{2})-(?:(\d{4})-)?[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+function withNotes(clone, commit, file, id, text) {
+  const folder = `${dirname(dirname(file))}/notes/${id}/`;
+  const names = cloneGit(clone, ['ls-tree', '--name-only', commit, folder])
+    .toString('utf8')
+    .split('\n')
+    .filter(Boolean);
+  const files = filesAt(clone, commit, names);
+  const notes = names
+    .map((path) => {
+      const [, date, time = ''] = NOTE_FILE.exec(path.slice(folder.length)) ?? [];
+      const note = files
+        .get(path)
+        ?.trim()
+        .replace(/\s*\n\s*/g, ' ');
+      return date && note ? { date, key: `${date} ${time}`, path, text: `${date}: ${note}` } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (a.key === b.key ? (a.path < b.path ? -1 : 1) : a.key < b.key ? 1 : -1));
+  if (!notes.length) return text;
+  const HEAD = /^## Notes\s*$/;
+  const lines = (text.split('\n').some((l) => HEAD.test(l)) ? text : `${text.trimEnd()}\n\n## Notes\n`).split('\n');
+  const at = lines.findIndex((l) => HEAD.test(l));
+  const end = lines.findIndex((l, i) => i > at && /^#{1,2} /.test(l));
+  const body = lines
+    .slice(at + 1, end < 0 ? undefined : end)
+    .join('\n')
+    .trim();
+  const out = [];
+  for (const paragraph of body ? body.split(/\n\s*\n/) : []) {
+    const date = /^\**(\d{4}-\d{2}-\d{2})/.exec(paragraph)?.[1];
+    while (date && notes.length && notes[0].date > date) out.push(notes.shift().text);
+    out.push(paragraph);
+  }
+  out.push(...notes.map((n) => n.text));
+  const after = end < 0 ? [] : ['', ...lines.slice(end)];
+  return [...lines.slice(0, at + 1), '', out.join('\n\n'), ...after].join('\n').trimEnd() + '\n';
+}
+
 // F-033-T14: the record text the gap review reads, from <data>/clones/<repo>.git at the cached commit: each open
 // record's Markdown and its open steps' JSON. A repository without a clone or with an authored ledger is named in
 // notServed, never read as having no gaps; an unreadable one is already in the answer's unknown.
@@ -608,6 +652,7 @@ export function answer(db, name, args, now = new Date()) {
       },
     );
     const own = row.file.endsWith(`/${want.id}.md`) || row.file.endsWith(`/${want.id}.json`);
+    if (own && !steps.has(k)) text = withNotes(clone, source.get(want.repo).commit_sha, row.file, want.id, text);
     if (!own) {
       const lines = text.split('\n');
       const at = lines.indexOf(`### ${want.id}`);

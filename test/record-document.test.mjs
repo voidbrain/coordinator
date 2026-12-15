@@ -164,6 +164,7 @@ const PROSE =
   '# B-001\n\n## Issue\n\nAn invented issue.\n\n## Reproduce\n\nSteps.\n\n## Check\n\nA check.\n\n## Notes\n\n' +
   '2026-12-14: An inline note.\n';
 const PROSE_PLAIN = PROSE.replace('B-001', 'B-002');
+const PROSE_NO_NOTES = PROSE.replace('B-001', 'B-003').split('## Notes')[0];
 const JSON_RECORD = (id) =>
   JSON.stringify({
     version: 1,
@@ -223,6 +224,10 @@ async function built(t) {
     'docs/work/records/B-002.md': PROSE_PLAIN,
     'docs/work/tasks/B-001-T01.json': STEP_OF('B-001'),
     'docs/work/tasks/B-002-T01.json': STEP_OF('B-002'),
+    'docs/work/records/B-003.json': JSON_RECORD('B-003'),
+    'docs/work/records/B-003.md': PROSE_NO_NOTES,
+    'docs/work/tasks/B-003-T01.json': STEP_OF('B-003'),
+    'docs/work/notes/B-003/2026-12-15-untimed.md': 'An untimed fragment.\n',
     'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
     'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
   };
@@ -259,4 +264,12 @@ test('B-032-T01: a record built by the index answers with its note fragments mer
 test('B-032-T01: a record without a notes folder answers its file unchanged', async (t) => {
   const db = await built(t);
   assert.equal(answer(db, 'record_document', { ref: 'alpha:B-002' }).document.text, PROSE_PLAIN);
+});
+
+test('B-032-T01: a record with fragments and no ## Notes section gains one at its end', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-003' }).document.text,
+    `${PROSE_NO_NOTES}## Notes\n\n2026-12-15: An untimed fragment.\n`,
+  );
 });
