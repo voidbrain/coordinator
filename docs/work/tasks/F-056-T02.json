@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-056-T02",
+  "parent": "F-056",
+  "title": "Spike on the device: flash esp-claw, measure the battery, build an ESP-NOW listener, report",
+  "goal": "The real device's limits are known before any firmware is planned",
+  "status": "planned",
+  "acceptance": [
+    "esp-claw flashed on the Mosaico from upstream (no fork) and its demo runs",
+    "Battery life measured with the screen and Wi-Fi on, and whether the radio's USB port or a small power bank powers it",
+    "A listener firmware shows a counter of ESP-NOW packets from the ELRS backpack while Wi-Fi or BLE stays connected, ready for the owner's radio check (F-056-T03), with its copy-paste steps written in docs/ideas/mosaico.md",
+    "Whether USB can act as a HID or a video sink is noted; the report is in docs/ideas/mosaico.md"
+  ],
+  "dependsOn": [
+    "F-056-T01"
+  ],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed, once the device has arrived: flashing, a battery run, a small listener firmware and the report. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 4
+  },
+  "category": "hardware",
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

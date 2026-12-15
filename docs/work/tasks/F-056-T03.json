@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-056-T03",
+  "parent": "F-056",
+  "title": "Owner: radio check, the device receives the ELRS backpack's ESP-NOW telemetry",
+  "goal": "Compass mode is shown to work without a Wi-Fi network",
+  "status": "planned",
+  "acceptance": [
+    "🧑 The owner powers the radio with the backpack on near the device running the F-056-T02 listener and reports the packet counter; the agent records the result in docs/ideas/mosaico.md"
+  ],
+  "dependsOn": [
+    "F-056-T02"
+  ],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The result is recorded in docs/ideas/mosaico.md"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-15: the owner powers the radio and reads a counter. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ],
+  "ownerLink": "docs/ideas/mosaico.md#radio-check-f-056-t03"
+}
