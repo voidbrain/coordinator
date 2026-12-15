@@ -9,7 +9,8 @@
     "A read tool lists open decision steps across repositories; a merged PR recording the decision clears it; tests committed first"
   ],
   "dependsOn": [
-    "F-024-T08"
+    "F-024-T08",
+    "F-034-T06"
   ],
   "resources": [
     "src/read-tools.mjs",
@@ -42,5 +43,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "skipped: waits on F-034-T06"
+    }
   ]
 }

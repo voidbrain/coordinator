@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -111,10 +111,16 @@ test('serve answers its read tools while a rebuild blocks', { timeout: 60000 }, 
   const deadline = Date.now() + 40000;
   while (Date.now() < deadline && !existsSync(marker)) await new Promise((r) => setTimeout(r, 50));
   assert.ok(existsSync(marker), `the rebuild never reached hub's PR state; stderr:\n${stderr}`);
+  // B-031: serve made its index token before the first poll.
+  const access = readFileSync(join(data, 'index-token'), 'utf8').trim();
   const started = Date.now();
   const response = await fetch(`http://127.0.0.1:${port}/mcp`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+      Authorization: `Bearer ${access}`,
+    },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     signal: AbortSignal.timeout(20000),
   });

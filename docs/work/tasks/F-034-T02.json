@@ -9,7 +9,8 @@
     "From the cache: a step whose implementing PR merged on green CI and whose acceptance is automated is proposed closed; one bot PR per repository per day; tests committed first"
   ],
   "dependsOn": [
-    "F-024-T08"
+    "F-024-T08",
+    "F-034-T06"
   ],
   "resources": [
     "src/**",
@@ -42,5 +43,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "skipped: waits on F-034-T06"
+    }
   ]
 }
