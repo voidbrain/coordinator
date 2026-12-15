@@ -4,13 +4,18 @@
   "parent": "B-031",
   "title": "Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read",
   "goal": "Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A call to /mcp or / without the index's token is refused; NERV and the owner's Claude Code still read it with the token, kept in a file a NERV job cannot read (outside its sandbox allow list); failing-first tests for no token, a wrong one and the right one"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "src/mcp.mjs",
+    "src/cli.mjs",
+    "test/**",
+    "docs/live-index-install.md",
+    "docs/SOLUTION.md",
+    "docs/work/records/B-031.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -34,6 +39,10 @@
     {
       "pr": 415,
       "note": "recorded"
+    },
+    {
+      "pr": 418,
+      "note": "implemented"
     }
   ],
   "areas": [

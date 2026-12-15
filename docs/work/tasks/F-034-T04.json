@@ -10,7 +10,8 @@
     "2026-12-15, closed, not built: owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\". NERV's Your turn tab is the place for pending decisions: on 𖣂 NERV origin/main e2a86ca it reads the coordinator live index's work_graph (web/src/work-graph.ts calls yourTurn() in src/workshop-turn.ts over the graph's nodes), so it lists the open owner steps, decisions included (isOwnersStep: ownerKind, an owner category or owner lane), of every repository in the index, and a step closed by a merged PR leaves it. No further step."
   ],
   "dependsOn": [
-    "F-024-T08"
+    "F-024-T08",
+    "F-034-T06"
   ],
   "resources": [
     "src/read-tools.mjs",
@@ -43,5 +44,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 418,
+      "note": "skipped: waits on F-034-T06"
+    }
   ]
 }
