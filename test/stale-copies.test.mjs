@@ -10,13 +10,17 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  symlinkSync,
   utimesSync,
   writeFileSync,
 } from 'node:fs';
+import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { removeStaleCopies } from '../src/live-index.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const cli = resolve('src/cli.mjs');
@@ -129,4 +133,81 @@ test('serve removes leftover cache copies older than a day when it starts, and k
     files.includes(fresh) && files.includes('index.sqlite') && files.includes('unrelated.next'),
     files.join(', '),
   );
+});
+
+// Review of #431: one unreadable or odd entry must never stop serve from starting; it is logged and skipped, and only
+// index.sqlite.<uuid>.next and its journal are copies.
+const COPY = 'index.sqlite.00000000-0000-4000-8000-00000000000a.next';
+const aged = (dir, names) => {
+  const twoDaysAgo = new Date(Date.now() - 2 * DAY);
+  for (const f of names) utimesSync(join(dir, f), twoDaysAgo, twoDaysAgo);
+};
+
+test('removeStaleCopies keeps names that are not a uuid copy', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'stale-copies-names-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const kept = ['index.sqlite.next', 'index.sqlite.backup.next', 'index.sqlite.backup.next-journal', 'index.sqlite'];
+  for (const f of [...kept, COPY, `${COPY}-journal`]) writeFileSync(join(dir, f), 'invented');
+  aged(dir, [...kept, COPY, `${COPY}-journal`]);
+  removeStaleCopies(join(dir, 'index.sqlite'), () => {});
+  assert.deepEqual(readdirSync(dir).sort(), kept.sort());
+});
+
+test('removeStaleCopies logs and skips a directory named like a copy', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'stale-copies-dir-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const folder = 'index.sqlite.00000000-0000-4000-8000-00000000000b.next';
+  mkdirSync(join(dir, folder));
+  writeFileSync(join(dir, COPY), 'invented');
+  aged(dir, [folder, COPY]);
+  const lines = [];
+  removeStaleCopies(join(dir, 'index.sqlite'), (l) => lines.push(l));
+  assert.deepEqual(readdirSync(dir), [folder]);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], new RegExp(folder.replaceAll('.', '\\.')));
+});
+
+test('removeStaleCopies logs and skips a dangling symlink named like a copy', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'stale-copies-link-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const link = 'index.sqlite.00000000-0000-4000-8000-00000000000c.next';
+  symlinkSync(join(dir, 'missing'), join(dir, link));
+  writeFileSync(join(dir, COPY), 'invented');
+  aged(dir, [COPY]);
+  const lines = [];
+  removeStaleCopies(join(dir, 'index.sqlite'), (l) => lines.push(l));
+  assert.ok(!readdirSync(dir).includes(COPY));
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], new RegExp(link.replaceAll('.', '\\.')));
+});
+
+test('removeStaleCopies logs and skips a copy that disappears between the listing and its stat', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'stale-copies-gone-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const gone = 'index.sqlite.00000000-0000-4000-8000-00000000000d.next';
+  for (const f of [gone, COPY]) writeFileSync(join(dir, f), 'invented');
+  aged(dir, [gone, COPY]);
+  // a rebuild renames its copy over the cache after the folder was listed
+  const stat = fs.statSync;
+  fs.statSync = (p, ...rest) => {
+    if (String(p).endsWith(gone)) fs.renameSync(p, join(dir, 'index.sqlite'));
+    return stat(p, ...rest);
+  };
+  syncBuiltinESMExports();
+  t.after(() => {
+    fs.statSync = stat;
+    syncBuiltinESMExports();
+  });
+  const lines = [];
+  removeStaleCopies(join(dir, 'index.sqlite'), (l) => lines.push(l));
+  assert.deepEqual(readdirSync(dir), ['index.sqlite']);
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /ENOENT/);
+});
+
+test('removeStaleCopies logs an unreadable folder instead of throwing', () => {
+  const lines = [];
+  removeStaleCopies(join(tmpdir(), 'stale-copies-no-such-folder', 'index.sqlite'), (l) => lines.push(l));
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /ENOENT/);
 });
