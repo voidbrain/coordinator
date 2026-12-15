@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-056-T02",
+  "parent": "F-056",
+  "title": "Spike on the device: flash esp-claw, receive telemetry over UDP and ESP-NOW with BLE to an iPhone, read the GPS, measure the battery, report",
+  "goal": "The real device's limits are known before any firmware is planned",
+  "status": "planned",
+  "acceptance": [
+    "esp-claw flashed on the Mosaico from upstream (no fork) and its demo runs",
+    "A listener firmware receives the backpack's telemetry by both routes and shows a packet counter for each: Wi-Fi UDP on port 14550 (joined to the backpack's Wi-Fi), and ESP-NOW (with what it needs recorded: the binding-phrase-derived MAC as on a VRx backpack, and a channel that matches any joined network), each while BLE to an iPhone stays connected; the copy-paste steps for the owner's radio check (F-056-T03) are written in docs/ideas/mosaico.md",
+    "The GPS module on the expansion connector is read (NMEA over a UART, reusing the TinyGPSPlus reading of ~/Projects/ELRS/t3s3) and its fix is shown on the screen",
+    "Battery life measured with the screen, Wi-Fi or BLE and the GPS on, and whether the radio's USB port or a small power bank powers it",
+    "Whether USB can act as a HID or a video sink is noted; the report is in docs/ideas/mosaico.md"
+  ],
+  "dependsOn": [
+    "F-056-T01",
+    "F-056-T04"
+  ],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "6 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed, once the device has arrived: flashing, a listener for two routes plus BLE, the GPS reading (ported from the T3-S3 sketches), a battery run and the report. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 6
+  },
+  "category": "hardware",
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

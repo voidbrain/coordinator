@@ -4,7 +4,7 @@ Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 17.25 h agent + 1.75 h owner across 15 open steps of 7 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 23.25 h agent + 2.75 h owner across 19 open steps of 8 features and 1 other record. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -424,6 +424,50 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: F-055-T01: [PR #414](https://github.com/voidbrain/coordinator/pull/414) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### <a id="f-056"></a>[✨ F-056](#top)
+
+**Mosaico: FPV compass and NERV companion on an ESP32-S31 device**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 6 h agent + 1 h owner | — | — | ⏳ | ⏳ 🧑‍🔧 | 🤔 |
+
+🧑 **→** Next: [🤔](ideas/mosaico.md#owner-decision-f-056-t01) F-056-T01 — Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-15 in chat: ordered an ESP Mosaico (ESP32-S31) for an FPV compass (own heading from its magnetometers, drone position from ELRS backpack telemetry) and a NERV companion (push-to-talk voice, quick buttons, status cards); asked whether to fork esp-claw. The idea, connection design and recommendation (no fork at first) are in docs/ideas/mosaico.md |
+| **Reproduce** | Read docs/ideas/mosaico.md; nothing is built and the device has not arrived |
+| **Check** | The owner has chosen where the firmware lives and which use comes first, and a spike on the real device has measured battery life, received the ELRS backpack's telemetry over UDP and ESP-NOW with BLE to an iPhone, and read the Mosaico's own GPS module, with the result recorded in docs/ideas/mosaico.md |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-056-T02](#f-056-t02), [F-056-T04](#f-056-t04) | solution-planning | [🤔](ideas/mosaico.md#owner-decision-f-056-t01) | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
+| 🟢 Small | <a id="f-056-t04"></a>F-056-T04 — Owner: fit the chosen GPS module to the Mosaico's expansion connector | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-056-T01](#f-056-t01) | [F-056-T02](#f-056-t02) | solution-planning | ⏳ 🧑‍🔧 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
+| 🔴 Large | <a id="f-056-t02"></a>F-056-T02 — Spike on the device: flash esp-claw, receive telemetry over UDP and ESP-NOW with BLE to an iPhone, read the GPS, measure the battery, report | — | 0 h | 6 h | Planned | [F-056-T01](#f-056-t01), [F-056-T04](#f-056-t04) | [F-056-T03](#f-056-t03) | solution-planning | ⏳ 🤖 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
+| 🟢 Small | <a id="f-056-t03"></a>F-056-T03 — Owner: radio check, the device receives the ELRS backpack's telemetry over UDP and ESP-NOW | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-056-T02](#f-056-t02) | — | solution-planning | ⏳ 🧑‍🔧 | [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded |
+| 🔴 Large | **Total** | — | 0 h (0 of 4 steps recorded) | 6 h agent + 1 h owner | 0 of 4 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-056.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-056-T01: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T02: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T03: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded · F-056-T04: [PR #419](https://github.com/voidbrain/coordinator/pull/419) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |

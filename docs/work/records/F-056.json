@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-056",
+  "kind": "feature",
+  "title": "Mosaico: FPV compass and NERV companion on an ESP32-S31 device",
+  "priority": "P3",
+  "opened": "2026-12-15",
+  "reviewed": "2026-12-15"
+}
