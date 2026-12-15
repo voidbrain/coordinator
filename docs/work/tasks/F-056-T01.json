@@ -2,11 +2,11 @@
   "version": 1,
   "id": "F-056-T01",
   "parent": "F-056",
-  "title": "Owner: choose where the Mosaico firmware lives and which use comes first",
-  "goal": "The owner has chosen the firmware home and the first use, so the spike and later records know where they go",
+  "title": "Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module",
+  "goal": "The owner has chosen the firmware home, the first use and the GPS module, so the spike and later records know where they go",
   "status": "planned",
   "acceptance": [
-    "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV) and which use comes first (compass or companion); the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md"
+    "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV), which use comes first (compass or companion), and which GPS module goes on the Mosaico and how it attaches to the expansion connector; the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md"
   ],
   "dependsOn": [],
   "resources": [

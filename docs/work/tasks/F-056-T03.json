@@ -2,11 +2,11 @@
   "version": 1,
   "id": "F-056-T03",
   "parent": "F-056",
-  "title": "Owner: radio check, the device receives the ELRS backpack's ESP-NOW telemetry",
-  "goal": "Compass mode is shown to work without a Wi-Fi network",
+  "title": "Owner: radio check, the device receives the ELRS backpack's telemetry over UDP and ESP-NOW",
+  "goal": "Compass mode is shown to work by both telemetry routes with the iPhone connected",
   "status": "planned",
   "acceptance": [
-    "🧑 The owner powers the radio with the backpack on near the device running the F-056-T02 listener and reports the packet counter; the agent records the result in docs/ideas/mosaico.md"
+    "🧑 The owner powers the radio with the backpack on near the device running the F-056-T02 listener, with the iPhone connected over BLE, and reports both packet counters; the agent records the result in docs/ideas/mosaico.md"
   ],
   "dependsOn": [
     "F-056-T02"
