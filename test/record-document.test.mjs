@@ -199,6 +199,16 @@ const LINKED_NOTE =
   'See [the source](../../../../src/a.txt?plain=1#L2), [the check](../../records/B-006.md#check), ' +
   '[a sibling](2026-12-01-x.md), [the site](https://example.invalid/a) and [root](/README.md); ' +
   '`[code](kept.md)` stays.\n';
+const FENCE_NOTE = '```sh\necho `a`b`\n[k](a.md)\n```\n';
+const TILDE_NOTE = '~~~\n[k](a.md)\n~~~\n';
+const MIXED_NOTE = '``[x](a.md)`b`` and [y](a.md)\n';
+// Links the harness's relocateLinks refuses: each is kept as written and named in unknown.
+const REFUSED = [
+  ['angle', '[a](<a b.md>)\n', 'link <a b.md> cannot be relocated'],
+  ['escaped', '[a](a\\ b.md)\n', 'link a\\ b.md cannot be relocated'],
+  ['parens', '[a](a(b).md)\n', 'link a(b cannot be relocated'],
+  ['reference', 'See [ref].\n\n[ref]: ../../x.md\n', 'a relative reference definition cannot be relocated'],
+];
 
 async function built(t) {
   const dir = mkdtempSync(join(tmpdir(), 'record document build '));
@@ -253,6 +263,16 @@ async function built(t) {
     'docs/work/records/B-006.md': PROSE_NO_NOTES.replace('B-003', 'B-006'),
     'docs/work/tasks/B-006-T01.json': STEP_OF('B-006'),
     'docs/work/notes/B-006/2026-12-15-links.md': LINKED_NOTE,
+    'docs/work/records/B-007.json': JSON_RECORD('B-007'),
+    'docs/work/records/B-007.md': PROSE_NO_NOTES.replace('B-003', 'B-007'),
+    'docs/work/tasks/B-007-T01.json': STEP_OF('B-007'),
+    'docs/work/notes/B-007/2026-12-15-0900-fence.md': FENCE_NOTE,
+    'docs/work/notes/B-007/2026-12-15-0800-tilde.md': TILDE_NOTE,
+    'docs/work/notes/B-007/2026-12-15-0700-mixed.md': MIXED_NOTE,
+    'docs/work/records/B-008.json': JSON_RECORD('B-008'),
+    'docs/work/records/B-008.md': PROSE_NO_NOTES.replace('B-003', 'B-008'),
+    'docs/work/tasks/B-008-T01.json': STEP_OF('B-008'),
+    ...Object.fromEntries(REFUSED.map(([name, text]) => [`docs/work/notes/B-008/2026-12-15-${name}.md`, text])),
     'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
     'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
   };
@@ -344,3 +364,26 @@ test('B-032-T02: a misnamed or empty note file and a subfolder are named in unkn
   ]);
   assert.deepEqual(answer(db, 'record_document', { ref: 'alpha:B-001' }).unknown, []);
 });
+
+test('B-032-T02: links inside fenced code and mixed-length code spans are never rewritten', async (t) => {
+  const db = await built(t);
+  const r = answer(db, 'record_document', { ref: 'alpha:B-007' });
+  assert.equal(
+    r.document.text,
+    `${PROSE_NO_NOTES.replace('B-003', 'B-007')}## Notes\n\n2026-12-15: \`\`\`sh echo \`a\`b\` [k](a.md) \`\`\`\n\n` +
+      '2026-12-15: ~~~ [k](a.md) ~~~\n\n2026-12-15: ``[x](a.md)`b`` and [y](../notes/B-007/a.md)\n',
+  );
+  assert.deepEqual(r.unknown, []);
+});
+
+for (const [name, text, message] of REFUSED)
+  test(`B-032-T02: a link the harness refuses (${name}) is kept and named in unknown`, async (t) => {
+    const db = await built(t);
+    const r = answer(db, 'record_document', { ref: 'alpha:B-008' });
+    const path = `docs/work/notes/B-008/2026-12-15-${name}.md`;
+    assert.ok(r.document.text.includes(`2026-12-15: ${text.trim().replace(/\s*\n\s*/g, ' ')}`));
+    assert.ok(
+      r.unknown.some((u) => u.repo === 'alpha' && u.message === `${path}: ${message}, kept unchanged`),
+      JSON.stringify(r.unknown),
+    );
+  });
