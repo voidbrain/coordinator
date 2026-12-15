@@ -34,7 +34,12 @@
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 419,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "solution-planning"
   ],
