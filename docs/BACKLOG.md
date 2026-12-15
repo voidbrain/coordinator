@@ -1,6 +1,6 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 15 December 2026 against main `28d969a`. Closed F-053 (F-053-T01) on its merged PR #412: the 14.5.0 reconcile is on main. Closed in the 14.5.1 reconcile (F-054), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-054 (F-054-T01) on its merged PR #413: the 14.5.1 reconcile is on main. Closed in the 14.5.2 reconcile (F-055), because `check:overlap` reads the two reconcile steps as alike.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
@@ -352,37 +352,37 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-054"></a>[✨ F-054](#top)
+### <a id="f-055"></a>[✨ F-055](#top)
 
-**Reconcile Harness 14.5.0 -> 14.5.1**
+**Reconcile Harness 14.5.1 -> 14.5.2**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-054-T01 — Copy the changed files from v14.5.1 and move the stamp (Implemented; verification pending).
+💻 **→** Next: F-055-T01 — Copy the changed files from v14.5.2 and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | Harness v14.5.1 (2026-12-15) is a patch released at agent speed: the lander (tools/merge-when-green.mjs) lands ready PRs within ten rounds even while other listed PRs keep getting new heads, and docs/agents/parallel-work-landing.md says so (B-184). This repository is on 14.5.0 |
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
 | **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.1; checks and CI green |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
 
 **Feature steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-054-t01"></a>F-054-T01 — Copy the changed files from v14.5.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #413](https://github.com/voidbrain/coordinator/pull/413) recorded |
+| 🟢 Small | <a id="f-055-t01"></a>F-055-T01 — Copy the changed files from v14.5.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #414](https://github.com/voidbrain/coordinator/pull/414) recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-054.md)
+[Full notes & evidence](work/records/F-055.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-054-T01: [PR #413](https://github.com/voidbrain/coordinator/pull/413) recorded. — |
+| PR / evidence | Steps: F-055-T01: [PR #414](https://github.com/voidbrain/coordinator/pull/414) recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-15 |
