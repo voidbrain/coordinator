@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-031-T01",
+  "parent": "B-031",
+  "title": "Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read",
+  "goal": "Failing tests first, then a token on the live index's /mcp and screen, read by NERV and Claude Code from a file job code cannot read",
+  "status": "planned",
+  "acceptance": [
+    "A call to /mcp or / without the index's token is refused; NERV and the owner's Claude Code still read it with the token, kept in a file a NERV job cannot read (outside its sandbox allow list); failing-first tests for no token, a wrong one and the right one"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-15",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "security-baseline"
+  ]
+}
