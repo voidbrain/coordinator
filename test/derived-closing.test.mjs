@@ -168,7 +168,7 @@ test('a step whose file is no longer implemented, has a manual check, or is not 
 });
 
 function fakeGitHub({ existing = [], openBot = [] } = {}) {
-  const calls = { opened: [], read: [] };
+  const calls = { opened: [], read: [], pushed: [] };
   const files = new Map();
   return {
     calls,
@@ -189,6 +189,8 @@ function fakeGitHub({ existing = [], openBot = [] } = {}) {
       calls.opened.push(input);
       return { number: 100 + calls.opened.length, url: `https://example.invalid/pr/${100 + calls.opened.length}` };
     },
+    // B-036: the client's second write, naming the opened PR on the bot branch.
+    pushFiles: async (input) => calls.pushed.push(input),
   };
 }
 const LIST = [
