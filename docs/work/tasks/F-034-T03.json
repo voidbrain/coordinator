@@ -46,6 +46,10 @@
     {
       "pr": 422,
       "note": "S10 accepted; token setup stays here"
+    },
+    {
+      "pr": 435,
+      "note": "copy-paste page, docs/live-index-install.md section 8"
     }
   ]
 }
