@@ -371,7 +371,7 @@ PRs #414, #417, #419, #424, #427, #428, #432 merged on green CI. #414: F-055; #4
 
 Closed F-055 (F-055-T01) on its merged PR #414: the 14.5.2 reconcile is on main. Closed in the 14.8.1 reconcile (F-057), because `check:overlap` reads the two reconcile steps as alike.
 
-## 2026-12-16 — night sweep, main `b6ed4ab`
+## 2026-12-16 — night sweep #434, main `b6ed4ab`
 
 #419 (records-only for F-056) names F-056-T01 to T04 as "recorded": they stay planned. F-056-T01 is the owner's decision, which waits until the Mosaico arrives (#421), and T02 to T04 depend on it. `check:freshness` warns about #419 until it leaves the 14-day window (2026-12-29).
 
