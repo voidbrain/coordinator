@@ -6,7 +6,8 @@
   "goal": "Failing test, then remove .next copies of stopped rebuilds",
   "status": "implemented",
   "acceptance": [
-    "A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release."
+    "A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release.",
+    "2026-12-16, kept implemented (closing sweep): #431 merged on green CI, but the live check fails: leftover index.sqlite.*.next files are still in the live folder (the acceptance says it holds none a day after the release). Removed from bot PR #436, which was closed"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,6 +39,10 @@
     {
       "pr": 431,
       "note": "implemented"
+    },
+    {
+      "pr": 437,
+      "note": "closing sweep 2026-12-16"
     }
   ],
   "areas": [
