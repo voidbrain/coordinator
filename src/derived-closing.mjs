@@ -11,6 +11,11 @@ const AGENT_WORK = new Set(['code', 'docs', 'research']);
 // #435): leaning toward leaving a step open is fine, a sweep or a person closes it.
 const MANUAL =
   /🧑|\b(owner|human|device|visual|manual|i?phone|ipad|android|pixel|real|screen|screenshots?|side-by-side|pointer|browser|mock|look|eyes?|by hand|hardware)\b/i;
+// B-035: an acceptance line measured after a date or release, or checked in the live folder or service, is not
+// proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
+const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
+const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
+const KEPT = /^(\d{4}-\d{2}-\d{2}), kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
@@ -59,6 +64,16 @@ export function closeStep(text, { id, prs, day: today }) {
     return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
   const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
   if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
+  const kept = lines
+    .map((v) => v.match(KEPT)?.[1])
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  if (kept && prs.every((p) => day(p.merged_at) <= kept))
+    return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
+  const acceptance = Array.isArray(data.acceptance) ? data.acceptance : [];
+  if (acceptance.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
+  if (acceptance.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
