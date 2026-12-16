@@ -109,6 +109,30 @@ Expected: `coordinator: http://127.0.0.1:7380/mcp (HTTP) - ✓ Connected`. Anyth
 
 A new token: stop the service, `rm ~/.coordinator-index/index-token`, start it, and repeat this section.
 
+## 8. The write token for the bot PRs (F-034-T03)
+
+Owner step coordinator:F-034-T03, after the update that brings F-034-T02. With this second token the service opens, once a day after a poll, one bot PR per repository on branch `bot/close-steps-<day>` that closes the steps the index derives as done: implemented, agent work with automated validation, every named PR merged on green CI. It never merges: each PR lands like any records PR. Without the file the service writes nothing and logs `derived closing off: no GitHub token in …/github-write-token`. Agents never run these steps. The read-only token of section 1 stays as it is.
+
+1. Open <https://github.com/settings/personal-access-tokens/new>.
+2. Token name: `coordinator live index (bot PRs)`. Expiration: 90 days. Resource owner: `voidbrain`.
+3. Repository access: **Only select repositories**, the same nine as section 1.
+4. Repository permissions: **Contents: Read and write** and **Pull requests: Read and write**. **Metadata** turns to Read-only by itself. Leave every other permission at No access, and every account permission too. No Actions or Workflows write: the bot only commits task files.
+5. Generate token and copy it.
+
+In Terminal on the base, paste this; it waits for you to paste the token (nothing is shown) and press Return:
+
+```bash
+(umask 077; read -rs T && printf '%s\n' "$T" > ~/.coordinator-index/github-write-token; unset T)
+chmod 600 ~/.coordinator-index/github-write-token
+ls -l ~/.coordinator-index/github-write-token
+launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index
+sleep 180; grep -E 'derived closing|bot PR' ~/.coordinator-index/logs/index.log | tail -n 5
+```
+
+Expected: one line that starts with `-rw-------` and ends with `github-write-token`; after the first poll, a line `<repo>: opened bot PR #<n> closing <k> steps` for each repository with steps to close (or `<repo>: no step to close: …`), and no `derived closing off` line after the restart. A line `<repo>: derived closing failed: GitHub returned HTTP 403 …` means a permission in step 4 is missing; `404` means that repository is not selected. Reply ok in chat with the first bot PR's link.
+
+Turn it off: `rm ~/.coordinator-index/github-write-token` and restart the service as above.
+
 ## Update, stop, remove
 
 - After a merge that changes `src/` here: `git -C ~/Projects/NERV/coordinator pull --ff-only && launchctl kickstart -k gui/$(id -u)/io.voidbrain.coordinator-index`. Expected: the start line appears again in `~/.coordinator-index/logs/index.log`, then `rebuilt … from local clones` once the first poll ends; a repository git cannot fetch logs `<repo>: git fetch failed: <reason>` and keeps its last good rows; a repository whose rebuild hangs logs `<repo>: rebuild timed out after … ms` and the polls continue.

@@ -4,10 +4,11 @@
   "parent": "F-034",
   "title": "S10: derived step closing on green merge, one batched bot PR per repository per day",
   "goal": "No hand-written close-after-CI commits",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "From the cache: a step whose implementing PR merged on green CI and whose acceptance is automated is proposed closed; one bot PR per repository per day; tests committed first",
-    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S10 accepted; this step may start. If the bot PRs need a write token or GitHub App, its setup stays the owner step F-034-T03."
+    "2026-12-15, phase 2 decision (F-034-T06), owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\": S10 accepted; this step may start. If the bot PRs need a write token or GitHub App, its setup stays the owner step F-034-T03.",
+    "2026-12-16, implemented (queue QA5, branch queue/qa5-1216): src/derived-closing.mjs proposes closed, from the cache, each implemented step with no owner kind, category code, docs, research or none, and every named PR merged on green CI; the task file is read again from main and left open unless it still reads implemented with no owner, human, device, visual or manual validation line. serve opens at most one bot PR per repository per day (branch bot/close-steps-<day>, one commit, never merged) only when <data>/github-write-token exists; the token seam is githubWriter({ token }). Tests (committed first) use an injected fake GitHub client and a fake fetch: no real token, no real PR. Owner copy-paste page: docs/live-index-install.md, section 8 (F-034-T03). A fresh-context design review is needed before landing."
   ],
   "dependsOn": [
     "F-024-T08",
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "4 h",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-03 at agent speed. Not a measurement.",
     "reviewed": "2026-12-03",
-    "agentHours": 4,
+    "agentHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },

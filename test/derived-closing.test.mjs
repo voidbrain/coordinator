@@ -1,3 +1,4 @@
+/* global Response */
 // F-034-T02 (S10): derived step closing. From the live index cache, an implemented step whose PRs all merged on green
 // CI and whose acceptance is automated is proposed closed; the service opens one batched bot PR per repository per
 // day. GitHub is an injected fake client here (no token, no network, no real PR). Invented data only.

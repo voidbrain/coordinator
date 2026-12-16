@@ -38,7 +38,7 @@
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "ownerLink": "docs/work/records/F-034.md",
+  "ownerLink": "docs/live-index-install.md#8-the-write-token-for-the-bot-prs-f-034-t03",
   "areas": [
     "live-index-migration"
   ],
