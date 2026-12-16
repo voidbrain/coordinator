@@ -404,3 +404,44 @@ test('review of #435: a manual check in validation or acceptance, or a 🧑 cue,
     assert.match(closeStep(task('F-001-T01', { acceptance }), args).skip, /not automated/, v);
   }
 });
+
+test('B-035: an acceptance that is a later measure or a live check leaves the step open with its reason', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  for (const line of [
+    'Success, measured 7 days after the release: fewer invented retries',
+    'The invented count drops a week after the release',
+    'Measured 3 days after 1.2.0',
+  ])
+    assert.match(
+      closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', line] }), args).skip,
+      /later measure/,
+      line,
+    );
+  for (const line of [
+    'The live folder holds no invented leftovers',
+    'A live rerun shows the invented fix',
+    'No invented warning in the live log',
+  ])
+    assert.match(
+      closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', line] }), args).skip,
+      /live check/,
+      line,
+    );
+  // Plain wording near those words still closes: a step about the live index is not a live check.
+  for (const line of ['The invented rows show in the live index', 'Retries stop after a day of backoff in tests'])
+    assert.ok(closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', line] }), args).content, line);
+});
+
+test('B-035: a step a sweep kept implemented with a dated note is not proposed until a newer PR merges', () => {
+  const kept = '2026-12-16, kept implemented (closing sweep): #7 merged on green CI, but the invented check fails';
+  const acceptance = ['Invented acceptance', kept];
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-17' };
+  assert.match(closeStep(task('F-001-T01', { acceptance }), args).skip, /kept implemented on 2026-12-16/);
+  // The condition changed: a PR named on main merged after the note, so the step is judged again.
+  const newer = {
+    ...args,
+    prs: [...args.prs, { number: 21, merged_at: '2026-12-17T09:00:00Z' }],
+  };
+  const prs = [7, 21].map((n) => ({ pr: n, note: 'implements' }));
+  assert.ok(closeStep(task('F-001-T01', { acceptance, prs }), newer).content);
+});
