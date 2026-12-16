@@ -1,10 +1,10 @@
 # <a id="top"></a>Coordinator backlog
 
-Current work ledger, reviewed 15 December 2026 against main `b21b1b9`. Closed F-054 (F-054-T01) on its merged PR #413: the 14.5.1 reconcile is on main. Closed in the 14.5.2 reconcile (F-055), because `check:overlap` reads the two reconcile steps as alike.
+Current work ledger, reviewed 16 December 2026 against main `19dc959`. PRs #414, #417, #419, #424, #427, #428, #432 merged on green CI. #414: F-055; #419: F-056; the rest are merge trains, logged above.
 Cross-repository work only; each component's work lives in its own backlog. [Rules](BACKLOG-RULES.md) · [Archive 2026](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 <!-- totals:start -->
-**Remaining effort:** 25.25 h agent + 3 h owner across 22 open steps of 8 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
+**Remaining effort:** 25.5 h agent + 3 h owner across 22 open steps of 8 features and 3 other records. 0.25 h of actual effort recorded on 1 step. Generated from the task files.
 <!-- totals:end -->
 
 ## Work items
@@ -80,7 +80,7 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-032.md)
+[Full notes & evidence](work/records/B-032.md) · [Notes](work/notes/B-032/)
 
 | Field | Value |
 |---|---|
@@ -485,47 +485,6 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 
 ---
 
-### <a id="f-055"></a>[✨ F-055](#top)
-
-**Reconcile Harness 14.5.1 -> 14.5.2**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-055-T01 — Copy the changed files from v14.5.2 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-055-t01"></a>F-055-T01 — Copy the changed files from v14.5.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | [PR #414](https://github.com/voidbrain/coordinator/pull/414) recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-055.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-055-T01: [PR #414](https://github.com/voidbrain/coordinator/pull/414) recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-15 |
-| Verification | Pending |
-| Reviewed | 2026-12-15 |
-
-</details>
-
----
-
 ### <a id="f-056"></a>[✨ F-056](#top)
 
 **Mosaico: FPV compass and NERV companion on an ESP32-S31 device**
@@ -565,6 +524,47 @@ Bugs (B-) and features (F-) in one list, most urgent first.
 | Opened | 2026-12-15 |
 | Verification | Pending |
 | Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### <a id="f-057"></a>[✨ F-057](#top)
+
+**Reconcile Harness 14.5.2 -> 14.8.1**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-057-T01 — Copy the changed files from v14.8.1, reconcile the adapted ones and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.8.1 (2026-12-16) is out; this repository is on 14.5.2. Between them: 14.5.3/14.5.4 read git and gh answers over 1 MiB (B-188), 14.6.0 note fragments and style entries (B-189), 14.6.1 gate rerun (B-191), 14.7.0 a newer PR push cancels its older CI run (F-149-T02), 14.8.0 new.mjs record takes the live index's reserved number (F-150-T01), records-json.md split out (F-148), 14.8.1 a refused note leaves only its record out of the index (B-195) |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted files to reconcile |
+| **Check** | check-harness --strict matches v14.8.1; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Copy the changed files from v14.8.1, reconcile the adapted ones and move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | one-version | [PR #433](https://github.com/voidbrain/coordinator/pull/433) recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-057.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-057-T01: [PR #433](https://github.com/voidbrain/coordinator/pull/433) recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
 
 </details>
 

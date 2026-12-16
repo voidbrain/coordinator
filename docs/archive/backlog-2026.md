@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 15 | 4 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2719,6 +2719,44 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-15: Closed 2026-12-15: #413 merged 2026-12-15; main's .harness.json is at 14.5.1 on the merge commit b21b1b92. 2026-12-15: opened; first step F-054-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+## Closed 2026-12-16
+
+### F-055
+
+**Reconcile Harness 14.5.1 -> 14.5.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: Closed 2026-12-16: PR #414 merged 2026-12-15 (7c81000d) with green CI; the 14.5.2 reconcile is on main. Closed in the 14.8.0 reconcile, because check:overlap reads the two reconcile steps as alike.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.5.2 (2026-12-15) is a patch released at agent speed: 15 copied tools (archive-recap, backlog-dependencies, backlog-queue, check-audits, code-map, friction, maintenance, new, overlap, reconcile-preview, task-claims, usage-launch, verification, work-items, work-usage) compared import.meta.url with argv[1] without realpath, so started through a symlinked path they printed nothing and exited 0; they now compare real paths (B-186). This repository is on 14.5.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.5.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: Closed 2026-12-16: PR #414 merged 2026-12-15 (7c81000d) with green CI; the 14.5.2 reconcile is on main. Closed in the 14.8.0 reconcile, because check:overlap reads the two reconcile steps as alike. 2026-12-15: opened; first step F-055-T01.
 
 **Estimates:** No remaining effort.
 
