@@ -17,7 +17,7 @@ The solution coordinator for the voidbrain projects: one place to see and steer 
 - Live index: the solution views, served from a cache of each repository's `main` by this repository's read tools (MCP at `http://127.0.0.1:7380/mcp`, a screen at `/`) and rendered by 𖣂 nerv's Workshop: a summary per project (🚦 coordinator, 𖣂 nerv, 🤖 gauntlet-protocol, 🦺 project-harness, 🚁 fpvbuddy, 🪴 grover, 🏚️ openbando, 🗺️ hobo) with harness and next audit, the solution order with each item's live state, agent and owner hours and open prerequisites, what is blocked and on what, which projects have nothing to do and why, what waits for the owner, the agent runway before the next owner block, audits and reviews, the gap review, each project's open steps, remaining hours with the solution total, and the component sources with their revisions and link checks.
 - [Domain map](docs/DOMAINS.md): each project's modules and domains, and the domains two or more projects share.
 - [Solution order](docs/solution-order.json): the owner's order; agents take the first ready item.
-- [Backlog](https://github.com/voidbrain/coordinator/blob/backlog-views/docs/BACKLOG.md): cross-repository work only, published from `main` on the `backlog-views` branch (`npm run work:build` writes it locally). [Solution](docs/SOLUTION.md): components, contracts, integration acceptance.
+- Backlog: cross-repository work only, served by the live index from the record and step sources (`npm run work:build` writes `docs/BACKLOG.md` locally; live views, F-034-T05, so it is never committed or published). [Solution](docs/SOLUTION.md): components, contracts, integration acceptance.
 
 ## Run it
 

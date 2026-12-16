@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-16T01:25:24.185Z",
+  "reviewed": "2026-12-16T01:41:43.431Z",
   "policy": "6505d84dd420a304cb7578c051f57e0d2d58002d35185b5235553b2d822018d3",
   "inputs": {
-    "AGENTS.md": "8ddf106145cd1a77584c0f5b30befe89c0cc68187c383c0684ca2678d0f29f0d",
+    "AGENTS.md": "14c45cde7177427e4b11669d63d21bb4c6d5d13fb001705d94a8b1b96f194707",
     "docs/BACKLOG-RULES.md": "8e83ef223f78f2c2cd6b7f7845d4a598a354c0b3838d40ff5b5af10278423cfc",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
@@ -147,6 +147,12 @@
       "disposition": "no-change",
       "target": "docs/backlog/records-json.md",
       "evidence": "F-057-T01: Harness 14.5.2 -> 14.8.1 copied the changed tools byte for byte (git and gh reads over 1 MiB B-188, note fragments B-189, gate rerun B-191/B-192, new.mjs takes the live index reserve_id number F-150-T01, B-193, B-194), docs/agents/parallel-work.md, procedures.md and the new parallel-work-tasks.md and records-json.md (split by trigger, text moved unchanged, F-148); records.md and the BACKLOG-RULES row take the template wording; CI gains the PR concurrency group (F-149-T02); liveIndex.repo set to coordinator and 14.8.1 work-items.mjs and backlog-index.mjs (a refused note leaves only its record out, B-195; the B-032-T02 test expectations changed with it); no project rule changes."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "F-034-T05 (#430): workItems.views live; the project line on docs/BACKLOG.md says it is never committed or published and the live index serves it from the sources, instead of CI publishing it on backlog-views. Wording only; no requirement changes."
     }
   ]
 }
