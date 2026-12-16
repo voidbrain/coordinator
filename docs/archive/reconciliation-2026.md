@@ -364,3 +364,9 @@ Merge train #428: #425, #426, merged together from main and tested by one CI run
 ## 2026-12-15 — merge train #432
 
 Merge train #432: #429, #431, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-16 — main `19dc959`
+
+PRs #414, #417, #419, #424, #427, #428, #432 merged on green CI. #414: F-055; #419: F-056; the rest are merge trains, logged above.
+
+Closed F-055 (F-055-T01) on its merged PR #414: the 14.5.2 reconcile is on main. Closed in the 14.8.0 reconcile (F-057), because `check:overlap` reads the two reconcile steps as alike.

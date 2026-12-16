@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "F-057",
+  "kind": "feature",
+  "title": "Reconcile Harness 14.5.2 -> 14.8.0",
+  "priority": "P3",
+  "opened": "2026-12-16",
+  "reviewed": "2026-12-16",
+  "hold": {
+    "state": "Blocked",
+    "why": "The 14.6.0 tools/work-items.mjs renderLedger throws on a misnamed note file, a notes subfolder or a note link it cannot relocate; the copied tools/backlog-index.mjs then fails the whole repository (the error names no record, or cutting the record leaves its notes folder), so 12 B-032 tests in test/record-document.test.mjs fail. Fix belongs in the template (backlog-index per-record cut of note errors) or the owner accepts the stricter behaviour; resume on that answer."
+  }
+}
