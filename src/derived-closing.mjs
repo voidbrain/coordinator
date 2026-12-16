@@ -11,6 +11,11 @@ const AGENT_WORK = new Set(['code', 'docs', 'research']);
 // #435): leaning toward leaving a step open is fine, a sweep or a person closes it.
 const MANUAL =
   /🧑|\b(owner|human|device|visual|manual|i?phone|ipad|android|pixel|real|screen|screenshots?|side-by-side|pointer|browser|mock|look|eyes?|by hand|hardware)\b/i;
+// B-035: an acceptance line measured after a date or release, or checked in the live folder or service, is not
+// proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
+const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
+const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
+const KEPT = /^(\d{4}-\d{2}-\d{2}), kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
@@ -59,6 +64,16 @@ export function closeStep(text, { id, prs, day: today }) {
     return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
   const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
   if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
+  const kept = lines
+    .map((v) => v.match(KEPT)?.[1])
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  if (kept && prs.every((p) => day(p.merged_at) <= kept))
+    return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
+  const acceptance = Array.isArray(data.acceptance) ? data.acceptance : [];
+  if (acceptance.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
+  if (acceptance.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
@@ -70,6 +85,13 @@ export function closeStep(text, { id, prs, day: today }) {
     `${today}, closed (derived closing, F-034-T02): ${merged}, on green CI; validation automated`,
   ];
   return { content: JSON.stringify(data, null, 2) + '\n' };
+}
+
+// A closed task file's text with the bot PR added to its prs.
+function namePr(content, number, today) {
+  const data = JSON.parse(content);
+  data.prs = [...data.prs, { pr: number, note: `derived closing ${today}` }];
+  return JSON.stringify(data, null, 2) + '\n';
 }
 
 /** The base's calendar day (YYYY-MM-DD) in its own time zone, as the step days are. */
@@ -92,7 +114,7 @@ function body(closed, open, today) {
 
 /**
  * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
- * ({ head, readFile, openBotPr, findPr, openPr }; githubWriter below is the real one). Resolves to the PRs opened.
+ * ({ head, readFile, openBotPr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
  */
 export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
   const byRepo = Map.groupBy(closable(db), (s) => s.repo);
@@ -135,6 +157,13 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         message: `records: close ${plural(closed.length)} on green merges (derived closing, ${day})`,
         files,
       });
+      // B-036: the PR number exists only now; naming it in each closed step lets check:pr-record pass on first CI.
+      await github.pushFiles({
+        ownerName: s.ownerName,
+        branch,
+        message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
+        files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+      });
       log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
       opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
     } catch (e) {
@@ -165,6 +194,15 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
     return response.json();
   };
   const path = (p) => p.split('/').map(encodeURIComponent).join('/');
+  // One commit of every file on the parent; resolves to its sha.
+  const commit = async (ownerName, parent, message, files) => {
+    const tree = (await call('GET', `repos/${ownerName}/git/commits/${parent}`)).tree.sha;
+    const next = await call('POST', `repos/${ownerName}/git/trees`, {
+      base_tree: tree,
+      tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })),
+    });
+    return (await call('POST', `repos/${ownerName}/git/commits`, { message, tree: next.sha, parents: [parent] })).sha;
+  };
   return {
     head: async (ownerName, ref = 'main') => (await call('GET', `repos/${ownerName}/git/ref/heads/${ref}`)).object.sha,
     readFile: async (ownerName, file, sha) => {
@@ -182,19 +220,16 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
       return pr ? { number: pr.number, state: pr.state } : null;
     },
     openPr: async ({ ownerName, parent, base, branch, title, body: text, message, files }) => {
-      const tree = (await call('GET', `repos/${ownerName}/git/commits/${parent}`)).tree.sha;
-      const next = await call('POST', `repos/${ownerName}/git/trees`, {
-        base_tree: tree,
-        tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })),
-      });
-      const commit = await call('POST', `repos/${ownerName}/git/commits`, {
-        message,
-        tree: next.sha,
-        parents: [parent],
-      });
-      await call('POST', `repos/${ownerName}/git/refs`, { ref: `refs/heads/${branch}`, sha: commit.sha });
+      const sha = await commit(ownerName, parent, message, files);
+      await call('POST', `repos/${ownerName}/git/refs`, { ref: `refs/heads/${branch}`, sha });
       const pr = await call('POST', `repos/${ownerName}/pulls`, { title, head: branch, base, body: text });
       return { number: pr.number, url: pr.html_url };
+    },
+    // B-036: one more commit on the bot branch's head; a moved branch fails rather than being overwritten.
+    pushFiles: async ({ ownerName, branch, message, files }) => {
+      const parent = (await call('GET', `repos/${ownerName}/git/ref/heads/${branch}`)).object.sha;
+      const sha = await commit(ownerName, parent, message, files);
+      await call('PATCH', `repos/${ownerName}/git/refs/heads/${branch}`, { sha, force: false });
     },
   };
 }
