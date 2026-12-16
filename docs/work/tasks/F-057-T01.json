@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-057-T01",
+  "parent": "F-057",
+  "title": "Copy the changed files from v14.8.1, reconcile the adapted ones and move the stamp",
+  "goal": "Copy the changed files from v14.8.1, reconcile the adapted ones and move the stamp",
+  "status": "implemented",
+  "acceptance": [
+    "check-harness --strict matches v14.8.1; checks and CI green",
+    "2026-12-16, done on the branch, not landed: 14.5.2 -> 14.8.0; check-harness --strict matches v14.8.0. Copied byte for byte from the tag: tools/behaviour.mjs, check-backlog.mjs, check-conflict-markers.mjs, check-freshness.mjs, check-harness.mjs, check-pr-record.mjs, check-source-sizes.mjs, coverage-table.mjs, merge-backlog.mjs, merge-when-green.mjs, new.mjs, overlap.mjs, reconcile-draft.mjs, reconcile-preview.mjs, solution.mjs, verification.mjs, work-items.mjs, worktree-sweep.mjs; docs/agents/parallel-work.md, procedures.md and the new parallel-work-tasks.md (copied). Adapted: docs/backlog/records.md (JSON section moved) and the new records-json.md, the BACKLOG-RULES index row (note fragments), CI concurrency group (14.7.0, F-149-T02). .harness.json: version, new copied/adapted/maintenance inputs, liveIndex.repo coordinator (14.8.0, F-150-T01: the coordinator runs the live index and its reserve_id accepts its own id). Skipped: the 14.6.0 style-guide Components section and AGENTS Style guide line (this guide has no Components section; the screen's parts are Bricks parts listed in UI families) and lander.gateJobs (CI has one job, no gate). src/read-tools.mjs already merges note fragments (B-032). Maintenance review recorded. Blocked: npm test fails 12 B-032 tests (record_document): the index fails the whole fixture repository on its misnamed note, notes subfolder and refused note links under the 14.6.0 renderLedger; see the record hold.",
+    "2026-12-16, implemented: 14.8.1 (B-195) re-copied tools/work-items.mjs and tools/backlog-index.mjs; check-harness --strict matches v14.8.1, hold lifted. The B-032-T02 expectations in test/record-document.test.mjs changed deliberately: a refused note (subfolder, misnamed, empty, unrelocatable link) now leaves only its record out as a problem row naming the note (main session assumption 2026-12-16, noted on B-032); npm test green."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 433,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}

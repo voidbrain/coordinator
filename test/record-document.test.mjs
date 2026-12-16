@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { DatabaseSync } from 'node:sqlite';
 import { buildLocal, write } from '../tools/backlog-index.mjs';
 import { answer, TOOLS } from '../src/read-tools.mjs';
 
@@ -195,6 +196,40 @@ const STEP_OF = (id) =>
     effort: { size: 'small', estimate: '1 h', basis: 'Fixture', reviewed: '2026-12-01', agentHours: 1 },
   });
 
+const LINKED_NOTE =
+  'See [the source](../../../../src/a.txt?plain=1#L2), [the check](../../records/B-006.md#check), ' +
+  '[a sibling](2026-12-01-x.md), [the site](https://example.invalid/a) and [root](/README.md); ' +
+  '`[code](kept.md)` stays.\n';
+const FENCE_NOTE = '```sh\necho `a`b`\n[k](a.md)\n```\n';
+const TILDE_NOTE = '~~~\n[k](a.md)\n~~~\n';
+const MIXED_NOTE = '``[x](a.md)`b`` and [y](a.md)\n';
+// Links the harness's relocateLinks refuses, each in a record of its own. Requirement changed 2026-12-16 (harness
+// 14.8.1, B-195; main session's assumption, strict notes with the damage contained, the owner may overturn it): such a
+// record is left out of the index as a problem row naming the note; before, the link was kept and named in unknown.
+const REFUSED = [
+  ['angle', 'B-013', '[a](<a b.md>)\n'],
+  ['escaped', 'B-014', '[a](a\\ b.md)\n'],
+  ['parens', 'B-015', '[a](a(b).md)\n'],
+  ['reference', 'B-016', 'See [ref].\n\n[ref]: ../../x.md\n'],
+];
+// Note files the harness refuses, each in a record of its own; the same requirement change as REFUSED.
+const BAD_NOTES = [
+  ['a subfolder', 'B-010', '0-older/2026-12-01-0000-in-a-subfolder.md', 'Not a note of the record.\n', '0-older'],
+  ['a misnamed file', 'B-011', 'Misnamed note.md', 'Skipped.\n', 'Misnamed note.md'],
+  ['an empty file', 'B-012', '2026-12-14-empty.md', '', '2026-12-14-empty.md'],
+];
+const problemRows = (db) => {
+  const d = new DatabaseSync(db);
+  try {
+    return d
+      .prepare('SELECT repo, file, message FROM problems ORDER BY file')
+      .all()
+      .map((r) => ({ ...r }));
+  } finally {
+    d.close();
+  }
+};
+
 async function built(t) {
   const dir = mkdtempSync(join(tmpdir(), 'record document build '));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -233,15 +268,35 @@ async function built(t) {
     'docs/work/records/B-004.json': JSON_RECORD('B-004'),
     'docs/work/records/B-004.md': PROSE_ORDER,
     'docs/work/tasks/B-004-T01.json': STEP_OF('B-004'),
-    'docs/work/notes/B-004/0-older/2026-12-01-0000-in-a-subfolder.md': 'Not a note of the record.\n',
     'docs/work/notes/B-004/2026-12-15-untimed.md': 'Untimed.\n',
     'docs/work/notes/B-004/2026-12-15-0800-b-tie.md': 'Second of the tie.\n',
     'docs/work/notes/B-004/2026-12-15-0800-a-tie.md': 'First of the tie.\n',
-    'docs/work/notes/B-004/Misnamed note.md': 'Skipped.\n',
+    'docs/work/notes/B-004/.DS_Store': 'Not a note, not named.\n',
     'docs/work/records/B-005.json': JSON_RECORD('B-005'),
     'docs/work/records/B-005.md': PROSE_LONG,
     'docs/work/tasks/B-005-T01.json': STEP_OF('B-005'),
     'docs/work/notes/B-005/2026-12-15-0900-a-long-tail.md': `${'y'.repeat(100)}\n`,
+    'docs/work/records/B-006.json': JSON_RECORD('B-006'),
+    'docs/work/records/B-006.md': PROSE_NO_NOTES.replace('B-003', 'B-006'),
+    'docs/work/tasks/B-006-T01.json': STEP_OF('B-006'),
+    'docs/work/notes/B-006/2026-12-15-links.md': LINKED_NOTE,
+    'docs/work/records/B-007.json': JSON_RECORD('B-007'),
+    'docs/work/records/B-007.md': PROSE_NO_NOTES.replace('B-003', 'B-007'),
+    'docs/work/tasks/B-007-T01.json': STEP_OF('B-007'),
+    'docs/work/notes/B-007/2026-12-15-0900-fence.md': FENCE_NOTE,
+    'docs/work/notes/B-007/2026-12-15-0800-tilde.md': TILDE_NOTE,
+    'docs/work/notes/B-007/2026-12-15-0700-mixed.md': MIXED_NOTE,
+    ...Object.fromEntries(
+      [
+        ...REFUSED.map(([name, id, text]) => [id, `2026-12-15-${name}.md`, text]),
+        ...BAD_NOTES.map((b) => b.slice(1, 4)),
+      ].flatMap(([id, file, text]) => [
+        [`docs/work/records/${id}.json`, JSON_RECORD(id)],
+        [`docs/work/records/${id}.md`, PROSE_NO_NOTES.replace('B-003', id)],
+        [`docs/work/tasks/${id}-T01.json`, STEP_OF(id)],
+        [`docs/work/notes/${id}/${file}`, text],
+      ]),
+    ),
     'docs/work/notes/B-001/2026-12-13-0900-an-older-note.md': 'An older\nfragment.\n',
     'docs/work/notes/B-001/2026-12-15-1000-a-newer-note.md': 'A newer fragment.\n',
   };
@@ -288,7 +343,7 @@ test('B-032-T01: a record with fragments and no ## Notes section gains one at it
   );
 });
 
-test('B-032-T01: same-day notes: timed before untimed, a time tie by file name; a misnamed file and a subfolder are skipped', async (t) => {
+test('B-032-T01: same-day notes: timed before untimed, a time tie by file name; a dotfile is ignored', async (t) => {
   const db = await built(t);
   assert.equal(
     answer(db, 'record_document', { ref: 'alpha:B-004' }).document.text,
@@ -304,3 +359,56 @@ test('B-032-T01: the 24,000-character cap applies to the merged text', async (t)
   assert.equal(d.text.length, 24000);
   assert.ok(d.text.endsWith(`x\n\n2026-12-15: ${'y'.repeat(24000 - PROSE_LONG.length - 13)}`));
 });
+
+// B-032-T02: a note fragment's relative links are rewritten from the note's folder to the record's, as the harness's
+// relocateLinks does; a misnamed or empty note file is named in the answer's unknown list instead of skipped silently.
+test('B-032-T02: relative links in a note fragment point from the record file', async (t) => {
+  const db = await built(t);
+  assert.equal(
+    answer(db, 'record_document', { ref: 'alpha:B-006' }).document.text,
+    `${PROSE_NO_NOTES.replace('B-003', 'B-006')}## Notes\n\n2026-12-15: See [the source](../../../src/a.txt?plain=1#L2), ` +
+      '[the check](#check), [a sibling](../notes/B-006/2026-12-01-x.md), [the site](https://example.invalid/a) and ' +
+      '[root](/README.md); `[code](kept.md)` stays.\n',
+  );
+});
+
+// Requirement changed 2026-12-16 (harness 14.8.1, B-195): a refused note file leaves its record out as a problem row
+// naming the note, and the rest of the repository stays; before, the file was skipped and named in unknown.
+for (const [what, id, , , named] of BAD_NOTES)
+  test(`B-032-T02: ${what} in a notes folder leaves only its record out, as a problem naming it`, async (t) => {
+    const db = await built(t);
+    assert.equal(answer(db, 'record_document', { ref: `alpha:${id}` }).document, null);
+    const rows = problemRows(db).filter((p) => p.file === `docs/work/records/${id}.md`);
+    assert.equal(rows.length, 1, JSON.stringify(problemRows(db)));
+    assert.equal(rows[0].repo, 'alpha');
+    assert.ok(rows[0].message.startsWith(`docs/work/notes/${id}/${named}: `), rows[0].message);
+    const kept = answer(db, 'record_document', { ref: 'alpha:B-001' });
+    assert.equal(kept.document.source.file, 'docs/work/records/B-001.md');
+    assert.deepEqual(kept.unknown, []);
+  });
+
+test('B-032-T02: links inside fenced code and mixed-length code spans are never rewritten', async (t) => {
+  const db = await built(t);
+  const r = answer(db, 'record_document', { ref: 'alpha:B-007' });
+  assert.equal(
+    r.document.text,
+    `${PROSE_NO_NOTES.replace('B-003', 'B-007')}## Notes\n\n2026-12-15: \`\`\`sh echo \`a\`b\` [k](a.md) \`\`\`\n\n` +
+      '2026-12-15: ~~~ [k](a.md) ~~~\n\n2026-12-15: ``[x](a.md)`b`` and [y](../notes/B-007/a.md)\n',
+  );
+  assert.deepEqual(r.unknown, []);
+});
+
+// Requirement changed 2026-12-16 (harness 14.8.1, B-195): see REFUSED.
+for (const [name, id] of REFUSED)
+  test(`B-032-T02: a link the harness refuses (${name}) leaves only its record out, as a problem naming the note`, async (t) => {
+    const db = await built(t);
+    assert.equal(answer(db, 'record_document', { ref: `alpha:${id}` }).document, null);
+    const rows = problemRows(db).filter((p) => p.file === `docs/work/records/${id}.md`);
+    assert.equal(rows.length, 1, JSON.stringify(problemRows(db)));
+    assert.equal(rows[0].repo, 'alpha');
+    assert.ok(rows[0].message.startsWith(`docs/work/notes/${id}/2026-12-15-${name}.md: `), rows[0].message);
+    assert.equal(
+      answer(db, 'record_document', { ref: 'alpha:B-006' }).document.source.file,
+      'docs/work/records/B-006.md',
+    );
+  });

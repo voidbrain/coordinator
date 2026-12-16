@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.5.2",
+  "version": "14.8.1",
   "stacks": [
     "core",
     "solution"
@@ -84,6 +84,7 @@
     ".github/dependabot.yml": "core/.github/dependabot.yml",
     "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md",
     "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
   },
   "forked": {},
@@ -151,6 +152,7 @@
     "docs/backlog/ordering.md": "core/docs/backlog/ordering.md",
     "docs/backlog/ownership.md": "core/docs/backlog/ownership.md",
     "docs/backlog/records.md": "core/docs/backlog/records.md",
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md",
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
     "docs/backlog/review.md": "core/docs/backlog/review.md",
     "docs/backlog/steps.md": "core/docs/backlog/steps.md",
@@ -187,6 +189,7 @@
       "docs/backlog/ordering.md",
       "docs/backlog/ownership.md",
       "docs/backlog/records.md",
+      "docs/backlog/records-json.md",
       "docs/backlog/human-action.md",
       "docs/backlog/review.md",
       "docs/backlog/ledger-header.md",
@@ -209,6 +212,7 @@
       "docs/agents/parallel-work-queues.md",
       "docs/agents/parallel-work-landing.md",
       "docs/agents/parallel-work-plans.md",
+      "docs/agents/parallel-work-tasks.md",
       "docs/agents/architecture-review.md",
       "docs/agents/procedures.md",
       "tools/work-items.mjs",
@@ -267,6 +271,9 @@
   "solution": {
     "role": "coordinator",
     "manifest": ".solution.json"
+  },
+  "liveIndex": {
+    "repo": "coordinator"
   },
   "defaultBranch": "main",
   "reviews": {
