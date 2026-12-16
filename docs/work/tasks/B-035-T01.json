@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-035-T01",
+  "parent": "B-035",
+  "title": "Failing test, then leave later-measure and live-check steps open",
+  "goal": "Failing test, then leave later-measure and live-check steps open",
+  "status": "planned",
+  "acceptance": [
+    "A failing test first: a step whose acceptance names a measure after a date or release ('measured N days after', 'a week after', 'Success,') or a live check ('live folder', 'live rerun', 'in the live') is left open with its reason; a step a sweep kept implemented with a dated note is not proposed again until that note's condition changes"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}
