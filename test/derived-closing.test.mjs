@@ -60,6 +60,7 @@ function cache(t) {
       step('alpha', 'F-001-T10', 'closed'),
       step('alpha', 'F-001-T11', 'implemented', { category: 'night-run' }),
       step('alpha', 'F-001-T12', 'implemented'), // CI unknown
+      step('alpha', 'F-001-T13', 'implemented'), // its PR closed without merging
     ],
     depends_on: [],
     prs: [
@@ -75,6 +76,7 @@ function cache(t) {
       pr('alpha', 'F-001-T10', 16, 'merged', 'success'),
       pr('alpha', 'F-001-T11', 17, 'merged', 'success'),
       pr('alpha', 'F-001-T12', 18, 'merged', null),
+      pr('alpha', 'F-001-T13', 19, 'closed', 'success', null),
     ],
     problems: [],
   });
@@ -88,6 +90,8 @@ function cache(t) {
   return db;
 }
 
+// The PRs each task file names on main, as the cache read them.
+const NAMED = { 'F-001-T01': [7], 'F-001-T02': [8, 9], 'B-002-T01': [3] };
 const task = (id, extra = {}) =>
   JSON.stringify(
     {
@@ -100,7 +104,7 @@ const task = (id, extra = {}) =>
       validation: ['npm run check:fast', 'npm test', 'CI'],
       effort: { size: 'small', estimate: '1 h', agentHours: 1 },
       category: 'code',
-      prs: [{ pr: 7, note: 'implements' }],
+      prs: (NAMED[id] ?? [7]).map((n) => ({ pr: n, note: 'implements' })),
       ...extra,
     },
     null,
@@ -163,7 +167,7 @@ test('a step whose file is no longer implemented, has a manual check, or is not 
   assert.match(closeStep(null, args).skip, /no task file/);
 });
 
-function fakeGitHub({ existing = [] } = {}) {
+function fakeGitHub({ existing = [], openBot = [] } = {}) {
   const calls = { opened: [], read: [] };
   const files = new Map();
   return {
@@ -179,6 +183,8 @@ function fakeGitHub({ existing = [] } = {}) {
       calls.opened.some((o) => `${o.ownerName}:${o.branch}` === `${ownerName}:${branch}`)
         ? { number: 99, state: 'open' }
         : null,
+    openBotPr: async (ownerName) =>
+      openBot.includes(ownerName) ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null,
     openPr: async (input) => {
       calls.opened.push(input);
       return { number: 100 + calls.opened.length, url: `https://example.invalid/pr/${100 + calls.opened.length}` };
@@ -335,4 +341,66 @@ test('the day is the base clock’s local calendar day', () => {
   assert.match(localDay(new Date()), /^\d{4}-\d{2}-\d{2}$/);
   const d = new Date(2026, 11, 16, 23, 59);
   assert.equal(localDay(d), '2026-12-16');
+});
+
+test('review of #435: a PR closed without merging leaves its step open', (t) => {
+  const db = cache(t);
+  assert.ok(!closable(db).some((s) => s.id === 'F-001-T13'));
+});
+
+test('review of #435: a repository with an open bot PR from an earlier day gets no new one', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub({ openBot: ['example/alpha'] });
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
+  const lines = [];
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.deepEqual(
+    out.map((o) => o.repo),
+    ['beta'],
+  );
+  assert.ok(lines.includes('alpha: bot PR #98 (bot/close-steps-2026-12-15) is still open; none opened'));
+});
+
+test('review of #435: the writer finds an open PR on any bot/close-steps- branch', async () => {
+  const fetch = async (url) => {
+    const key = url.replace('https://api.github.com/', '');
+    if (key === 'repos/example/alpha/pulls?state=open&per_page=100')
+      return new Response(
+        JSON.stringify([
+          { number: 5, head: { ref: 'feature/x' } },
+          { number: 6, head: { ref: 'bot/close-steps-2026-12-14' } },
+        ]),
+      );
+    if (key === 'repos/example/beta/pulls?state=open&per_page=100')
+      return new Response(JSON.stringify([{ number: 7, head: { ref: 'feature/bot/close-steps-x' } }]));
+    return new Response('{}', { status: 500 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  assert.deepEqual(await gh.openBotPr('example/alpha'), { number: 6, branch: 'bot/close-steps-2026-12-14' });
+  assert.equal(await gh.openBotPr('example/beta'), null);
+});
+
+test('review of #435: a step whose PRs on main differ from the ones the cache judged stays open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const linked = [7, 20].map((n) => ({ pr: n, note: 'implements' }));
+  assert.match(closeStep(task('F-001-T01', { prs: linked }), args).skip, /PRs on main/);
+  assert.match(closeStep(task('F-001-T01', { prs: [] }), args).skip, /PRs on main/);
+  assert.match(closeStep(task('F-001-T01', { prs: undefined }), args).skip, /PRs on main/);
+  assert.ok(closeStep(task('F-001-T01'), args).content);
+});
+
+test('review of #435: a manual check in validation or acceptance, or a 🧑 cue, leaves the step open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  for (const v of [
+    'Real iPhone run',
+    'Pixel 8 run',
+    'Screenshots compared',
+    'Check in the browser against the mock',
+    '🧑 check on screen',
+  ]) {
+    assert.match(closeStep(task('F-001-T01', { validation: ['npm test', v] }), args).skip, /not automated/, v);
+    const acceptance = ['Invented acceptance', v];
+    assert.match(closeStep(task('F-001-T01', { acceptance }), args).skip, /not automated/, v);
+  }
 });
