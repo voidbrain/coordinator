@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-16T00:28:03.689Z",
+  "reviewed": "2026-12-16T01:25:24.185Z",
   "policy": "6505d84dd420a304cb7578c051f57e0d2d58002d35185b5235553b2d822018d3",
   "inputs": {
     "AGENTS.md": "8ddf106145cd1a77584c0f5b30befe89c0cc68187c383c0684ca2678d0f29f0d",
@@ -44,7 +44,7 @@
     "docs/backlog/steps.md": "2932359c4ec6f3c6551576d7336c1d865f703d3b7ba8be5f3ef80b91a6be3ea6",
     "tools/task-claims.mjs": "38e261747c07a61846dc2a215ad3355f2c4556bca08317cf999a75728580953e",
     "tools/usage-launch.mjs": "f4e77eca2eedddad6d7297a73513cd7345ec262e6fc413935e51c6a494254ee6",
-    "tools/work-items.mjs": "1cd55ff4f8f22c9a69354c3e81a220f328733f1af766f528b3e283fd40f74602",
+    "tools/work-items.mjs": "82a673609cf3fafa007268b611a08277d5799f3b213daf4a05d5747b87359181",
     "tools/work-usage.mjs": "dce1d86985bebe45ab0885608d76ef5cf9d0d15e422e52c9939991383d58df20"
   },
   "measurements": {
@@ -146,7 +146,7 @@
       "kind": "none",
       "disposition": "no-change",
       "target": "docs/backlog/records-json.md",
-      "evidence": "F-057-T01: Harness 14.5.2 -> 14.8.0 copied the changed tools byte for byte (git and gh reads over 1 MiB B-188, note fragments B-189, gate rerun B-191/B-192, new.mjs takes the live index reserve_id number F-150-T01, B-193, B-194), docs/agents/parallel-work.md, procedures.md and the new parallel-work-tasks.md and records-json.md (split by trigger, text moved unchanged, F-148); records.md and the BACKLOG-RULES row take the template wording; CI gains the PR concurrency group (F-149-T02); liveIndex.repo set to coordinator; no project rule changes."
+      "evidence": "F-057-T01: Harness 14.5.2 -> 14.8.1 copied the changed tools byte for byte (git and gh reads over 1 MiB B-188, note fragments B-189, gate rerun B-191/B-192, new.mjs takes the live index reserve_id number F-150-T01, B-193, B-194), docs/agents/parallel-work.md, procedures.md and the new parallel-work-tasks.md and records-json.md (split by trigger, text moved unchanged, F-148); records.md and the BACKLOG-RULES row take the template wording; CI gains the PR concurrency group (F-149-T02); liveIndex.repo set to coordinator and 14.8.1 work-items.mjs and backlog-index.mjs (a refused note leaves only its record out, B-195; the B-032-T02 test expectations changed with it); no project rule changes."
     }
   ]
 }
