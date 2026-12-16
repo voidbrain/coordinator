@@ -445,3 +445,78 @@ test('B-035: a step a sweep kept implemented with a dated note is not proposed u
   const prs = [7, 21].map((n) => ({ pr: n, note: 'implements' }));
   assert.ok(closeStep(task('F-001-T01', { acceptance, prs }), newer).content);
 });
+
+test('B-036: after opening the PR, the bot names it in each closed step’s prs on its branch and pushes', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  const pushed = [];
+  gh.pushFiles = async (input) => pushed.push(input);
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02'));
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01', { status: 'closed' }));
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} });
+  assert.deepEqual(
+    out.map((o) => [o.repo, o.number]),
+    [['alpha', 101]],
+  );
+  assert.equal(pushed.length, 1);
+  const [push] = pushed;
+  assert.equal(push.ownerName, 'example/alpha');
+  assert.equal(push.branch, 'bot/close-steps-2026-12-16');
+  assert.match(push.message, /#101/);
+  assert.deepEqual(
+    push.files.map((f) => f.path),
+    ['docs/work/tasks/F-001-T01.json', 'docs/work/tasks/F-001-T02.json'],
+  );
+  const [one, two] = push.files.map((f) => JSON.parse(f.content));
+  assert.equal(one.status, 'closed');
+  assert.deepEqual(one.prs, [
+    { pr: 7, note: 'implements' },
+    { pr: 101, note: 'derived closing 2026-12-16' },
+  ]);
+  assert.deepEqual(
+    two.prs.map((p) => p.pr),
+    [8, 9, 101],
+  );
+  // Everything else is what the PR's first commit wrote.
+  const first = gh.calls.opened[0].files.map((f) => JSON.parse(f.content));
+  assert.deepEqual({ ...one, prs: first[0].prs }, first[0]);
+  assert.ok(push.files.every((f) => f.content.endsWith('}\n')));
+});
+
+test('B-036: the GitHub writer pushes a commit on top of the bot branch, never forced', async () => {
+  const sent = [];
+  const replies = {
+    'GET repos/example/alpha/git/ref/heads/bot/close-steps-2026-12-16': { object: { sha: 'h'.repeat(40) } },
+    [`GET repos/example/alpha/git/commits/${'h'.repeat(40)}`]: { tree: { sha: 'b'.repeat(40) } },
+    'POST repos/example/alpha/git/trees': { sha: 't'.repeat(40) },
+    'POST repos/example/alpha/git/commits': { sha: 'n'.repeat(40) },
+    'PATCH repos/example/alpha/git/refs/heads/bot/close-steps-2026-12-16': { object: { sha: 'n'.repeat(40) } },
+  };
+  const fetch = async (url, init = {}) => {
+    const key = `${init.method ?? 'GET'} ${url.replace('https://api.github.com/', '')}`;
+    sent.push({ key, init });
+    if (!(key in replies)) return new Response('{}', { status: 500 });
+    return new Response(JSON.stringify(replies[key]), { status: 200 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  await gh.pushFiles({
+    ownerName: 'example/alpha',
+    branch: 'bot/close-steps-2026-12-16',
+    message: 'records: name #41',
+    files: [{ path: 'docs/work/tasks/F-001-T01.json', content: '{}\n' }],
+  });
+  const writes = sent.filter((s) => s.init.method && s.init.method !== 'GET');
+  assert.deepEqual(
+    writes.map((s) => s.key),
+    [
+      'POST repos/example/alpha/git/trees',
+      'POST repos/example/alpha/git/commits',
+      'PATCH repos/example/alpha/git/refs/heads/bot/close-steps-2026-12-16',
+    ],
+  );
+  assert.equal(JSON.parse(writes[0].init.body).base_tree, 'b'.repeat(40));
+  assert.deepEqual(JSON.parse(writes[1].init.body).parents, ['h'.repeat(40)]);
+  assert.deepEqual(JSON.parse(writes[2].init.body), { sha: 'n'.repeat(40), force: false });
+  assert.ok(!sent.some((s) => /merge/.test(s.key)));
+});
