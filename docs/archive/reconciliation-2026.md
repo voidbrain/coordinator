@@ -382,3 +382,7 @@ Removed merged, clean worktrees and their branches: queue/xb-1215, docs/domains-
 ## 2026-12-16 — Instructed reorder: doable areas with under 10 h left
 
 Docs only, owner in chat 2026-12-16 ("move up all the areas where remaining hours are less than 10, if they are doable"), no coordinator record changes: [#441](https://github.com/voidbrain/coordinator/pull/441) moves coordinator:live-index-migration, nerv:ci-and-tests, blueprints:app, grover:alerts, nerv:grover-alerts, fpvbuddy:bricks-adoption, nerv:multi-node, gauntlet-protocol:runner-and-tools and nerv:gauntlet-coverage right after project-harness:templates-and-rules (agent-ready hours at least half of the hours left, live index 2026-12-16 19:30).
+
+## 2026-12-17 — Instructed reorder: the River first, then the Coding page
+
+Docs only, owner in chat 2026-12-17 ("complete all river tasks. after that all code page tasks"; "reorder now"), no coordinator record changes: [#443](https://github.com/voidbrain/coordinator/pull/443) pins first, in docs/solution-positions.json's now list, the open River steps (nerv:B-435, nerv:F-221, nerv:F-238, nerv:B-356-T01, nerv:B-368, nerv:B-434-T02, nerv:F-185-T33, nerv:F-181-T41/T46/T47, nerv:B-352-T02, bricks:B-074-T01, bricks:B-075-T01), then the open Coding page steps (nerv:F-174); the earlier pins follow unchanged.
