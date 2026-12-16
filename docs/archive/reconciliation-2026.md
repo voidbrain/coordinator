@@ -378,3 +378,7 @@ Closed F-055 (F-055-T01) on its merged PR #414: the 14.5.2 reconcile is on main.
 Closed steps on merged PRs with green CI, flake history read (the branch CI failures of 2026-12-14 to 12-16 are the record-naming check, plus the B-032 tests on the 14.8.0 reconcile branch, fixed in 14.8.1 by #433; no test failed on main): B-031-T01 (#418), B-032-T01 (#423), B-032-T02 (#429), F-006-T03 (#408), F-024-T08 (#416), F-034-T01 (#426), F-034-T05 (#430), F-050-T01 (#404), F-057-T01 (#433). Closed records: B-032, F-024, F-050, F-057. B-033-T01 (#431) stays implemented: 0 `.next` copies at 01:47Z, but its Check reads the live folder a day after the release (2026-12-15 23:24Z).
 
 Removed merged, clean worktrees and their branches: queue/xb-1215, docs/domains-spares-bom-contract, chore/harness-14.2.2, queue/cp-1215; the remote branch review/pr246 was already gone (stale tracking ref pruned).
+
+## 2026-12-16 — Instructed reorder: doable areas with under 10 h left
+
+Docs only, owner in chat 2026-12-16 ("move up all the areas where remaining hours are less than 10, if they are doable"), no coordinator record changes: [#441](https://github.com/voidbrain/coordinator/pull/441) moves coordinator:live-index-migration, nerv:ci-and-tests, blueprints:app, grover:alerts, nerv:grover-alerts, fpvbuddy:bricks-adoption, nerv:multi-node, gauntlet-protocol:runner-and-tools and nerv:gauntlet-coverage right after project-harness:templates-and-rules (agent-ready hours at least half of the hours left, live index 2026-12-16 19:30).
