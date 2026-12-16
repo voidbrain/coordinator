@@ -1,0 +1,200 @@
+// F-034-T02 (S10): derived step closing. From the live index cache, a step that reads implemented, is no owner step,
+// is agent work (code, docs, research or no category) and whose every named PR merged on green CI is proposed closed.
+// Once a day the service opens one batched bot PR per repository that closes those steps in their task files; it
+// never merges: the PR lands through the usual review and checks. The cache stays read-only; git stays the truth, so
+// each task file is read again from main and left open when it changed. Writing needs the separate write token or
+// GitHub App of the owner step F-034-T03: `githubWriter({ token })` is the only place that uses it.
+import { DatabaseSync } from 'node:sqlite';
+
+const AGENT_WORK = new Set(['code', 'docs', 'research']);
+// A validation or acceptance line that needs a person, a device or a look is not automated acceptance (review of
+// #435): leaning toward leaving a step open is fine, a sweep or a person closes it.
+const MANUAL =
+  /🧑|\b(owner|human|device|visual|manual|i?phone|ipad|android|pixel|real|screen|screenshots?|side-by-side|pointer|browser|mock|look|eyes?|by hand|hardware)\b/i;
+const BOT = 'bot/close-steps-';
+const day = (iso) => String(iso ?? '').slice(0, 10);
+const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
+const plural = (n) => `${n} step${n === 1 ? '' : 's'}`;
+
+/** The steps the cache proposes closed: [{ repo, id, file, prs: [{ number, merged_at }] }], by repository and id. */
+export function closable(db) {
+  const d = new DatabaseSync(db, { readOnly: true });
+  try {
+    const steps = d
+      .prepare("SELECT repo, id, file, category FROM steps WHERE status = 'implemented' AND owner_kind IS NULL")
+      .all()
+      .filter((s) => s.category === null || AGENT_WORK.has(s.category));
+    const prs = d.prepare('SELECT number, state, merged_at, ci FROM prs WHERE repo = ? AND item = ? ORDER BY number');
+    return steps
+      .map((s) => ({ ...s, rows: prs.all(s.repo, s.id) }))
+      .filter((s) => s.rows.length && s.rows.every((p) => p.state === 'merged' && p.ci === 'success'))
+      .map((s) => ({
+        repo: s.repo,
+        id: s.id,
+        file: s.file,
+        prs: s.rows.map((p) => ({ number: p.number, merged_at: p.merged_at })),
+      }))
+      .sort((a, b) => (a.repo === b.repo ? a.id.localeCompare(b.id) : a.repo.localeCompare(b.repo)));
+  } finally {
+    d.close();
+  }
+}
+
+/** A task file's text closed: { content }, or { skip: reason } when the file on main does not allow it. */
+export function closeStep(text, { id, prs, day: today }) {
+  if (typeof text !== 'string') return { skip: 'no task file on main' };
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { skip: 'the task file is not valid JSON' };
+  }
+  if (data?.id !== id) return { skip: `the task file names ${data?.id}` };
+  if (data.status !== 'implemented') return { skip: `status is ${data.status}` };
+  // Review of #435: main must name exactly the PRs the cache judged, so a stale cache cannot close a step that main
+  // has since linked to another PR.
+  const named = Array.isArray(data.prs) ? data.prs.map((p) => p?.pr) : [];
+  const judged = prs.map((p) => p.number);
+  if (named.length !== new Set(named).size || named.length !== judged.length || judged.some((n) => !named.includes(n)))
+    return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
+  const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
+  if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
+  data.status = 'closed';
+  if (data.effort && typeof data.effort === 'object') {
+    if ('agentHours' in data.effort) data.effort.agentHours = 0;
+    if ('days' in data.effort) data.effort.days = 0;
+  }
+  const merged = list(prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`));
+  data.acceptance = [
+    ...(Array.isArray(data.acceptance) ? data.acceptance : []),
+    `${today}, closed (derived closing, F-034-T02): ${merged}, on green CI; validation automated`,
+  ];
+  return { content: JSON.stringify(data, null, 2) + '\n' };
+}
+
+/** The base's calendar day (YYYY-MM-DD) in its own time zone, as the step days are. */
+export function localDay(now = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+// The PR body: what closes, what stays open and why, and that the bot never merges.
+function body(closed, open, today) {
+  return [
+    `Derived step closing (coordinator F-034-T02), ${today}: each step below read implemented on main, is agent work with automated validation, and every PR it names merged on green CI.`,
+    '',
+    ...closed.map((s) => `- ${s.id}: ${s.prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`).join(', ')}`),
+    ...(open.length ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open: ${s.skip}`)] : []),
+    '',
+    'Opened by the live index once a day for this repository; it never merges. Review and land it like any records PR.',
+  ].join('\n');
+}
+
+/**
+ * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
+ * ({ head, readFile, openBotPr, findPr, openPr }; githubWriter below is the real one). Resolves to the PRs opened.
+ */
+export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
+  const byRepo = Map.groupBy(closable(db), (s) => s.repo);
+  const opened = [];
+  for (const s of sources) {
+    const steps = byRepo.get(s.repo);
+    if (!steps) continue;
+    const branch = `${BOT}${day}`;
+    try {
+      // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
+      const earlier = await github.openBotPr(s.ownerName);
+      if (earlier) {
+        log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
+        continue;
+      }
+      if (await github.findPr(s.ownerName, branch)) continue;
+      const parent = await github.head(s.ownerName, 'main');
+      const closed = [];
+      const open = [];
+      const files = [];
+      for (const step of steps) {
+        const out = closeStep(await github.readFile(s.ownerName, step.file, parent), { ...step, day });
+        if (out.skip) open.push({ id: step.id, skip: out.skip });
+        else {
+          closed.push(step);
+          files.push({ path: step.file, content: out.content });
+        }
+      }
+      if (!closed.length) {
+        log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
+        continue;
+      }
+      const pr = await github.openPr({
+        ownerName: s.ownerName,
+        parent,
+        base: 'main',
+        branch,
+        title: `Close ${plural(closed.length)} on green merges (derived closing, ${day})`,
+        body: body(closed, open, day),
+        message: `records: close ${plural(closed.length)} on green merges (derived closing, ${day})`,
+        files,
+      });
+      log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
+      opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
+    } catch (e) {
+      log(`${s.repo}: derived closing failed: ${e.message}`);
+    }
+  }
+  return opened;
+}
+
+/**
+ * The real client, with the write token of F-034-T03 (Contents and Pull requests: read and write on the selected
+ * repositories). One commit of every file on the parent, a new branch, then the PR. It has no merge call.
+ */
+export function githubWriter({ token, fetch = globalThis.fetch }) {
+  const call = async (method, path, payload, { missing = false } = {}) => {
+    const response = await fetch(`https://api.github.com/${path}`, {
+      method,
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        ...(payload ? { 'Content-Type': 'application/json' } : {}),
+      },
+      ...(payload ? { body: JSON.stringify(payload) } : {}),
+      signal: AbortSignal.timeout(60000),
+    });
+    if (missing && response.status === 404) return null;
+    if (!response.ok) throw Error(`GitHub returned HTTP ${response.status} for ${method} ${path.split('?')[0]}`);
+    return response.json();
+  };
+  const path = (p) => p.split('/').map(encodeURIComponent).join('/');
+  return {
+    head: async (ownerName, ref = 'main') => (await call('GET', `repos/${ownerName}/git/ref/heads/${ref}`)).object.sha,
+    readFile: async (ownerName, file, sha) => {
+      const got = await call('GET', `repos/${ownerName}/contents/${path(file)}?ref=${sha}`, null, { missing: true });
+      return got ? Buffer.from(got.content, 'base64').toString('utf8') : null;
+    },
+    openBotPr: async (ownerName) => {
+      const open = await call('GET', `repos/${ownerName}/pulls?state=open&per_page=100`);
+      const pr = open.find((p) => p.head?.ref?.startsWith(BOT));
+      return pr ? { number: pr.number, branch: pr.head.ref } : null;
+    },
+    findPr: async (ownerName, branch) => {
+      const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);
+      const [pr] = await call('GET', `repos/${ownerName}/pulls?state=all&head=${head}&per_page=1`);
+      return pr ? { number: pr.number, state: pr.state } : null;
+    },
+    openPr: async ({ ownerName, parent, base, branch, title, body: text, message, files }) => {
+      const tree = (await call('GET', `repos/${ownerName}/git/commits/${parent}`)).tree.sha;
+      const next = await call('POST', `repos/${ownerName}/git/trees`, {
+        base_tree: tree,
+        tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })),
+      });
+      const commit = await call('POST', `repos/${ownerName}/git/commits`, {
+        message,
+        tree: next.sha,
+        parents: [parent],
+      });
+      await call('POST', `repos/${ownerName}/git/refs`, { ref: `refs/heads/${branch}`, sha: commit.sha });
+      const pr = await call('POST', `repos/${ownerName}/pulls`, { title, head: branch, base, body: text });
+      return { number: pr.number, url: pr.html_url };
+    },
+  };
+}

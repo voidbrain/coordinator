@@ -3,12 +3,15 @@
 // GitHub every 5 minutes with conditional requests and rebuilds only a repository that changed, with the read-only
 // token from a file on the base. F-024-T04: serve also answers the MCP read tools on 127.0.0.1 (src/mcp.mjs);
 // F-024-T05: and the live screen (src/screen.mjs). F-030-T02: serve reads each repository from its own clone in
-// <data>/clones, updated with git fetch; GitHub's API is asked only for PRs, CI runs and PR state.
+// <data>/clones, updated with git fetch; GitHub's API is asked only for PRs, CI runs and PR state. F-034-T02: with a
+// write token in <data>/github-write-token (owner step F-034-T03), serve opens one derived-closing bot PR per
+// repository per day after a poll; without the file it opens none.
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
+import { dailyBotPrs, githubWriter, localDay } from './derived-closing.mjs';
 import { rebuild, removeStaleCopies, sources } from './live-index.mjs';
 import { noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
@@ -131,6 +134,14 @@ if (o.command === 'rebuild') {
       `MCP read tools at http://127.0.0.1:${o.port}/mcp, the screen at http://127.0.0.1:${o.port}/?token=<index-token>, both with the token in ${join(o.data, 'index-token')}`,
     ),
   );
+  // F-034-T02: the write token is separate from the read-only one and optional; without it nothing is written.
+  let writer = null;
+  try {
+    writer = githubWriter({ token: readToken(join(o.data, 'github-write-token')) });
+  } catch (e) {
+    log(`derived closing off: ${e.message}`);
+  }
+  let closedOn = null;
   const poll = poller({
     list: sources(o.checkout),
     token,
@@ -148,6 +159,10 @@ if (o.command === 'rebuild') {
     try {
       const rebuilt = await poll();
       if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from local clones`);
+      if (writer && closedOn !== localDay()) {
+        closedOn = localDay();
+        await dailyBotPrs({ db, list, github: writer, day: closedOn, log });
+      }
     } catch (e) {
       try {
         log(`poll failed: ${e.message}`);

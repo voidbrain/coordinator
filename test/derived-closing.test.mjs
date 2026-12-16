@@ -1,0 +1,406 @@
+/* global Response */
+// F-034-T02 (S10): derived step closing. From the live index cache, an implemented step whose PRs all merged on green
+// CI and whose acceptance is automated is proposed closed; the service opens one batched bot PR per repository per
+// day. GitHub is an injected fake client here (no token, no network, no real PR). Invented data only.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { write } from '../tools/backlog-index.mjs';
+import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
+
+const step = (repo, id, status, extra = {}) => ({
+  repo,
+  id,
+  parent: id.slice(0, 5),
+  title: `Invented ${id}`,
+  status,
+  owner_kind: null,
+  agent_hours: 0,
+  owner_hours: null,
+  file: `docs/work/tasks/${id}.json`,
+  category: 'code',
+  ...extra,
+});
+const pr = (repo, item, number, state, ci, merged_at = state === 'merged' ? '2026-12-14T10:00:00Z' : null) => ({
+  repo,
+  item,
+  number,
+  state,
+  merged_at,
+  ci,
+  file: `docs/work/tasks/${item}.json`,
+});
+const source = (repo) => ({
+  repo,
+  owner_name: `example/${repo}`,
+  ref: 'main',
+  commit_sha: 'a'.repeat(40),
+  read_at: '2026-12-15T09:00:00.000Z',
+  layout: 'source-owned',
+});
+
+function cache(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'derived closing '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const db = join(dir, 'index.sqlite');
+  write(db, 'alpha', source('alpha'), {
+    records: [],
+    steps: [
+      step('alpha', 'F-001-T01', 'implemented'), // merged, green: closable
+      step('alpha', 'F-001-T02', 'implemented'), // two PRs, both merged green: closable
+      step('alpha', 'F-001-T03', 'planned'), // not implemented
+      step('alpha', 'F-001-T04', 'implemented', { owner_kind: 'procedure' }), // the owner's
+      step('alpha', 'F-001-T05', 'implemented', { category: 'owner-check' }),
+      step('alpha', 'F-001-T06', 'implemented'), // CI failed
+      step('alpha', 'F-001-T07', 'implemented'), // CI pending
+      step('alpha', 'F-001-T08', 'implemented'), // one merged, one still open
+      step('alpha', 'F-001-T09', 'implemented'), // no PR named
+      step('alpha', 'F-001-T10', 'closed'),
+      step('alpha', 'F-001-T11', 'implemented', { category: 'night-run' }),
+      step('alpha', 'F-001-T12', 'implemented'), // CI unknown
+      step('alpha', 'F-001-T13', 'implemented'), // its PR closed without merging
+    ],
+    depends_on: [],
+    prs: [
+      pr('alpha', 'F-001-T01', 7, 'merged', 'success'),
+      pr('alpha', 'F-001-T02', 8, 'merged', 'success'),
+      pr('alpha', 'F-001-T02', 9, 'merged', 'success', '2026-12-15T08:00:00Z'),
+      pr('alpha', 'F-001-T04', 10, 'merged', 'success'),
+      pr('alpha', 'F-001-T05', 11, 'merged', 'success'),
+      pr('alpha', 'F-001-T06', 12, 'merged', 'failure'),
+      pr('alpha', 'F-001-T07', 13, 'merged', 'pending'),
+      pr('alpha', 'F-001-T08', 14, 'merged', 'success'),
+      pr('alpha', 'F-001-T08', 15, 'open', null),
+      pr('alpha', 'F-001-T10', 16, 'merged', 'success'),
+      pr('alpha', 'F-001-T11', 17, 'merged', 'success'),
+      pr('alpha', 'F-001-T12', 18, 'merged', null),
+      pr('alpha', 'F-001-T13', 19, 'closed', 'success', null),
+    ],
+    problems: [],
+  });
+  write(db, 'beta', source('beta'), {
+    records: [],
+    steps: [step('beta', 'B-002-T01', 'implemented'), step('beta', 'B-002-T02', 'planned')],
+    depends_on: [],
+    prs: [pr('beta', 'B-002-T01', 3, 'merged', 'success')],
+    problems: [],
+  });
+  return db;
+}
+
+// The PRs each task file names on main, as the cache read them.
+const NAMED = { 'F-001-T01': [7], 'F-001-T02': [8, 9], 'B-002-T01': [3] };
+const task = (id, extra = {}) =>
+  JSON.stringify(
+    {
+      version: 1,
+      id,
+      parent: id.slice(0, 5),
+      title: `Invented ${id}`,
+      status: 'implemented',
+      acceptance: ['Invented acceptance', '2026-12-14, implemented: invented evidence'],
+      validation: ['npm run check:fast', 'npm test', 'CI'],
+      effort: { size: 'small', estimate: '1 h', agentHours: 1 },
+      category: 'code',
+      prs: (NAMED[id] ?? [7]).map((n) => ({ pr: n, note: 'implements' })),
+      ...extra,
+    },
+    null,
+    2,
+  ) + '\n';
+
+test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
+  const db = cache(t);
+  const out = closable(db);
+  assert.deepEqual(
+    out.map((s) => `${s.repo}:${s.id}`),
+    ['alpha:F-001-T01', 'alpha:F-001-T02', 'beta:B-002-T01'],
+  );
+  assert.deepEqual(out[1].prs, [
+    { number: 8, merged_at: '2026-12-14T10:00:00Z' },
+    { number: 9, merged_at: '2026-12-15T08:00:00Z' },
+  ]);
+  assert.equal(out[0].file, 'docs/work/tasks/F-001-T01.json');
+});
+
+test('closing a step rewrites only its status, remaining hours and a dated acceptance entry', () => {
+  const before = task('F-001-T02', { effort: { size: 'small', estimate: '1 h', agentHours: 1, days: 0.25 } });
+  const out = closeStep(before, {
+    id: 'F-001-T02',
+    prs: [
+      { number: 8, merged_at: '2026-12-14T10:00:00Z' },
+      { number: 9, merged_at: '2026-12-15T08:00:00Z' },
+    ],
+    day: '2026-12-16',
+  });
+  const was = JSON.parse(before);
+  const now = JSON.parse(out.content);
+  assert.equal(now.status, 'closed');
+  assert.equal(now.effort.agentHours, 0);
+  assert.equal(now.effort.days, 0);
+  assert.deepEqual(now.acceptance.slice(0, 2), was.acceptance);
+  assert.equal(
+    now.acceptance[2],
+    '2026-12-16, closed (derived closing, F-034-T02): #8 merged 2026-12-14 and #9 merged 2026-12-15, on green CI; validation automated',
+  );
+  assert.deepEqual({ ...now, status: was.status, effort: was.effort, acceptance: was.acceptance }, was);
+  assert.ok(out.content.endsWith('}\n'));
+  assert.ok(out.content.includes('\n  "status": "closed",\n'));
+});
+
+test('a step whose file is no longer implemented, has a manual check, or is not its JSON is left open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  assert.match(closeStep(task('F-001-T01', { status: 'closed' }), args).skip, /status is closed/);
+  assert.match(closeStep(task('F-001-T01', { status: 'planned' }), args).skip, /status is planned/);
+  for (const v of [
+    'Owner check, recorded in F-001 Verification',
+    'Visual check on the screen',
+    'Device run on the phone',
+    'Manual test by a human',
+    'Side-by-side screenshot',
+  ])
+    assert.match(closeStep(task('F-001-T01', { validation: ['npm test', v] }), args).skip, /not automated/, v);
+  assert.match(closeStep('{ not json', args).skip, /not valid JSON/);
+  assert.match(closeStep(task('F-001-T09'), args).skip, /names F-001-T09/);
+  assert.match(closeStep(null, args).skip, /no task file/);
+});
+
+function fakeGitHub({ existing = [], openBot = [] } = {}) {
+  const calls = { opened: [], read: [] };
+  const files = new Map();
+  return {
+    calls,
+    files,
+    head: async (ownerName) => `${ownerName.length}`.padStart(40, 'c'),
+    readFile: async (ownerName, path, sha) => {
+      calls.read.push({ ownerName, path, sha });
+      return files.get(`${ownerName}:${path}`) ?? null;
+    },
+    findPr: async (ownerName, branch) =>
+      existing.includes(`${ownerName}:${branch}`) ||
+      calls.opened.some((o) => `${o.ownerName}:${o.branch}` === `${ownerName}:${branch}`)
+        ? { number: 99, state: 'open' }
+        : null,
+    openBotPr: async (ownerName) =>
+      openBot.includes(ownerName) ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null,
+    openPr: async (input) => {
+      calls.opened.push(input);
+      return { number: 100 + calls.opened.length, url: `https://example.invalid/pr/${100 + calls.opened.length}` };
+    },
+  };
+}
+const LIST = [
+  { repo: 'alpha', ownerName: 'example/alpha' },
+  { repo: 'beta', ownerName: 'example/beta' },
+  { repo: 'gamma', ownerName: 'example/gamma' },
+];
+
+test('opens one batched bot PR per repository per day, from main, and never merges', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02', { status: 'closed' })); // closed meanwhile
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
+  const lines = [];
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.deepEqual(
+    out.map((o) => [o.repo, o.number, o.steps]),
+    [
+      ['alpha', 101, ['F-001-T01']],
+      ['beta', 102, ['B-002-T01']],
+    ],
+  );
+  const [a, b] = gh.calls.opened;
+  assert.equal(a.ownerName, 'example/alpha');
+  assert.equal(a.branch, 'bot/close-steps-2026-12-16');
+  assert.equal(a.base, 'main');
+  assert.equal(a.parent, await gh.head('example/alpha'));
+  assert.deepEqual(
+    a.files.map((f) => f.path),
+    ['docs/work/tasks/F-001-T01.json'],
+  );
+  assert.equal(JSON.parse(a.files[0].content).status, 'closed');
+  assert.match(a.title, /^Close 1 step on green merges \(derived closing, 2026-12-16\)$/);
+  assert.match(a.body, /F-001-T01: #7 merged 2026-12-14/);
+  assert.match(a.body, /F-001-T02: left open: status is closed/);
+  assert.match(a.body, /never merges/);
+  assert.equal(b.files.length, 1);
+  assert.ok(gh.calls.read.every((r) => r.sha === `${r.ownerName.length}`.padStart(40, 'c')));
+  assert.ok(lines.some((l) => /alpha: opened bot PR #101 closing 1 step/.test(l)));
+
+  // The same day again: each repository already has its PR, so none is opened and no file is read.
+  const reads = gh.calls.read.length;
+  assert.deepEqual(await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} }), []);
+  assert.equal(gh.calls.opened.length, 2);
+  assert.equal(gh.calls.read.length, reads);
+});
+
+test('a repository whose PR for the day exists, or whose every step is left open, gets no new PR', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub({ existing: ['example/alpha:bot/close-steps-2026-12-17'] });
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01', { validation: ['Owner check'] }));
+  const lines = [];
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-17', log: (l) => lines.push(l) });
+  assert.deepEqual(out, []);
+  assert.equal(gh.calls.opened.length, 0);
+  assert.ok(lines.some((l) => /beta: no step to close: B-002-T01: left open: validation is not automated/.test(l)));
+});
+
+test('one repository failing does not stop the others', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
+  const failing = {
+    ...gh,
+    head: async (o) => (o === 'example/alpha' ? Promise.reject(Error('HTTP 502')) : gh.head(o)),
+  };
+  const lines = [];
+  const out = await dailyBotPrs({ db, list: LIST, github: failing, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.deepEqual(
+    out.map((o) => o.repo),
+    ['beta'],
+  );
+  assert.ok(lines.includes('alpha: derived closing failed: HTTP 502'));
+});
+
+test('the GitHub writer commits every file on the parent in one commit, then opens the PR; it never merges', async () => {
+  const sent = [];
+  const replies = {
+    'POST repos/example/alpha/git/trees': { sha: 't'.repeat(40) },
+    'POST repos/example/alpha/git/commits': { sha: 'n'.repeat(40) },
+    'POST repos/example/alpha/git/refs': { ref: 'refs/heads/bot/close-steps-2026-12-16' },
+    'POST repos/example/alpha/pulls': { number: 41, html_url: 'https://example.invalid/pull/41' },
+    'GET repos/example/alpha/git/ref/heads/main': { object: { sha: 'p'.repeat(40) } },
+    [`GET repos/example/alpha/git/commits/${'p'.repeat(40)}`]: { tree: { sha: 'b'.repeat(40) } },
+    'GET repos/example/alpha/pulls?state=all&head=example%3Abot%2Fclose-steps-2026-12-16&per_page=1': [
+      { number: 41, state: 'open' },
+    ],
+    [`GET repos/example/alpha/contents/docs/work/tasks/F-001-T01.json?ref=${'p'.repeat(40)}`]: {
+      content: Buffer.from('{"id":"F-001-T01"}\n').toString('base64'),
+    },
+  };
+  const fetch = async (url, init = {}) => {
+    const key = `${init.method ?? 'GET'} ${url.replace('https://api.github.com/', '')}`;
+    sent.push({ key, init });
+    if (key.includes('/contents/docs/work/tasks/F-404'))
+      return new Response('{"message":"Not Found"}', { status: 404 });
+    if (!(key in replies)) return new Response('{}', { status: 500 });
+    return new Response(JSON.stringify(replies[key]), { status: 200 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  assert.equal(await gh.head('example/alpha'), 'p'.repeat(40));
+  assert.equal(
+    await gh.readFile('example/alpha', 'docs/work/tasks/F-001-T01.json', 'p'.repeat(40)),
+    '{"id":"F-001-T01"}\n',
+  );
+  assert.equal(await gh.readFile('example/alpha', 'docs/work/tasks/F-404-T01.json', 'p'.repeat(40)), null);
+  assert.deepEqual(await gh.findPr('example/alpha', 'bot/close-steps-2026-12-16'), { number: 41, state: 'open' });
+  const opened = await gh.openPr({
+    ownerName: 'example/alpha',
+    parent: 'p'.repeat(40),
+    base: 'main',
+    branch: 'bot/close-steps-2026-12-16',
+    title: 'Close 1 step',
+    body: 'Invented body',
+    message: 'records: close 1 step',
+    files: [{ path: 'docs/work/tasks/F-001-T01.json', content: '{}\n' }],
+  });
+  assert.deepEqual(opened, { number: 41, url: 'https://example.invalid/pull/41' });
+  const writes = sent.filter((s) => s.init.method === 'POST');
+  assert.deepEqual(
+    writes.map((s) => s.key),
+    [
+      'POST repos/example/alpha/git/trees',
+      'POST repos/example/alpha/git/commits',
+      'POST repos/example/alpha/git/refs',
+      'POST repos/example/alpha/pulls',
+    ],
+  );
+  assert.deepEqual(JSON.parse(writes[0].init.body), {
+    base_tree: 'b'.repeat(40),
+    tree: [{ path: 'docs/work/tasks/F-001-T01.json', mode: '100644', type: 'blob', content: '{}\n' }],
+  });
+  assert.deepEqual(JSON.parse(writes[1].init.body).parents, ['p'.repeat(40)]);
+  assert.deepEqual(JSON.parse(writes[3].init.body), {
+    title: 'Close 1 step',
+    head: 'bot/close-steps-2026-12-16',
+    base: 'main',
+    body: 'Invented body',
+  });
+  assert.ok(sent.every((s) => s.init.headers.Authorization === 'Bearer invented-write-token'));
+  assert.ok(!sent.some((s) => /merge/.test(s.key)));
+  await assert.rejects(
+    gh.head('example/beta'),
+    (e) => /HTTP 500/.test(e.message) && !/invented-write-token/.test(e.message),
+  );
+});
+
+test('the day is the base clock’s local calendar day', () => {
+  assert.match(localDay(new Date()), /^\d{4}-\d{2}-\d{2}$/);
+  const d = new Date(2026, 11, 16, 23, 59);
+  assert.equal(localDay(d), '2026-12-16');
+});
+
+test('review of #435: a PR closed without merging leaves its step open', (t) => {
+  const db = cache(t);
+  assert.ok(!closable(db).some((s) => s.id === 'F-001-T13'));
+});
+
+test('review of #435: a repository with an open bot PR from an earlier day gets no new one', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub({ openBot: ['example/alpha'] });
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
+  const lines = [];
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.deepEqual(
+    out.map((o) => o.repo),
+    ['beta'],
+  );
+  assert.ok(lines.includes('alpha: bot PR #98 (bot/close-steps-2026-12-15) is still open; none opened'));
+});
+
+test('review of #435: the writer finds an open PR on any bot/close-steps- branch', async () => {
+  const fetch = async (url) => {
+    const key = url.replace('https://api.github.com/', '');
+    if (key === 'repos/example/alpha/pulls?state=open&per_page=100')
+      return new Response(
+        JSON.stringify([
+          { number: 5, head: { ref: 'feature/x' } },
+          { number: 6, head: { ref: 'bot/close-steps-2026-12-14' } },
+        ]),
+      );
+    if (key === 'repos/example/beta/pulls?state=open&per_page=100')
+      return new Response(JSON.stringify([{ number: 7, head: { ref: 'feature/bot/close-steps-x' } }]));
+    return new Response('{}', { status: 500 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  assert.deepEqual(await gh.openBotPr('example/alpha'), { number: 6, branch: 'bot/close-steps-2026-12-14' });
+  assert.equal(await gh.openBotPr('example/beta'), null);
+});
+
+test('review of #435: a step whose PRs on main differ from the ones the cache judged stays open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const linked = [7, 20].map((n) => ({ pr: n, note: 'implements' }));
+  assert.match(closeStep(task('F-001-T01', { prs: linked }), args).skip, /PRs on main/);
+  assert.match(closeStep(task('F-001-T01', { prs: [] }), args).skip, /PRs on main/);
+  assert.match(closeStep(task('F-001-T01', { prs: undefined }), args).skip, /PRs on main/);
+  assert.ok(closeStep(task('F-001-T01'), args).content);
+});
+
+test('review of #435: a manual check in validation or acceptance, or a 🧑 cue, leaves the step open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  for (const v of [
+    'Real iPhone run',
+    'Pixel 8 run',
+    'Screenshots compared',
+    'Check in the browser against the mock',
+    '🧑 check on screen',
+  ]) {
+    assert.match(closeStep(task('F-001-T01', { validation: ['npm test', v] }), args).skip, /not automated/, v);
+    const acceptance = ['Invented acceptance', v];
+    assert.match(closeStep(task('F-001-T01', { acceptance }), args).skip, /not automated/, v);
+  }
+});
