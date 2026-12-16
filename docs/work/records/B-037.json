@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-037",
+  "kind": "bug",
+  "title": "Derived-closing bot: a failed second push leaves its PR unnamed for good, and the closing rules have gaps",
+  "priority": "P2",
+  "opened": "2026-12-16",
+  "reviewed": "2026-12-16"
+}

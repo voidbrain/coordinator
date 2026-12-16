@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-037-T01",
+  "parent": "B-037",
+  "title": "Failing tests, then repair an unnamed bot PR and tighten the closing rules",
+  "goal": "Failing tests, then repair an unnamed bot PR and tighten the closing rules",
+  "status": "planned",
+  "acceptance": [
+    "A failing test first for each gap in B-037: a later poll repairs an open bot PR whose steps lack its number and the failure log names the PR; pushFiles checks the openPr commit as parent; the '(closing sweep #N): kept implemented' variant is matched; 'live checkout' is not a live check; validation is read with acceptance; a later merge on the same UTC day as a kept note counts"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 440,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
