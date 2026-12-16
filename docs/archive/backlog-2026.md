@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 16 | 4 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 13 | 5 |
@@ -2768,6 +2768,150 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-15 |
 | Verification | Pending |
 | Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### B-032
+
+**record_document omits a record's note fragments (docs/work/notes/<ID>/*) since harness 14.6.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: #423 (B-032-T01) and #429 (B-032-T02) merged 2026-12-15 on green CI; test/record-document.test.mjs across the index build and record_document; main CI green through b6ed4ab; the live service runs b6ed4ab since 2026-12-16 01:45Z.
+
+| | |
+|---|---|
+| **Issue** | project-harness v14.6.0 (B-189) moved record notes into one fragment file per note under docs/work/notes/<ID>/. The live index's record_document returns the raw record file at the index commit, so a record's notes are missing from its text. First consumer: nerv:B-425-T01 (NERV PR #1805), which reads a record's text through record_document. Searched 2026-12-15: no existing record on record_document or note fragments (F-031-T01 built the tool; open PRs #418 #421 #422 do not touch it). |
+| **Reproduce** | Take a record whose notes are fragments under docs/work/notes/<ID>/ in an indexed repository; call record_document {ref: repo:ID}; the text holds no note |
+| **Check** | record_document also returns the record's note fragments (docs/work/notes/<ID>/*, in the order the harness defines); a test across the index build and the tool |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: #423 (B-032-T01) and #429 (B-032-T02) merged 2026-12-15 on green CI; test/record-document.test.mjs across the index build and record_document; main CI green through b6ed4ab; the live service runs b6ed4ab since 2026-12-16 01:45Z. 2026-12-16: Requirement changed by the 14.8.1 reconcile (F-057, coordinator #433): under harness 14.8.1 (B-195) a misnamed, empty or subfolder note file, or a note link the harness cannot relocate, leaves its record out of the index as a problem row naming the note, and the rest of the repository stays; before, the file was skipped or the link kept and named in unknown. The B-032-T02 tests in test/record-document.test.mjs now expect that (one fixture record per refused note); the ordering test keeps its expectation. This follows the main session's assumption of 2026-12-16 (strict notes, damage contained), cheap to undo; the owner may overturn it. 2026-12-15: review of #429 applied: links inside fenced code (``` and ~~~, tracked line by line) and code spans of any backtick length are never rewritten; a link the harness's relocateLinks refuses (a space, <, >, \ or parentheses in the URL, or a relative reference definition) is kept as written and named in unknown with its note path. Tests for each form, failing first (commit f31630f). 2026-12-15: B-032-T02 implemented in #429 (branch queue/xa-1215): record_document rewrites a note fragment's relative inline links (outside code) from the note's folder to the record's, as the harness's relocateLinks does (scheme and root links kept); a misnamed note file, a subfolder or an empty note is named in the answer's unknown list (repo, message naming the path), a dotfile ignored. Evidence: two tests in test/record-document.test.mjs, failing before the fix (commit 750445a). The harness's relocateLinks is not exported from the copied tools/work-items.mjs, so read-tools.mjs carries a small copy of its rule. Next: verify on green CI after merge. 2026-12-15: review of #423 applied: note file names are filtered before the read, so a subfolder in a notes folder cannot misread the notes after it; tests added for same-day timed vs untimed notes, a file-name tie, a misnamed file and a subfolder skipped, and the 24,000-character cap after the merge. Known gaps, B-032-T02 (1.5 h): relative links inside a note are not rewritten from the note's folder to the record's (the harness's relocateLinks does), and a misnamed or empty note file is skipped silently instead of named in the answer's unknown list. 2026-12-15: B-032-T01 implemented in #423: record_document merges the record's fragments (docs/work/notes/<ID>/, beside the records folder) into its ## Notes in the harness 14.6.x order (newest first by day, then time, untimed after timed, then name; each before the first older dated paragraph of the record's own notes), one "<date>: <text>" paragraph each; a record without a notes folder is unchanged; the 24,000-character cap applies to the merged text. Evidence: test/record-document.test.mjs builds a fixture repository with buildLocal (record, two fragments, a record without notes, one without a ## Notes section) and reads it through record_document; it failed before the fix (commit 3164ad8). Next: verify on green CI after merge, then nerv:B-425-T01. 2026-12-15: opened; first step B-032-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### F-024
+
+**Live index, phase 1 (status)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: F-024-T01 to T08 closed; T08: #416 merged 2026-12-15 on green CI, docs/reviews/live-index/2026-12-15.md on main and linked from F-034 and the decision page.
+
+| | |
+|---|---|
+| **Issue** | Backlogs and the dashboard trail git by hours, bookkeeping PRs are 18% of the merges of 2026-11-26, parallel agents collide on IDs and cross-repository questions need nine fresh clones ([decision page](../decisions/live-index.md), "Problem"). Owner decision 2026-11-26 in chat: "2" (start the read-only live index, phase 1, steps S1 to S8) and "coordinator" (the coordinator owns the service). |
+| **Reproduce** | Read the [decision page](../decisions/live-index.md): its Problem section measures the lag and the bookkeeping; its "Steps, if approved" table lists S1 to S8. |
+| **Check** | A read-only index, its builder a project-harness tool, its service in this repository, rebuilt from git into a `node:sqlite` cache, polls the nine repositories and serves MCP read tools and a bricks screen (F-024-T01 to T05); NERV shows it through MCP surface cards, built by nerv (F-024-T06); the owner installs it under its own launchd job on the base holding NERV's coordinator role, today NERV-01 (F-024-T07); two weeks of measurements are reported to F-020 (F-024-T08). Git stays the only truth: the index never writes a record. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: F-024-T01 to T08 closed; T08: #416 merged 2026-12-15 on green CI, docs/reviews/live-index/2026-12-15.md on main and linked from F-034 and the decision page. 2026-12-15: F-024-T08 implemented (branch queue/co-1215, [#416](https://github.com/voidbrain/coordinator/pull/416)): [two weeks of measurements](../reviews/live-index/2026-12-15.md), input to the phase 2 decision in [F-034](../work/records/F-034.md) (F-020 closed 2026-12-02). Bookkeeping PRs 9.6% (target under 5%), "name PR" commits unchanged per PR, committed dashboard retired 12-05, ID collisions 22 in two weeks (target 0). 2026-12-02: owner direction (coordinator:B-006): "final solution will only have live index"; the committed dashboard files are interim, so phase 2 plans toward the live index replacing them. 2026-12-01: F-024-T07 closed: the owner ran the install page on NERV-01 (sections 4-6; the token sections were done 2026-11-27). The launchd job io.voidbrain.coordinator-index is running; `record_lookup` answers contract version 1 with no unknown repositories; the screen shows coordinator at ca9862b, the day's #155 merge, within the poll window. The cache was already warm from an install earlier the same day (snapshot 09:15), which is why the first bootstrap of the re-install raced the loaded job (error 5); the re-bootstrap at the owner's request restored it. Next: F-024-T08, two weeks of measurements from this install;  nerv:F-147-T02, the owner's chat check of the card, is now possible. 2026-11-27: F-024-T09 implemented: the cache has a `health` table (harness version from `.harness.json`, newest dated file in `docs/audits`, both at the commit of the repository's backlog rows; missing reads as unknown) beside the builder's tables, and the screen's Summary shows both; no builder change and no MCP change (contract `version` 1 as it was). Assumption, cheap to change: "audit date" is the newest date-named file in `docs/audits`, not the dashboard's full-audit and interval logic, which stays in the committed dashboard. 2026-11-27: F-024-T05 closed (#128 merged on green CI, main `9e9752a`). Next: F-024-T07, the owner's install on NERV-01 from [live-index-install.md](../live-index-install.md) sections 4 to 6, after nerv:F-147-T01; F-024-T09 (agent) is ready meanwhile. 2026-11-27: F-024-T04 merged on green CI (#127, main `59b2d0d`). F-024-T05 implemented: `serve` also answers a live screen at `http://127.0.0.1:7380/` (loopback only, never published), rendered from the cache at each request and reloading every 5 minutes: snapshot time, sources with their commits, per-repository open records and hours in open steps, the owner's turn, open work by repository and source problems, each item linked to its file at the commit. Assumptions, cheap to change: (1) "built with bricks components and tokens" is read as bricks' framework-free layer (tokens, base theme, foundations, read from the bricks checkout beside the coordinator's), because bricks' components are Angular and the service has no framework; (2) the screen shows the sections the cache holds; the solution order, agent runway, harness versions and audit dates stay in the committed dashboard (harness and audits: F-024-T09), and the page says so. The owner's page [live-index-install.md](../live-index-install.md) now has sections 4 to 6 (launchd job, MCP check, screen) for F-024-T07; the token sections were done on NERV-01 on 2026-11-27 (all nine answered 200). Next: F-024-T07 (owner), after nerv:F-147-T01. 2026-11-27: F-024-T03 closed (#125 merged on green CI, main `e447d47`). F-024-T04 implemented: `serve` answers three MCP read tools, `record_lookup`, `waiting_on_me` and `blocked_by`, over streamable HTTP at `http://127.0.0.1:7380/mcp` (loopback only, stateless, a foreign Origin refused, every tool `readOnlyHint`); each row names its file, commit and GitHub link at that commit, and unreadable repositories are listed as unknown. The contract is in [docs/SOLUTION.md](../SOLUTION.md#live-index-contract), the interface nerv:F-147-T01 reads. On the nine local checkouts `waiting_on_me` answered 36 owner steps (about 17 KB), so NERV reads `structuredContent` (its text results are capped at 8000 characters; noted in the contract for nerv:F-147-T01). Windows check (from T02's report): Windows refuses to rename over a file another handle holds open (SQLite opens without delete sharing), so the read tools open the cache read-only for one answer and close it; a rebuild whose move lands during an answer fails, is logged, and the poller keeps the old ETags, so it is retried at the next poll (5 minutes). macOS and Linux replace an open file without error. Not run on Windows: CI is Ubuntu and the index is installed on NERV-01 (macOS). Assumption, cheap to change: loopback only, no authentication, so a client on another base cannot reach it. Next: F-024-T05 (screen and install page). Earlier evidence (2026-11-26 to the F-024-T03 implementation): [evidence archive](evidence-2026.md#f-024). PR / evidence: [decision page](../decisions/live-index.md); [evidence archive](evidence-2026.md#f-024); owner decision 2026-11-26 in chat ("2", "coordinator"); [#113](https://github.com/voidbrain/coordinator/pull/113); [#115](https://github.com/voidbrain/coordinator/pull/115); [#116](https://github.com/voidbrain/coordinator/pull/116); [#123](https://github.com/voidbrain/coordinator/pull/123); [#125](https://github.com/voidbrain/coordinator/pull/125); [#126](https://github.com/voidbrain/coordinator/pull/126); [#127](https://github.com/voidbrain/coordinator/pull/127); [#128](https://github.com/voidbrain/coordinator/pull/128); [#129](https://github.com/voidbrain/coordinator/pull/129); T07 close: [#156](https://github.com/voidbrain/coordinator/pull/156)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | nerv:F-016, nerv:F-132 |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### F-050
+
+**🧊 Blocks joins the solution**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: #404 merged 2026-12-14 on green CI; npm run check:solution (--remote) passes on main, 12 sources, 0 problems (2026-12-16).
+
+| | |
+|---|---|
+| **Issue** | Owner on grover:F-008-T09 (chat, 2026-12-14): "a. you create blocks". voidbrain/blocks exists (MIT, harness 14.2.1) with its first package @voidbrain/web-push (blocks:F-001, voidbrain/blocks#1), imported by NERV (nerv:F-230) and Grover (grover:F-008-T07). The manifest and DOMAINS.md did not list it. |
+| **Reproduce** | .solution.json had no blocks repository or logic shared asset; DOMAINS.md said blocks is created with its first package. |
+| **Check** | .solution.json lists blocks (🧊 Blocks, skips of Bricks and Gauntlet with reasons) and the logic shared asset @voidbrain/web-push; DOMAINS.md has the 🧊 blocks section and the Web Push shared-domain row; npm run check:solution passes. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: #404 merged 2026-12-14 on green CI; npm run check:solution (--remote) passes on main, 12 sources, 0 problems (2026-12-16). 2026-12-14: Merge; the owner fast-forwards the Coordinator checkout and restarts its service.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-057
+
+**Reconcile Harness 14.5.2 -> 14.8.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-16: #433 merged 2026-12-16 on green CI (run 49694144054); check:freshness on main b6ed4ab: template v14.8.1, copied files match.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.8.1 (2026-12-16) is out; this repository is on 14.5.2. Between them: 14.5.3/14.5.4 read git and gh answers over 1 MiB (B-188), 14.6.0 note fragments and style entries (B-189), 14.6.1 gate rerun (B-191), 14.7.0 a newer PR push cancels its older CI run (F-149-T02), 14.8.0 new.mjs record takes the live index's reserved number (F-150-T01), records-json.md split out (F-148), 14.8.1 a refused note leaves only its record out of the index (B-195) |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted files to reconcile |
+| **Check** | check-harness --strict matches v14.8.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-16: #433 merged 2026-12-16 on green CI (run 49694144054); check:freshness on main b6ed4ab: template v14.8.1, copied files match. 2026-12-16: opened; first step F-057-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
 
 </details>
 

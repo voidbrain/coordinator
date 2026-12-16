@@ -4,10 +4,11 @@
   "parent": "B-032",
   "title": "record_document rewrites relative links inside note fragments and names skipped note files",
   "goal": "Note fragments read through record_document keep working links and no note file is dropped silently",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A relative link inside a note fragment is rewritten from the note's folder to the record's, as the harness's relocateLinks does, with a test",
-    "A misnamed or empty file in docs/work/notes/<ID>/ is named in the answer's unknown list instead of being skipped silently, with a test"
+    "A misnamed or empty file in docs/work/notes/<ID>/ is named in the answer's unknown list instead of being skipped silently, with a test",
+    "2026-12-16, closed (night sweep): #429 merged 2026-12-15 on green CI (test/record-document.test.mjs link relocation and unknown-list tests; expectations changed deliberately in #433, B-195, noted on B-032); the live service runs main b6ed4ab since 2026-12-16 01:45Z"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. No actual: this sweep session cannot tell when the step started. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

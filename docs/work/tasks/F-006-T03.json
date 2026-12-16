@@ -4,10 +4,11 @@
   "parent": "F-006",
   "title": "Update Grover's rows: context.probeKind sent, its own notice path built",
   "goal": "SOLUTION.md's alert contract says what Grover now sends and how it reaches the owner when NERV stops reading",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Follow-up of 🪴 Grover:F-008-T05 and F-008-T06 (Grover#140; the alert contract's record F-018 is closed, and F-006 owns the grover_alerts contract): Grover's probe alerts carry context.probeKind (the fixture is Grover's docs/contracts/grover-alerts.json), and the hub watches NERV's reads (nerv-watch.ts): a banner and notices from its own client; Web Push with the app closed is Grover:F-008-T07. 𖣂 NERV:F-122-T07 (nerv#1649) reads the field.",
-    "Check: in docs/SOLUTION.md \"How the producers map\" the grover context row reads { roomId, potId, probeKind } (probeKind on probe alerts, overview as NERV's fallback); \"Differences\" row 8 says Grover sends it; the \"Heartbeat and producer fallback\" grover row names the built path (client banner and system notification while the client runs, Web Push in Grover:F-008-T07); the producers' rows are unchanged otherwise"
+    "Check: in docs/SOLUTION.md \"How the producers map\" the grover context row reads { roomId, potId, probeKind } (probeKind on probe alerts, overview as NERV's fallback); \"Differences\" row 8 says Grover sends it; the \"Heartbeat and producer fallback\" grover row names the built path (client banner and system notification while the client runs, Web Push in Grover:F-008-T07); the producers' rows are unchanged otherwise",
+    "2026-12-16, closed (night sweep): #408 merged 2026-12-14 on green CI; docs/SOLUTION.md on main has the grover context row { roomId, potId, probeKind } and Differences row 8 saying Grover sends it"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,16 +26,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: this sweep session cannot tell when the step started. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
     {
       "pr": 400,
       "note": "record"
+    },
+    {
+      "pr": 408,
+      "note": "implemented"
     }
   ],
   "areas": [

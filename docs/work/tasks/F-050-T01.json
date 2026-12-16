@@ -4,10 +4,11 @@
   "parent": "F-050",
   "title": "Add 🧊 Blocks to .solution.json and DOMAINS.md",
   "goal": "Add 🧊 Blocks to .solution.json and DOMAINS.md",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     ".solution.json lists blocks (🧊 Blocks, skips of Bricks and Gauntlet with reasons) and the logic shared asset @voidbrain/web-push; DOMAINS.md has the 🧊 blocks section and the Web Push shared-domain row; npm run check:solution passes.",
-    "2026-12-14, implemented: node tools/solution-add.mjs voidbrain/blocks --emoji=🧊 --skip=bricks (label Blocks); Gauntlet skip and the logic asset @voidbrain/web-push added; DOMAINS.md shared-assets row, 🧊 blocks section and Web Push row. Not in this change: blocks' place in docs/solution-order.json (the owner's order); NERV codingRepos entry (owner config, join checklist)"
+    "2026-12-14, implemented: node tools/solution-add.mjs voidbrain/blocks --emoji=🧊 --skip=bricks (label Blocks); Gauntlet skip and the logic asset @voidbrain/web-push added; DOMAINS.md shared-assets row, 🧊 blocks section and Web Push row. Not in this change: blocks' place in docs/solution-order.json (the owner's order); NERV codingRepos entry (owner config, join checklist)",
+    "2026-12-16, closed (night sweep): #404 merged 2026-12-14 on green CI; on main .solution.json lists blocks and @voidbrain/web-push, DOMAINS.md has the 🧊 blocks section, and npm run check:solution (--remote) passes with 12 sources, 0 problems (2026-12-16)"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,10 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.25
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. No actual: this sweep session cannot tell when the step started. Closed 2026-12-16.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [

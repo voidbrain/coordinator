@@ -370,3 +370,11 @@ Merge train #432: #429, #431, merged together from main and tested by one CI run
 PRs #414, #417, #419, #424, #427, #428, #432 merged on green CI. #414: F-055; #419: F-056; the rest are merge trains, logged above.
 
 Closed F-055 (F-055-T01) on its merged PR #414: the 14.5.2 reconcile is on main. Closed in the 14.8.1 reconcile (F-057), because `check:overlap` reads the two reconcile steps as alike.
+
+## 2026-12-16 — night sweep #434, main `b6ed4ab`
+
+#419 (records-only for F-056) names F-056-T01 to T04 as "recorded": they stay planned. F-056-T01 is the owner's decision, which waits until the Mosaico arrives (#421), and T02 to T04 depend on it. `check:freshness` warns about #419 until it leaves the 14-day window (2026-12-29).
+
+Closed steps on merged PRs with green CI, flake history read (the branch CI failures of 2026-12-14 to 12-16 are the record-naming check, plus the B-032 tests on the 14.8.0 reconcile branch, fixed in 14.8.1 by #433; no test failed on main): B-031-T01 (#418), B-032-T01 (#423), B-032-T02 (#429), F-006-T03 (#408), F-024-T08 (#416), F-034-T01 (#426), F-034-T05 (#430), F-050-T01 (#404), F-057-T01 (#433). Closed records: B-032, F-024, F-050, F-057. B-033-T01 (#431) stays implemented: 0 `.next` copies at 01:47Z, but its Check reads the live folder a day after the release (2026-12-15 23:24Z).
+
+Removed merged, clean worktrees and their branches: queue/xb-1215, docs/domains-spares-bom-contract, chore/harness-14.2.2, queue/cp-1215; the remote branch review/pr246 was already gone (stale tracking ref pruned).

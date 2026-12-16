@@ -1,0 +1,1 @@
+Night sweep: B-031-T01 closed. #418 merged on green CI; the live service runs main b6ed4ab since 2026-12-16 01:45Z, index-token is -rw-------, and /mcp, / and a wrong Bearer answer 401. Open: B-031-T02, the owner gives NERV and Claude Code the token (docs/live-index-install.md section 7).
