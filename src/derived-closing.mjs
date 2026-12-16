@@ -7,8 +7,11 @@
 import { DatabaseSync } from 'node:sqlite';
 
 const AGENT_WORK = new Set(['code', 'docs', 'research']);
-// A validation line that needs a person or a device is not automated acceptance.
-const MANUAL = /\b(owner|human|device|visual|manual|phone|screenshot|side-by-side|pointer)\b/i;
+// A validation or acceptance line that needs a person, a device or a look is not automated acceptance (review of
+// #435): leaning toward leaving a step open is fine, a sweep or a person closes it.
+const MANUAL =
+  /🧑|\b(owner|human|device|visual|manual|i?phone|ipad|android|pixel|real|screen|screenshots?|side-by-side|pointer|browser|mock|look|eyes?|by hand|hardware)\b/i;
+const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
 const plural = (n) => `${n} step${n === 1 ? '' : 's'}`;
@@ -48,8 +51,14 @@ export function closeStep(text, { id, prs, day: today }) {
   }
   if (data?.id !== id) return { skip: `the task file names ${data?.id}` };
   if (data.status !== 'implemented') return { skip: `status is ${data.status}` };
-  const validation = Array.isArray(data.validation) ? data.validation : [];
-  if (validation.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
+  // Review of #435: main must name exactly the PRs the cache judged, so a stale cache cannot close a step that main
+  // has since linked to another PR.
+  const named = Array.isArray(data.prs) ? data.prs.map((p) => p?.pr) : [];
+  const judged = prs.map((p) => p.number);
+  if (named.length !== new Set(named).size || named.length !== judged.length || judged.some((n) => !named.includes(n)))
+    return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
+  const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
+  if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
@@ -83,7 +92,7 @@ function body(closed, open, today) {
 
 /**
  * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
- * ({ head, readFile, findPr, openPr }; githubWriter below is the real one). Resolves to the PRs opened.
+ * ({ head, readFile, openBotPr, findPr, openPr }; githubWriter below is the real one). Resolves to the PRs opened.
  */
 export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
   const byRepo = Map.groupBy(closable(db), (s) => s.repo);
@@ -91,8 +100,14 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
   for (const s of sources) {
     const steps = byRepo.get(s.repo);
     if (!steps) continue;
-    const branch = `bot/close-steps-${day}`;
+    const branch = `${BOT}${day}`;
     try {
+      // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
+      const earlier = await github.openBotPr(s.ownerName);
+      if (earlier) {
+        log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
+        continue;
+      }
       if (await github.findPr(s.ownerName, branch)) continue;
       const parent = await github.head(s.ownerName, 'main');
       const closed = [];
@@ -155,6 +170,11 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
     readFile: async (ownerName, file, sha) => {
       const got = await call('GET', `repos/${ownerName}/contents/${path(file)}?ref=${sha}`, null, { missing: true });
       return got ? Buffer.from(got.content, 'base64').toString('utf8') : null;
+    },
+    openBotPr: async (ownerName) => {
+      const open = await call('GET', `repos/${ownerName}/pulls?state=open&per_page=100`);
+      const pr = open.find((p) => p.head?.ref?.startsWith(BOT));
+      return pr ? { number: pr.number, branch: pr.head.ref } : null;
     },
     findPr: async (ownerName, branch) => {
       const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);
