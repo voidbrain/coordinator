@@ -56,6 +56,10 @@
     {
       "pr": 435,
       "note": "implements; needs a fresh-context design review"
+    },
+    {
+      "pr": 437,
+      "note": "closing sweep 2026-12-16"
     }
   ]
 }
