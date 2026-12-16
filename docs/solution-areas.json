@@ -8,7 +8,7 @@
     { "ref": "project-harness:agent-speed", "note": "owner 2026-12-03: token and speed gains first; releases reconciled at once" },
     { "ref": "nerv:backlog-integration", "note": "owner: then the backlog integrations in NERV" },
     { "ref": "project-harness:templates-and-rules", "note": "owner 2026-12-09: \"11 before 10\": templates, generators and rules before the old dashboard migration; owner 2026-12-14: \"7 9 10 if they are not blocked\": before workshop and planning" },
-    { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: first, the Coordinator migration; owner 2026-12-10: moved after templates and rules (its S8 step waits until 15 Dec); 2026-12-14: left after workshop and planning, every open step waits on 15 Dec or the owner; owner 2026-12-16: \"move up all the areas where remaining hours are less than 10, if they are doable\" (agent-ready hours at least half of what is left)" },
+    { "ref": "coordinator:live-index-migration", "note": "owner 2026-12-03: Coordinator migration first; 2026-12-10: after templates and rules; 2026-12-16: \"move up all the areas where remaining hours are less than 10, if they are doable\"" },
     { "ref": "nerv:ci-and-tests", "note": "owner 2026-12-16: \"move up all the areas where remaining hours are less than 10, if they are doable\" (agent-ready hours at least half of what is left)" },
     { "ref": "blueprints:app", "note": "owner 2026-12-16: \"move up all the areas where remaining hours are less than 10, if they are doable\" (agent-ready hours at least half of what is left)" },
     { "ref": "grover:alerts", "note": "owner 2026-12-16: \"move up all the areas where remaining hours are less than 10, if they are doable\" (agent-ready hours at least half of what is left)" },

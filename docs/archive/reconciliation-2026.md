@@ -386,3 +386,7 @@ Docs only, owner in chat 2026-12-16 ("move up all the areas where remaining hour
 ## 2026-12-17 — Instructed reorder: the River first, then the Coding page
 
 Docs only, owner in chat 2026-12-17 ("complete all river tasks. after that all code page tasks"; "reorder now"), no coordinator record changes: [#443](https://github.com/voidbrain/coordinator/pull/443) pins first, in docs/solution-positions.json's now list, the open River steps (nerv:B-435, nerv:F-221, nerv:F-238, nerv:B-356-T01, nerv:B-368, nerv:B-434-T02, nerv:F-185-T33, nerv:F-181-T41/T46/T47, nerv:B-352-T02, bricks:B-074-T01, bricks:B-075-T01), then the open Coding page steps (nerv:F-174); the earlier pins follow unchanged.
+
+## 2026-12-17 — Area order readable again; maintenance area
+
+Docs only, owner in chat 2026-12-17 (pasted index problems): [#444](https://github.com/voidbrain/coordinator/pull/444) shortens item 9's note in docs/solution-areas.json to the 300-character limit (the index refused the whole area order since #441) and adds the maintenance area that coordinator:F-051-T01 to F-055-T01 name to docs/areas.json.

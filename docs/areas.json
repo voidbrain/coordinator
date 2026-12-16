@@ -19,6 +19,10 @@
     {
       "id": "solution-planning",
       "title": "Solution planning and project goals"
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance: harness reconciles and periodic upkeep"
     }
   ]
 }
