@@ -398,3 +398,5 @@ Docs only, owner in chat 2026-12-17 ("complete all river tasks"; the night allow
 ## 2026-12-17 — merge train #446
 
 Merge train #446: #445, #442, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+Pin nerv:B-439 after the River steps (#447): owner 2026-12-17 "yes pin B-439 after river".
