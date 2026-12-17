@@ -4,10 +4,11 @@
   "parent": "B-036",
   "title": "Failing test, then write the PR number into each step's prs after opening the PR",
   "goal": "Failing test, then write the PR number into each step's prs after opening the PR",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A failing test first: after opening the PR, the bot writes {pr: N, note: derived closing <date>} into each closed step's prs field on its branch and pushes, so check:pr-record passes on the bot PR's first CI run",
-    "2026-12-16, implemented (queue X1C, branch queue/x1c-1216): failing test committed first (fc9c780); after openPr, dailyBotPrs adds {pr: N, note: 'derived closing <day>'} to each closed step's prs and calls the client's new pushFiles, which commits on the bot branch's head and moves the ref with force: false. The test fake gained a recording pushFiles, since the client interface grew by that call (no existing expectation changed)"
+    "2026-12-16, implemented (queue X1C, branch queue/x1c-1216): failing test committed first (fc9c780); after openPr, dailyBotPrs adds {pr: N, note: 'derived closing <day>'} to each closed step's prs and calls the client's new pushFiles, which commits on the bot branch's head and moves the ref with force: false. The test fake gained a recording pushFiles, since the client interface grew by that call (no existing expectation changed)",
+    "2026-12-17, closed (derived closing, F-034-T02): #438 merged 2026-12-16 and #439 merged 2026-12-16, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -39,6 +40,10 @@
     {
       "pr": 439,
       "note": "implements (queue X1C)"
+    },
+    {
+      "pr": 442,
+      "note": "derived closing 2026-12-17"
     }
   ],
   "areas": [
