@@ -394,3 +394,7 @@ Docs only, owner in chat 2026-12-17 (pasted index problems): [#444](https://gith
 ## 2026-12-17 — River pins: the Bricks pool and card fixes, the stuck card and the night card
 
 Docs only, owner in chat 2026-12-17 ("complete all river tasks"; the night allow card): [#445](https://github.com/voidbrain/coordinator/pull/445) pins bricks:B-076-T01 and B-077-T01 (found by nerv#1878 and #1879), nerv:B-435-T04 (the stuck card) and nerv:F-185-T35 (the global night allow card) after bricks:B-075-T01, with the River steps.
+
+## 2026-12-17 — merge train #446
+
+Merge train #446: #445, #442, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
