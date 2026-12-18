@@ -403,3 +403,4 @@ Pin nerv:B-439 after the River steps (#447): owner 2026-12-17 "yes pin B-439 aft
 Pin nerv:B-364-T03 and nerv:B-441 above the River (#447): owner 2026-12-17 "nerv:B-441 ok if solves".
 Pin nerv:F-239-T01 first (#448): owner 2026-12-18 "F-239 top, F-087 no".
 Pin nerv:B-437-T01 after F-239-T01 (#449): API queue jobs cannot report progress; queues A and B on claude-sdk since owner 2026-12-18.
+Pin nerv:F-240-T01 first, above nerv:F-239-T01 (#PR): owner 2026-12-18 "ok" (F-240: steps awaiting verification are verified automatically).
