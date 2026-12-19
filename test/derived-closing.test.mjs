@@ -486,6 +486,134 @@ test('B-036: after opening the PR, the bot names it in each closed step’s prs 
   assert.ok(push.files.every((f) => f.content.endsWith('}\n')));
 });
 
+const ARGS = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-17' };
+
+test('B-037: a later poll names its number in an open bot PR whose steps lack it, and says so', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  gh.openBotPr = async (o) => (o === 'example/alpha' ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null);
+  const closed = closeStep(task('F-001-T01'), { ...ARGS, day: '2026-12-15' }).content;
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', closed);
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02')); // left open by the bot: untouched
+  const pushed = [];
+  gh.pushFiles = async (input) => pushed.push(input);
+  const lines = [];
+  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.equal(pushed.length, 1);
+  assert.equal(pushed[0].branch, 'bot/close-steps-2026-12-15');
+  assert.equal(pushed[0].parent, await gh.head('example/alpha', 'bot/close-steps-2026-12-15'));
+  assert.deepEqual(
+    pushed[0].files.map((f) => f.path),
+    ['docs/work/tasks/F-001-T01.json'],
+  );
+  assert.ok(JSON.parse(pushed[0].files[0].content).prs.some((p) => p.pr === 98));
+  assert.ok(lines.some((l) => /alpha: .*#98/.test(l)));
+  // Already named: the next poll pushes nothing.
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', pushed[0].files[0].content);
+  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-17', log: () => {} });
+  assert.equal(pushed.length, 1);
+});
+
+test('B-037: the failure log names the bot PR when the second push throws after it opened', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  gh.pushFiles = async () => Promise.reject(Error('HTTP 502'));
+  const lines = [];
+  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  assert.ok(
+    lines.some((l) => /alpha: derived closing failed/.test(l) && /#101/.test(l) && /HTTP 502/.test(l)),
+    lines.join('\n'),
+  );
+});
+
+test('B-037: pushFiles gets the commit openPr made as its expected parent', async (t) => {
+  const db = cache(t);
+  const gh = fakeGitHub();
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
+  const openPr = gh.openPr;
+  gh.openPr = async (input) => ({ ...(await openPr(input)), commit: 'k'.repeat(40) });
+  const pushed = [];
+  gh.pushFiles = async (input) => pushed.push(input);
+  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} });
+  assert.equal(pushed[0].parent, 'k'.repeat(40));
+});
+
+test('B-037: the writer returns the commit openPr made and pushes on that parent, not on a re-read head', async () => {
+  const sent = [];
+  const replies = {
+    'GET repos/example/alpha/git/ref/heads/bot/close-steps-2026-12-16': { object: { sha: 'm'.repeat(40) } },
+    [`GET repos/example/alpha/git/commits/${'h'.repeat(40)}`]: { tree: { sha: 'b'.repeat(40) } },
+    'POST repos/example/alpha/git/trees': { sha: 't'.repeat(40) },
+    'POST repos/example/alpha/git/commits': { sha: 'n'.repeat(40) },
+    'POST repos/example/alpha/git/refs': {},
+    'POST repos/example/alpha/pulls': { number: 41, html_url: 'https://example.invalid/pull/41' },
+    'PATCH repos/example/alpha/git/refs/heads/bot/close-steps-2026-12-16': { object: { sha: 'n'.repeat(40) } },
+  };
+  const fetch = async (url, init = {}) => {
+    const key = `${init.method ?? 'GET'} ${url.replace('https://api.github.com/', '')}`;
+    sent.push({ key, init });
+    return key in replies ? new Response(JSON.stringify(replies[key])) : new Response('{}', { status: 500 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  const files = [{ path: 'docs/work/tasks/F-001-T01.json', content: '{}\n' }];
+  const opened = await gh.openPr({
+    ownerName: 'example/alpha',
+    parent: 'h'.repeat(40),
+    base: 'main',
+    branch: 'bot/close-steps-2026-12-16',
+    title: 'T',
+    body: 'B',
+    message: 'M',
+    files,
+  });
+  assert.equal(opened.commit, 'n'.repeat(40));
+  replies[`GET repos/example/alpha/git/commits/${'n'.repeat(40)}`] = { tree: { sha: 'b'.repeat(40) } };
+  await gh.pushFiles({
+    ownerName: 'example/alpha',
+    branch: 'bot/close-steps-2026-12-16',
+    parent: opened.commit,
+    message: 'records: name #41',
+    files,
+  });
+  const commits = sent.filter((s) => s.key === 'POST repos/example/alpha/git/commits');
+  assert.deepEqual(JSON.parse(commits[1].init.body).parents, ['n'.repeat(40)]);
+});
+
+test('B-037: the kept-note variant "(closing sweep #N): kept implemented" is matched', () => {
+  const kept = '2026-12-16 (closing sweep #12): kept implemented: #7 merged on green CI, but the invented check fails';
+  assert.match(
+    closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', kept] }), ARGS).skip,
+    /kept implemented on 2026-12-16/,
+  );
+});
+
+test('B-037: "live checkout" is not a live check', () => {
+  const acceptance = ['Invented acceptance', 'The invented live checkout stays on main'];
+  assert.ok(closeStep(task('F-001-T01', { acceptance }), ARGS).content);
+});
+
+test('B-037: a later measure or live check in validation leaves the step open too', () => {
+  const later = closeStep(task('F-001-T01', { validation: ['npm test', 'Measured 3 days after 1.2.0'] }), ARGS);
+  assert.match(later.skip, /later measure/);
+  const live = closeStep(task('F-001-T01', { validation: ['npm test', 'A live rerun shows the invented fix'] }), ARGS);
+  assert.match(live.skip, /live check/);
+});
+
+test('B-037: a PR merged later on the same UTC day as a kept note counts', () => {
+  const kept = '2026-12-16, kept implemented (closing sweep): #7 merged on green CI, but the invented check fails';
+  const acceptance = ['Invented acceptance', kept];
+  const prs = [
+    { number: 7, merged_at: '2026-12-14T10:00:00Z' },
+    { number: 21, merged_at: '2026-12-16T18:00:00Z' },
+  ];
+  const named = [7, 21].map((n) => ({ pr: n, note: 'implements' }));
+  assert.ok(closeStep(task('F-001-T01', { acceptance, prs: named }), { ...ARGS, prs }).content);
+  // The PR the note names, merged that day, does not.
+  const same = [{ number: 7, merged_at: '2026-12-16T08:00:00Z' }];
+  assert.match(closeStep(task('F-001-T01', { acceptance }), { ...ARGS, prs: same }).skip, /kept implemented/);
+});
+
 test('B-036: the GitHub writer pushes a commit on top of the bot branch, never forced', async () => {
   const sent = [];
   const replies = {
