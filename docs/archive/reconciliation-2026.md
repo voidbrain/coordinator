@@ -405,3 +405,4 @@ Pin nerv:F-239-T01 first (#448): owner 2026-12-18 "F-239 top, F-087 no".
 Pin nerv:B-437-T01 after F-239-T01 (#449): API queue jobs cannot report progress; queues A and B on claude-sdk since owner 2026-12-18.
 Pin nerv:F-240-T01 first, above nerv:F-239-T01 (#450): owner 2026-12-18 "ok" (F-240: steps awaiting verification are verified automatically).
 Pin nerv:F-178-T18 first, above nerv:F-240-T01 (#452): owner 2026-12-19 "move NERV:F-178-T18 top" (NERV may pin Bricks to a next build).
+- Pin nerv:B-441-T06 first, above nerv:F-178-T18 (#453): owner 2026-12-19 "NERV:B-441-T06 move up yes"; the River shows each queue's state and wait reason.
