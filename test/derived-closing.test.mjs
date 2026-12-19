@@ -309,7 +309,7 @@ test('the GitHub writer commits every file on the parent in one commit, then ope
     message: 'records: close 1 step',
     files: [{ path: 'docs/work/tasks/F-001-T01.json', content: '{}\n' }],
   });
-  assert.deepEqual(opened, { number: 41, url: 'https://example.invalid/pull/41' });
+  assert.deepEqual(opened, { number: 41, url: 'https://example.invalid/pull/41', commit: 'n'.repeat(40) });
   const writes = sent.filter((s) => s.init.method === 'POST');
   assert.deepEqual(
     writes.map((s) => s.key),
@@ -633,6 +633,7 @@ test('B-036: the GitHub writer pushes a commit on top of the bot branch, never f
   await gh.pushFiles({
     ownerName: 'example/alpha',
     branch: 'bot/close-steps-2026-12-16',
+    parent: 'h'.repeat(40),
     message: 'records: name #41',
     files: [{ path: 'docs/work/tasks/F-001-T01.json', content: '{}\n' }],
   });
