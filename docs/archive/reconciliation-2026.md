@@ -408,3 +408,7 @@ Pin nerv:F-178-T18 first, above nerv:F-240-T01 (#452): owner 2026-12-19 "move NE
 - Pin nerv:B-441-T06 first, above nerv:F-178-T18 (#453): owner 2026-12-19 "NERV:B-441-T06 move up yes"; the River shows each queue's state and wait reason.
 - Pin nerv:B-459-T01, bricks:F-033-T40, nerv:F-181-T50, bricks:F-033-T42, nerv:F-241-T03 after nerv:B-441-T06 (#454): owner 2026-12-19 "y" (River groups A-C: CI flake, train CI segments, review state).
 - Idea added: HaloOS on the DJI Goggles 2, live video out (#455): owner 2026-12-20 in chat; awaiting the owner's decision, not adopted.
+
+## 2026-12-20 — Full audit, coordinator
+
+Full periodic audit at baseline `dd74f12` (all eight areas were stale since 2026-12-13, so `check:audits` with `audit.enforce` blocked open Coordinator PRs): [#PR_PLACEHOLDER](https://github.com/voidbrain/coordinator/pull/PR_PLACEHOLDER) adds [the dated report](../audits/2026-12-20-coordinator-full.md) and its scope manifest. 322/322 tests pass; both code-scanning alerts fixed, Dependabot 0, no secrets; B-031 loopback-auth fix verified live; no new confirmed defects and no new IDs — the five findings are report-only or already tracked (F-012 over budget, template-doc scripts, a closed-PR branch, B-031-T02, B-033-T01 live check). The audit freshness block on Coordinator PRs is lifted on merge.
