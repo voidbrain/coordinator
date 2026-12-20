@@ -7,7 +7,8 @@ looking closer: "but doing our custom firmware is still interesting. any startin
 
 **State: an idea and research spike awaiting the owner's decision, not adopted.** Nothing moves in the queue; the
 steps below are proposed, and the recon in the spike is legitimate interoperability work on hardware the owner owns
-(DJI Goggles 2), not a commitment to build or ship anything.
+(DJI Goggles 2), not a commitment to build or ship anything. This amendment is
+[#456](https://github.com/voidbrain/coordinator/pull/456).
 
 ## The three apps the owner looked at (2026-12-20)
 
