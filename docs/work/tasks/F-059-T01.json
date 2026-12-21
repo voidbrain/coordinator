@@ -23,7 +23,7 @@
   "acceptance": [
     "A page under docs/acceptance/ with the exact clicks and fields to create a GitHub App on the voidbrain account (Contents and Pull requests: read and write; Metadata: read), install it on the repositories the bot writes to, and where to store its private key on this Mac (never in Git), with the expected result; F-059-T02 links it as its ownerLink",
     "2026-12-21, set ready (lane triage, records PR #476): no prerequisites, no owner question or pending review; a docs page only. Resources and validation corrected: they were copied from F-056 (docs/ideas/mosaico.md, \"The decision is recorded on F-056\")",
-    "2026-12-21, implemented in #PRNUM: docs/acceptance/bot-github-app.md, the owner page for F-059-T02: create the App (Contents and Pull requests: read and write, Metadata read, webhook off, only on this account), its private key to ~/.coordinator-index/github-app.pem (mode 600, never in Git), install it on the twelve repositories the live index reads, the App and installation IDs in ~/.coordinator-index/github-app.json, and a gh api check of its permissions; F-059-T02 links it as its ownerLink"
+    "2026-12-21, implemented in #477: docs/acceptance/bot-github-app.md, the owner page for F-059-T02: create the App (Contents and Pull requests: read and write, Metadata read, webhook off, only on this account), its private key to ~/.coordinator-index/github-app.pem (mode 600, never in Git), install it on the twelve repositories the live index reads, the App and installation IDs in ~/.coordinator-index/github-app.json, and a gh api check of its permissions; F-059-T02 links it as its ownerLink"
   ],
   "dependsOn": [],
   "effort": {
@@ -37,6 +37,10 @@
     {
       "pr": 476,
       "note": "set ready"
+    },
+    {
+      "pr": 477,
+      "note": "implemented"
     }
   ],
   "category": "docs",
