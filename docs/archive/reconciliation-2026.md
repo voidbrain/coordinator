@@ -438,4 +438,4 @@ Merge train #463: #461, #462, merged together from main and tested by one CI run
 
 ## 2026-12-21 — Coordinator lane triage (records only)
 
-#PRNUM. Main CI green at 7f70808. Closed F-039 (F-039-T04): the cross-project audit and gap review ran on their own due date (2026-12-20), #462 merged on green CI; the record's closing condition was met. Kept implemented: B-033-T01, two `.next` copies from the 11:13Z and 13:31Z service restarts, neither a day old. B-037-T01 left planned: coding-job draft #451 (green CI) holds its work and waits for a review. The other open steps wait on the owner or on component steps.
+[#468](https://github.com/voidbrain/coordinator/pull/468). Main CI green at 7f70808. Closed F-039 (F-039-T04): the cross-project audit and gap review ran on their own due date (2026-12-20), #462 merged on green CI; the record's closing condition was met. Kept implemented: B-033-T01, two `.next` copies from the 11:13Z and 13:31Z service restarts, neither a day old. B-037-T01 left planned: coding-job draft #451 (green CI) holds its work and waits for a review. The other open steps wait on the owner or on component steps.
