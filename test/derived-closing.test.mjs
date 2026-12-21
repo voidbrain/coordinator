@@ -614,6 +614,13 @@ test('B-037: a PR merged later on the same UTC day as a kept note counts', () =>
   assert.match(closeStep(task('F-001-T01', { acceptance }), { ...ARGS, prs: same }).skip, /kept implemented/);
 });
 
+test('B-038: the sweep number in "(closing sweep #N)" is not a PR the note names', () => {
+  const kept = '2026-12-16 (closing sweep #12): kept implemented: the invented check fails';
+  const acceptance = ['Invented acceptance', kept];
+  const same = [{ number: 7, merged_at: '2026-12-16T08:00:00Z' }];
+  assert.match(closeStep(task('F-001-T01', { acceptance }), { ...ARGS, prs: same }).skip, /kept implemented/);
+});
+
 test('B-036: the GitHub writer pushes a commit on top of the bot branch, never forced', async () => {
   const sent = [];
   const replies = {
