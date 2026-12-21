@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "B-040-T01",
+  "parent": "B-040",
+  "title": "Name the twelve repositories in live-index-install sections 1 and 8",
+  "goal": "Name the twelve repositories in live-index-install sections 1 and 8",
+  "status": "ready",
+  "acceptance": [
+    "docs/live-index-install.md names the twelve repositories the live index reads (coordinator, nerv, gauntlet-protocol, project-harness, FPVBuddy, Grover, openbando, hobo, bricks, Clay, Blueprints, blocks): section 1 step 3, the section 3 check loop and its expected line count, the section 6 Sources row count, and section 8 step 3; each says a repository added to .solution.json is added to the token too",
+    "2026-12-21, set ready (opened in #477): no prerequisites, no owner question; documentation only. Section 1 says nine too, and section 8 points to it, so both are in scope"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/live-index-install.md",
+    "docs/work/records/B-040.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 477,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

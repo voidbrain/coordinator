@@ -34,5 +34,6 @@
     "ownerKind": "procedure"
   },
   "prs": [],
-  "category": "owner-check"
+  "category": "owner-check",
+  "ownerLink": "docs/acceptance/bot-github-app.md"
 }
