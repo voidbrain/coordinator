@@ -1,0 +1,1 @@
+Reconcile sweep 2026-12-21: #419 only opened F-056-T01 to F-056-T04 (records), so they stay planned. T01 waits for the Mosaico device to arrive (owner 2026-12-15); T02 to T04 are device and hardware steps after it.

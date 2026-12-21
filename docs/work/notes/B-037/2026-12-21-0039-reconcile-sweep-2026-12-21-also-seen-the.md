@@ -1,0 +1,1 @@
+Reconcile sweep 2026-12-21, also seen: the service log of 2026-12-19 08:48Z leaves B-035-T01 open as "its acceptance is a later measure", because its acceptance quotes the phrases it matches ('a week after', 'Success,'). For the B-037-T01 tightening to consider; draft coding PR #451 is open for B-037-T01.
