@@ -6,8 +6,9 @@
   "goal": "Failing test, then ignore the sweep number when reading the PRs a kept note names",
   "status": "implemented",
   "acceptance": [
-    "A failing test first: closeStep with the note \"2026-12-16 (closing sweep #12): kept implemented: …\" naming no step PR and the step PR #7 merged 2026-12-16T08:00Z leaves the step open (kept implemented); then src/derived-closing.mjs strips \"(closing sweep #N)\" before looking for the PR numbers the note names",
-    "2026-12-21, implemented: the failing test (B-038 in test/derived-closing.test.mjs, the reviewer's reproduction) committed first, then closeStep strips \"(closing sweep #N)\" from the kept note before the same-day check looks for PR numbers; npm test 331/331, prettier and eslint clean on the changed files"
+    "A failing test first: closeStep with the note \"2026-12-16 (closing sweep #12): kept implemented: …\" naming no step PR and the step PR #7 merged 2026-12-16T08:00Z leaves the step open (kept implemented); then src/derived-closing.mjs strips \"(closing sweep #N)\" before looking for the PR numbers the note names; and when the step lists the sweep PR N itself (PRs 275 and 278 merged on the note's day, note \"(closing sweep #278)\"), PR N never counts as merged since the note: the step stays open",
+    "2026-12-21, implemented: the failing test (B-038 in test/derived-closing.test.mjs, the reviewer's reproduction) committed first, then closeStep strips \"(closing sweep #N)\" from the kept note before the same-day check looks for PR numbers; npm test 331/331, prettier and eslint clean on the changed files",
+    "2026-12-21, review of #472 at 3ee9f83 (CHANGES): the strip let the sweep PR count as merged since the note. Failing test first (B-038 sweep PR case), then since() excludes PR N and strips \"(closing sweep #N)\" only for the names-other-PRs test; derived-closing tests 27/27; npm test 331/332, the one failure an unrelated teardown ENOTEMPTY in test/stale-copies.test.mjs:122 that passed 3 of 3 runs alone"
   ],
   "dependsOn": [],
   "resources": [
