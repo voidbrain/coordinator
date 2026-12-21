@@ -4,10 +4,11 @@
   "parent": "F-058",
   "title": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
   "goal": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "node tools/check-harness.mjs --strict matches v14.9.0; check:fast, npm test and CI green",
-    "2026-12-21, implemented in #458: 14.8.1 -> 14.9.0; check-harness --strict matches v14.9.0. Copied byte for byte from the tag: tools/merge-when-green.mjs (records-only trains first, F-159-T01; fork PRs never join, --no-join, B-199-T01), tools/work-items.mjs (B-196-T01, B-197-T01), tools/rule-load.mjs (F-149-T04), docs/agents/architecture-review.md, audit.md, audit-findings.md, audit-outputs.md, parallel-work.md, parallel-work-landing.md, parallel-work-queues.md, parallel-work-tasks.md and session-start.md. Adapted by three-way merge from the template diff, every project line kept: AGENTS.md (the worktree-sweep exception to the ask-first deletion rule, F-151-T01), docs/BACKLOG-RULES.md, docs/archive/README.md, docs/work/layout.json (the ledger's Closed row) and docs/backlog/closure.md, ledger-header.md, ordering.md, records.md, records-json.md, review.md, steps.md, step-fields.md (the F-154-T01 closing rule, tools with F-154-T02; the later-checks paragraph, F-152-T01). Skipped: the Angular files (check-conventions.mjs, angular.md; no Angular stack) and the solution CI records-only paths (CI here has no records-only skip). The adopt runs with the template backlog not empty: owner 2026-12-20, \"Full sweep, all repos but dont need to hurry and clog everything. can be distribuited.\" Maintenance review recorded. Review: fresh-context mechanical-reviewer, APPROVE at 554363c (verdict posted on #458)."
+    "2026-12-21, implemented in #458: 14.8.1 -> 14.9.0; check-harness --strict matches v14.9.0. Copied byte for byte from the tag: tools/merge-when-green.mjs (records-only trains first, F-159-T01; fork PRs never join, --no-join, B-199-T01), tools/work-items.mjs (B-196-T01, B-197-T01), tools/rule-load.mjs (F-149-T04), docs/agents/architecture-review.md, audit.md, audit-findings.md, audit-outputs.md, parallel-work.md, parallel-work-landing.md, parallel-work-queues.md, parallel-work-tasks.md and session-start.md. Adapted by three-way merge from the template diff, every project line kept: AGENTS.md (the worktree-sweep exception to the ask-first deletion rule, F-151-T01), docs/BACKLOG-RULES.md, docs/archive/README.md, docs/work/layout.json (the ledger's Closed row) and docs/backlog/closure.md, ledger-header.md, ordering.md, records.md, records-json.md, review.md, steps.md, step-fields.md (the F-154-T01 closing rule, tools with F-154-T02; the later-checks paragraph, F-152-T01). Skipped: the Angular files (check-conventions.mjs, angular.md; no Angular stack) and the solution CI records-only paths (CI here has no records-only skip). The adopt runs with the template backlog not empty: owner 2026-12-20, \"Full sweep, all repos but dont need to hurry and clog everything. can be distribuited.\" Maintenance review recorded. Review: fresh-context mechanical-reviewer, APPROVE at 554363c (verdict posted on #458).",
+    "Closed 2026-12-21 (closing sweep): #458 merged 00:46Z with every check green (CI run 50702151902), main CI green on every run since (50703092080 onward); check-harness --strict matches v14.9.0 on main 1b695693."
   ],
   "dependsOn": [],
   "resources": [
@@ -35,6 +36,10 @@
     {
       "pr": 458,
       "note": "recorded"
+    },
+    {
+      "pr": 461,
+      "note": "closed"
     }
   ],
   "areas": [
