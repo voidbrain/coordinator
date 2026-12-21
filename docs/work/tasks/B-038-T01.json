@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-038-T01",
+  "parent": "B-038",
+  "title": "Failing test, then ignore the sweep number when reading the PRs a kept note names",
+  "goal": "Failing test, then ignore the sweep number when reading the PRs a kept note names",
+  "status": "ready",
+  "acceptance": [
+    "A failing test first: closeStep with the note \"2026-12-16 (closing sweep #12): kept implemented: …\" naming no step PR and the step PR #7 merged 2026-12-16T08:00Z leaves the step open (kept implemented); then src/derived-closing.mjs strips \"(closing sweep #N)\" before looking for the PR numbers the note names"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/derived-closing.mjs",
+    "test/derived-closing.test.mjs",
+    "docs/work/records/B-038.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}
