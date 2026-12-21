@@ -37,6 +37,10 @@
       "note": "owner 2026-12-21: approvals in Telegram show refused (nervous blocked by synchronous git, B-436-T05); right after the River"
     },
     {
+      "ref": "nerv:F-249",
+      "note": "owner 2026-12-21 (\"ok\"): Telegram notice levels right after B-436, before the code page: T01 list for the owner pick, then T02"
+    },
+    {
       "ref": "nerv:F-216",
       "note": "owner 2026-12-21: \"code page after river\": the job panel on /coding first (structured job timeline)"
     },
