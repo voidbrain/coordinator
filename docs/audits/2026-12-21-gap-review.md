@@ -1,0 +1,7 @@
+# Gap review, 2026-12-21
+
+Run with the [cross-project audit](2026-12-21-cross-project.md) of the same day (`coordinator:F-039-T04`), as [gap review](../agents/gap-review.md) says, on its own due date (2026-12-20, reported overdue). The live index's `gap_review` (`src/gap-review.mjs` through `read-tools.mjs answer`) on a file copy of the index cache with the index's clones, read only; the live index was not written.
+
+Index revisions: snapshot 2026-12-21 10:48 UTC; every repository at its `origin/main` commit after `git fetch`, except openbando one derived-closing merge behind (table in the [cross-project report](2026-12-21-cross-project.md), "Baseline"); `notServed` empty.
+
+24 findings, each read at its evidence on `main` and in the open PRs it points to, in the [cross-project report](2026-12-21-cross-project.md), "Gap review findings, checked": 1 prerequisite only in an open project-harness records PR; 12 waits on done work (1 fixed here); 3 shared-asset prompts, 2 already planned and 1 false positive; 8 text-heuristic needs, all false positives (5 match "blocks" as a verb or history sentences). The domain map was read by hand (no extraction candidate; the Blueprint parts row and the bricks version corrected), the three shared-asset checks were done by hand per component (bricks pins 0.33.0 to ^0.38.0, Gauntlet 0.11.1 in four repositories), and the owner's two requests of 2026-12-21 were added as cross-repository needs. Proposals: the cross-project report, "Proposals" (11, numbered for the owner).
