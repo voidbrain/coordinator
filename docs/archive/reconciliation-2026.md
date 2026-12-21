@@ -423,4 +423,4 @@ F-058-T01 ([#458](https://github.com/voidbrain/coordinator/pull/458)): reconcile
 
 ## 2026-12-21 — Closing sweep (records only)
 
-[#PRNUM](https://github.com/voidbrain/coordinator/pull/PRNUM). Main CI green on every merge since #458. Closed F-058 (F-058-T01): #458 merged on green CI (run 50702151902), `check-harness --strict` matches v14.9.0 on main 1b69569. Kept implemented: B-033-T01, a live check: after the 10:26Z service restart the live folder holds no `.next` copy; close at the next sweep if it still holds none a day on. F-034-T03 and F-056-T01..T04 stay open as recorded in #459.
+[#461](https://github.com/voidbrain/coordinator/pull/461). Main CI green on every merge since #458. Closed F-058 (F-058-T01): #458 merged on green CI (run 50702151902), `check-harness --strict` matches v14.9.0 on main 1b69569. Kept implemented: B-033-T01, a live check: after the 10:26Z service restart the live folder holds no `.next` copy; close at the next sweep if it still holds none a day on. F-034-T03 and F-056-T01..T04 stay open as recorded in #459.
