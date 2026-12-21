@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 0 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
@@ -2952,6 +2952,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-16 |
 | Verification | Live: the service log of 2026-12-19 08:48:26Z shows derived closing leaving B-033-T01 open ("a closing sweep kept implemented on 2026-12-16; no PR merged since") and B-035-T01 open as a later measure; reconcile sweep 2026-12-21 |
 | Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### F-058
+
+**Reconcile to Harness 14.9.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: #458 merged 2026-12-21 on green CI (run 50702151902), main CI green since; check-harness --strict matches v14.9.0.
+
+| | |
+|---|---|
+| **Issue** | The coordinator is on Harness 14.8.1; 14.8.2 and 14.9.0 are out (records-only merge trains, fork PRs never join a train, the F-154 closing rule, the audit-outputs move, the worktree-sweep exception to the ask-first deletion rule). The adopt runs although the template backlog is not empty: owner 2026-12-20, "Full sweep, all repos but dont need to hurry and clog everything. can be distribuited." |
+| **Reproduce** | node tools/check-harness.mjs on main: "Harness template v14.9.0 is out (this project is on v14.8.1)" |
+| **Check** | node tools/check-harness.mjs --strict matches v14.9.0; check:fast, npm test and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: #458 merged 2026-12-21 on green CI (run 50702151902), main CI green since; check-harness --strict matches v14.9.0. 2026-12-21: F-058-T01 implemented in #458; closes on its green merge. 2026-12-21: opened; first step F-058-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
 
 </details>
 
