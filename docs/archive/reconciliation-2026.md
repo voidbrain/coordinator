@@ -446,4 +446,4 @@ Merge train #471: #469, #470, merged together from main and tested by one CI run
 
 ## 2026-12-21 — Coordinator lane triage 2 (records only)
 
-#PRNUM. F-059-T01 set ready: no prerequisites, no owner question, a docs page only. B-039-T01 stays ready, not closed: #473 only recorded B-039, and NERV coding job #475 (green CI, open) holds the fix. F-006-T01 waits on grover:F-008-T03 and nerv:F-122-T02, F-012-T06 on nerv:F-130-T13, hobo:F-010-T02, grover:F-020-T07 and fpvbuddy:F-008-T06 (all planned on their main branches today); F-056-T02 on the owner's F-056-T01 and F-056-T04.
+[#476](https://github.com/voidbrain/coordinator/pull/476). F-059-T01 set ready: no prerequisites, no owner question, a docs page only. B-039-T01 stays ready, not closed: #473 only recorded B-039, and NERV coding job #475 (green CI, open) holds the fix. F-006-T01 waits on grover:F-008-T03 and nerv:F-122-T02, F-012-T06 on nerv:F-130-T13, hobo:F-010-T02, grover:F-020-T07 and fpvbuddy:F-008-T06 (all planned on their main branches today); F-056-T02 on the owner's F-056-T01 and F-056-T04.
