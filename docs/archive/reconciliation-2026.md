@@ -428,3 +428,7 @@ F-058-T01 ([#458](https://github.com/voidbrain/coordinator/pull/458)): reconcile
 ## 2026-12-21 — merge train #463
 
 Merge train #463: #461, #462, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — Sweep 2 (records only)
+
+#465. Main CI green since #461. F-034-T03 marked implemented: daily bot PRs open in every repository since 2026-12-16 (coordinator#436 first); the owner's ok stays open. F-056-T01 to T04 stay planned (#419, owner and device, above).
