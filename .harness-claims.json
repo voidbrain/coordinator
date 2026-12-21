@@ -1,1 +1,1 @@
-{"version":1,"fence":0,"claims":[]}
+{"version":1,"fence":1,"claims":[{"task":"B-038-T01","owner":"coord-lane","baseline":"7a174c8675d98cee04140f1deb35659381d4cd64","branch":"main","resources":["src/derived-closing.mjs","test/derived-closing.test.mjs","docs/work/records/B-038.md"],"profile":null,"fence":1,"leaseId":"d442100f-97bd-4bba-b8e6-5db305ad55fc","expires":1797869530869,"state":"active"}]}
