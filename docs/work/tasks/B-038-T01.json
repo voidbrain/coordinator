@@ -43,6 +43,10 @@
     {
       "pr": 472,
       "note": "implemented"
+    },
+    {
+      "pr": 474,
+      "note": "derived closing 2026-12-21"
     }
   ],
   "areas": [
