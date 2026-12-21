@@ -451,3 +451,7 @@ Merge train #471: #469, #470, merged together from main and tested by one CI run
 ## 2026-12-21 — B-039-T01 closed, B-040 opened (records in #477)
 
 [#477](https://github.com/voidbrain/coordinator/pull/477). B-039-T01 closed: #475 merged on green CI, main CI run 50851838414 green at cc7f8bf. B-040 opened (P3): live-index-install.md says nine repositories in sections 1 and 8, but the live index reads twelve; B-040-T01 ready (0.25 h, docs).
+
+## 2026-12-21 — merge train #478
+
+Merge train #478: #477, #474, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
