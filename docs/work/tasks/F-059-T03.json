@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The decision is recorded on F-056"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "id": "F-059-T03",
+  "parent": "F-059",
+  "title": "The daily bot opens its PRs as the GitHub App",
+  "goal": "The daily bot opens its PRs as the GitHub App",
+  "status": "planned",
+  "acceptance": [
+    "The bot mints an installation token from the App's key for each run and opens its PRs with it; a test with a fake GitHub client; the next daily PR in each repository shows the App as author; the owner's own credential is no longer used by the bot"
+  ],
+  "dependsOn": [
+    "F-059-T02"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "prs": [],
+  "category": "code"
+}
