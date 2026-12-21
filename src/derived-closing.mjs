@@ -15,7 +15,7 @@ const MANUAL =
 // proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
 const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
 const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
-const KEPT = /^(\d{4}-\d{2}-\d{2}), kept implemented\b/;
+const KEPT = /^(\d{4}-\d{2}-\d{2})(?:, | \(closing sweep #\d+\): )kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
@@ -64,16 +64,18 @@ export function closeStep(text, { id, prs, day: today }) {
     return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
   const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
   if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
-  const kept = lines
-    .map((v) => v.match(KEPT)?.[1])
-    .filter(Boolean)
+  const note = lines
+    .filter((v) => KEPT.test(v))
     .sort()
     .at(-1);
-  if (kept && prs.every((p) => day(p.merged_at) <= kept))
-    return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
-  const acceptance = Array.isArray(data.acceptance) ? data.acceptance : [];
-  if (acceptance.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
-  if (acceptance.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
+  const kept = note?.match(KEPT)[1];
+  // A note carries a date, not a time: a PR merged on that day counts only when the note names other PRs and not this one.
+  const since = (p) =>
+    day(p.merged_at) > kept ||
+    (day(p.merged_at) === kept && /#\d+/.test(note) && !new RegExp(`#${p.number}\\b`).test(note));
+  if (kept && !prs.some(since)) return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
+  if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
+  if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
@@ -123,11 +125,31 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
     const steps = byRepo.get(s.repo);
     if (!steps) continue;
     const branch = `${BOT}${day}`;
+    let pr;
     try {
       // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
       const earlier = await github.openBotPr(s.ownerName);
       if (earlier) {
         log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
+        // B-037: a second push that failed left its steps without the number; name it now.
+        const parent = await github.head(s.ownerName, earlier.branch);
+        const files = [];
+        for (const step of steps) {
+          const text = await github.readFile(s.ownerName, step.file, parent);
+          const data = text && JSON.parse(text);
+          if (data?.status === 'closed' && Array.isArray(data.prs) && !data.prs.some((p) => p?.pr === earlier.number))
+            files.push({ path: step.file, content: namePr(text, earlier.number, day) });
+        }
+        if (files.length) {
+          await github.pushFiles({
+            ownerName: s.ownerName,
+            branch: earlier.branch,
+            parent,
+            message: `records: name #${earlier.number} in the ${plural(files.length)} it closes`,
+            files,
+          });
+          log(`${s.repo}: named bot PR #${earlier.number} in ${plural(files.length)}`);
+        }
         continue;
       }
       if (await github.findPr(s.ownerName, branch)) continue;
@@ -147,7 +169,7 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
         continue;
       }
-      const pr = await github.openPr({
+      pr = await github.openPr({
         ownerName: s.ownerName,
         parent,
         base: 'main',
@@ -161,13 +183,14 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
       await github.pushFiles({
         ownerName: s.ownerName,
         branch,
+        parent: pr.commit,
         message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
         files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
       });
       log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
       opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
     } catch (e) {
-      log(`${s.repo}: derived closing failed: ${e.message}`);
+      log(`${s.repo}: derived closing failed${pr ? ` after opening bot PR #${pr.number}` : ''}: ${e.message}`);
     }
   }
   return opened;
@@ -223,11 +246,11 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
       const sha = await commit(ownerName, parent, message, files);
       await call('POST', `repos/${ownerName}/git/refs`, { ref: `refs/heads/${branch}`, sha });
       const pr = await call('POST', `repos/${ownerName}/pulls`, { title, head: branch, base, body: text });
-      return { number: pr.number, url: pr.html_url };
+      return { number: pr.number, url: pr.html_url, commit: sha };
     },
-    // B-036: one more commit on the bot branch's head; a moved branch fails rather than being overwritten.
-    pushFiles: async ({ ownerName, branch, message, files }) => {
-      const parent = (await call('GET', `repos/${ownerName}/git/ref/heads/${branch}`)).object.sha;
+    // B-036: one more commit on `parent`, the commit the caller last saw on the bot branch (B-037: not a re-read
+    // head); a moved branch fails the non-forced update rather than being overwritten.
+    pushFiles: async ({ ownerName, branch, parent, message, files }) => {
       const sha = await commit(ownerName, parent, message, files);
       await call('PATCH', `repos/${ownerName}/git/refs/heads/${branch}`, { sha, force: false });
     },
