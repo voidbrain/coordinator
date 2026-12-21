@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-21T11:00:00.000Z",
+  "baseline": "1b6956933e7d2fe3cadbf7f24846da4f72a659aa",
+  "report": "docs/audits/2026-12-21-cross-project.md",
+  "areas": {
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-21-cross-project.md: the gap review's 24 findings checked against the step files of the twelve repositories at their origin/main revisions and the open project-harness records PRs they point to; .harness.json audit, reviews and evaluations settings and audit manifests per repository; shared-package pins; the owner's two requests of 2026-12-21; 11 proposals",
+      "limits": "Text heuristics; open PRs read at their heads of 2026-12-21; check 6 tests and security settings not run."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-21-cross-project.md: DOMAINS read by hand (Blueprint parts row, bricks version corrected), SOLUTION version compatibility re-read, BACKUPS.md and CREDENTIALS.md row by row against the holders' main",
+      "limits": "Only the solution-level pages."
+    }
+  }
+}
