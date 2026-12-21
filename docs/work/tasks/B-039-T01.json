@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "B-039-T01",
+  "parent": "B-039",
+  "title": "Failing reproduction, then make the serve stale-copies test's cleanup robust",
+  "goal": "Failing reproduction, then make the serve stale-copies test's cleanup robust",
+  "status": "ready",
+  "acceptance": [
+    "A failing reproduction first: the serve stale-copies test fails its cleanup with ENOTEMPTY when run alongside the suite or under load (the run and its count recorded); then the cleanup cannot race (every process the serve child started has ended before the folder is removed, or the removal retries), and the full npm test passes in repeated runs; the test's B-033 assertions stay unchanged"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "test/stale-copies.test.mjs",
+    "docs/work/records/B-039.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}
