@@ -21,6 +21,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { removeStaleCopies } from '../src/live-index.mjs';
+import { removeTree } from './remove-tree.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const cli = resolve('src/cli.mjs');
@@ -119,7 +120,7 @@ test('serve removes leftover cache copies older than a day when it starts, and k
   t.after(async () => {
     child.kill('SIGKILL');
     await exited;
-    rmSync(root, { recursive: true, force: true });
+    await removeTree(root);
   });
   let stderr = '';
   child.stderr.on('data', (d) => (stderr += d));
