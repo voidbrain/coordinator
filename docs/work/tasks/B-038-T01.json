@@ -4,9 +4,10 @@
   "parent": "B-038",
   "title": "Failing test, then ignore the sweep number when reading the PRs a kept note names",
   "goal": "Failing test, then ignore the sweep number when reading the PRs a kept note names",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
-    "A failing test first: closeStep with the note \"2026-12-16 (closing sweep #12): kept implemented: …\" naming no step PR and the step PR #7 merged 2026-12-16T08:00Z leaves the step open (kept implemented); then src/derived-closing.mjs strips \"(closing sweep #N)\" before looking for the PR numbers the note names"
+    "A failing test first: closeStep with the note \"2026-12-16 (closing sweep #12): kept implemented: …\" naming no step PR and the step PR #7 merged 2026-12-16T08:00Z leaves the step open (kept implemented); then src/derived-closing.mjs strips \"(closing sweep #N)\" before looking for the PR numbers the note names",
+    "2026-12-21, implemented: the failing test (B-038 in test/derived-closing.test.mjs, the reviewer's reproduction) committed first, then closeStep strips \"(closing sweep #N)\" from the kept note before the same-day check looks for PR numbers; npm test 331/331, prettier and eslint clean on the changed files"
   ],
   "dependsOn": [],
   "resources": [
