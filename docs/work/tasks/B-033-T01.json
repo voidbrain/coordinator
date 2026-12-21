@@ -9,7 +9,8 @@
     "A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release.",
     "2026-12-16, kept implemented (closing sweep): #431 merged on green CI, but the live check fails: leftover index.sqlite.*.next files are still in the live folder (the acceptance says it holds none a day after the release). Removed from bot PR #436, which was closed",
     "2026-12-21, kept implemented (closing sweep): the live check fails again: ~/.coordinator-index holds index.sqlite.51b66ad5-….next from 2026-12-19 08:44Z, about 40 h old. Its rebuild was cut by the service restart at 08:45Z (index.log: serve restarted 08:45Z, 12:21Z and 12:36Z), so the worker's on-exit removal did not run; each later start came within a day, so the day-old cleanup at start skipped it, and the service has not restarted since 12:36Z. Next: read the folder again after the next service restart; if a copy older than a day survives that start, reopen the step",
-    "2026-12-21 10:45Z, kept implemented (closing sweep): live read after the service restart at 10:26:58Z: ~/.coordinator-index holds no .next file (the 2026-12-19 copy is gone). The acceptance is a live check, not automated: close at the next sweep if the folder still holds none a day on."
+    "2026-12-21 10:45Z, kept implemented (closing sweep): live read after the service restart at 10:26:58Z: ~/.coordinator-index holds no .next file (the 2026-12-19 copy is gone). The acceptance is a live check, not automated: close at the next sweep if the folder still holds none a day on.",
+    "2026-12-21 13:40Z, kept implemented (coordinator lane triage): ~/.coordinator-index holds two .next copies again, made at 11:13:41Z and 13:31:38Z, each a few seconds before a service restart (index.log: serve started 11:13:47Z and 13:31:42Z), so a restart that cuts a rebuild still leaves its copy; neither is a day old yet, so the day-old cleanup at start has not had its turn. Next: read the folder after the first service start past 2026-12-22 11:14Z; if the 11:13Z copy survives that start, reopen the step. Frequent restarts can keep a copy under a day old in the folder; whether the acceptance should then read \"none older than a day\" is for the step's next review."
   ],
   "dependsOn": [],
   "resources": [
@@ -53,6 +54,10 @@
     {
       "pr": 461,
       "note": "closing sweep 2026-12-21"
+    },
+    {
+      "pr": 468,
+      "note": "kept implemented (lane triage)"
     }
   ],
   "areas": [

@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 1 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
@@ -2988,6 +2988,42 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-21 |
 | Verification | Pending |
 | Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
+### F-039
+
+**The cross-project audit and gap review run on a cadence, come due like the other reviews, and run now**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: F-039-T04: the reviews ran on their own due date (2026-12-20), #462 merged 2026-12-21 on green CI; main CI green at 7f70808. Closed 2026-12-21.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-07 (𖣂 NERV session): "schedule procedures too". The cross-project audit and gap review (docs/agents/cross-project-audit.md, gap-review.md) last ran 2026-11-26 and have no interval, so nothing makes them due; in those eleven days 𖣂 NERV grew 13 step-card templates and twelve overlapping queue steps (nerv docs/entities.json). nerv docs/periodic-procedures.md lists them as "Periodic" with a wrong path (solution-gaps.md). |
+| **Reproduce** | See Issue. |
+| **Check** | `F-039-T01`: declared as a harness periodic review (`reviews.crossProject.days`, 7), so `check:freshness` and `project_health` report it due like the other reviews; `F-039-T02`: a run now, recorded with its findings as proposals to their owning repositories. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: F-039-T04: the reviews ran on their own due date (2026-12-20), #462 merged 2026-12-21 on green CI; main CI green at 7f70808. Closed 2026-12-21. 2026-12-07: F-039-T01 merged (#284); F-039-T02 ran both reviews ([report](../audits/2026-12-07-cross-project.md), [gap review](../audits/2026-12-07-gap-review.md)): 22 proposals to the owner, the index defect recorded as B-017. Close after the next due run comes up on its own. 2026-12-11: fresh-context review (main session, origin/main 174a810, full suite 221/221): F-039-T01 (#284) reviewed; stays open until its due run (2026-12-14) comes up on its own. Finding: project_health reads review folders and dates differently from check:freshness, recorded as B-026 (P3), [#351](https://github.com/voidbrain/coordinator/pull/351). 2026-12-13: F-039-T03 ran both reviews at the owner's request ("Gap review points too"), a day before the due date ([report](../audits/2026-12-13-cross-project.md), [gap review](../audits/2026-12-13-gap-review.md)): 24 gap findings checked, 17 proposals to the owner, the owner's four requests of 2026-12-13 added by hand. Because the owner asked for it, this run did not come up on its own: F-039 still waits for the next due run (2026-12-20). 2026-12-14 (coordinator queue sweep): F-039-T01 and F-039-T02 closed, their evidence holds at 78a1af1. The record stays open until the next due run (2026-12-20) comes up on its own. 2026-12-21: F-039-T04 ran both reviews on their own due date (2026-12-20, reported overdue by `check:freshness`), the first run that came up on its own ([report](../audits/2026-12-21-cross-project.md), [gap review](../audits/2026-12-21-gap-review.md)): 24 gap findings checked, 11 proposals to the owner, the owner's two requests of 2026-12-21 added by hand. The record's closing condition is met: close it with F-039-T04 in the next sweep. PR / evidence: [#282](https://github.com/voidbrain/coordinator/pull/282), [#286](https://github.com/voidbrain/coordinator/pull/286), [#364](https://github.com/voidbrain/coordinator/pull/364), [#462](https://github.com/voidbrain/coordinator/pull/462), [#468](https://github.com/voidbrain/coordinator/pull/468)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-07 |
+| Verification | Pending |
+| Reviewed | 2026-12-07 |
 
 </details>
 
