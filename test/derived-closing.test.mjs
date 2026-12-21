@@ -614,7 +614,7 @@ test('B-037: a PR merged later on the same UTC day as a kept note counts', () =>
   assert.match(closeStep(task('F-001-T01', { acceptance }), { ...ARGS, prs: same }).skip, /kept implemented/);
 });
 
-test('B-038: the sweep number in "(closing sweep #N)" is not a PR the note names', () => {
+test('B-038: the sweep number in "(closing sweep #N)" does not make a note name other PRs', () => {
   const kept = '2026-12-16 (closing sweep #12): kept implemented: the invented check fails';
   const acceptance = ['Invented acceptance', kept];
   const same = [{ number: 7, merged_at: '2026-12-16T08:00:00Z' }];
@@ -622,7 +622,8 @@ test('B-038: the sweep number in "(closing sweep #N)" is not a PR the note names
 });
 
 test('B-038: the sweep PR a kept note carries in "(closing sweep #N)" never counts as merged since the note', () => {
-  const kept = '2026-12-12 (closing sweep #278): kept implemented: #275 merged on green CI, but the invented check fails';
+  const kept =
+    '2026-12-12 (closing sweep #278): kept implemented: #275 merged on green CI, but the invented check fails';
   const acceptance = ['Invented acceptance', kept];
   const named = [
     { pr: 275, note: 'implements' },

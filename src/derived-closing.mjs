@@ -70,11 +70,14 @@ export function closeStep(text, { id, prs, day: today }) {
     .at(-1);
   const kept = note?.match(KEPT)[1];
   // A note carries a date, not a time: a PR merged on that day counts only when the note names other PRs and not this one.
-  // B-038: the sweep's own number in "(closing sweep #N)" is not a PR the note names.
+  // B-038: "(closing sweep #N)" names the sweep's own PR, which the step may list: it never counts as merged since the
+  // note, and it does not make the note name other PRs.
+  const sweep = Number(note?.match(/\(closing sweep #(\d+)\)/)?.[1]);
   const names = note?.replace(/\(closing sweep #\d+\)/g, '');
   const since = (p) =>
-    day(p.merged_at) > kept ||
-    (day(p.merged_at) === kept && /#\d+/.test(names) && !new RegExp(`#${p.number}\\b`).test(names));
+    p.number !== sweep &&
+    (day(p.merged_at) > kept ||
+      (day(p.merged_at) === kept && /#\d+/.test(names) && !new RegExp(`#${p.number}\\b`).test(names)));
   if (kept && !prs.some(since)) return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
   if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
   if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
