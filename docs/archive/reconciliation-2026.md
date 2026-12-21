@@ -429,6 +429,9 @@ F-058-T01 ([#458](https://github.com/voidbrain/coordinator/pull/458)): reconcile
 
 Merge train #463: #461, #462, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
 
+## 2026-12-21 — Harness 14.9.0 → 14.9.1
+
+[#466](https://github.com/voidbrain/coordinator/pull/466): reconciled to Harness 14.9.1 (Harness B-201-T01: a claim never holds the AGENTS.md placeholder resource `npm run new` writes, so two steps whose only resource is the placeholder can both be claimed; a real shared resource still conflicts). Copied from the tag byte for byte: tools/task-claims.mjs, tools/work-items.mjs, docs/agents/parallel-work-tasks.md (each was byte-equal to its v14.9.0 source before). No adapted file changed in the release; the release's Angular check-conventions fix does not apply (no Angular stack). Nothing forked. Maintenance review recorded (inputs changed by template copies only).
 ## 2026-12-21 — Sweep 2 (records only)
 
 #465. Main CI green since #461. F-034-T03 marked implemented: daily bot PRs open in every repository since 2026-12-16 (coordinator#436 first); the owner's ok stays open. F-056-T01 to T04 stay planned (#419, owner and device, above).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-21T00:35:00.099Z",
+  "reviewed": "2026-12-21T12:17:25.303Z",
   "policy": "6505d84dd420a304cb7578c051f57e0d2d58002d35185b5235553b2d822018d3",
   "inputs": {
     "AGENTS.md": "282ed1ef639f742bc84621583d3a9507e5ad44672022cd211558b4415a4508e0",
@@ -16,7 +16,7 @@
     "docs/agents/parallel-work-landing.md": "a40913b754db2c5c35bbf4c53e902580be4bbf098c3a896bcbe2190e11aff4df",
     "docs/agents/parallel-work-plans.md": "d171d89ec5431668ff770e5fcb0098ad518da6289a0d12a56aafdae60930d567",
     "docs/agents/parallel-work-queues.md": "cbd4dce910164fdff4deb778f427eeb1932b034961f8f0974fa684ded840ebda",
-    "docs/agents/parallel-work-tasks.md": "66893af19593fc5b0c7d1e683fc5f1c7251c07e7b4004647de40be3d7a491618",
+    "docs/agents/parallel-work-tasks.md": "1348c2a750312090f359363941f44404533f875e3e02b176b02bde5ec75c7604",
     "docs/agents/parallel-work.md": "4b56a082615a95e2b3a0d175d18ae567748c883bf362ff54f104bb3b5ae6811d",
     "docs/agents/procedures.md": "01b236507a63e53a9419e8bfd9cd658f56f6020755a5c8f799ca8323b7cddf54",
     "docs/agents/prompt-caching.md": "3b8962bd4f2f713d5730e999e65338ebdd90347ee09dffbd9c8da98e2405a21e",
@@ -42,44 +42,21 @@
     "docs/backlog/review.md": "e6727f19b5872dfe3278e6e948433cc15100d5f2f3e72e7c9d335455465c8759",
     "docs/backlog/step-fields.md": "e69c66ee9246ae03a21228d0e2373ac626a41ba18782d4ab28a7dfe8ecc1755f",
     "docs/backlog/steps.md": "45b404e334b5bb761914d9376d76bcaa3dff3408af5254c34369c8ea111969d2",
-    "tools/task-claims.mjs": "38e261747c07a61846dc2a215ad3355f2c4556bca08317cf999a75728580953e",
+    "tools/task-claims.mjs": "b1e8ae8168e05a98bf82579d74315b376797cfa58549997925a52eaa0c1abd03",
     "tools/usage-launch.mjs": "f4e77eca2eedddad6d7297a73513cd7345ec262e6fc413935e51c6a494254ee6",
-    "tools/work-items.mjs": "f44834be5ab163177b8b987c948f7925257048e14ebca49af2e9d07b6e333404",
+    "tools/work-items.mjs": "9559daa4cb37bbe6f267b173d4e95c416071ebb21980d5dea92b7795ef94b18a",
     "tools/work-usage.mjs": "dce1d86985bebe45ab0885608d76ef5cf9d0d15e422e52c9939991383d58df20"
   },
   "measurements": {
-    "samples": 1,
-    "latestAt": "2026-12-21T00:34:53.786Z",
+    "samples": 4,
+    "latestAt": "2026-12-21T12:17:25.027Z",
     "operations": {
       "adoption": {
-        "samples": 0,
-        "durationMs": {
-          "observed": 0,
-          "missing": 0,
-          "median": null
-        },
-        "conflicts": {
-          "observed": 0,
-          "missing": 0,
-          "median": null
-        },
-        "unnecessaryPrompts": {
-          "observed": 0,
-          "missing": 0,
-          "median": null
-        },
-        "repeatedContextLoads": {
-          "observed": 0,
-          "missing": 0,
-          "median": null
-        }
-      },
-      "reconciliation": {
         "samples": 1,
         "durationMs": {
           "observed": 1,
           "missing": 0,
-          "median": 157000
+          "median": 540668
         },
         "conflicts": {
           "observed": 1,
@@ -94,6 +71,29 @@
         "repeatedContextLoads": {
           "observed": 1,
           "missing": 0,
+          "median": 0
+        }
+      },
+      "reconciliation": {
+        "samples": 3,
+        "durationMs": {
+          "observed": 3,
+          "missing": 0,
+          "median": 100616
+        },
+        "conflicts": {
+          "observed": 2,
+          "missing": 1,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 2,
+          "missing": 1,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 1,
           "median": 0
         }
       }
@@ -159,6 +159,12 @@
       "disposition": "no-change",
       "target": "AGENTS.md",
       "evidence": "F-058-T01: Harness 14.8.1 -> 14.9.0 copied tools/merge-when-green.mjs (records-only trains first, F-159-T01; fork PRs never join, B-199-T01), tools/work-items.mjs, tools/rule-load.mjs and nine docs/agents pages byte for byte; carried the template's AGENTS ask-first worktree-sweep exception (F-151-T01), the F-154-T01 closing rule and the later-checks paragraph (F-152-T01) into the adapted files with every project line kept; no project rule of its own changed."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "tools/task-claims.mjs",
+      "evidence": "Harness 14.9.0 -> 14.9.1 (2026-12-21): copied tools/task-claims.mjs, tools/work-items.mjs and docs/agents/parallel-work-tasks.md byte for byte (Harness B-201-T01: a claim never holds the AGENTS.md placeholder resource npm run new writes; a real shared resource still conflicts); no adapted file changed in the release; no project rule changes."
     }
   ]
 }
