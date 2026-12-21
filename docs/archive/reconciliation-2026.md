@@ -404,3 +404,38 @@ Pin nerv:B-364-T03 and nerv:B-441 above the River (#447): owner 2026-12-17 "nerv
 Pin nerv:F-239-T01 first (#448): owner 2026-12-18 "F-239 top, F-087 no".
 Pin nerv:B-437-T01 after F-239-T01 (#449): API queue jobs cannot report progress; queues A and B on claude-sdk since owner 2026-12-18.
 Pin nerv:F-240-T01 first, above nerv:F-239-T01 (#450): owner 2026-12-18 "ok" (F-240: steps awaiting verification are verified automatically).
+Pin nerv:F-178-T18 first, above nerv:F-240-T01 (#452): owner 2026-12-19 "move NERV:F-178-T18 top" (NERV may pin Bricks to a next build).
+- Pin nerv:B-441-T06 first, above nerv:F-178-T18 (#453): owner 2026-12-19 "NERV:B-441-T06 move up yes"; the River shows each queue's state and wait reason.
+- Pin nerv:B-459-T01, bricks:F-033-T40, nerv:F-181-T50, bricks:F-033-T42, nerv:F-241-T03 after nerv:B-441-T06 (#454): owner 2026-12-19 "y" (River groups A-C: CI flake, train CI segments, review state).
+- Idea added: HaloOS on the DJI Goggles 2, live video out (#455): owner 2026-12-20 in chat; awaiting the owner's decision, not adopted.
+- Idea amended: the three Halo apps corrected (CosmoStreamer and SquirrelCast are receivers, HaloOS is the only goggles-side option and a mod on stock firmware) and the research/RE spike added, native video-out is the DJI-Fly USB protocol (#456): owner 2026-12-20 in chat; awaiting the owner's decision, not adopted.
+
+## 2026-12-20 — Full audit, coordinator
+
+Full periodic audit at baseline `dd74f12` (all eight areas were stale since 2026-12-13, so `check:audits` with `audit.enforce` blocked open Coordinator PRs): [#457](https://github.com/voidbrain/coordinator/pull/457) adds [the dated report](../audits/2026-12-20-coordinator-full.md) and its scope manifest. 322/322 tests pass; both code-scanning alerts fixed, Dependabot 0, no secrets; B-031 loopback-auth fix verified live; no new confirmed defects and no new IDs — the five findings are report-only or already tracked (F-012 over budget, template-doc scripts, a closed-PR branch, B-031-T02, B-033-T01 live check). The audit freshness block on Coordinator PRs is lifted on merge.
+
+## 2026-12-21 — Reconcile sweep (records only)
+
+[#459](https://github.com/voidbrain/coordinator/pull/459). Live views: no ledger header; `check:freshness` on main dffba98 matched the merged PRs to their steps. Main CI green on every merge since 2026-12-15, no failed run. Closed B-035 (B-035-T01): #439 merged on green CI, checked live in the service log (2026-12-19 08:48Z). Kept implemented: B-033-T01. Its live check fails again: a `.next` copy from a rebuild cut by the 2026-12-19 restart is about 40 h old, and no restart has run since to clean it. The step says what to read after the next restart. Stays open, reason recorded: F-034-T03 (owner step, named by #435). The signs that the write token is in place are noted on F-034, and the owner confirms. F-056-T01 to F-056-T04 (named by #419, which only opened them; T01 waits for the device). Also noted on B-037: a false positive of the derived closer. Not done here: the cross-project audit and gap review are due (F-039; last run 2026-12-13), and so is the F-012 record-budget move named by the #457 audit. Run as part of the owner's 2026-12-20 order "Full sweep, all repos but dont need to hurry and clog everything. can be distribuited."
+## 2026-12-21 — Harness 14.8.1 → 14.9.0
+
+F-058-T01 ([#458](https://github.com/voidbrain/coordinator/pull/458)): reconciled to Harness 14.9.0 (with 14.8.2). Copied from the tag: tools/merge-when-green.mjs (records-only PRs land in their own trains before code trains; fork PRs never join a train), tools/work-items.mjs, tools/rule-load.mjs and nine pages under docs/agents/ (audit-outputs.md takes text moved out of audit.md and audit-findings.md). Adapted from the template diff, project lines kept: the AGENTS.md ask-first worktree-sweep exception, the F-154-T01 closing rule (a closed record stays in place from F-154-T02; the year archive is frozen) in BACKLOG-RULES, the archive README, the layout's Closed row and the backlog pages, and the later-checks paragraph in step-fields.md. Skipped: the Angular files (no Angular stack). Run as part of the owner's 2026-12-20 order "Full sweep, all repos but dont need to hurry and clog everything. can be distribuited.", although the template backlog is not empty.
+
+## 2026-12-21 — Closing sweep (records only)
+
+[#461](https://github.com/voidbrain/coordinator/pull/461). Main CI green on every merge since #458. Closed F-058 (F-058-T01): #458 merged on green CI (run 50702151902), `check-harness --strict` matches v14.9.0 on main 1b69569. Kept implemented: B-033-T01, a live check: after the 10:26Z service restart the live folder holds no `.next` copy; close at the next sweep if it still holds none a day on. F-034-T03 and F-056-T01..T04 stay open as recorded in #459.
+
+## 2026-12-21 — merge train #463
+
+Merge train #463: #461, #462, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — Harness 14.9.0 → 14.9.1
+
+[#466](https://github.com/voidbrain/coordinator/pull/466): reconciled to Harness 14.9.1 (Harness B-201-T01: a claim never holds the AGENTS.md placeholder resource `npm run new` writes, so two steps whose only resource is the placeholder can both be claimed; a real shared resource still conflicts). Copied from the tag byte for byte: tools/task-claims.mjs, tools/work-items.mjs, docs/agents/parallel-work-tasks.md (each was byte-equal to its v14.9.0 source before). No adapted file changed in the release; the release's Angular check-conventions fix does not apply (no Angular stack). Nothing forked. Maintenance review recorded (inputs changed by template copies only).
+## 2026-12-21 — Sweep 2 (records only)
+
+#465. Main CI green since #461. F-034-T03 marked implemented: daily bot PRs open in every repository since 2026-12-16 (coordinator#436 first); the owner's ok stays open. F-056-T01 to T04 stay planned (#419, owner and device, above).
+
+## 2026-12-21 — Coordinator lane triage (records only)
+
+[#468](https://github.com/voidbrain/coordinator/pull/468). Main CI green at 7f70808. Closed F-039 (F-039-T04): the cross-project audit and gap review ran on their own due date (2026-12-20), #462 merged on green CI; the record's closing condition was met. Kept implemented: B-033-T01, two `.next` copies from the 11:13Z and 13:31Z service restarts, neither a day old. B-037-T01 left planned: coding-job draft #451 (green CI) holds its work and waits for a review. The other open steps wait on the owner or on component steps.

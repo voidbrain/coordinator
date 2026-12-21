@@ -1,6 +1,66 @@
 {
   "items": [
     {
+      "ref": "nerv:F-181",
+      "note": "owner 2026-12-21: close the River first (\"i want it closed\"): every open F-181 step, then its mock check"
+    },
+    {
+      "ref": "nerv:B-505",
+      "note": "River end times include landing and known waits"
+    },
+    {
+      "ref": "nerv:B-441",
+      "note": "B-441-T06: queue health on the River"
+    },
+    {
+      "ref": "nerv:B-459",
+      "note": "axe overlap on the River in CI"
+    },
+    {
+      "ref": "nerv:F-238",
+      "note": "F-238-T05: landing read covers every shown PR"
+    },
+    {
+      "ref": "nerv:B-451",
+      "note": "Next band (after Bricks F-033-T41 release)"
+    },
+    {
+      "ref": "nerv:B-326",
+      "note": "plan column calendar (after Bricks B-039/B-044)"
+    },
+    {
+      "ref": "bricks:F-033",
+      "note": "River parts NERV waits on: F-033-T40 bx-meter segments, releases of T28, T41, T45"
+    },
+    {
+      "ref": "nerv:B-436",
+      "note": "owner 2026-12-21: approvals in Telegram show refused (nervous blocked by synchronous git, B-436-T05); right after the River"
+    },
+    {
+      "ref": "nerv:F-249",
+      "note": "owner 2026-12-21 (\"ok\"): Telegram notice levels right after B-436, before the code page: T01 list for the owner pick, then T02"
+    },
+    {
+      "ref": "nerv:F-216",
+      "note": "owner 2026-12-21: \"code page after river\": the job panel on /coding first (structured job timeline)"
+    },
+    {
+      "ref": "nerv:F-174",
+      "note": "owner 2026-12-21: code page, then: web terminals, launchers and file viewer on /coding"
+    },
+    {
+      "ref": "nerv:B-493",
+      "note": "owner 2026-12-21: \"agy after that\": the agy container route (B-493-T01..T08; two owner steps, T02 and T04)"
+    },
+    {
+      "ref": "nerv:F-232",
+      "note": "owner 2026-12-21: agy job adapter (F-232-T01), with the container"
+    },
+    {
+      "ref": "nerv:F-126",
+      "note": "owner 2026-12-21: test the Qwen 4 local solution first: F-126-T10 (real-work packs) in the day queues; its night runs (category night-run) go first in the night order once their gates hold (NERV#2268)"
+    },
+    {
       "ref": "fpvbuddy:F-012",
       "note": "owner 2026-12-05: \"three FPVBuddy fixes ok\" first (F-012-T03 spares in and out, T04 buzzer and compatible models, T05 add a drone like another; with nerv F-012 write tools so Misato can add parts and Butter)"
     },

@@ -46,10 +46,17 @@
     {
       "pr": 119,
       "note": "plan"
+    },
+    {
+      "pr": 462,
+      "note": "externalMet nerv:F-150-T01 (cross-project audit 2026-12-21)"
     }
   ],
   "ownerLink": "docs/acceptance/solution-order-reorder.md",
   "areas": [
     "live-index-migration"
+  ],
+  "externalMet": [
+    "nerv:F-150-T01"
   ]
 }

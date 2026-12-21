@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-20T22:50:41.062Z",
+  "baseline": "dd74f123c0f7b7225233361c71619de668a347e2",
+  "report": "docs/audits/2026-12-20-coordinator-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: diff since 95a0807 read, serve path read in full; no TODO/FIXME/stub in src/tools/test; every new module has a test file; eslint clean",
+      "limits": "copied harness tools judged by outputs; worker-thread rebuild not profiled live"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: B-030 worker-thread rebuild + abort read end to end (poller.mjs, rebuild-worker.mjs, cli.mjs); reservation writes only to reservations.sqlite; serve-loop+stale-copies 3/3 parallel",
+      "limits": "the live service not called from here; runtime latency is the owner's measure"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: npm test 322/322 pass; serve-loop flake (2026-12-13 finding 3, B-029/#367) did not recur under parallel load; new tests for every new module",
+      "limits": "no line-coverage tool for src/ (coverage off)"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: README/AGENTS/BACKLOG/CLAUDE diffs read; every npm run named resolves to a script; 2026-12-13 stale checkout path corrected",
+      "limits": "template docs name four scripts this repo lacks (finding 2); built views judged by workflow runs"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: Harness 14.8.1, reconciled in #433; check:tooling/maintenance/rules pass; both copied-tool code-scanning alerts fixed",
+      "limits": "template clone absent so strict template compare skipped; push guard not installed in this throwaway clone (expected); CI check-harness green on main"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: deps:audit clean, Dependabot 0, code-scanning alerts #1 and #2 both fixed, no repository secrets, B-031 loopback-auth fix verified live (index-token.test.mjs)",
+      "limits": "Host/Origin and token behaviour judged by tests and merged code, not a live service call; documented per-host cookie residual on B-031"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: CI and CodeQL green on main since 2026-12-13 (latest #455); node>=24 matches host; one closed-PR branch left on remote (finding 3)",
+      "limits": "merge is not the running service; fast-forward + restart is an owner step not performed here"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-20-coordinator-full.md: 11 records / 247 tasks read (233 closed, 12 owner/live planned, 2 deliberately-open implemented); check:work/backlog/dependencies/queue/overlap/archive-recap pass; only F-012 over budget (finding 1)",
+      "limits": "component backlogs out of scope; cross-project audit and gap review (F-039) cover them, noted by link"
+    }
+  },
+  "findings": [
+    {
+      "id": "f012-over-record-budget",
+      "text": "F-012 ~1,587 tokens, over the 1,500-token record budget; move old evidence to docs/archive/evidence-2026.md (repeat of 2026-12-13 finding 7, now narrowed to F-012)",
+      "evidence": "docs/work/records/F-012.md"
+    },
+    {
+      "id": "template-docs-name-absent-scripts",
+      "text": "docs/agents/skills.md and coverage-guide.md name npm scripts (check:skills, coverage, skills:affected, skills:package) this repo does not define; template-owned, no skills/ dir and coverage off here",
+      "evidence": "docs/agents/skills.md"
+    },
+    {
+      "id": "closed-pr-branch-left",
+      "text": "Remote branch bot/close-steps-2026-12-16 remains though its PR #436 was closed (not merged); confirm deletion",
+      "evidence": null
+    },
+    {
+      "id": "b031-loopback-auth-fixed",
+      "text": "2026-12-13 loopback MCP no-auth exposure (B-031) fixed in main: Bearer/cookie token enforced with timingSafeEqual; only owner step B-031-T02 remains",
+      "evidence": "src/cli.mjs"
+    },
+    {
+      "id": "b033-stale-next-live-check-pending",
+      "text": "B-033-T01 held implemented pending a live-folder check after release; worker-exit cleanup is coded and tested but the live data folder cannot be inspected from here",
+      "evidence": "docs/work/records/B-033.md"
+    }
+  ]
+}

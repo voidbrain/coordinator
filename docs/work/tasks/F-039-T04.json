@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "F-039-T04",
+  "parent": "F-039",
+  "title": "Run the cross-project audit and gap review of 2026-12-21",
+  "goal": "The week's drift is found by the procedure, on its own due date, and proposed to the owning repositories",
+  "status": "closed",
+  "acceptance": [
+    "Both run as their pages say, at each component's main SHA, the gap review on a copy of the live index cache (never the live one), the domain map and the three shared-asset checks by hand",
+    "The owner's requests of 2026-12-21 added by hand with their words: AGENTS.md reserved by every step (project-harness:B-201), the lander waiting on service events (project-harness:F-160)",
+    "2026-12-21, implemented: docs/audits/2026-12-21-gap-review.md, 2026-12-21-cross-project.md and its manifest; 24 gap findings checked, 11 proposals for the owner: 1 project-harness lands #634 (F-160) and #635 (B-201); 2 fpvbuddy F-027-T02 externalMet; 3 nerv externalMet on B-326-T01, F-101-T08, F-130-T24, F-130-T25, F-166-T40, F-166-T42, F-175-T04, F-199-T01; 4 openbando B-062-T01, F-058-T02 externalMet; 5 openbando F-055-T03 implemented; 6 owner: part_file size limit 20 MiB in Blueprints against about 3 MB in NERV (coordination record); 7 grover, hobo, clay, blueprints vendor gauntlet-protocol 0.13.0; 8 fpvbuddy declares evaluations; 9 openbando full audit (overdue since 2026-12-17) and reconcile 14.2.2 to 14.9.0; 10 nerv token and architecture reviews (overdue since 2026-12-16); 11 grover Web Push key rotation record. Fixed here: F-025-T04 externalMet nerv:F-150-T01; CREDENTIALS, BACKUPS, DOMAINS and SOLUTION corrections",
+    "2026-12-21, closed (coordinator lane triage): the audit and gap review ran on their own due date; evidence docs/audits/2026-12-21-cross-project.md, 2026-12-21-gap-review.md and the audit manifest, #462 merged 2026-12-21T11:12Z on green CI (4/4), main CI green at 7f70808. The proposals are the owner's and their owning repositories', not this step's."
+  ],
+  "dependsOn": [
+    "F-039-T01"
+  ],
+  "resources": [
+    "docs/audits/**",
+    "docs/work/**",
+    "docs/DOMAINS.md",
+    "docs/SOLUTION.md",
+    "docs/BACKUPS.md",
+    "docs/CREDENTIALS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement. Closed 2026-12-21: #462 merged on green CI. No actual: the lane closing it did not run it.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "estimateAgentHours": 2
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 462
+    },
+    {
+      "pr": 468,
+      "note": "closed (lane triage)"
+    }
+  ],
+  "areas": [
+    "one-version"
+  ]
+}
