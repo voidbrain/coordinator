@@ -4,11 +4,12 @@
   "parent": "F-034",
   "title": "Owner: write token for the bot PRs",
   "goal": "The bot can open its daily PRs",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A copy-paste page for a scoped write token or GitHub App, written by T02. Expected: the first daily bot PR opens. Reply ok",
     "2026-12-15: S10 accepted (owner in chat, 2026-12-15 ~22:30 CET: \"all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?\"); the token or GitHub App setup stays this owner step, after F-034-T02 writes the copy-paste page.",
-    "2026-12-21 (sweep 2): implemented, the owner's ok still to record. The bot has opened its daily PRs in every repository since 2026-12-16 (first: coordinator#436 07:14Z, nerv#1829, gauntlet-protocol#220, project-harness#597, FPVBuddy#138; latest: Blueprints#80 2026-12-21), so the write access is in place. Close on the owner's ok, or when the owner says which credential it uses (the PRs show the owner's account, not a GitHub App)."
+    "2026-12-21 (sweep 2): implemented, the owner's ok still to record. The bot has opened its daily PRs in every repository since 2026-12-16 (first: coordinator#436 07:14Z, nerv#1829, gauntlet-protocol#220, project-harness#597, FPVBuddy#138; latest: Blueprints#80 2026-12-21), so the write access is in place. Close on the owner's ok, or when the owner says which credential it uses (the PRs show the owner's account, not a GitHub App).",
+    "2026-12-21, closed: owner in chat \"ok\" to option (a): the bot keeps opening its daily PRs under the owner's account (voidbrain) with the owner's credential; evidence: daily bot PRs in every repository since 2026-12-16 (coordinator#436, nerv#1829, gauntlet-protocol#220, project-harness#597, FPVBuddy#138, Blueprints#80). Moving the bot to a GitHub App is F-059 (P3)."
   ],
   "dependsOn": [
     "F-034-T02"
@@ -35,7 +36,7 @@
     "agentHours": 0,
     "baselineAgentHours": 0,
     "estimateAgentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "category": "owner-check",

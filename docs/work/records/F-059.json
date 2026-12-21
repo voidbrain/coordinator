@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-059",
+  "kind": "feature",
+  "title": "Bot PRs from a GitHub App instead of the owner's account",
+  "priority": "P3",
+  "opened": "2026-12-21",
+  "reviewed": "2026-12-21"
+}
