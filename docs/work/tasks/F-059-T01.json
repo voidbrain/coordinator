@@ -1,14 +1,16 @@
 {
   "version": 1,
   "resources": [
-    "docs/ideas/mosaico.md"
+    "docs/acceptance/bot-github-app.md",
+    "docs/work/records/F-059.md",
+    "docs/work/tasks/F-059-T02.json"
   ],
   "capabilities": [
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
   "validation": [
-    "The decision is recorded on F-056"
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
   "escalation": [
     "Material scope growth or effort increase goes to the owner before adoption"
@@ -17,9 +19,10 @@
   "parent": "F-059",
   "title": "Copy-paste page for the bot's GitHub App",
   "goal": "Copy-paste page for the bot's GitHub App",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
-    "A page under docs/acceptance/ with the exact clicks and fields to create a GitHub App on the voidbrain account (Contents and Pull requests: read and write; Metadata: read), install it on the repositories the bot writes to, and where to store its private key on this Mac (never in Git), with the expected result; F-059-T02 links it as its ownerLink"
+    "A page under docs/acceptance/ with the exact clicks and fields to create a GitHub App on the voidbrain account (Contents and Pull requests: read and write; Metadata: read), install it on the repositories the bot writes to, and where to store its private key on this Mac (never in Git), with the expected result; F-059-T02 links it as its ownerLink",
+    "2026-12-21, set ready (lane triage, records PR #PRNUM): no prerequisites, no owner question or pending review; a docs page only. Resources and validation corrected: they were copied from F-056 (docs/ideas/mosaico.md, \"The decision is recorded on F-056\")"
   ],
   "dependsOn": [],
   "effort": {
@@ -30,5 +33,8 @@
     "agentHours": 0.5
   },
   "prs": [],
-  "category": "docs"
+  "category": "docs",
+  "areas": [
+    "security-baseline"
+  ]
 }
