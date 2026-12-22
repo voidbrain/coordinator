@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-061-T06",
+  "parent": "F-061",
+  "title": "On a base, the check compares the links with the tools NERV has registered",
+  "goal": "A link to NERV counts as working only when NERV can use it",
+  "status": "planned",
+  "acceptance": [
+    "NERV's registered servers, granted tools and coding repositories live in the base's own settings, not in Git, so CI cannot read them: the check takes the list of names NERV prints on the base, and never reads or prints an address, a token or another setting",
+    "Without that list the links to NERV read unknown, not fine",
+    "Failing tests first on an invented list",
+    "Waits for a NERV step that is missing on 2026-12-22: nerv tools prints each server's address or command line beside its tools and says nothing of the coding repositories, so NERV has no list of names alone. When NERV records that step, it goes into dependsOn; until then this step is not set ready"
+  ],
+  "dependsOn": [
+    "F-061-T05"
+  ],
+  "resources": [
+    "src/ecosystem.mjs",
+    "test/ecosystem.test.mjs",
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens, addresses or personal data in Git. A base's settings are read for tool and repository names only.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 485,
+      "note": "recorded"
+    }
+  ]
+}

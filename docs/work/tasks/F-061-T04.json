@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-061-T04",
+  "parent": "F-061",
+  "title": "The board is drawn from the file",
+  "goal": "The ecosystem board shows the same links as the chapter",
+  "status": "planned",
+  "acceptance": [
+    "docs/design/ecosystem/ecosystem.board.json gets its cards' lines and its links from docs/design/ecosystem/links.json (today it has 12 cards and no link); positions the owner moved are kept; a check fails when the two differ",
+    "How the board looks (coloured arrows, routes, legend) is 🧱 Bricks' own work and its board file format is Bricks' contract: this step uses the format of the released version and adds no drawing code here",
+    "Opened with 🗿 Clay's clay:open and compared with the approved picture"
+  ],
+  "dependsOn": [
+    "F-061-T03"
+  ],
+  "resources": [
+    "docs/design/ecosystem/ecosystem.board.json",
+    "tools/ecosystem.mjs",
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens, addresses or personal data in Git. A base's settings are read for tool and repository names only.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 485,
+      "note": "recorded"
+    }
+  ]
+}

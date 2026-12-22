@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-061-T03",
+  "parent": "F-061",
+  "title": "The chapter's table of links is drawn from the file",
+  "goal": "The chapter cannot say something else than the file",
+  "status": "planned",
+  "acceptance": [
+    "The table of links in \"The triple loop\" is generated from docs/design/ecosystem/links.json between two markers; a check in check:fast fails when it differs; the text around it stays written by hand"
+  ],
+  "dependsOn": [
+    "F-061-T02"
+  ],
+  "resources": [
+    "docs/SOLUTION.md",
+    "tools/ecosystem.mjs",
+    "test/ecosystem.test.mjs",
+    "package.json",
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens, addresses or personal data in Git. A base's settings are read for tool and repository names only.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 485,
+      "note": "recorded"
+    }
+  ]
+}
