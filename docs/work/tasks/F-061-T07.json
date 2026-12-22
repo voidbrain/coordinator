@@ -7,7 +7,7 @@
   "status": "planned",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
-    "A read tool of the live index takes a project and answers in short text and as data: what it uses, what uses it, and for each link whether it works today or is planned, with its evidence; no picture and no layout",
+    "A read tool of the live index takes a project and answers in short text and as data: what it uses, what uses it, and for each link whether it works today and, if not, the step or the reason it waits for, as the links file says; no picture and no layout",
     "Added to the live index contract in docs/SOLUTION.md; an unknown project is an error with the known names; the answer stays under 4 KB for every project",
     "Failing tests first; one question in English and one in Italian tried through the tool"
   ],

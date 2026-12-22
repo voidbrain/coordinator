@@ -1,0 +1,80 @@
+// F-061-T02: how the projects are connected, written once in docs/design/ecosystem/links.json with the words of the
+// picture the owner approved. A link that does not work yet says so, because an agent must not build on it.
+export const LINKS_FILE = 'docs/design/ecosystem/links.json';
+const START = '<!-- links:start -->';
+const END = '<!-- links:end -->';
+const STEP = /^[a-z][a-z0-9-]*:[BF]-\d{3}-T\d{2}$/;
+const FIELDS = ['from', 'to', 'meaning', 'works', 'needs', 'note'];
+
+/** Every project's name by its id: the repositories of .solution.json and the solution itself. */
+export const labelsOf = (manifest) =>
+  Object.fromEntries([manifest, ...manifest.repositories].map((r) => [r.id, r.label]));
+
+/** Why a link is refused, or undefined. */
+function problemOf(l, meanings, labels, seen) {
+  const extra = Object.keys(l).find((k) => !FIELDS.includes(k));
+  if (extra) return `unknown field ${extra}`;
+  for (const id of [l.from, l.to]) if (!Object.hasOwn(labels, id)) return `unknown project ${id}`;
+  if (!Object.hasOwn(meanings, l.meaning)) return `unknown meaning ${l.meaning}`;
+  if (l.from === l.to) return 'a project is not linked to itself';
+  const key = `${l.from} ${l.meaning} ${l.to}`;
+  if (seen.has(key)) return 'written twice';
+  seen.add(key);
+  if (typeof l.works !== 'boolean') return 'works must be true or false';
+  if (l.works && l.needs !== undefined) return 'works, so it needs no step';
+  if (!l.works && !l.needs && !l.note) return 'does not work yet, so it needs a step or a note';
+  if (l.needs !== undefined && !STEP.test(l.needs)) return 'needs must be a step, repo:F-001-T01';
+}
+
+/** The meanings and links of the file's text, with every problem found; an empty list means it is valid. */
+export function parseLinks(text, labels) {
+  const none = (problem) => ({ meanings: {}, links: [], problems: [problem] });
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return none('the links file is not valid JSON');
+  }
+  const { version, meanings, links } = data ?? {};
+  if (version !== 1 || !meanings || !Array.isArray(links))
+    return none('the links file needs version 1, meanings and links');
+  const seen = new Set();
+  const problems = links.flatMap((l, i) => {
+    if (!l || typeof l !== 'object') return [`link ${i + 1}: not a link`];
+    const why = problemOf(l, meanings, labels, seen);
+    return why ? [`link ${i + 1} (${l.from} to ${l.to}, ${l.meaning}): ${why}`] : [];
+  });
+  return { meanings, links, problems };
+}
+
+/** The chapter's table: one row per meaning. A meaning that starts or ends at one project lists only the others. */
+export function linksTable({ meanings, links }, labels) {
+  const others = Object.keys(labels).length - 1;
+  const rows = Object.entries(meanings).map(([id, says]) => {
+    const all = links.filter((l) => l.meaning === id);
+    const one = (end) => all.length > 1 && new Set(all.map((l) => l[end])).size === 1;
+    const name = (l) =>
+      one('from') ? labels[l.to] : one('to') ? labels[l.from] : `${labels[l.from]} to ${labels[l.to]}`;
+    const cell = (works) => {
+      const some = all.filter((l) => l.works === works);
+      if (!some.length) return '—';
+      if (some.length === others && (one('from') || one('to')) && !some.some((l) => l.note || l.needs))
+        return `all ${others} other projects`;
+      const item = (l) => {
+        const more = [l.note, l.needs && `needs ${l.needs}`].filter(Boolean).join('; ').replaceAll('|', '\\|');
+        return more ? `${name(l)} (${more})` : name(l);
+      };
+      return some.map(item).join('; ');
+    };
+    return `| ${says} | ${cell(true)} | ${cell(false)} |`;
+  });
+  return ['| Link | Works today | Not yet |', '|---|---|---|', ...rows].join('\n');
+}
+
+/** The page with the table between its two markers. */
+export function withTable(page, table) {
+  const from = page.indexOf(START);
+  const to = page.indexOf(END);
+  if (from < 0 || to < from) throw Error(`The page needs ${START} and ${END}`);
+  return `${page.slice(0, from)}${START}\n${table}\n${page.slice(to)}`;
+}

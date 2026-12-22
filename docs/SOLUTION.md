@@ -39,21 +39,23 @@ The loop closes when NERV's coding agents finish a piece of work: the project's 
 
 ### How they are connected
 
-Each row is one kind of link in the picture, in its words. "Works today" was read on 2026-12-22 from each project's `main` and, for NERV's tools and coding work, from the settings of the base NERV-01; the tools were not called. **Do not build on a link in the last column: it is not there yet.** The picture draws every link the same way.
+Each row is one kind of link in the picture, in its words. "Works today" was read on 2026-12-22 from each project's `main` and, for NERV's tools and coding work, from the settings of the base NERV-01; the tools were not called. **Do not build on a link in the last column: it is not there yet.** The picture draws every link the same way. The table is written from [links.json](design/ecosystem/links.json): change the file, then run `npm run ecosystem:table`.
 
+<!-- links:start -->
 | Link | Works today | Not yet |
 |---|---|---|
-| Harness gives its rules and checks to the project | all eleven other projects | — |
-| Coordinator reads the project's to-do list | all eleven other projects | — |
-| Coordinator tells NERV what comes next | through the [live index](#live-index-contract) | — |
-| NERV gives the project coding work, then collects the result | Harness, Coordinator, Bricks, Gauntlet, Blueprints, FPVBuddy, Grover, Hobo, OpenBando | Clay and Blocks: not in the base's list of coding repositories |
-| The project builds its screens with Bricks | NERV, Clay, Blueprints, FPVBuddy, Grover; the Coordinator's own screen uses Bricks' styles only | Hobo (hobo:F-010-T02) |
-| The project uses shared logic from Blocks | NERV, Grover (`@voidbrain/web-push`) | — |
-| Gauntlet tests the AI in the project | NERV, Clay, Blueprints, FPVBuddy, Grover, Hobo | — |
-| NERV or Blueprints asks the project for data or an action | NERV asks Blueprints, FPVBuddy and Grover; Blueprints asks FPVBuddy for its spare parts, only when its `bom_check` tool is called, and NERV is not allowed to call that one yet | NERV asks Hobo: Hobo's tools are ready and were tried on a development NERV (hobo:F-011-T02), but the base has not registered them |
-| A drone in FPVBuddy names its design in Blueprints | FPVBuddy to Blueprints (fpvbuddy:F-027-T01) | — |
-| Grover warns NERV, for example when a tank is low | — | Grover offers its alerts and NERV can poll them; the base has no alert source set (nerv:F-122-T02), and no agent runs in the tent yet (grover:F-005-T04) |
-| Clay gives NERV its drawings and boards | — | nerv:F-175-T04 |
+| Harness gives its rules and checks to the project | all 11 other projects | — |
+| Coordinator reads the project's to-do list | all 11 other projects | — |
+| Coordinator tells NERV what comes next | Coordinator to NERV (through the [live index](#live-index-contract)) | — |
+| NERV gives the project coding work, then collects the result | Coordinator; Harness; Bricks; Gauntlet; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | Clay (not in the base's list of coding repositories; waits for the owner's decision); Blocks (not in the base's list of coding repositories; waits for the owner's decision) |
+| The project builds its screens with Bricks | NERV; Coordinator (only Bricks' styles, on the live index's own screen); Clay; Blueprints; FPVBuddy; Grover | Hobo (needs hobo:F-010-T02) |
+| The project uses shared logic from Blocks | NERV; Grover | — |
+| Gauntlet tests the AI in the project | NERV; Clay; Blueprints; FPVBuddy; Grover; Hobo | — |
+| NERV or Blueprints asks the project for data or an action | NERV to Blueprints; NERV to FPVBuddy; NERV to Grover; Blueprints to FPVBuddy (spare parts, only when its `bom_check` tool is called, which NERV is not allowed to do yet) | NERV to Hobo (Hobo's tools are ready, but the base has not registered them; waits for the owner's decision) |
+| A drone in FPVBuddy names its design in Blueprints | FPVBuddy to Blueprints | — |
+| Grover warns NERV, for example when a tank is low | — | Grover to NERV (Grover's alerts and NERV's polling are built, only not connected: the base has no alert source set, and no agent runs in the tent yet, grover:F-005-T04; needs nerv:F-122-T02) |
+| Clay gives NERV its drawings and boards | — | Clay to NERV (needs nerv:F-175-T04) |
+<!-- links:end -->
 
 Planned links the picture does not show: OpenBando on Bricks (openbando:F-060), Gauntlet for OpenBando's assistant (openbando:F-057) and FPVBuddy's battery reminders through NERV (nerv:F-101-T09).
 

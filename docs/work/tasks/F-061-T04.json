@@ -6,7 +6,7 @@
   "goal": "The ecosystem board shows the same links as the chapter",
   "status": "planned",
   "acceptance": [
-    "docs/design/ecosystem/ecosystem.board.json gets its cards' lines and its links from docs/design/ecosystem/links.json (today it has 12 cards and no link); positions the owner moved are kept; a check fails when the two differ",
+    "docs/design/ecosystem/ecosystem.board.json gets its links from docs/design/ecosystem/links.json and its cards' lines from the table of parts in the chapter (today it has 12 cards, no line and no link); positions the owner moved are kept; a check fails when the two differ",
     "How the board looks (coloured arrows, routes, legend) is 🧱 Bricks' own work and its board file format is Bricks' contract: this step uses the format of the released version and adds no drawing code here",
     "Opened with 🗿 Clay's clay:open and compared with the approved picture"
   ],
