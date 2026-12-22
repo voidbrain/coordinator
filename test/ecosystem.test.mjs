@@ -68,6 +68,12 @@ test('the table says what works today and what does not yet', () => {
   );
 });
 
+test('a link that is not an object is refused by its number, and a pipe in a note keeps the table whole', () => {
+  assert.deepEqual(parseLinks(file([null, 'ant']), LABELS).problems, ['link 1: not a link', 'link 2: not a link']);
+  const r = parseLinks(file([link('ant', 'bee', 'feeds', { works: true, note: 'a | b' })]), LABELS);
+  assert.match(linksTable(r, LABELS), /\| Ant to Bee \(a \\\| b\) \| — \|/);
+});
+
 test("the solution's links: the picture's 57 links and 11 meanings, 6 not working yet", () => {
   const labels = labelsOf(JSON.parse(read('.solution.json')));
   const r = parseLinks(read('docs/design/ecosystem/links.json'), labels);
