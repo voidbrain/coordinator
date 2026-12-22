@@ -69,9 +69,10 @@ jobs:
       - name: Overview readers and gap review on the fixtures
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm test
-      # reads docs/work, so it runs on every PR; a records-only PR skips the step above (F-060)
-      - name: A step names only this repository's PRs (always)
-        run: node --test test/foreign-prs.test.mjs
+      # these read docs/work (two of them from the commit), so they run on every PR; a records-only PR skips the step
+      # above (F-060)
+      - name: Tests that read this repository's own records (always)
+        run: node --test test/foreign-prs.test.mjs test/harness-step-fields.test.mjs test/inline-details.test.mjs
       - name: Optional source-owned records and explicit tasks
         # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
         # private one needs pull-requests: read, else the comparison is skipped)
