@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-064",
+  "kind": "feature",
+  "title": "The live index accepts a step's landing history (next 🦺 Harness release)",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}
