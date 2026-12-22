@@ -8,8 +8,8 @@ The service (`node src/cli.mjs serve`) reads GitHub every 5 minutes with this to
 
 1. Open <https://github.com/settings/personal-access-tokens/new> (Settings → Developer settings → Fine-grained tokens → Generate new token).
 2. Token name: `coordinator live index (read-only)`. Expiration: 90 days (the service stops with a clear error in its log when it expires; repeat this section). Resource owner: `voidbrain`.
-3. Repository access: **Only select repositories**, these nine (the coordinator and the eight in `.solution.json`):
-   `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`, `openbando`, `hobo`, `bricks`.
+3. Repository access: **Only select repositories**, these twelve (the coordinator and the eleven in `.solution.json`):
+   `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`, `openbando`, `hobo`, `bricks`, `Clay`, `Blueprints`, `blocks`. A repository added to `.solution.json` later is added to this token too (Settings → Developer settings → Fine-grained tokens → this token → Edit).
 4. Repository permissions, each **Read-only**: **Contents**, **Pull requests**, **Actions**, **Commit statuses**, **Code scanning alerts** and **Dependabot alerts** (counts for project_health, F-033-T23; without them the alert counts read unknown), and **Checks** if the list shows it. **Metadata** turns to Read-only by itself. Leave every other permission at No access, and every account permission too.
 5. Generate token and copy it (it starts with `github_pat_`). GitHub shows it once.
 
@@ -26,17 +26,17 @@ ls -l ~/.coordinator-index/github-token
 
 Expected: one line that starts with `-rw-------` and ends with `github-token`. The file never goes into git; `~/.coordinator-index` is the service's data folder (cache and logs), and `--token <file>` names another place.
 
-## 3. Check it reads all nine
+## 3. Check it reads all twelve
 
 ```bash
-for r in coordinator nerv gauntlet-protocol project-harness FPVBuddy Grover openbando hobo bricks; do
+for r in coordinator nerv gauntlet-protocol project-harness FPVBuddy Grover openbando hobo bricks Clay Blueprints blocks; do
   printf '%s ' "$r"
   curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $(cat ~/.coordinator-index/github-token)" \
     "https://api.github.com/repos/voidbrain/$r/actions/runs?per_page=1"
 done
 ```
 
-Expected: nine lines, each a repository name followed by `200`. A `404` means that repository is not selected in step 3 of section 1; a `401` means the token was pasted wrong (repeat section 2) or it expired.
+Expected: twelve lines, each a repository name followed by `200`. A repository added to `.solution.json` later is added to the token (section 1, step 3) and to this loop too, one more line. A `404` means that repository is not selected in step 3 of section 1; a `401` means the token was pasted wrong (repeat section 2) or it expired.
 
 Without this file, `serve` stops at once with `no GitHub token in …/github-token`, naming this page. `node src/cli.mjs rebuild` (local checkouts) needs no token.
 
@@ -54,7 +54,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.voidbrain.coordinator
 sleep 120; tail -n 3 ~/.coordinator-index/logs/index.log
 ```
 
-Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/?token=<index-token>, both with the token in …/.coordinator-index/index-token` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks from local clones`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
+Expected: `node --version` prints `v24` or newer; the last lines of the log are `MCP read tools at http://127.0.0.1:7380/mcp, the screen at http://127.0.0.1:7380/?token=<index-token>, both with the token in …/.coordinator-index/index-token` and, once the first poll ends (one to two minutes; run the `tail` line again if it is not there yet), `rebuilt coordinator, nerv, gauntlet-protocol, project-harness, fpvbuddy, grover, openbando, hobo, bricks, clay, blueprints, blocks from local clones`. `Bootstrap failed: 5` means the job is already loaded: run `launchctl bootout gui/$(id -u)/io.voidbrain.coordinator-index` and the `launchctl bootstrap` line again. A line `no GitHub token in …` means section 2 is missing; `EADDRINUSE` means port 7380 is taken (add `<string>--port</string><string>7381</string>` after `@DATA@` in the plist and use that port below).
 
 ## 5. Check the MCP read tools
 
@@ -72,7 +72,7 @@ The same address answers `reserve_id` (F-034-T01): the next free B- or F- number
 
 In Terminal on NERV-01, once per browser, `open "http://127.0.0.1:7380/?token=$(cat ~/.coordinator-index/index-token)"` (it answers on that machine only). The index keeps the token in a private browser cookie and moves the page at once to the plain `http://127.0.0.1:7380/`, so the token stays out of the address bar, history and bookmarks: bookmark that plain address. Without the token or the cookie the page answers `401`.
 
-Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minutes old and nine rows under Sources. After the next merge on any of the nine repositories, reload within 10 minutes: that repository's Commit cell shows the new merge commit (compare with `git ls-remote https://github.com/voidbrain/coordinator main` for the coordinator).
+Expected: the page "🚦 voidbrain live index" with a Snapshot time a few minutes old and twelve rows under Sources (one more for each repository added to `.solution.json` later, which is added to the token too: section 1, step 3). After the next merge on any of the twelve repositories, reload within 10 minutes: that repository's Commit cell shows the new merge commit (compare with `git ls-remote https://github.com/voidbrain/coordinator main` for the coordinator).
 
 ## 7. The index token (B-031)
 
@@ -115,7 +115,7 @@ Owner step coordinator:F-034-T03, after the update that brings F-034-T02. With t
 
 1. Open <https://github.com/settings/personal-access-tokens/new>.
 2. Token name: `coordinator live index (bot PRs)`. Expiration: 90 days. Resource owner: `voidbrain`.
-3. Repository access: **Only select repositories**, the same nine as section 1.
+3. Repository access: **Only select repositories**, the same twelve as section 1: `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`, `openbando`, `hobo`, `bricks`, `Clay`, `Blueprints`, `blocks`. A repository added to `.solution.json` later is added to this token too.
 4. Repository permissions: **Contents: Read and write** and **Pull requests: Read and write**. **Metadata** turns to Read-only by itself. Leave every other permission at No access, and every account permission too. No Actions or Workflows write: the bot only commits task files.
 5. Generate token and copy it.
 

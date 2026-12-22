@@ -23,7 +23,7 @@ A value that lives in more than one place: change it in one, change it in all. B
 
 | Value | Where | Kept equal by |
 |---|---|---|
-| (none listed) | | |
+| The repositories the live index reads: voidbrain/coordinator and those of .solution.json | `.solution.json` (repositories)<br>`docs/live-index-install.md` (sections 1, 3, 4, 6 and 8: the token's repositories, the check loop, the expected counts)<br>`docs/acceptance/bot-github-app.md` (section 3: the repositories the App is installed on) | test/live-index-install.test.mjs |
 
 ## Outside the repository
 
