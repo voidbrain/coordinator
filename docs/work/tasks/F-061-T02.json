@@ -4,14 +4,15 @@
   "parent": "F-061",
   "title": "One file says how the projects are connected",
   "goal": "A link between two projects is written once",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
     "docs/design/ecosystem/links.json, beside ecosystem.board.json: the 11 meanings with the picture's sentence, and the 57 links with from, to, meaning, whether it works, and for one that does not the step that would make it work, or a note when no step exists",
     "Kept to what the picture and the chapter need (coordinator session, 2026-12-22): no colours, no layout and no evidence field; the three planned links the picture leaves out join when they work",
     "The picture has no dashes by the owner's choice; the file keeps works or not yet, because an agent must not build on a link that is not there",
     "A test, failing first, refuses an unknown project or meaning, a repeated link, a link of a project to itself and a link that does not work and says neither step nor note",
-    "2026-12-22, implemented: links.json holds the 11 meanings and 57 links, 51 working; src/ecosystem.mjs reads it and names every problem"
+    "2026-12-22, implemented: links.json holds the 11 meanings and 57 links, 51 working; src/ecosystem.mjs reads it and names every problem",
+    "2026-12-22, closed: #486 at 5f21dd8 is approved by a design review (all 57 links match the picture by script) and its CI check passed; the refusals and the counts are tests in npm test"
   ],
   "dependsOn": [
     "F-061-T01"

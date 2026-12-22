@@ -4,7 +4,7 @@
   "parent": "F-061",
   "title": "Agents ask the live index what a project uses and what uses it",
   "goal": "A short text answer before an agent changes a shared part",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
     "A read tool of the live index takes a project and answers in short text and as data: what it uses, what uses it, and for each link whether it works today and, if not, the step or the reason it waits for, as the links file says; no picture and no layout",
