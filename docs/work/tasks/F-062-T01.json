@@ -39,9 +39,19 @@
     {
       "pr": 490,
       "note": "recorded"
+    },
+    {
+      "pr": 492,
+      "note": "recorded"
     }
   ],
   "areas": [
     "one-version"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-22",
+      "text": "A real step with one of the new fields is in the index: F-064-T01 (#491), read back with the index reader from the files. The running service has been on 14.13.0 since 19:01, but its answer was not read: its read tools need the index token (B-031), which agents do not read. Open: the owner or a session with the token sees F-064-T01's evidence in the live index"
+    }
   ]
 }
