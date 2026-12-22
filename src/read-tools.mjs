@@ -13,6 +13,7 @@ import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
 import { gapReview } from './gap-review.mjs';
 import { solutionEvents } from './events.mjs';
+import { labelsOf, LINKS_FILE, parseLinks, projectLinks } from './ecosystem.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
@@ -167,6 +168,18 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
+  {
+    name: 'project_links',
+    description:
+      'What one project gives to the others and takes from them (F-061-T07), and which links do not work yet, with the step or the reason they wait for. Ask before changing a part another project uses, or building on another project. `text` says it in short, with the notes; `gives` and `takes` are the links as data. A link that is only planned may be missing.',
+    inputSchema: {
+      type: 'object',
+      properties: { project: label('a project id of the solution, as in nerv or project-harness') },
+      required: ['project'],
+      additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
 ];
 
 function parse(name, args) {
@@ -202,6 +215,11 @@ function parse(name, args) {
     // B-030-T04: without part, the open part's first page.
     out.part = args?.part ?? 'open';
     return out;
+  }
+  if (name === 'project_links') {
+    const extra = keys.find((k) => k !== 'project');
+    if (extra) throw Error(`unknown argument ${extra}`);
+    return { project: args?.project }; // checked where the known names are read, so a refusal can list them
   }
   if (name === 'work_stats') {
     const extra = keys.find((k) => k !== 'repo' && k !== 'days');
@@ -1030,6 +1048,25 @@ export function answer(db, name, args, now = new Date()) {
         ],
       },
     };
+  }
+  // F-061-T07: the links file of the repository that holds it (the solution's), at the cached commit.
+  if (name === 'project_links') {
+    for (const s of c.sources) {
+      const clone = join(dirname(db), 'clones', `${s.repo}.git`);
+      if (s.layout === 'unreadable' || !s.commit_sha || !existsSync(clone)) continue;
+      const files = filesAt(clone, s.commit_sha, ['.solution.json', LINKS_FILE]);
+      if (files.size < 2) continue;
+      const labels = labelsOf(JSON.parse(files.get('.solution.json')));
+      const parsed = parseLinks(files.get(LINKS_FILE), labels);
+      if (parsed.problems.length) throw Error(`the links file is not valid: ${parsed.problems.join('; ')}`);
+      if (typeof want.project !== 'string' || !Object.hasOwn(labels, want.project)) {
+        const shown = String(JSON.stringify(want.project)).slice(0, 60);
+        throw Error(`${shown} is not a project of the solution; known: ${Object.keys(labels).join(', ')}`);
+      }
+      const source = from({ repo: s.repo, file: LINKS_FILE });
+      return { ...head, project: want.project, ...projectLinks(parsed, labels, want.project), source };
+    }
+    throw Error(`no repository of the index holds ${LINKS_FILE} in a local clone`);
   }
   if (name === 'gap_review') {
     const texts = recordTexts(db, c);

@@ -78,3 +78,46 @@ export function withTable(page, table) {
   if (from < 0 || to < from) throw Error(`The page needs ${START} and ${END}`);
   return `${page.slice(0, from)}${START}\n${table}\n${page.slice(to)}`;
 }
+
+// In these two the arrow starts at who asks, so the project at its end is the one that gives.
+const ASKING = new Set(['asks', 'design']);
+const plain = (note) => note.replaceAll(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+
+/** F-061-T07: what one project gives and takes, each link with whether it works, as data and as short text. To keep
+ * the answer small, the data names the projects of one kind of link together, and the notes are in the text only. */
+export function projectLinks({ meanings, links }, labels, id) {
+  const all = links
+    .map(({ from, to, note, ...l }) => {
+      const [giver, taker] = ASKING.has(l.meaning) ? [to, from] : [from, to];
+      return { giver, taker, ...l, ...(note && { note: plain(note) }) };
+    })
+    .filter((l) => l.giver === id || l.taker === id);
+  const gives = all.filter((l) => l.giver === id).map(({ giver: _giver, taker: to, ...l }) => ({ to, ...l }));
+  const takes = all.filter((l) => l.taker === id).map(({ giver: from, taker: _taker, ...l }) => ({ from, ...l }));
+  const name = (l) => {
+    const more = [l.note, l.needs && `needs ${l.needs}`].filter(Boolean).join('; ');
+    return `${labels[l.to ?? l.from]}${more && ` (${more})`}`;
+  };
+  const part = (title, rows, word = '') => {
+    const lines = Object.entries(meanings).flatMap(([meaning, says]) => {
+      const some = rows.filter((l) => l.meaning === meaning);
+      return some.length ? [`- ${says}: ${word}${some.map(name).join(', ')}`] : [];
+    });
+    return title ? [lines.length ? `${title}:` : `${title}: nothing`, ...lines] : lines;
+  };
+  const [works, waits] = [(l) => l.works, (l) => !l.works];
+  const not = [...part('', gives.filter(waits), 'to '), ...part('', takes.filter(waits), 'from ')];
+  const text = [
+    `${labels[id]} (${id})`,
+    ...part('Gives, works today', gives.filter(works)),
+    ...part('Takes, works today', takes.filter(works)),
+    ...(not.length ? ['Does not work yet, do not build on it:', ...not] : ['Every link listed here works.']),
+    'A link that is only planned may be missing here.',
+  ].join('\n');
+  const data = (rows, end) =>
+    Object.values(Object.groupBy(rows, (l) => [l.meaning, l.works, l.needs].join())).map((some) => {
+      const { meaning, works, needs } = some[0];
+      return { [end]: some.map((l) => l[end]), meaning, works, ...(needs && { needs }) };
+    });
+  return { gives: data(gives, 'to'), takes: data(takes, 'from'), text };
+}
