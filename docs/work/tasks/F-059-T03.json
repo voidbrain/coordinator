@@ -32,5 +32,8 @@
     "agentHours": 1
   },
   "prs": [],
-  "category": "code"
+  "category": "code",
+  "areas": [
+    "security-baseline"
+  ]
 }
