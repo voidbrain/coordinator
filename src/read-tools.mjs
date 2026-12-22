@@ -171,7 +171,7 @@ export const TOOLS = [
   {
     name: 'project_links',
     description:
-      'What one project gives to the others and takes from them (F-061-T07), and which links do not work yet, with the step or the reason they wait for. Ask before changing a part another project uses, or building on another project. `text` says it in short; `gives` and `takes` are the same as data.',
+      'What one project gives to the others and takes from them (F-061-T07), and which links do not work yet, with the step or the reason they wait for. Ask before changing a part another project uses, or building on another project. `text` says it in short, with the notes; `gives` and `takes` are the links as data. A link that is only planned may be missing.',
     inputSchema: {
       type: 'object',
       properties: { project: label('a project id of the solution, as in nerv or project-harness') },
@@ -219,10 +219,7 @@ function parse(name, args) {
   if (name === 'project_links') {
     const extra = keys.find((k) => k !== 'project');
     if (extra) throw Error(`unknown argument ${extra}`);
-    const project = args?.project;
-    if (typeof project !== 'string' || !LABEL.test(project) || project.length > 40)
-      throw Error('project must be a lowercase kebab label (up to 40 characters)');
-    return { project };
+    return { project: args?.project }; // checked where the known names are read, so a refusal can list them
   }
   if (name === 'work_stats') {
     const extra = keys.find((k) => k !== 'repo' && k !== 'days');
@@ -1062,8 +1059,10 @@ export function answer(db, name, args, now = new Date()) {
       const labels = labelsOf(JSON.parse(files.get('.solution.json')));
       const parsed = parseLinks(files.get(LINKS_FILE), labels);
       if (parsed.problems.length) throw Error(`the links file is not valid: ${parsed.problems.join('; ')}`);
-      if (!Object.hasOwn(labels, want.project))
-        throw Error(`${want.project} is not a project of the solution; known: ${Object.keys(labels).join(', ')}`);
+      if (typeof want.project !== 'string' || !Object.hasOwn(labels, want.project)) {
+        const shown = String(JSON.stringify(want.project)).slice(0, 60);
+        throw Error(`${shown} is not a project of the solution; known: ${Object.keys(labels).join(', ')}`);
+      }
       const source = from({ repo: s.repo, file: LINKS_FILE });
       return { ...head, project: want.project, ...projectLinks(parsed, labels, want.project), source };
     }

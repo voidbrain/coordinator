@@ -96,10 +96,10 @@ test('a project gives, takes and waits, in text and as data; who is asked is who
   const r = answer(db, 'project_links', { project: 'ant-hill' });
   assert.equal(r.project, 'ant-hill');
   assert.deepEqual(r.gives, [
-    { to: 'bee', meaning: 'rules', works: true },
-    { to: 'cat', meaning: 'rules', works: false, needs: 'cat:F-001-T01' },
-    { to: 'bee', meaning: 'asks', works: true },
-    { to: 'cat', meaning: 'asks', works: false },
+    { to: ['bee'], meaning: 'rules', works: true },
+    { to: ['cat'], meaning: 'rules', works: false, needs: 'cat:F-001-T01' },
+    { to: ['bee'], meaning: 'asks', works: true },
+    { to: ['cat'], meaning: 'asks', works: false },
   ]);
   assert.deepEqual(r.takes, []);
   assert.equal(
@@ -127,8 +127,8 @@ test('a project gives, takes and waits, in text and as data; who is asked is who
   assert.deepEqual(
     cat.takes.map((l) => [l.from, l.meaning, l.works]),
     [
-      ['ant-hill', 'rules', false],
-      ['ant-hill', 'asks', false],
+      [['ant-hill'], 'rules', false],
+      [['ant-hill'], 'asks', false],
     ],
   );
   assert.match(cat.text, /yet, do not build on it:\n- Ant gives its rules: from Ant \(needs cat:F-001-T01\)/);
@@ -183,25 +183,33 @@ test("over MCP, every project of the solution's own files gets its links in unde
     const r = await ask(id);
     assert.equal(r.isError, undefined, r.content[0].text);
     const a = r.structuredContent;
-    assert.equal(a.gives.length + a.takes.length, links.filter((l) => l.from === id || l.to === id).length, id);
+    assert.equal(
+      [...a.gives, ...a.takes].flatMap((l) => l.to ?? l.from).length,
+      links.filter((l) => l.from === id || l.to === id).length,
+      id,
+    );
     assert.ok(Buffer.byteLength(r.content[0].text) < 3700, `${id}: ${Buffer.byteLength(r.content[0].text)} bytes`);
   }
   // "What does Hobo use, and what does not work yet?"
   const hobo = (await ask('hobo')).structuredContent;
   assert.deepEqual(
     hobo.takes.filter((l) => !l.works).map((l) => [l.from, l.meaning, l.needs]),
-    [['bricks', 'screens', 'hobo:F-010-T02']],
+    [[['bricks'], 'screens', 'hobo:F-010-T02']],
   );
   assert.deepEqual(
     hobo.gives.filter((l) => !l.works).map((l) => [l.to, l.meaning]),
-    [['nerv', 'asks']],
+    [[['nerv'], 'asks']],
   );
   // "Se cambio i Bricks, chi li usa?"
   const bricks = (await ask('bricks')).structuredContent;
-  assert.deepEqual(
-    bricks.gives.filter((l) => l.meaning === 'screens' && l.works).map((l) => l.to),
-    ['nerv', 'coordinator', 'clay', 'blueprints', 'fpvbuddy', 'grover'],
-  );
+  assert.deepEqual(bricks.gives.find((l) => l.meaning === 'screens' && l.works).to, [
+    'nerv',
+    'coordinator',
+    'clay',
+    'blueprints',
+    'fpvbuddy',
+    'grover',
+  ]);
   const bad = await ask('fox');
   assert.equal(bad.isError, true);
   assert.match(bad.content[0].text, /^"fox" is not a project of the solution; known: coordinator, nerv,/);

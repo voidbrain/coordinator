@@ -83,7 +83,8 @@ export function withTable(page, table) {
 const ASKING = new Set(['asks', 'design']);
 const plain = (note) => note.replaceAll(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 
-/** F-061-T07: what one project gives and takes, each link with whether it works, as data and as short text. */
+/** F-061-T07: what one project gives and takes, each link with whether it works, as data and as short text. To keep
+ * the answer small, the data names the projects of one kind of link together, and the notes are in the text only. */
 export function projectLinks({ meanings, links }, labels, id) {
   const all = links
     .map(({ from, to, note, ...l }) => {
@@ -110,7 +111,13 @@ export function projectLinks({ meanings, links }, labels, id) {
     `${labels[id]} (${id})`,
     ...part('Gives, works today', gives.filter(works)),
     ...part('Takes, works today', takes.filter(works)),
-    ...(not.length ? ['Does not work yet, do not build on it:', ...not] : ['Nothing waits: every link works']),
+    ...(not.length ? ['Does not work yet, do not build on it:', ...not] : ['Every link listed here works.']),
+    'A link that is only planned may be missing here.',
   ].join('\n');
-  return { gives, takes, text };
+  const data = (rows, end) =>
+    Object.values(Object.groupBy(rows, (l) => [l.meaning, l.works, l.needs].join())).map((some) => {
+      const { meaning, works, needs } = some[0];
+      return { [end]: some.map((l) => l[end]), meaning, works, ...(needs && { needs }) };
+    });
+  return { gives: data(gives, 'to'), takes: data(takes, 'from'), text };
 }
