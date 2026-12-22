@@ -8,7 +8,7 @@
   "acceptance": [
     "docs/live-index-install.md names the twelve repositories the live index reads (coordinator, nerv, gauntlet-protocol, project-harness, FPVBuddy, Grover, openbando, hobo, bricks, Clay, Blueprints, blocks): section 1 step 3, the section 3 check loop and its expected line count, the section 6 Sources row count, and section 8 step 3; each says a repository added to .solution.json is added to the token too",
     "2026-12-21, set ready (opened in #477): no prerequisites, no owner question; documentation only. Section 1 says nine too, and section 8 points to it, so both are in scope",
-    "2026-12-22, implemented: docs/live-index-install.md names the twelve repositories, checked against .solution.json (the coordinator and eleven), in section 1 step 3, the section 3 check loop (twelve lines), the section 6 Sources rows (twelve) and section 8 step 3, each saying a repository added to .solution.json is added to the token too. Also corrected, same list: the section 4 expected log line. Test: test/live-index-install.test.mjs (committed first, failing on the guide), which fails when a repository of .solution.json is missing from this guide or from docs/acceptance/bot-github-app.md; listed in couplings (.harness.json). Changing the owner's live token is not part of this step"
+    "2026-12-22, implemented in #481: docs/live-index-install.md names the twelve repositories, checked against .solution.json (the coordinator and eleven), in section 1 step 3, the section 3 check loop (twelve lines), the section 6 Sources rows (twelve) and section 8 step 3, each saying a repository added to .solution.json is added to the token too. Also corrected, same list: the section 4 expected log line. Test: test/live-index-install.test.mjs (committed first, failing on the guide), which fails when a repository of .solution.json is missing from this guide or from docs/acceptance/bot-github-app.md; listed in couplings (.harness.json). Changing the owner's live token is not part of this step"
   ],
   "dependsOn": [],
   "resources": [
@@ -43,7 +43,7 @@
     },
     {
       "pr": 481,
-      "note": "recorded"
+      "note": "implemented"
     }
   ],
   "areas": [
