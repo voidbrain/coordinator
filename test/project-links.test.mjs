@@ -24,7 +24,7 @@ const env = {
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', env }).trim();
 
 /** An index whose one repository, the solution's, holds these files at the cached commit. */
-function index(t, files) {
+function index(t, files, others = []) {
   const dir = mkdtempSync(join(tmpdir(), 'project links '));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const work = join(dir, 'work');
@@ -53,6 +53,20 @@ function index(t, files) {
     },
     { records: [], steps: [], depends_on: [], prs: [], problems: [] },
   );
+  for (const repo of others)
+    write(
+      db,
+      repo,
+      {
+        repo,
+        owner_name: `example/${repo}`,
+        ref: 'main',
+        commit_sha: sha,
+        read_at: '2026-12-22T09:00:00.000Z',
+        layout: 'source-owned',
+      },
+      { records: [], steps: [], depends_on: [], prs: [], problems: [] },
+    );
   return { db, sha };
 }
 
@@ -130,7 +144,9 @@ test('bad input is refused by name, and a broken or missing links file is never 
 });
 
 test("over MCP, every project of the solution's own files gets its links in under 4 KB", async (t) => {
-  const { db } = index(t, { '.solution.json': read('.solution.json'), [LINKS_FILE]: read(LINKS_FILE) });
+  const ids = Object.keys(labelsOf(JSON.parse(read('.solution.json'))));
+  // every project is in the index, as on the base: the update times are part of each answer
+  const { db } = index(t, { '.solution.json': read('.solution.json'), [LINKS_FILE]: read(LINKS_FILE) }, ids);
   const s = mcpServer(db, undefined, 'invented-token');
   await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
@@ -148,7 +164,7 @@ test("over MCP, every project of the solution's own files gets its links in unde
     return (await r.json()).result;
   };
   const { links } = JSON.parse(read(LINKS_FILE));
-  for (const id of Object.keys(labelsOf(JSON.parse(read('.solution.json'))))) {
+  for (const id of ids) {
     const r = await ask(id);
     assert.equal(r.isError, undefined, r.content[0].text);
     const a = r.structuredContent;
