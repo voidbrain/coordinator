@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-064-T01",
+  "parent": "F-064",
+  "title": "The live index accepts a step's landing history (next 🦺 Harness release)",
+  "goal": "The live index accepts a step's landing history (next 🦺 Harness release)",
+  "status": "implemented",
+  "acceptance": [
+    "The Coordinator runs the first Harness release with project-harness:F-155-T06; an invented step with evidence, results and history is in the live index with its values and gives no problem row; the running service has the update.",
+    "2026-12-22, implemented by F-062-T01 (#490, Harness 14.13.0): test/harness-step-fields.test.mjs indexes an invented step with evidence, results and history, with its values and no problem row; the coordinator reports that the running service has 3bcfb3f since 19:01 and rebuilt its index at 19:02. This step carries an evidence entry itself, so the index holds a real one"
+  ],
+  "dependsOn": [
+    "project-harness:F-155-T06",
+    "F-062-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "one-version"
+  ],
+  "evidence": [
+    {
+      "date": "2026-12-22",
+      "text": "Read back with the index reader of 3bcfb3f (readSnapshot in tools/backlog-index.mjs) from this repository's records: F-064-T01, a real step, is in the index with this entry unchanged and no problem row. Read from the files, not from the running service: its read tools answered 401, because they need the index token (B-031), which agents do not read"
+    }
+  ]
+}
