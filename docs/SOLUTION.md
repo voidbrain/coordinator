@@ -50,7 +50,7 @@ Each row is one kind of link in the picture, in its words. "Works today" was rea
 | The project builds its screens with Bricks | NERV, Clay, Blueprints, FPVBuddy, Grover; the Coordinator's own screen uses Bricks' styles only | Hobo (hobo:F-010-T02) |
 | The project uses shared logic from Blocks | NERV, Grover (`@voidbrain/web-push`) | — |
 | Gauntlet tests the AI in the project | NERV, Clay, Blueprints, FPVBuddy, Grover, Hobo | — |
-| NERV or Blueprints asks the project for data or an action | NERV asks Blueprints, FPVBuddy and Grover; Blueprints asks FPVBuddy for its spare parts | NERV asks Hobo: Hobo's tools are ready and were tried on a development NERV (hobo:F-011-T02), but the base has not registered them |
+| NERV or Blueprints asks the project for data or an action | NERV asks Blueprints, FPVBuddy and Grover; Blueprints asks FPVBuddy for its spare parts, only when its `bom_check` tool is called, and NERV is not allowed to call that one yet | NERV asks Hobo: Hobo's tools are ready and were tried on a development NERV (hobo:F-011-T02), but the base has not registered them |
 | A drone in FPVBuddy names its design in Blueprints | FPVBuddy to Blueprints (fpvbuddy:F-027-T01) | — |
 | Grover warns NERV, for example when a tank is low | — | Grover offers its alerts and NERV can poll them; the base has no alert source set (nerv:F-122-T02), and no agent runs in the tent yet (grover:F-005-T04) |
 | Clay gives NERV its drawings and boards | — | nerv:F-175-T04 |

@@ -22,7 +22,7 @@ Step `coordinator:F-061-T01`. The owner in chat: "nerv ecosystem i would approve
 | Link | Condition |
 |---|---|
 | Bricks to Coordinator | Three style files read from a checkout of Bricks (`bricksCss` in `src/screen.mjs`), not the package |
-| Blueprints asks FPVBuddy | `bom_check` calls `list_spares` when the server is started with FPVBuddy's address. The base allows NERV only `blueprint_lookup` and `part_file` from Blueprints, so nobody can ask for it in chat yet (nerv:F-159-T07) |
+| Blueprints asks FPVBuddy | Only its `bom_check` tool does, by calling `list_spares`. The base starts Blueprints with FPVBuddy's address, but allows NERV only `blueprint_lookup` and `part_file`. The permission for `bom_check` is missing, so NERV cannot start this. No open NERV step covers it (searched 2026-12-22) |
 | NERV asks Grover | Three read tools are allowed; the hub is installed, but no agent runs in the tent |
 
 ## Planned links the picture leaves out
@@ -55,17 +55,19 @@ All corrected in SOLUTION with this review.
 ## Left as it is
 
 - **The board file** has 12 cards and no link: F-061-T04.
-- **The domain map** still calls FPVBuddy's and Hobo's tool contracts unwritten: F-061-T08.
+- **The domain map** still calls FPVBuddy's and Hobo's tool contracts unwritten, and Hobo's, Clay's and Blueprints' MCP servers planned: F-061-T08.
 - **"Shared components"** in SOLUTION is a dated reading of 2026-12-14 and was not read again; FPVBuddy's battery page has moved to Bricks since (fpvbuddy:F-008-T05).
 - **"Integration acceptance"** names three joins (NERV with Grover, NERV with Gauntlet, Harness with all). It has no check for FPVBuddy, Blueprints, Hobo or the live index. Adding one is an agreement to test, not a correction.
 
-## Only the owner can decide
+## Open questions for the owner
 
-1. **Goals for Blocks.** It was created on 2026-12-14, the day the goals were approved, and has none.
-2. **Coding work for Clay and Blocks.** Shall NERV's coding agents work on them? It is one setting on the base.
-3. **Hobo in chat.** Shall the base register Hobo's tools?
-4. **The picture's six links that do not work yet.** The picture draws all links the same way, by the owner's choice. The chapter says which ones are not there yet. Is that enough?
-5. **The three planned links the picture leaves out.** Add them now, or when they work?
+Not answered on 2026-12-22:
+
+1. **Coding work for Clay and Blocks.** Shall NERV's coding agents work on them? It is one setting on the base.
+2. **Hobo in chat.** Shall the base register Hobo's tools?
+3. **Goals for Blocks.** It was created on 2026-12-14, the day the goals were approved, and has none.
+
+The picture stays as it is: it draws every link the same way, and the chapter says which ones do not work yet. The three planned links it leaves out join it when they work.
 
 ## Is it useful for agents?
 

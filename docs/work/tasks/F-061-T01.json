@@ -10,7 +10,7 @@
     "docs/reviews/2026-12-ecosystem.md lists every difference between the picture (2026-12-22, version 8, 12 cards and 57 links), docs/SOLUTION.md and each project's own files, with its evidence, and what only the owner can decide",
     "\"The triple loop\" says Harness (rules), Coordinator (work), NERV (doing), then the shared parts, then the projects, in the picture's words, and says of each kind of link what works today and what is planned; \"Components and contracts\" names all twelve repositories and corrects what the files disprove",
     "The owner-approved goals keep their content",
-    "2026-12-22, implemented: 51 of the picture's 57 links work today and 6 do not yet; the review lists them, three planned links the picture leaves out, the text the files disprove (corrected) and five questions for the owner. Read from files and settings; no tool was called"
+    "2026-12-22, implemented: 51 of the picture's 57 links work today and 6 do not yet; the review lists them, three planned links the picture leaves out, the text the files disprove (corrected) and three open questions for the owner. Read from files and settings; no tool was called"
   ],
   "dependsOn": [],
   "resources": [

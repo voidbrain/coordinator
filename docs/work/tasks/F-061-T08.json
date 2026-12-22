@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-061-T08",
   "parent": "F-061",
-  "title": "The domain map's contract table matches the projects",
-  "goal": "docs/DOMAINS.md stops calling written contracts unwritten",
+  "title": "The domain map says what is built: contracts and MCP servers",
+  "goal": "docs/DOMAINS.md stops calling built things planned or unwritten",
   "status": "planned",
   "acceptance": [
     "Found by F-061-T01: \"Distributed contracts\" says the FPV data tools, the pre-flight tool and Hobo's tools are \"Not written yet\" and FPVBuddy's alerts are \"planned\", while FPVBuddy's docs/mcp-tools.md and Hobo's server/mcp.ts exist and their steps are closed",
+    "The rows of the project tables that say \"(planned)\" for something built: Hobo's MCP server (hobo:F-011, closed), Clay's boards, renderer and MCP server (clay:F-001, clay:F-002) and Blueprints' format and read tools, \"code empty on main, 2026-12-13\" (blueprints:F-001, blueprints:F-002)",
     "Each row is read against the producer's main and corrected with its link"
   ],
   "dependsOn": [],
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0.75 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "agentHours": 0.75
   },
   "category": "docs",
   "areas": [

@@ -11,7 +11,7 @@
     "Opened with 🗿 Clay's clay:open and compared with the approved picture"
   ],
   "dependsOn": [
-    "F-061-T02"
+    "F-061-T03"
   ],
   "resources": [
     "docs/design/ecosystem/ecosystem.board.json",
