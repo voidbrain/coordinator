@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "B-043-T01",
+  "parent": "B-043",
+  "title": "Name every component in AGENTS.md and README.md, or point to .solution.json",
+  "goal": "Name every component in AGENTS.md and README.md, or point to .solution.json",
+  "status": "planned",
+  "acceptance": [
+    "Both name every component of .solution.json, or point to it without a copied list."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    "README.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "one-version"
+  ]
+}
