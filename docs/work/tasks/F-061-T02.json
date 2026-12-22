@@ -4,12 +4,14 @@
   "parent": "F-061",
   "title": "One file says how the projects are connected",
   "goal": "A link between two projects is written once",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
-    "docs/design/ecosystem/links.json, beside ecosystem.board.json: per link from, to, kind, state (works today or planned) and evidence (a file or a step as repo:ID); per kind its sentence and colour from the approved picture; per project the line that says what it does",
-    "It holds the 57 links of the picture and the planned ones it leaves out (docs/reviews/2026-12-ecosystem.md). The picture has no dashes by the owner's choice; the file keeps the state, because an agent must not build on a link that is not there",
-    "A test, failing first, refuses an unknown project or kind, a repeated link and a link with no state or evidence"
+    "docs/design/ecosystem/links.json, beside ecosystem.board.json: the 11 meanings with the picture's sentence, and the 57 links with from, to, meaning, whether it works, and for one that does not the step that would make it work, or a note when no step exists",
+    "Kept to what the picture and the chapter need (coordinator session, 2026-12-22): no colours, no layout and no evidence field; the three planned links the picture leaves out join when they work",
+    "The picture has no dashes by the owner's choice; the file keeps works or not yet, because an agent must not build on a link that is not there",
+    "A test, failing first, refuses an unknown project or meaning, a repeated link, a link of a project to itself and a link that does not work and says neither step nor note",
+    "2026-12-22, implemented: links.json holds the 11 meanings and 57 links, 51 working; src/ecosystem.mjs reads it and names every problem"
   ],
   "dependsOn": [
     "F-061-T01"
@@ -35,7 +37,9 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 2
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
   "category": "code",
   "areas": [
@@ -45,6 +49,10 @@
     {
       "pr": 485,
       "note": "recorded"
+    },
+    {
+      "pr": 486,
+      "note": "implemented"
     }
   ]
 }

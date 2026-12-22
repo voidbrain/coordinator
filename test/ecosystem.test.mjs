@@ -39,7 +39,9 @@ test('a links file is refused with every reason', () => {
     'link 10 (dog to cat, asks): unknown field colour',
   ]);
   assert.deepEqual(parseLinks('{', LABELS).problems, ['the links file is not valid JSON']);
-  assert.deepEqual(parseLinks('{"version":2}', LABELS).problems, ['the links file needs version 1, meanings and links']);
+  assert.deepEqual(parseLinks('{"version":2}', LABELS).problems, [
+    'the links file needs version 1, meanings and links',
+  ]);
 });
 
 test('the table says what works today and what does not yet', () => {

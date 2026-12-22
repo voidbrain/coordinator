@@ -48,6 +48,7 @@
     "work:usage": "node tools/work-usage.mjs",
     "work:launch": "node tools/usage-launch.mjs",
     "work:pr": "node tools/work-items.mjs pr",
+    "ecosystem:table": "node tools/ecosystem.mjs",
     "work:close": "node tools/work-items.mjs close",
     "new": "node tools/new.mjs",
     "deps:install": "node tools/install-deps.mjs",
