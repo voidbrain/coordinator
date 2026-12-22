@@ -96,10 +96,10 @@ test('a project gives, takes and waits, in text and as data; who is asked is who
   const r = answer(db, 'project_links', { project: 'ant-hill' });
   assert.equal(r.project, 'ant-hill');
   assert.deepEqual(r.gives, [
-    { to: 'bee', meaning: 'rules', works: true, note: 'see the page' },
+    { to: 'bee', meaning: 'rules', works: true },
     { to: 'cat', meaning: 'rules', works: false, needs: 'cat:F-001-T01' },
     { to: 'bee', meaning: 'asks', works: true },
-    { to: 'cat', meaning: 'asks', works: false, note: 'no door' },
+    { to: 'cat', meaning: 'asks', works: false },
   ]);
   assert.deepEqual(r.takes, []);
   assert.equal(
@@ -113,9 +113,15 @@ test('a project gives, takes and waits, in text and as data; who is asked is who
       'Does not work yet, do not build on it:',
       '- Ant gives its rules: to Cat (needs cat:F-001-T01)',
       '- One asks another for data: to Cat (no door)',
+      'A link that is only planned may be missing here.',
     ].join('\n'),
   );
   assert.equal(r.source.url, `https://github.com/example/hub/blob/${sha}/${LINKS_FILE}`);
+  // a project whose links all work is not told that nothing is planned
+  assert.match(
+    answer(db, 'project_links', { project: 'bee' }).text,
+    /\nEvery link listed here works\.\nA link that is only planned may be missing here\.$/,
+  );
   const cat = answer(db, 'project_links', { project: 'cat' });
   assert.deepEqual(cat.gives, []);
   assert.deepEqual(
@@ -130,12 +136,21 @@ test('a project gives, takes and waits, in text and as data; who is asked is who
 
 test('bad input is refused by name, and a broken or missing links file is never read as no links', (t) => {
   const { db } = index(t, files());
-  const known = /fox is not a project of the solution; known: hub, ant-hill, bee, cat/;
-  assert.throws(() => answer(db, 'project_links', { project: 'fox' }), known);
-  // a name every object has is no project
-  assert.throws(() => answer(db, 'project_links', { project: 'constructor' }), /constructor is not a project/);
-  for (const args of [{}, { project: 7 }, { project: 'Ant Hill' }, { project: 'a'.repeat(41) }])
-    assert.throws(() => answer(db, 'project_links', args), /project must be a lowercase kebab label/);
+  // whatever is wrong with the name, the answer lists the names that are right; one every object has is no project
+  for (const [project, shown] of [
+    ['fox', '"fox"'],
+    ['constructor', '"constructor"'],
+    ['Bee', '"Bee"'],
+    ['🐝 bee', '"🐝 bee"'],
+    ['x'.repeat(5000), `"${'x'.repeat(59)}`],
+    [7, '7'],
+    [['bee'], '["bee"]'],
+    [undefined, 'undefined'],
+  ])
+    assert.throws(() => answer(db, 'project_links', { project }), {
+      message: `${shown} is not a project of the solution; known: hub, ant-hill, bee, cat`,
+    });
+  assert.throws(() => answer(db, 'project_links'), /undefined is not a project of the solution; known: hub/);
   assert.throws(() => answer(db, 'project_links', { project: 'bee', deep: true }), /unknown argument deep/);
   const broken = index(t, files({ ...LINKS, links: [{ from: 'bee', to: 'fox', meaning: 'asks', works: true }] }));
   assert.throws(() => answer(broken.db, 'project_links', { project: 'bee' }), /unknown project fox/);
@@ -143,7 +158,7 @@ test('bad input is refused by name, and a broken or missing links file is never 
   assert.throws(() => answer(none.db, 'project_links', { project: 'bee' }), /no repository of the index holds/);
 });
 
-test("over MCP, every project of the solution's own files gets its links in under 4 KB", async (t) => {
+test("over MCP, every project of the solution's own files gets its links in under 4 KB, with room for more", async (t) => {
   const ids = Object.keys(labelsOf(JSON.parse(read('.solution.json'))));
   // every project is in the index, as on the base: the update times are part of each answer
   const { db } = index(t, { '.solution.json': read('.solution.json'), [LINKS_FILE]: read(LINKS_FILE) }, ids);
@@ -169,7 +184,7 @@ test("over MCP, every project of the solution's own files gets its links in unde
     assert.equal(r.isError, undefined, r.content[0].text);
     const a = r.structuredContent;
     assert.equal(a.gives.length + a.takes.length, links.filter((l) => l.from === id || l.to === id).length, id);
-    assert.ok(Buffer.byteLength(r.content[0].text) < 4096, `${id}: ${Buffer.byteLength(r.content[0].text)} bytes`);
+    assert.ok(Buffer.byteLength(r.content[0].text) < 3700, `${id}: ${Buffer.byteLength(r.content[0].text)} bytes`);
   }
   // "What does Hobo use, and what does not work yet?"
   const hobo = (await ask('hobo')).structuredContent;
@@ -189,5 +204,5 @@ test("over MCP, every project of the solution's own files gets its links in unde
   );
   const bad = await ask('fox');
   assert.equal(bad.isError, true);
-  assert.match(bad.content[0].text, /fox is not a project of the solution; known: coordinator, nerv,/);
+  assert.match(bad.content[0].text, /^"fox" is not a project of the solution; known: coordinator, nerv,/);
 });
