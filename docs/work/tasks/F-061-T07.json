@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "F-061-T07",
+  "parent": "F-061",
+  "title": "Agents ask the live index what a project uses and what uses it",
+  "goal": "A short text answer before an agent changes a shared part",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
+    "A read tool of the live index takes a project and answers in short text and as data: what it uses, what uses it, and for each link whether it works today or is planned, with its evidence; no picture and no layout",
+    "Added to the live index contract in docs/SOLUTION.md; an unknown project is an error with the known names; the answer stays under 4 KB for every project",
+    "Failing tests first; one question in English and one in Italian tried through the tool"
+  ],
+  "dependsOn": [
+    "F-061-T02"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "src/ecosystem.mjs",
+    "docs/SOLUTION.md",
+    "test/ecosystem.test.mjs",
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens, addresses or personal data in Git. A base's settings are read for tool and repository names only.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 2
+  },
+  "category": "code",
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 485,
+      "note": "recorded"
+    }
+  ]
+}

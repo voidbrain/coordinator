@@ -4,46 +4,62 @@ This repository owns solution outcomes, shared contracts and integration accepta
 
 ## The triple loop
 
-The voidbrain solution is organised as **three interlocking loops** supported by **two shared enablers** and **four domain modules**:
+Twelve projects work as **three loops** on top of **three shared parts** and **six projects** of their own. The picture of this has 12 cards and 57 links (owner 2026-12-22: "nerv ecosystem i would approve"); this chapter uses its words. The differences found between the picture, this page and the projects are in the [review](reviews/2026-12-ecosystem.md) (`coordinator:F-061-T01`).
 
 ```text
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │ 🦺 Harness (rules for all)                                          │
-  │   Safety boundaries, backlog & task schemas, CI gates, audits       │
-  │   Reconciled out to every repo by tag (vX.Y.Z); depends on none     │
-  └───────────────────────────────┬─────────────────────────────────────┘
-                                  ▼
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │ 🚦 Coordinator (the work of all)                                    │
-  │   Cross-repo contracts, solution order, dependency work graph       │
-  │   Read-only live index over MCP; reads backlogs, never writes them  │
-  └───────────────────────────────┬─────────────────────────────────────┘
-                                  ▼
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │ 𖣂 NERV (doing)                                                      │
-  │   Local agents, models, pilots, bases/nodes, PWA/Telegram/voice     │
-  │   Reaches every domain module & coordinator over MCP (deny-default) │
-  └───────┬───────────────────────┬──────────────────────────┬──────────┘
-          │                       │                          │
-          ▼                       ▼                          ▼
-   🧱 Bricks               🤖 Gauntlet                 Domain modules (MCP)
-   Shared UI library       Model evidence              🪴 Grover · 🚁 FPVBuddy
-   Tokens, themes,         Packs, graders, ledger      🗺️ Hobo · 🏚️ OpenBando
-   components & genUI      Night-run planner           Own their screens & data
+   Loop 1, the rules     🦺 Harness       Rules and checks that coding agents follow
+          │                               every project takes them
+          ▼
+   Loop 2, the work      🚦 Coordinator   One list of all the work, in your order
+          │                               reads every project's to-do list, tells NERV what comes next
+          ▼
+   Loop 3, the doing     𖣂 NERV           Your assistant: chat, reminders, approvals,
+                                          and it runs the coding agents
+
+   Shared parts          🧱 Bricks  ·  🧊 Blocks  ·  🤖 Gauntlet
+   Projects              🗿 Clay  ·  🏗️ Blueprints  ·  🚁 FPVBuddy  ·  🪴 Grover  ·  🗺️ Hobo  ·  🏚️ OpenBando
 ```
 
-| Layer | Repository | Role in the loop | Boundary |
+The loop closes when NERV's coding agents finish a piece of work: the project's to-do list changes, the Coordinator reads it again, and the next piece is known.
+
+| Part | Project | What it does | Boundary |
 |---|---|---|---|
-| **Loop 1 — Rules** | 🦺 `project-harness` | Rules, safety boundaries, backlog/step tools and CI checks for every repository | Reconciled by release tag (`vX.Y.Z`); never depends on any consumer |
-| **Loop 2 — Work** | 🚦 `coordinator` | Cross-repo contracts, owner solution order, dependency work graph (`work_graph`), live index MCP service and gap/coherence reviews | Reads component backlogs one way; holds `repo:ID` references only, never copies component status |
-| **Loop 3 — Doing** | 𖣂 `nerv` | Runs agents, models, pilots, scheduled jobs, alerts, voice and dashboard across home bases; integrates modules over MCP | Never duplicates another module's full screens; renders surface cards (🧱 bricks) and links/MCP Apps |
-| **Shared UI** | 🧱 `bricks` | `@voidbrain/bricks`: tokens, themes (`base`, `plain`, `eva`), Angular 22 components, charts, work graph and genUI surfaces | UI only — no domain logic, maps or routing; components added on real demand |
-| **Model evidence** | 🤖 `gauntlet-protocol` | Capability-scoped evaluation packs, deterministic/vision graders, bounded runners, evidence ledger and night-run planner | Evidence only — no automatic promotion; NERV picks per-role/pilot models from reviewed ledger results |
-| **Domain modules** | 🪴 `grover`, 🚁 `fpvbuddy`, 🗺️ `hobo`, 🏚️ `openbando` | Domain-specific apps, hardware controllers and local services | Own their storage, screens and MCP tool contracts; no cross-module code imports until two repos share code (🧊 `blocks` criterion) |
+| **Loop 1: rules** | 🦺 `project-harness` | Rules and checks that coding agents follow | Each project takes a release (`vX.Y.Z`); the Harness depends on none of them |
+| **Loop 2: work** | 🚦 `coordinator` | One list of all the work, in your order | Reads each project's to-do list and never writes it; holds `repo:ID` references, never a copy of a status |
+| **Loop 3: doing** | 𖣂 `nerv` | Your assistant: chat, reminders, approvals, and it runs the coding agents | Asks other projects through their MCP tools, each allowed by the owner first; keeps no copy of their screens |
+| **Shared part** | 🧱 `bricks` | Shared UI library | UI only: no domain logic, maps or routing; a part is added when a project needs it |
+| **Shared part** | 🧊 `blocks` | Shared logic | Only code that two or more projects import ([the Blocks criterion](DOMAINS.md#the-blocks-criterion)) |
+| **Shared part** | 🤖 `gauntlet-protocol` | Tests AI models | Evidence only: it promotes no model; NERV picks models from reviewed results |
+| **Project** | 🗿 `clay` | Draws screens and boards | Draws with Bricks' parts; a missing part is made in Bricks |
+| **Project** | 🏗️ `blueprints` | Designs, parts lists, 3D files | The code is public, the designs are private data outside it |
+| **Project** | 🚁 `fpvbuddy` | Drones, batteries, spare parts | Owns the fleet's data and screens |
+| **Project** | 🪴 `grover` | Runs the garden | Owns its devices, data and screens |
+| **Project** | 🗺️ `hobo` | Plans trips | Owns its places, trips and screens |
+| **Project** | 🏚️ `openbando` | Builds bandos in 3D to fly | Owns its sites, replays and simulator |
+
+### How they are connected
+
+Each row is one kind of link in the picture, in its words. "Works today" was read on 2026-12-22 from each project's `main` and, for NERV's tools and coding work, from the settings of the base NERV-01; the tools were not called. **Do not build on a link in the last column: it is not there yet.** The picture draws every link the same way.
+
+| Link | Works today | Not yet |
+|---|---|---|
+| Harness gives its rules and checks to the project | all eleven other projects | — |
+| Coordinator reads the project's to-do list | all eleven other projects | — |
+| Coordinator tells NERV what comes next | through the [live index](#live-index-contract) | — |
+| NERV gives the project coding work, then collects the result | Harness, Coordinator, Bricks, Gauntlet, Blueprints, FPVBuddy, Grover, Hobo, OpenBando | Clay and Blocks: not in the base's list of coding repositories |
+| The project builds its screens with Bricks | NERV, Clay, Blueprints, FPVBuddy, Grover; the Coordinator's own screen uses Bricks' styles only | Hobo (hobo:F-010-T02) |
+| The project uses shared logic from Blocks | NERV, Grover (`@voidbrain/web-push`) | — |
+| Gauntlet tests the AI in the project | NERV, Clay, Blueprints, FPVBuddy, Grover, Hobo | — |
+| NERV or Blueprints asks the project for data or an action | NERV asks Blueprints, FPVBuddy and Grover; Blueprints asks FPVBuddy for its spare parts | NERV asks Hobo: Hobo's tools are ready and were tried on a development NERV (hobo:F-011-T02), but the base has not registered them |
+| A drone in FPVBuddy names its design in Blueprints | FPVBuddy to Blueprints (fpvbuddy:F-027-T01) | — |
+| Grover warns NERV, for example when a tank is low | — | Grover offers its alerts and NERV can poll them; the base has no alert source set (nerv:F-122-T02), and no agent runs in the tent yet (grover:F-005-T04) |
+| Clay gives NERV its drawings and boards | — | nerv:F-175-T04 |
+
+Planned links the picture does not show: OpenBando on Bricks (openbando:F-060), Gauntlet for OpenBando's assistant (openbando:F-057) and FPVBuddy's battery reminders through NERV (nerv:F-101-T09).
 
 ## Project goals
 
-> Owner-approved 2026-12-14 in chat, "ok goals, refresh" (`coordinator:F-028-T02`). Refreshed the same day from each repository's active records at `origin/main`; first drafted 2026-12-02 (`coordinator:F-028-T01`). The solution has eleven repositories: the ten in `.solution.json` and the coordinator. IDs are each repository's own.
+> Owner-approved 2026-12-14 in chat, "ok goals, refresh" (`coordinator:F-028-T02`). Refreshed the same day from each repository's active records at `origin/main`; first drafted 2026-12-02 (`coordinator:F-028-T01`). The solution has twelve repositories: the eleven in `.solution.json` and the coordinator; 🧊 Blocks, created the same day, has no agreed goals yet. IDs are each repository's own.
 
 - **🦺 Harness (`project-harness`)**
   - UI reuse in every project: the shared library first when building, one drawing per thing, and a check that refuses a hand-built copy (`F-139`); an approved mock lives with its feature and every screen step is checked against it (`F-145`).
@@ -93,14 +109,17 @@ The voidbrain solution is organised as **three interlocking loops** supported by
 
 | ID | Repository | Owns | Meets other components through |
 |---|---|---|---|
-| `nerv` | [voidbrain/nerv](https://github.com/voidbrain/nerv) | NERV Agency: local agent runtime, bases and nodes, dashboard, companion, packs | MCP client of Grover's hub; runs its own Gauntlet packs (`evals/gauntlet/`) with the vendored gauntlet-protocol package; harness consumer |
-| `gauntlet-protocol` | [voidbrain/gauntlet-protocol](https://github.com/voidbrain/gauntlet-protocol) | Capability-scoped AI evaluation library and CLI, packs and evidence ledger | Its library, CLI, pack and ledger formats, vendored by NERV as a release tarball; harness consumer |
+| `nerv` | [voidbrain/nerv](https://github.com/voidbrain/nerv) | NERV Agency: local agent runtime, bases and nodes, dashboard, companion, packs | MCP client of Grover, FPVBuddy, Blueprints and the coordinator's live index; runs its own Gauntlet packs (`evals/gauntlet/`) with the vendored gauntlet-protocol package; harness consumer |
+| `gauntlet-protocol` | [voidbrain/gauntlet-protocol](https://github.com/voidbrain/gauntlet-protocol) | Capability-scoped AI evaluation library and CLI, packs and evidence ledger | Its library, CLI, pack and ledger formats, vendored as a release tarball by nerv, fpvbuddy, grover, hobo, clay and blueprints; harness consumer |
 | `project-harness` | [voidbrain/project-harness](https://github.com/voidbrain/project-harness) | The reusable harness template: rules, backlog tools, solution profile | Releases (tags `vX.Y.Z`) each component reconciles to; it never depends on them |
-| `fpvbuddy` | [voidbrain/FPVBuddy](https://github.com/voidbrain/FPVBuddy) | FPV companion app (Angular) | Planned alert producer for NERV ([alert contract](#alert-contract), fpvbuddy:F-013); harness consumer |
+| `fpvbuddy` | [voidbrain/FPVBuddy](https://github.com/voidbrain/FPVBuddy) | FPV companion app (Angular): drones, batteries, spare parts, crashes and wiring | MCP tools used by NERV and, for spares, by blueprints (its [docs/mcp-tools.md](https://github.com/voidbrain/FPVBuddy/blob/main/docs/mcp-tools.md)); storage alerts in the [alert contract](#alert-contract)'s shape (`list_storage_alerts`, fpvbuddy:F-013), whose delivery by NERV is planned (nerv:F-101-T09); shared UI from bricks; harness consumer |
 | `openbando` | [voidbrain/openbando](https://github.com/voidbrain/openbando) | OpenBando: browser app (Angular, Three.js, Leaflet) to build abandoned places in 3D from the map, replay real FPV flights from Betaflight Blackbox logs and DVR, fly a simulator and share | No contract recorded yet; harness consumer |
 | `grover` | [voidbrain/Grover](https://github.com/voidbrain/Grover) | Grow-tent controller: hub, Pi agent, client | MCP tool surface used by NERV, alerts included (`grover_alerts`; tool table in Grover's `docs/DESIGN.md`, "NERV"; shape in the [alert contract](#alert-contract)); harness consumer |
-| `hobo` | [voidbrain/hobo](https://github.com/voidbrain/hobo) | Hobo: trip planner (Angular, Leaflet, OpenRouteService): places, trips, routes and variants | Planned MCP surface for NERV (places, trips, route totals; hobo:F-011); maps/geo a candidate shared package with openbando (hobo:F-012); shared UI from bricks (coordinator:F-012); harness consumer |
-| `bricks` | [voidbrain/bricks](https://github.com/voidbrain/bricks) | 🧱 Bricks: shared Angular UI library `@voidbrain/bricks` (Angular 22): tokens (primitive → semantic → component), themes (base, plain, eva), foundations, components, patterns and the genUI surface catalogue. UI only: no domain logic, maps or routing | Its package, consumed by nerv, hobo, grover and fpvbuddy (coordinator:F-012); the genUI contract keeps nerv's `shared/surface.ts` version 1 (component ids, schemas, validation); published on public npm with trusted publishing (bricks:F-004, not yet); harness consumer |
+| `hobo` | [voidbrain/hobo](https://github.com/voidbrain/hobo) | Hobo: trip planner (Angular, Leaflet, OpenRouteService): places, trips, routes and variants | MCP tools for NERV: places, trips and route totals, and writes that NERV must put before the owner (`server/mcp.ts`; hobo:F-011, hobo:F-018), not registered on the base yet; maps/geo a candidate shared package with openbando (hobo:F-012); shared UI from bricks planned (hobo:F-010-T02); harness consumer |
+| `bricks` | [voidbrain/bricks](https://github.com/voidbrain/bricks) | 🧱 Bricks: shared Angular UI library `@voidbrain/bricks` (Angular 22): tokens (primitive → semantic → component), themes (base, plain, eva, simple, blueprint), foundations, components, patterns and the genUI surface catalogue. UI only: no domain logic, maps or routing | Its package, consumed by nerv, grover, fpvbuddy, clay and blueprints, hobo and openbando planned (coordinator:F-012); the genUI contract keeps nerv's `shared/surface.ts` version 1 (component ids, schemas, validation); published on public npm with trusted publishing (bricks:F-004; 0.40.0 on 2026-12-22); harness consumer |
+| `clay` | [voidbrain/Clay](https://github.com/voidbrain/Clay) | 🗿 Clay: page specs, mocks and boards drawn with Bricks' parts | An MCP server that reads and edits specs and boards by checked operations (its README, "MCP server"); `@voidbrain/clay`, not published yet; its page in NERV is planned (nerv:F-175-T04); harness consumer |
+| `blueprints` | [voidbrain/Blueprints](https://github.com/voidbrain/Blueprints) | 🏗️ Blueprints: the format of a versioned design (parts list, part files, wiring, notes), its validator and MCP server; the designs themselves are private data | MCP tools used by NERV (its [README](https://github.com/voidbrain/Blueprints/blob/main/README.md#the-mcp-server)); reads FPVBuddy's `list_spares`; harness consumer |
+| `blocks` | [voidbrain/blocks](https://github.com/voidbrain/blocks) | 🧊 Blocks: shared logic, one package per domain; today `@voidbrain/web-push` | Its packages on public npm, imported by nerv and grover; harness consumer |
 
 Which domains each component covers, and which ones two or more share, is in the [domain map](DOMAINS.md). Where durable data lives, how each store is backed up today and which stores are rebuildable caches are in the [backups and redundancy inventory](BACKUPS.md) (`coordinator:F-021-T01`). Which credential each component holds, where it is kept and how to revoke it is in the [credentials inventory](CREDENTIALS.md) (`coordinator:F-021-T02`).
 
@@ -112,12 +131,13 @@ Contracts are owned by the component that publishes them; this table links, it d
 
 | Consumer | Depends on | Pinned by |
 |---|---|---|
-| Every component | project-harness release | `version` in its `.harness.json`, read 2026-12-21 (cross-project audit) against the latest v14.9.0: nerv, gauntlet-protocol, project-harness, grover, hobo, clay, blocks and this repository on 14.9.0; bricks 14.8.2; fpvbuddy and blueprints 14.8.1; openbando 14.2.2 |
+| Every component | project-harness release | `version` in its `.harness.json`, read 2026-12-22 against the latest v14.11.0: project-harness and openbando on 14.11.0; nerv, bricks and this repository 14.9.1; gauntlet-protocol, grover, hobo, clay and blocks 14.9.0; fpvbuddy and blueprints 14.8.1 |
 | nerv | Grover hub MCP tools | Grover's MCP tool names and `PROTOCOL_VERSION` (MQTT, inside Grover) |
 | nerv (nerv:F-147), agents on the base | coordinator live index MCP tools | the tool names and `version` 1 in the [live index contract](#live-index-contract) (coordinator:F-024-T04) |
 | Every UI component (nerv, grover `apps/client`, fpvbuddy, hobo, openbando) and bricks | Angular 22, the one major for the solution (coordinator:F-012-T01) | `@angular/core` in each `package.json` on `main`, read 2026-12-05: nerv `22.3.2` (root `package.json`, which builds `web/src`), grover `apps/client` `^22.3.0`, fpvbuddy `^22.3.0` (upgraded from 21 in fpvbuddy:F-007, [voidbrain/FPVBuddy#15](https://github.com/voidbrain/FPVBuddy/pull/15); its owner phone check fpvbuddy:F-007-T04 is open), hobo `^22.3.0`, openbando `^22.3.0`, bricks `^22.3.0`. A new major moves every UI component together, as a coordination record here |
 | nerv, fpvbuddy, grover, hobo, clay, blueprints | gauntlet-protocol | the vendored package `@voidbrain/gauntlet-protocol` (`vendor/voidbrain-gauntlet-protocol-<version>.tgz`, not on the npm registry), read 2026-12-21 against the latest tag v0.13.0 (2026-12-15): nerv and fpvbuddy 0.12.0; grover, hobo, clay and blueprints 0.11.1. NERV's domain-pack cases (nerv:F-120) need at least v0.11.0; the first acceptance run (coordinator:F-007-T02) is NERV's [F-126-T02 report](https://github.com/voidbrain/nerv/blob/8682a92/docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md) on 0.11.1 |
-| nerv, grover `apps/client`, fpvbuddy, clay, blueprints (coordinator:F-012-T05) | 🧱 bricks, `@voidbrain/bricks` (latest v0.38.0) | `@voidbrain/bricks` in each `package.json` on `main`, read 2026-12-21: nerv `^0.38.0`, clay `^0.34.0`, fpvbuddy `0.34.1`, grover `apps/client` and blueprints `0.33.0`; hobo and openbando do not depend on it yet (hobo:F-010-T02, openbando:F-060); one release for all: coordinator:F-012-T06 |
+| nerv, grover `apps/client`, fpvbuddy, clay, blueprints (coordinator:F-012-T05) | 🧱 bricks, `@voidbrain/bricks` (latest v0.40.0) | `@voidbrain/bricks` in each `package.json` on `main`, read 2026-12-22: fpvbuddy `0.40.0`, nerv `^0.39.0`, clay `^0.38.0`, grover `apps/client` and blueprints `0.33.0`; hobo and openbando do not depend on it yet (hobo:F-010-T02, openbando:F-060); one release for all: coordinator:F-012-T06 |
+| nerv, grover `apps/hub` | 🧊 blocks, `@voidbrain/web-push` (latest 0.1.0) | `package.json` on `main`, read 2026-12-22: both `0.1.0` |
 
 The pinned values above are a dated reading, not live status; the owning repositories are authoritative.
 
@@ -135,19 +155,19 @@ The shared design tokens are 🧱 Bricks' CSS custom properties (coordinator:F-0
 | `--bx-text-muted` | labels, meta lines | `#5c657a` | the hue's soft shade | `--muted` | `#56635a` · `#9aa89e` | `--color-on-surface-variant` `#c0c7d5` |
 | `--bx-accent` | actions, selection | `#1d5fd1` (or the accent hue) | the accent hue | `--accent` | `#2f7d4f` · `#5cc285` | `--color-primary` `#a3c9ff` |
 | `--bx-on-accent` | text on the accent | `#ffffff` | `#000000` | `--brand-fg` | `#ffffff` · `#0b1a10` | `--color-on-primary` `#00315d` |
-| `--bx-focus` | focus ring | as accent | as accent | `--accent` | as accent | none |
+| `--bx-focus` | focus ring | as accent | as accent | `--accent` | as accent | as accent |
 | `--bx-ok` | success | `#166534` | `#22c55e` | `--ok` | `#2f7d4f` · `#5cc285` | `--color-secondary` `#78dc77` (nearest) |
-| `--bx-warn` | attention | `#a15c07` | `#ffcc00` | `--warn` | `#a86400` · `#e3a44a` | none |
+| `--bx-warn` | attention | `#a15c07` | `#ffcc00` | `--warn` | `#a86400` · `#e3a44a` | `#ffb3ae` |
 | `--bx-danger` | failure, alert | `#b91c1c` | `#ff0033` | `--danger` | `#b3261e` · `#f2867d` | `--color-error` `#ffb4ab` |
-| `--bx-info` | information | `#0369a1` | `#00aaff` | none | `#1f6391` · `#7cc0ea` | none |
-| `--bx-font` | text face | `--bx-font-sans` | `'Share Tech Mono'`, mono | Arial, Helvetica (`web/src/styles.css`) | `'Inter'`, sans | `'Inter'` body, `'Space Grotesk'` headlines |
-| `--bx-radius` | corners | 8 px | 0 | Bricks' theme (Simple rounded, Eva square) | 10 px (badges 999 px) | Tailwind defaults |
+| `--bx-info` | information | `#0369a1` | `#00aaff` | none | `#1f6391` · `#7cc0ea` | `#1493ff` |
+| `--bx-font` | text face | `--bx-font-sans` | `'Share Tech Mono'`, mono | Arial, Helvetica (`web/src/styles.css`) | `'Inter'`, sans | `'Inter Variable'`, `'Space Grotesk Variable'` headlines |
+| `--bx-radius` | corners | 8 px | 0 | Bricks' theme (Simple rounded, Eva square) | 10 px (badges 999 px) | 4 px (badges 2 px) |
 
-Read 2026-12-14 from each repository's `main` at the commit the live index holds: bricks v0.32.0 (`styles/themes/base.css`, `eva.css`); nerv's workspace tokens (`src/dashboard-theme.ts`, bound by `ThemeService`; the old page's `web/src/styles.css`) and its per-wrapper maps (for example `web/src/group-panel.ts`), its Eva · Dark · Orange theme equal to `:root`, all 24 theme combinations computed by `palette()` and kept equal by `test/dashboard-theme.test.ts`; grover `apps/client/src/grover-theme.css` (a full Bricks theme, light and dark by `prefers-color-scheme`, loaded between Bricks' `tokens.css` and `foundations.css`); fpvbuddy `src/styles.css` (Tailwind with Material 3 colour roles, one dark palette). A dated reading, not live status.
+Read 2026-12-14 from each repository's `main` at the commit the live index holds: bricks v0.32.0 (`styles/themes/base.css`, `eva.css`); nerv's workspace tokens (`src/dashboard-theme.ts`, bound by `ThemeService`; the old page's `web/src/styles.css`) and its per-wrapper maps (for example `web/src/group-panel.ts`), its Eva · Dark · Orange theme equal to `:root`, all 24 theme combinations computed by `palette()` and kept equal by `test/dashboard-theme.test.ts`; grover `apps/client/src/grover-theme.css` (a full Bricks theme, light and dark by `prefers-color-scheme`, loaded between Bricks' `tokens.css` and `foundations.css`); fpvbuddy `src/fpvbuddy-theme.css` (a Bricks theme, dark only, which Tailwind's `--color-…` roles read; read again 2026-12-22). A dated reading, not live status.
 
 Differences for the owner (coordinator:F-012-T02):
 
-- **fpvbuddy** maps nothing onto Bricks yet: its colours are Material 3 roles under Tailwind, it has no `--bx-warn`, `--bx-info` or focus colour, and it pins `@voidbrain/bricks` 0.34.1 against v0.38.0 (read 2026-12-21). The fpvbuddy column above is the nearest role for each token, a proposal for its own theme (`[data-bx-theme='fpvbuddy']`) in fpvbuddy:F-008, not a decision.
+- **fpvbuddy** has its own Bricks theme since fpvbuddy:F-008-T02 (`[data-bx-theme='fpvbuddy']` in `src/fpvbuddy-theme.css`), dark only, with every semantic token above and some of its own (`--fb-*`) that Bricks has no name for; it pins `@voidbrain/bricks` 0.40.0, the latest (read 2026-12-22).
 - **grover** follows the contract with its own values: a green accent, `'Inter'`, 10 px corners and pill badges, and two local extras (`--gr-radius-lg` 16 px, `--gr-space-10` 2.5 rem) outside Bricks' scales.
 - **nerv** maps its workspace tokens onto `--bx-*` on each wrapper that hosts a Bricks component, not once per theme, and has no info colour; its own text face (Arial) differs from both Bricks themes.
 

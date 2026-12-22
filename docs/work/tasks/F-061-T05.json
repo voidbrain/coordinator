@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-061-T05",
+  "parent": "F-061",
+  "title": "A check compares the links with each project's files",
+  "goal": "The file cannot go stale unseen",
+  "status": "planned",
+  "acceptance": [
+    "Read from each repository's main as check:solution does: every project is in .solution.json (and every one there is in the file), .harness.json for the Harness links, package.json for Bricks, Blocks and Gauntlet, an MCP server for the links that ask",
+    "It names each difference in both directions: a link said to work that the files do not show, and one the files show that is missing or still planned; an unreadable repository is unknown, never fine",
+    "Failing tests first on invented repositories; it runs with check:solution, not in every PR"
+  ],
+  "dependsOn": [
+    "F-061-T02"
+  ],
+  "resources": [
+    "src/ecosystem.mjs",
+    "tools/solution.mjs",
+    "test/ecosystem.test.mjs",
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens, addresses or personal data in Git. A base's settings are read for tool and repository names only.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 2
+  },
+  "category": "code",
+  "areas": [
+    "solution-planning"
+  ],
+  "prs": [
+    {
+      "pr": 485,
+      "note": "recorded"
+    }
+  ]
+}
