@@ -459,3 +459,7 @@ Merge train #478: #477, #474, merged together from main and tested by one CI run
 ## 2026-12-22 — Closing sweep (records only)
 
 [#484](https://github.com/voidbrain/coordinator/pull/484). Main CI green on every merge since #478 (last: run 50992720950 at 72adbe5). Closed B-037 (#451), B-040 (#481) and the step F-059-T01 (#477); archived B-036, B-038 and B-039, whose steps were already closed. Kept implemented: B-033-T01, five `.next` copies from 2026-12-21 in the live folder, none a day old yet. F-059-T02 and T03 got the area their first step has. B-043-T01 was implemented by #482, merged during this sweep, and is not verified here. `check:freshness` also names F-056-T01 to T04: #419 only opened them and they wait for the device, so they stay open.
+
+## 2026-12-22 — Archive entries B-025 and B-024 whole again (#488)
+
+Records only: a merge of two entries added at the same place had moved the closing lines of B-025 into B-024 (project-harness B-219). Both are back as they were, B-025 from 818acfd477dd and B-024 from 36a9e068c415, with every line main had since kept.
