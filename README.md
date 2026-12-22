@@ -11,6 +11,10 @@ The solution coordinator for the voidbrain projects: one place to see and steer 
 | `grover` | [voidbrain/Grover](https://github.com/voidbrain/Grover) |
 | `openbando` | [voidbrain/openbando](https://github.com/voidbrain/openbando) |
 | `hobo` | [voidbrain/hobo](https://github.com/voidbrain/hobo) |
+| `bricks` | [voidbrain/bricks](https://github.com/voidbrain/bricks) |
+| `clay` | [voidbrain/Clay](https://github.com/voidbrain/Clay) |
+| `blueprints` | [voidbrain/Blueprints](https://github.com/voidbrain/Blueprints) |
+| `blocks` | [voidbrain/blocks](https://github.com/voidbrain/blocks) |
 
 ## Read it
 

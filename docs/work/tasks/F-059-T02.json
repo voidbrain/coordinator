@@ -35,5 +35,8 @@
   },
   "prs": [],
   "category": "owner-check",
-  "ownerLink": "docs/acceptance/bot-github-app.md"
+  "ownerLink": "docs/acceptance/bot-github-app.md",
+  "areas": [
+    "security-baseline"
+  ]
 }

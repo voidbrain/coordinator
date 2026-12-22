@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 1 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 6 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
@@ -3024,6 +3024,188 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-07 |
 | Verification | Pending |
 | Reviewed | 2026-12-07 |
+
+</details>
+
+---
+
+## Closed 2026-12-22
+
+### B-037
+
+**Derived-closing bot: a failed second push leaves its PR unnamed for good, and the closing rules have gaps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #451 merged 2026-12-21 on green CI, main CI green since; review APPROVE; the follow-up is B-038 (#472); closed in #484.
+
+| | |
+|---|---|
+| **Issue** | The 2026-12-16 design review of coordinator#439 (PASS) found gaps in the derived-closing bot: - If the second push (pushFiles, which names the PR in each step) throws after openPr, the bot PR stays open with records that do not name it. The failure log omits the PR number, and later polls skip the repository while that PR is open, so nothing repairs it. - pushFiles re-reads the branch head, so force:false only guards the moment between that read and the PATCH. - The kept-note match misses the variant `<date> (closing sweep #N): kept implemented:` (12 notes). - `live check` has no word boundary, so it also matches "live checkout". - The later-measure and live-check rules read acceptance only, not validation. - A PR merged later on the same UTC day as a kept note does not count. |
+| **Reproduce** | src/derived-closing.mjs at coordinator#439's merge: make pushFiles throw after openPr in the test fake; the PR stays unnamed and the next day's poll skips the repository. |
+| **Check** | A failing test first for each: a later poll repairs an open bot PR whose steps lack its number, and the failure log names the PR; pushFiles passes the openPr commit as the expected parent; the kept-note variant is matched; "live checkout" is not; validation is read too; a same-day later merge counts. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #451 merged 2026-12-21 on green CI, main CI green since; review APPROVE; the follow-up is B-038 (#472); closed in #484. 2026-12-21: Reconcile sweep 2026-12-21, also seen: the service log of 2026-12-19 08:48Z leaves B-035-T01 open as "its acceptance is a later measure", because its acceptance quotes the phrases it matches ('a week after', 'Success,'). For the B-037-T01 tightening to consider; draft coding PR #451 is open for B-037-T01. 2026-12-16: opened from the coordinator#439 review (fresh-context design-reviewer, PASS with should-fix items); first step B-037-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Script · 2026-12-22 · Test: test/derived-closing.test.mjs, green on main |
+| Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### B-040
+
+**Live index install, section 8, says the bot token covers "the same nine" repositories; the bot needs twelve**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #481 merged 2026-12-22 on green CI, main CI green at 72adbe5; review APPROVE at 151fef5; closed in #484.
+
+| | |
+|---|---|
+| **Issue** | docs/live-index-install.md section 8 (the write token for the bot PRs, F-034-T03) step 3 says "Only select repositories, the same nine as section 1", but the bot opens PRs in every repository the live index reads: voidbrain/coordinator and the repositories of .solution.json, twelve on 2026-12-21. Found while writing the F-059-T01 owner page (#477). |
+| **Reproduce** | Read docs/live-index-install.md section 8 step 3, then count voidbrain/coordinator plus the repositories in .solution.json: twelve, not nine. |
+| **Check** | Section 8 step 3 names the twelve repositories (coordinator, nerv, gauntlet-protocol, project-harness, FPVBuddy, Grover, openbando, hobo, bricks, Clay, Blueprints, blocks) and says a repository added to .solution.json is added to the token too. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #481 merged 2026-12-22 on green CI, main CI green at 72adbe5; review APPROVE at 151fef5; closed in #484. 2026-12-22: No review: small change with no behaviour. The only harness file is .harness.json, one couplings entry (project content) and its generated line in docs/agents/impact-map.md; the rest is an owner page, its test and records. 2026-12-22: B-040-T01 implemented: docs/live-index-install.md names the twelve repositories of .solution.json (with the coordinator) in sections 1, 3, 4, 6 and 8, and says a repository added later is added to the token too. Test: test/live-index-install.test.mjs, committed first and failing on the old guide. The guide, the bot's GitHub App page and .solution.json are a listed coupling (.harness.json), kept by that test. The page says what the token must cover; whether the live tokens already cover all twelve is the owner's to see on GitHub. 2026-12-21: opened from the F-059-T01 work, where the owner page lists twelve repositories; section 1 (steps 3, the check loop, its expected lines, the Sources rows) says nine too. First step B-040-T01, ready; recorded in [#477](https://github.com/voidbrain/coordinator/pull/477).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Script · 2026-12-22 · Test: test/live-index-install.test.mjs, green on main |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-036
+
+**Derived-closing bot PRs fail check:pr-record: they name themselves in no record**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #438 and #439 merged 2026-12-16 on green CI; B-036-T01 closed 2026-12-17; record closed in #484.
+
+| | |
+|---|---|
+| **Issue** | Every 2026-12-16 bot PR (gauntlet-protocol#220, project-harness#597, FPVBuddy#138, hobo#110, blocks#3) failed CI on check:pr-record: the PR number is in no record or task prs field. The sweep added it by hand on each bot branch before landing. |
+| **Reproduce** | src/derived-closing.mjs writes the closed status and evidence line but not the PR number, because the PR does not exist yet when the branch is written; check-pr-record.mjs then refuses the PR. |
+| **Check** | A failing test first: after opening the PR, the bot writes {pr: N, note: derived closing <date>} into each closed step's prs field on its branch and pushes, so check:pr-record passes on the bot PR's first CI run |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #438 and #439 merged 2026-12-16 on green CI; B-036-T01 closed 2026-12-17; record closed in #484. 2026-12-16: opened; first step B-036-T01. 2026-12-16: B-036-T01 implemented on branch queue/x1c-1216 (queue X1C), PR #439.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Script · 2026-12-22 · Test: test/derived-closing.test.mjs, green on main |
+| Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### B-038
+
+**The sweep number in a kept note counts as a PR the note names**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #472 merged 2026-12-21 on green CI; B-038-T01 closed 2026-12-21; record closed in #484.
+
+| | |
+|---|---|
+| **Issue** | Review of coordinator#451 (B-037-T01): in src/derived-closing.mjs closeStep, the same-day rule ('a PR merged on the kept note's day counts when the note names other PRs and not this one') tests /#\\d+/ on the whole note, so the number in '(closing sweep #N)', the sweep's own PR (which the step may list in its prs), counts as a PR the note names. For a note naming no step PR, a step PR merged earlier that day then counts as merged after the note, and the bot closes a step a sweep had just kept open. |
+| **Reproduce** | closeStep with acceptance note '2026-12-16 (closing sweep #12): kept implemented: …' and its PR #7 merged 2026-12-16T08:00Z: the step closes instead of being left open. |
+| **Check** | A failing test first with that reproduction, and one where the step lists the sweep PR (the review of #472: PRs 275 and 278 merged on the note's day, note '(closing sweep #278)', as Bricks F-029-T04): the sweep PR N never counts as merged since the note, and '(closing sweep #N)' is left out only when testing whether the note names other PRs. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #472 merged 2026-12-21 on green CI; B-038-T01 closed 2026-12-21; record closed in #484. 2026-12-21: opened from the fresh-context review of coordinator#451 (B-037-T01, approved; the reviewer reproduced it); relates to B-037, whose same-day rule it corrects. First step B-038-T01; recorded in [#470](https://github.com/voidbrain/coordinator/pull/470). 2026-12-21: the review of [#472](https://github.com/voidbrain/coordinator/pull/472) at 3ee9f83 (CHANGES) found that stripping the sweep number let the sweep PR itself count as merged since the note; the check now covers a step that lists the sweep PR.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Script · 2026-12-22 · Test: test/derived-closing.test.mjs, green on main |
+| Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
+### B-039
+
+**The serve stale-copies test fails its cleanup in the full suite**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: #475 merged 2026-12-21 on green CI; B-039-T01 closed 2026-12-21 (#477); record closed in #484.
+
+| | |
+|---|---|
+| **Issue** | test/stale-copies.test.mjs, 'serve removes leftover cache copies older than a day…' (B-033's evidence): in a full npm test run on 2026-12-21 (#472 branch) its t.after cleanup failed with ENOTEMPTY at l.122 (rmSync of the temp root), while the test file passed 3 of 3 runs alone. Likely cause, unconfirmed: SIGKILL ends the serve child but not processes it started (a rebuild worker or git), which still write into the temp folder while rmSync removes it. |
+| **Reproduce** | npm test (full suite, parallel files): the test fails at l.122 with Error: ENOTEMPTY, Directory not empty: '<tmp>/stale-copies-serve-…'. node --test test/stale-copies.test.mjs alone passes. |
+| **Check** | A failing reproduction first (for example the test run in parallel with the suite, or under load, until it fails), then a cleanup that cannot race: wait for every process the serve child started to end before removing the folder, or retry the removal; the full suite passes repeatedly. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: #475 merged 2026-12-21 on green CI; B-039-T01 closed 2026-12-21 (#477); record closed in #484. 2026-12-21: opened from the #472 work (B-038-T01), where the full suite failed once on this cleanup; the test is B-033-T01's evidence. First step B-039-T01; recorded in [#473](https://github.com/voidbrain/coordinator/pull/473). 2026-12-21: B-039-T01 implemented on branch queue/q2-b149. The race is not reproducible on demand, so the failing test is deterministic instead (test/remove-tree.test.mjs: a removal failing with ENOTEMPTY is retried; commit 837a768 failed with a missing module). The fix is test/remove-tree.mjs, used by the serve test's cleanup after the child's exit (retry up to 20 times, 100 ms apart); the B-033 assertions are unchanged. No push by the agent: NERV pushes and opens the PR. 2026-12-21: B-039-T01 closed: [#475](https://github.com/voidbrain/coordinator/pull/475) merged on green CI, and the full suite passed three CI runs with the fix (two on #475, main run 50851838414 at cc7f8bf). The failing test first is deterministic (the race was not reproducible on demand). Records in [#477](https://github.com/voidbrain/coordinator/pull/477).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Script · 2026-12-22 · full suite green on main CI |
+| Reviewed | 2026-12-21 |
 
 </details>
 
