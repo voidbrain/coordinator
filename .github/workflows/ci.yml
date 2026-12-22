@@ -31,6 +31,26 @@ jobs:
         with:
           node-version: 24 # project: the live index service needs Node 24 (coordinator:F-024-T02)
           cache: npm
+      # F-060 (project-harness:F-164-T01): before any step that writes a file. An empty output (main, a train, a plan that
+      # fails) runs every step. main's copy decides, so a change to the planner cannot skip its own tests.
+      - name: Records only, or everything?
+        id: plan
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'train/')
+        continue-on-error: true
+        run: |
+          git show origin/main:tools/verification.mjs > "$RUNNER_TEMP/verification.mjs"
+          node "$RUNNER_TEMP/verification.mjs" --github-output
+
+      # project-harness:F-165-T01: main skips the heavy steps when its pull request or train passed this very tree in full.
+      - name: Did this tree already pass?
+        id: tree
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }} # reads this repository's runs; without an answer every step runs
+        # the copy main had before this merge, so a change to the tool never decides to skip its own tests
+        run: git show HEAD^1:tools/passed-tree.mjs > "$RUNNER_TEMP/passed-tree.mjs" && node "$RUNNER_TEMP/passed-tree.mjs"
+
       - run: npm ci
 
       # SBOM for every stack (template docs/apply/write-ci.md, "SBOM"; coordinator:F-023-T01). npm sbom needs package.json's version.
@@ -47,7 +67,12 @@ jobs:
       - name: Format (Prettier) and lint (ESLint) the project's own tools and tests
         run: npm run format:check && npm run lint
       - name: Overview readers and gap review on the fixtures
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
         run: npm test
+      # these read docs/work (two of them from the commit), so they run on every PR; a records-only PR skips the step
+      # above (F-060)
+      - name: Tests that read this repository's own records (always)
+        run: node --test test/foreign-prs.test.mjs test/harness-step-fields.test.mjs test/inline-details.test.mjs
       - name: Optional source-owned records and explicit tasks
         # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
         # private one needs pull-requests: read, else the comparison is skipped)
