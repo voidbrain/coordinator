@@ -9,8 +9,8 @@
     "Owner 2026-12-22 in chat: \"nerv ecosystem i would approve. we did a three loop explanation, should be connected / review ? is this schema useful for agents too?\"",
     "A read tool of the live index takes a project and answers in short text and as data: what it uses, what uses it, and for each link whether it works today and, if not, the step or the reason it waits for, as the links file says; no picture and no layout",
     "Added to the live index contract in docs/SOLUTION.md; an unknown project is an error with the known names; the answer stays under 4 KB for every project",
-    "Failing tests first; one question in English and one in Italian tried through the tool",
-    "2026-12-22, implemented: project_links, read from links.json at the commit the index holds. Tests go through the MCP server on the solution's own files: every project's links under 4 KB, an unknown project refused with the known names. Asked in English (what does Hobo use, and what does not work yet?) and Italian (se cambio i Bricks, chi li usa?), as tool calls in the test; no model was run. The running service answers it after its next restart"
+    "Failing tests first, through the MCP server on the solution's own files. Asking a model in English and Italian is NERV's: nerv:F-159-T10 (the owner allows the tool and asks in Italian) and nerv:F-159-T11 (one Gauntlet case in each language)",
+    "2026-12-22, implemented: project_links, read from links.json at the commit the index holds; the largest answer, NERV's, is 3.3 KB with every project in the index. Anything but a known project id is refused with the known ids, and the answer says that a link that is only planned may be missing. No model was run. The running service answers it after its next restart"
   ],
   "dependsOn": [
     "F-061-T02"
