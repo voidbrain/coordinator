@@ -1,0 +1,1 @@
+No review: small change with no behaviour. The only harness file is .harness.json, one couplings entry (project content) and its generated line in docs/agents/impact-map.md; the rest is an owner page, its test and records.

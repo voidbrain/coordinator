@@ -120,7 +120,17 @@
       ]
     }
   ],
-  "couplings": [],
+  "couplings": [
+    {
+      "value": "The repositories the live index reads: voidbrain/coordinator and those of .solution.json",
+      "places": [
+        { "file": ".solution.json", "what": "repositories" },
+        { "file": "docs/live-index-install.md", "what": "sections 1, 3, 4, 6 and 8: the token's repositories, the check loop, the expected counts" },
+        { "file": "docs/acceptance/bot-github-app.md", "what": "section 3: the repositories the App is installed on" }
+      ],
+      "kept": "test/live-index-install.test.mjs"
+    }
+  ],
   "outside": [
     {
       "what": "Each component backlog (docs/BACKLOG.md on main of gauntlet-protocol, project-harness, FPVBuddy, Grover; for nerv, built views: its backlog-views publication of main, or a rebuild from its sources) and its ledger layout",
