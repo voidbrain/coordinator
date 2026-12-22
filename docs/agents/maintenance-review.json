@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-21T12:17:25.303Z",
+  "reviewed": "2026-12-22T09:58:14.016Z",
   "policy": "6505d84dd420a304cb7578c051f57e0d2d58002d35185b5235553b2d822018d3",
   "inputs": {
-    "AGENTS.md": "282ed1ef639f742bc84621583d3a9507e5ad44672022cd211558b4415a4508e0",
+    "AGENTS.md": "8c5a8f77d4246cfd06528611d2ec1cf5f12266c69df1f2521da4dd69b521dee0",
     "docs/BACKLOG-RULES.md": "67a2bab72af0b8f63bfbebcdfe20553611c2b6289fa970103efe52f1b72ef73c",
     "docs/agents/architecture-review.md": "8ce97ccb0de183650bf4cd7f53ddeeb859c4d8eddb41e18dfdb3852115154059",
     "docs/agents/areas.md": "2356d14ea28cdd02e463a56a915696e059c231c1ae935e73abeeb52a08ebc520",
@@ -165,6 +165,12 @@
       "disposition": "no-change",
       "target": "tools/task-claims.mjs",
       "evidence": "Harness 14.9.0 -> 14.9.1 (2026-12-21): copied tools/task-claims.mjs, tools/work-items.mjs and docs/agents/parallel-work-tasks.md byte for byte (Harness B-201-T01: a claim never holds the AGENTS.md placeholder resource npm run new writes; a real shared resource still conflicts); no adapted file changed in the release; no project rule changes."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "AGENTS.md",
+      "evidence": "B-043-T01 (#482): the component list names clay, blueprints and blocks as .solution.json does; no rule changes."
     }
   ]
 }
