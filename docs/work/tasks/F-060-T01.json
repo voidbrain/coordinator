@@ -4,12 +4,13 @@
   "parent": "F-060",
   "title": "A PR that changes only records skips the heavy CI steps",
   "goal": "A PR that changes only records skips the heavy CI steps",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "After the Harness release that carries project-harness:F-164-T01: verification is on at the records level and CI runs the plan step; these take its condition: the fixture tests (\"Overview readers and gap review on the fixtures\")",
     "Many test files name docs/: read each one. What a test reads is given a fixture, listed in notRecords or run on every PR; a records change that breaks a test turns its own PR red",
     "Shown by one CI run of each: a records-only PR (heavy steps skipped, all check names reported) and a code PR (everything ran); no job is renamed and no repository setting changes",
-    "2026-12-22, implemented with the reconcile to 14.13.0 (F-062-T01): verification is on at the records level; the fixture tests (npm test) take the plan's and the tree's condition. The suite was run on a commit without docs/work, docs/archive, docs/audits and docs/BACKLOG.md: 4 of 348 tests failed, in three files that read this repository's own records (foreign-prs, harness-step-fields, inline-details), so CI runs those files on every PR in a step of its own; notRecords is empty. docs/SOLUTION.md and the solution files are no record paths, so they run everything. Open: one CI run of each kind"
+    "2026-12-22, implemented with the reconcile to 14.13.0 (F-062-T01): verification is on at the records level; the fixture tests (npm test) take the plan's and the tree's condition. The suite was run on a commit without docs/work, docs/archive, docs/audits and docs/BACKLOG.md: 4 of 348 tests failed, in three files that read this repository's own records (foreign-prs, harness-step-fields, inline-details), so CI runs those files on every PR in a step of its own; notRecords is empty. docs/SOLUTION.md and the solution files are no record paths, so they run everything. Open: one CI run of each kind",
+    "2026-12-22, closed: both kinds of run seen. #491 changed three record files: its CI run 51136615729 said \"records only\", skipped the fixture tests, ran the three files that read this repository's own records and still reported check. #490, a code PR, ran everything (run 51128077733), and so did main after each merge (51134735379, 51137078025)"
   ],
   "dependsOn": [
     "project-harness:F-164-T01",
@@ -33,7 +34,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
