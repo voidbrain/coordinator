@@ -4,12 +4,13 @@
   "parent": "F-061",
   "title": "The domain map says what is built: contracts and MCP servers",
   "goal": "docs/DOMAINS.md stops calling built things planned or unwritten",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Found by F-061-T01: \"Distributed contracts\" says the FPV data tools, the pre-flight tool and Hobo's tools are \"Not written yet\" and FPVBuddy's alerts are \"planned\", while FPVBuddy's docs/mcp-tools.md and Hobo's server/mcp.ts exist and their steps are closed",
     "The rows of the project tables that say \"(planned)\" for something built: Hobo's MCP server (hobo:F-011, closed), Clay's boards, renderer and MCP server (clay:F-001, clay:F-002) and Blueprints' format and read tools, \"code empty on main, 2026-12-13\" (blueprints:F-001, blueprints:F-002)",
     "Each row is read against the producer's main and corrected with its link",
-    "2026-12-22, implemented: five contract rows and the Hobo, Clay and Blueprints tables corrected against each project's main; what is still planned there keeps its step"
+    "2026-12-22, implemented: five contract rows and the Hobo, Clay and Blueprints tables corrected against each project's main; what is still planned there keeps its step",
+    "2026-12-22, closed (derived closing, F-034-T02): #485 merged 2026-12-22 and #487 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -47,6 +48,10 @@
     {
       "pr": 487,
       "note": "implemented"
+    },
+    {
+      "pr": 489,
+      "note": "derived closing 2026-12-22"
     }
   ]
 }
