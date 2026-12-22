@@ -36,12 +36,12 @@
     {"from":"grover","to":"coordinator","meaning":"reads","works":true},
     {"from":"hobo","to":"coordinator","meaning":"reads","works":true},
     {"from":"openbando","to":"coordinator","meaning":"reads","works":true},
-    {"from":"coordinator","to":"nerv","meaning":"orders","works":true},
+    {"from":"coordinator","to":"nerv","meaning":"orders","works":true,"note":"through the [live index](#live-index-contract)"},
     {"from":"nerv","to":"coordinator","meaning":"codes","works":true},
     {"from":"nerv","to":"project-harness","meaning":"codes","works":true},
     {"from":"nerv","to":"bricks","meaning":"codes","works":true},
-    {"from":"nerv","to":"clay","meaning":"codes","works":false,"note":"not in the base's list of coding repositories"},
-    {"from":"nerv","to":"blocks","meaning":"codes","works":false,"note":"not in the base's list of coding repositories"},
+    {"from":"nerv","to":"clay","meaning":"codes","works":false,"note":"not in the base's list of coding repositories; waits for the owner's decision"},
+    {"from":"nerv","to":"blocks","meaning":"codes","works":false,"note":"not in the base's list of coding repositories; waits for the owner's decision"},
     {"from":"nerv","to":"gauntlet-protocol","meaning":"codes","works":true},
     {"from":"nerv","to":"blueprints","meaning":"codes","works":true},
     {"from":"nerv","to":"fpvbuddy","meaning":"codes","works":true},
@@ -66,10 +66,10 @@
     {"from":"nerv","to":"blueprints","meaning":"asks","works":true},
     {"from":"nerv","to":"fpvbuddy","meaning":"asks","works":true},
     {"from":"nerv","to":"grover","meaning":"asks","works":true},
-    {"from":"nerv","to":"hobo","meaning":"asks","works":false,"note":"Hobo's tools are ready, but the base has not registered them"},
+    {"from":"nerv","to":"hobo","meaning":"asks","works":false,"note":"Hobo's tools are ready, but the base has not registered them; waits for the owner's decision"},
     {"from":"blueprints","to":"fpvbuddy","meaning":"asks","works":true,"note":"spare parts, only when its `bom_check` tool is called, which NERV is not allowed to do yet"},
     {"from":"fpvbuddy","to":"blueprints","meaning":"design","works":true},
-    {"from":"grover","to":"nerv","meaning":"warns","works":false,"needs":"nerv:F-122-T02","note":"the base has no alert source set, and no agent runs in the tent yet, grover:F-005-T04"},
+    {"from":"grover","to":"nerv","meaning":"warns","works":false,"needs":"nerv:F-122-T02","note":"Grover's alerts and NERV's polling are built, only not connected: the base has no alert source set, and no agent runs in the tent yet, grover:F-005-T04"},
     {"from":"clay","to":"nerv","meaning":"draws","works":false,"needs":"nerv:F-175-T04"}
   ]
 }

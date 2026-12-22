@@ -40,6 +40,7 @@ export function parseLinks(text, labels) {
     return none('the links file needs version 1, meanings and links');
   const seen = new Set();
   const problems = links.flatMap((l, i) => {
+    if (!l || typeof l !== 'object') return [`link ${i + 1}: not a link`];
     const why = problemOf(l, meanings, labels, seen);
     return why ? [`link ${i + 1} (${l.from} to ${l.to}, ${l.meaning}): ${why}`] : [];
   });
@@ -60,7 +61,7 @@ export function linksTable({ meanings, links }, labels) {
       if (some.length === others && (one('from') || one('to')) && !some.some((l) => l.note || l.needs))
         return `all ${others} other projects`;
       const item = (l) => {
-        const more = [l.note, l.needs && `needs ${l.needs}`].filter(Boolean).join('; ');
+        const more = [l.note, l.needs && `needs ${l.needs}`].filter(Boolean).join('; ').replaceAll('|', '\\|');
         return more ? `${name(l)} (${more})` : name(l);
       };
       return some.map(item).join('; ');
