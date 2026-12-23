@@ -125,23 +125,36 @@ export async function healthOf({
   const reviews = [];
   if (days(harness?.audit?.days))
     reviews.push({ kind: 'audit', ...audit, days: harness.audit.days, runs: await runsOf('docs/audits') });
-  let receipt = null;
-  try {
-    receipt = JSON.parse((await read('docs/agents/maintenance-review.json')) ?? 'null');
-  } catch {
-    // not valid JSON: unknown
-  }
-  const r = receipt?.reviewed;
-  const receiptDay =
-    typeof r === 'string' && /^\d{4}-\d{2}-\d{2}/.test(r) && r.slice(0, 10) <= today ? r.slice(0, 10) : null;
+  // F-065: maintenance reviews are a file each in maintenance-reviews/ (project-harness:B-227); the single file every
+  // review rewrote before is the first of them. Newest day first; files are read only until the answer is found.
+  const dayOf = (v) =>
+    typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) && v.slice(0, 10) <= today ? v.slice(0, 10) : null;
+  const single = 'docs/agents/maintenance-review.json';
+  const folder = 'docs/agents/maintenance-reviews';
+  const first = await json(single);
+  const receipts = [
+    ...(await list(folder))
+      .filter((f) => f.endsWith('.json') && dayOf(f))
+      .sort()
+      .reverse()
+      .map((f) => ({ path: `${folder}/${f}`, day: dayOf(f) })),
+    ...(dayOf(first?.reviewed) ? [{ path: single, day: dayOf(first.reviewed), receipt: first }] : []),
+  ].sort((a, b) => b.day.localeCompare(a.day));
+  const newest = async (fits) => {
+    for (const r of receipts) {
+      if (!('receipt' in r)) r.receipt = await json(r.path);
+      if (r.receipt && fits(r.receipt)) return r;
+    }
+    return null;
+  };
   if (days(harness?.maintenance?.reviewDays)) {
-    const last = receiptDay;
+    const last = await newest(() => true);
     reviews.push({
       kind: 'maintenance',
-      last,
-      result: last ? 'docs/agents/maintenance-review.json' : null,
+      last: last?.day ?? null,
+      result: last?.path ?? null,
       days: harness.maintenance.reviewDays,
-      runs: last ? [run(last, 'docs/agents/maintenance-review.json', receipt)] : [],
+      runs: last ? [run(last.day, last.path, last.receipt)] : [],
     });
   }
   // F-039-T01: as check:freshness reads them: <dir>/<kind>/<date>.md and the flat <dir>/<date>-<kind>.md (dir defaults
@@ -202,13 +215,10 @@ export async function healthOf({
     state: last ? 'fine' : 'unknown',
     evidence: last ? evidence : null,
   });
+  const ruleReview = await newest((r) => Array.isArray(r.outcomes) && r.outcomes.some((o) => o?.kind === 'rule'));
   const activities = harness
     ? [
-        event(
-          'rule-review',
-          Array.isArray(receipt?.outcomes) && receipt.outcomes.some((o) => o?.kind === 'rule') ? receiptDay : null,
-          'docs/agents/maintenance-review.json',
-        ),
+        event('rule-review', ruleReview?.day ?? null, ruleReview?.path),
         ...(text(harness.behaviour?.runner) ? [event('behaviour-checks', null, null)] : []),
       ]
     : [];
