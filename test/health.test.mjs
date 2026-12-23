@@ -989,3 +989,58 @@ test('B-028-T01: the sweep debt dates each step by its last merged PR', async (t
   land('2026-12-11T11:00:00Z', 'Broken (#34)', { 'docs/work/tasks/F-001-T03.json': '{ no' });
   assert.equal((await freshness('2026-12-11')).state, 'unknown');
 });
+
+// F-065: project-harness:B-227 keeps each maintenance review in its own file; the old single file stays as the first.
+test('F-065: the newest maintenance review of the old file and the new folder is shown, and few files are read', async () => {
+  const folder = 'docs/agents/maintenance-reviews';
+  const receipt = (kind) => JSON.stringify({ outcomes: [{ kind }] });
+  const old = (reviewed) => ({
+    'docs/agents/maintenance-review.json': JSON.stringify({ reviewed, outcomes: [{ kind: 'rule' }] }),
+  });
+  const health = async (files) => {
+    const asked = [];
+    const all = { '.harness.json': JSON.stringify({ maintenance: { reviewDays: 7 } }), ...files };
+    const h = await healthOf({
+      read: async (p) => {
+        asked.push(p);
+        return all[p] ?? null;
+      },
+      list: async (d) =>
+        Object.keys(files)
+          .filter((p) => p.startsWith(`${d}/`) && !p.slice(d.length + 1).includes('/'))
+          .map((p) => p.slice(d.length + 1)),
+      today: '2026-12-24',
+    });
+    const [m] = JSON.parse(h.reviews);
+    const [rule] = JSON.parse(h.activities);
+    return {
+      maintenance: [m.last, m.result, m.runs.length],
+      rule: [rule.last, rule.evidence],
+      asked: asked.filter((p) => p.startsWith(folder)).length,
+    };
+  };
+  const name = (time) => `${folder}/${time}-0a1b2c3d.json`;
+  const files = {
+    [name('2026-12-20T080000.000Z')]: receipt('tool'),
+    [name('2026-12-21T080000.000Z')]: receipt('rule'),
+    [name('2026-12-23T080000.000Z')]: receipt('tool'),
+    [name('2026-12-23T090000.000Z')]: 'not JSON',
+    [name('2099-01-01T080000.000Z')]: receipt('rule'),
+  };
+  assert.deepEqual(await health({ ...old('2026-12-19T10:00:00.000Z'), ...files }), {
+    maintenance: ['2026-12-23', name('2026-12-23T080000.000Z'), 1],
+    rule: ['2026-12-21', name('2026-12-21T080000.000Z')],
+    asked: 3,
+  });
+  const single = 'docs/agents/maintenance-review.json';
+  assert.deepEqual(
+    await health({ ...old('2026-12-22T10:00:00.000Z'), [name('2026-12-20T080000.000Z')]: receipt('tool') }),
+    {
+      maintenance: ['2026-12-22', single, 1],
+      rule: ['2026-12-22', single],
+      asked: 0,
+    },
+  );
+  assert.deepEqual((await health(files)).maintenance, ['2026-12-23', name('2026-12-23T080000.000Z'), 1]);
+  assert.deepEqual(await health({}), { maintenance: [null, null, 0], rule: [null, null], asked: 0 });
+});
