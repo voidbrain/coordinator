@@ -4,10 +4,11 @@
   "parent": "F-061",
   "title": "The chapter's table of links is drawn from the file",
   "goal": "The chapter cannot say something else than the file",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The table of links in \"The triple loop\" is written from docs/design/ecosystem/links.json between two markers with npm run ecosystem:table; a test in npm test fails when it differs; the text around it stays written by hand",
-    "2026-12-22, implemented in the same PR as F-061-T02: npm run ecosystem:table, and the test that compares the chapter with the file"
+    "2026-12-22, implemented in the same PR as F-061-T02: npm run ecosystem:table, and the test that compares the chapter with the file",
+    "2026-12-23, closed (closing sweep): #485 and #486 merged on green CI"
   ],
   "dependsOn": [
     "F-061-T02"
@@ -32,7 +33,7 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
     "agentHours": 0,
