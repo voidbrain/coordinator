@@ -433,7 +433,7 @@ Component CI is evidence for its own scope. The solution may wait for component 
 
 ## Work tracking
 
-Use ordinary B-/F- IDs in this repository's backlog. A solution record's Issue, next action and closure describe coordination, contracts or integration owned here. Add `| Components | nerv:F-120, grover:F-008 |` to its metadata table to link implementation work, with exact manifest IDs. A component may link back using a `Solution` metadata field; do not copy statuses or histories between ledgers.
+Use ordinary B-/F- IDs in this repository's backlog. A solution record's Issue, next action and closure describe coordination, contracts or integration owned here. Add `"components": ["nerv:F-120", "grover:F-008"]` to its `docs/work/records/<ID>.json` to link implementation work, with exact manifest IDs. A component may link back using a `Solution` metadata field; do not copy statuses or histories between ledgers.
 
 The owner steers across repositories with the [solution order](solution-order.json). A component step that needs another repository's step names it as `repo:ID` in its Depends on (owner decision 2026-11-24: every project uses step-level dependencies); in this repository a step's `dependsOn` takes `repo:STEP-ID`; prose such as "waits on repo:ID" is not read. The views are the live index's read tools, rendered by 𖣂 nerv's Workshop; the generated dashboard and its hourly refresh PR were retired in F-033-T06. `npm run check:solution` checks the manifest, the order and the component sources on GitHub. A failed source stays Unknown, never empty.
 

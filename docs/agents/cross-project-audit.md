@@ -9,7 +9,7 @@ Each component audits itself ([audit](audit.md)), and the gap review finds steps
 1. Run the gap review first: [gap review](gap-review.md), "Run it".
 2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
 3. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
-4. Record the run on the current cross-project audit record (`coordinator:F-017` for the first run): the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
+4. Record the run in its report, `docs/audits/<date>-cross-project.md`: the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
 
 ## The seven checks
 
@@ -37,9 +37,9 @@ Each MCP producer against what its consumer expects: tool names, message fields,
 - 🚁 fpvbuddy's MCP tools against what 𖣂 nerv consumes (`nerv:F-101-T08` to `nerv:F-101-T10`).
 - 🗺️ hobo's MCP server (`hobo:F-011`: places, trips and totals) against what 𖣂 nerv consumes (`nerv:F-131-T03`).
 - 🏗️ blueprints' MCP read tools (`blueprints:F-002`: `blueprint_lookup`, `part_file`) against what 𖣂 nerv consumes (`nerv:F-121-T05`), and its `bom_check` against 🚁 fpvbuddy's `list_spares` (added 2026-12-13).
-- Any alert producer (grover, fpvbuddy, later openbando and hobo) against the producer-neutral alert contract (`coordinator:F-018`) once it is written.
+- Any alert producer (grover, fpvbuddy, later openbando and hobo) against the producer-neutral alert contract, `alerts/1` ([SOLUTION](../SOLUTION.md#alert-contract)).
 
-Add a pair when a new producer or consumer is recorded. A side that diverges from the written contract gets the proposal; when the contract is silent or both sides changed, propose a coordination record here with `Components` links, and the owner decides which side moves.
+Add a pair when a new producer or consumer is recorded. A side that diverges from the written contract gets the proposal; when the contract is silent or both sides changed, propose a coordination record here with `components` links, and the owner decides which side moves.
 
 ### 4. Duplication
 
@@ -79,7 +79,7 @@ A row that names an owning record already open there is reported with that recor
 
 ## Turn findings into proposals
 
-Follow [gap review](gap-review.md), "Turn findings into proposals": for each finding, name the owning repository and the exact record or step you would create or change there (title, one-line Issue, Check), or say why it is a false positive. Number them, report them to the owner with the gap review's, and record them on the audit record. The owner accepts or rejects each; an accepted one is made by a session in its owning repository, under its own rules. A finding that needs both sides to move also gets a coordination record in this backlog.
+Follow [gap review](gap-review.md), "Turn findings into proposals": for each finding, name the owning repository and the exact record or step you would create or change there (title, one-line Issue, Check), or say why it is a false positive. Number them, report them to the owner with the gap review's, and record them in the run's report. The owner accepts or rejects each; an accepted one is made by a session in its owning repository, under its own rules. A finding that needs both sides to move also gets a coordination record in this backlog.
 
 Never edit, push to or open a PR on a component repository from this repository to fix a finding.
 

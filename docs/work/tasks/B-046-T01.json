@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "B-046-T01",
+  "parent": "B-046",
+  "title": "Agent rules describe the project as it is on main",
+  "goal": "Agent rules describe the project as it is on main",
+  "status": "implemented",
+  "acceptance": [
+    "The rule names docs/work/records/; the audit links the alert contract; no procedure names a closed record as the place to report.",
+    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened.",
+    "2026-12-23, review of #501 (2026-12-23): the rule and SOLUTION name the components list in <ID>.json, because the check refuses a table in a record's prose; the two audit procedures report in docs/audits/<date>-…, as the runs of 2026-12-21 did"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md",
+    "contract:agents-md",
+    "docs/SOLUTION.md",
+    "docs/agents/areas.md",
+    "docs/agents/cross-project-audit.md",
+    "docs/agents/gap-review.md",
+    "docs/agents/maintenance-review.json",
+    "docs/work/records/B-046.json",
+    "docs/work/records/B-046.md",
+    "docs/work/tasks/B-046-T01.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.25
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 501,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
