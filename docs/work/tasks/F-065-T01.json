@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-065-T01",
+  "parent": "F-065",
+  "title": "healthOf reads the old file and the new folder, the newest date wins (failing test first)",
+  "goal": "healthOf reads the old file and the new folder, the newest date wins (failing test first)",
+  "status": "ready",
+  "acceptance": [
+    "Tests failing first: with both places the newest date wins and its file is the result; with only the old file or only the folder that one is shown; a file dated in the future or that is not JSON is passed over; the rule review shows the newest review that has a rule outcome",
+    "No review file is read beyond the ones needed to answer, since a project adds one with each reviewed change",
+    "The guide or contract page that names the old file names both"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/health.mjs",
+    "test/health.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
