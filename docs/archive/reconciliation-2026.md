@@ -463,3 +463,7 @@ Merge train #478: #477, #474, merged together from main and tested by one CI run
 ## 2026-12-22 — Archive entries B-025 and B-024 whole again (#488)
 
 Records only: a merge of two entries added at the same place had moved the closing lines of B-025 into B-024 (project-harness B-219). Both are back as they were, B-025 from 818acfd477dd and B-024 from 36a9e068c415, with every line main had since kept.
+
+## 2026-12-23 — main `f497c32`
+
+Closing sweep #500, records only: B-044-T01, F-061-T03, F-061-T07 and F-062-T02 closed (B-044, F-062). Left implemented: B-033-T01 (live check fails), F-064-T01 (live read).
