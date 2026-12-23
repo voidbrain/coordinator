@@ -102,10 +102,10 @@ Expected: the second line says a token is set; NERV's Workshop and live index ca
 ```bash
 claude mcp remove coordinator -s user 2>/dev/null
 claude mcp add-json coordinator -s user '{"type":"http","url":"http://127.0.0.1:7380/mcp","headersHelper":"printf '"'"'{\"Authorization\":\"Bearer %s\"}'"'"' \"$(cat ~/.coordinator-index/index-token)\""}'
-claude mcp list | grep coordinator
+claude mcp get coordinator
 ```
 
-Expected: `coordinator: http://127.0.0.1:7380/mcp (HTTP) - ✓ Connected`. Anything else that read the index (the herdr mod of F-026-T06, a script) gets `401` until it sends `Authorization: Bearer` with the file's contents.
+Expected: `Scope: User config`, `Status: ✔ Connected` and `Type: http` with the address `http://127.0.0.1:7380/mcp`. Anything else that read the index (the herdr mod of F-026-T06, a script) gets `401` until it sends `Authorization: Bearer` with the file's contents.
 
 A new token: stop the service, `rm ~/.coordinator-index/index-token`, start it, and repeat this section.
 
