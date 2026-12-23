@@ -6,7 +6,8 @@
   "goal": "Failing test first, then leave a step open while its acceptance names something a merge cannot prove",
   "status": "planned",
   "acceptance": [
-    "A failing test committed first: closeStep leaves open a step whose acceptance asks for a CI run of each kind, says 'Open:' or 'Left open:' for something not yet shown, or names a live or owner check, with the wording of blueprints F-027-T01 as a fixture; the steps the current tests close still close; npm test and CI pass"
+    "A failing test committed first: closeStep leaves open a step whose acceptance asks for a CI run of each kind, says 'Open:' or 'Left open:' for something not yet shown, or names a live or owner check, with the wording of blueprints F-027-T01 as a fixture; the steps the current tests close still close; npm test and CI pass",
+    "2026-12-24, added from the review of NERV #2585: 'Still to show' in a step's own text leaves it open too, unless a later line in the step gives what was still to show. That PR closed six such steps, among them NERV:B-568-T02 ('Still to show: a full Windows run'), NERV:F-264-T01 ('Open: one reused and one full run on main') and NERV:B-501-T03 ('Open: … only after a fresh dry run'); their wording joins the fixtures"
   ],
   "dependsOn": [],
   "resources": [
