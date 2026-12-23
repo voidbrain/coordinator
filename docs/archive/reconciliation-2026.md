@@ -466,4 +466,4 @@ Records only: a merge of two entries added at the same place had moved the closi
 
 ## 2026-12-23 — main `f497c32`
 
-Closing sweep, records only: B-044-T01, F-061-T03, F-061-T07 and F-062-T02 closed (B-044, F-062). Left implemented: B-033-T01 (live check fails), F-064-T01 (live read).
+Closing sweep #500, records only: B-044-T01, F-061-T03, F-061-T07 and F-062-T02 closed (B-044, F-062). Left implemented: B-033-T01 (live check fails), F-064-T01 (live read).
