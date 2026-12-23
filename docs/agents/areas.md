@@ -16,6 +16,6 @@ Detailed rules and lessons for each part of the project, kept out of AGENTS.md s
 
 ## Cross-repository backlog
 
-- Files: `docs/BACKLOG.md`, `docs/SOLUTION.md`.
-- A record here owns a contract, a compatibility decision, an end-to-end acceptance or a coordination step. Its `Components` row links the component records it depends on; their implementation, next actions and closure stay in their own backlogs.
+- Files: `docs/work/records/`, `docs/work/tasks/`, `docs/SOLUTION.md`.
+- A record here owns a contract, a compatibility decision, an end-to-end acceptance or a coordination step. Its `components` list (`<ID>.json`) links the component records it depends on; their implementation, next actions and closure stay in their own backlogs.
 - A component record closes on its own criteria; never hold it open for integration here.
