@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-045-T01",
+  "parent": "B-045",
+  "title": "Failing test first, then leave a step open while its acceptance names something a merge cannot prove",
+  "goal": "Failing test first, then leave a step open while its acceptance names something a merge cannot prove",
+  "status": "planned",
+  "acceptance": [
+    "A failing test committed first: closeStep leaves open a step whose acceptance asks for a CI run of each kind, says 'Open:' or 'Left open:' for something not yet shown, or names a live or owner check, with the wording of blueprints F-027-T01 as a fixture; the steps the current tests close still close; npm test and CI pass"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/derived-closing.mjs",
+    "test/derived-closing.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 496,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}
