@@ -28,7 +28,7 @@ What it cannot see: a request the owner made in a conversation that nobody recor
 
 1. For each finding, name the owning repository and the exact record or step you would create there (title, one-line Issue, Check), or say that the finding is a false positive and why.
 2. Report them to the owner, numbered in the `gap_review` order, and write the date and the list in the run's report, `docs/audits/<date>-gap-review.md`. Nothing promised lives only in the conversation.
-3. The owner accepts or rejects each. An accepted proposal is created by a session working in its owning repository, under that repository's own rules; a rejected one is recorded in that report with the reason.
+3. The owner accepts or rejects each. An accepted proposal is created by a session working in its owning repository, under that repository's own rules; a rejected one is recorded in that report as a dated addendum, with the reason.
 4. The live index shows whether the gap is gone once the fix is on `main`. A gap that needs coordination between repositories also gets a record in this backlog with `components` links.
 
 Never edit, push to or open a PR on a component repository from this repository to close a gap.
