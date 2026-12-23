@@ -5,5 +5,9 @@
   "title": "Mosaico: FPV compass and NERV companion on an ESP32-S31 device",
   "priority": "P3",
   "opened": "2026-12-15",
-  "reviewed": "2026-12-15"
+  "reviewed": "2026-12-23",
+  "hold": {
+    "state": "Blocked",
+    "why": "Waits for the Mosaico device: the owner chooses once it has arrived (2026-12-15: \"wait it arrived\")."
+  }
 }
