@@ -4,11 +4,12 @@
   "parent": "B-046",
   "title": "Agent rules describe the project as it is on main",
   "goal": "Agent rules describe the project as it is on main",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The rule names docs/work/records/; the audit links the alert contract; no procedure names a closed record as the place to report.",
     "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened.",
-    "2026-12-23, review of #501 (2026-12-23): the rule and SOLUTION name the components list in <ID>.json, because the check refuses a table in a record's prose; the two audit procedures report in docs/audits/<date>-…, as the runs of 2026-12-21 did"
+    "2026-12-23, review of #501 (2026-12-23): the rule and SOLUTION name the components list in <ID>.json, because the check refuses a table in a record's prose; the two audit procedures report in docs/audits/<date>-…, as the runs of 2026-12-21 did",
+    "2026-12-24, closed (derived closing, F-034-T02): #501 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -38,13 +39,17 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
     {
       "pr": 501,
       "note": "recorded"
+    },
+    {
+      "pr": 505,
+      "note": "derived closing 2026-12-24"
     }
   ],
   "areas": [
