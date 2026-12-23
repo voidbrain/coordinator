@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 6 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
 | [2026-11-30 – 2026-12-06](#archive-week-2026-11-30) | 7 | 5 |
@@ -3226,6 +3226,116 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-21 |
 | Verification | Script · 2026-12-22 · full suite green on main CI |
 | Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
+## Closed 2026-12-23
+
+### B-044
+
+**README says how to start the live index and names no outdated version**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | README.md lists 8 projects in the live index line although .solution.json has 11, asks for Node 22 (package.json: 24 or later), names project-harness v13.0.0, and does not say how to start the live index. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with .solution.json, package.json and docs/live-index-install.md. |
+| **Check** | README links .solution.json and .harness.json instead of a list and a number, and gives the start command with the token files it needs, no values. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step B-044-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-062
+
+**Reconcile 🦺 Harness 14.9.1 to 14.13.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its steps are closed, their PRs merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is out: a safer lander and sweep, claims recovered before they expire, records-only PRs that skip the heavy CI steps. The Coordinator is on 14.9.1. |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.9.1. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its steps are closed, their PRs merged on green CI. 2026-12-22: opened; first step F-062-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-065
+
+**Project health reads maintenance reviews kept one file each**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: coordinator#499 merged 2026-12-23 (8320e5d2), CI green; the service was restarted on it the same day (coordinator session).
+
+| | |
+|---|---|
+| **Issue** | 🦺 project-harness:B-227-T01 writes each maintenance review as its own file, docs/agents/maintenance-reviews/<time>-<hash>.json, and leaves docs/agents/maintenance-review.json as the first one. src/health.mjs reads only the old file, so a project on that release would show its maintenance review with an old date and soon as overdue, and the rule review with it. |
+| **Reproduce** | Give healthOf a project with an old docs/agents/maintenance-review.json and a newer file in docs/agents/maintenance-reviews/: the maintenance review shows the old date. |
+| **Check** | project_health shows the newest review of both places, with its file as the result; a project with only the old file, or with no review, reads as today; the running service has the change before a Harness release with B-227 goes into any project. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: coordinator#499 merged 2026-12-23 (8320e5d2), CI green; the service was restarted on it the same day (coordinator session). 2026-12-23: opened; first step F-065-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
