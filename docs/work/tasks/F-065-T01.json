@@ -4,11 +4,12 @@
   "parent": "F-065",
   "title": "healthOf reads the old file and the new folder, the newest date wins (failing test first)",
   "goal": "healthOf reads the old file and the new folder, the newest date wins (failing test first)",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Tests failing first: with both places the newest date wins and its file is the result; with only the old file or only the folder that one is shown; a file dated in the future or that is not JSON is passed over; the rule review shows the newest review that has a rule outcome",
     "No review file is read beyond the ones needed to answer, since a project adds one with each reviewed change",
-    "The guide or contract page that names the old file names both"
+    "The guide or contract page that names the old file names both",
+    "2026-12-23, implemented (claim fence 9), test first: the new health test fails with main's code and passes now, with the 24 others; docs/SOLUTION.md names both places"
   ],
   "dependsOn": [],
   "resources": [
