@@ -4,9 +4,10 @@
   "parent": "B-031",
   "title": "Owner: give NERV and Claude Code the live index token after the update",
   "goal": "NERV and the owner's Claude Code read the live index again, with its token",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "After the coordinator service is updated past B-031-T01 and restarted, the owner runs docs/live-index-install.md section 7. Expected: index-token is -rw-------; a tools/list without the token answers 401; nerv tools token coordinator status says a token is set and the Workshop reads the index; claude mcp list shows coordinator Connected. Reply ok"
+    "After the coordinator service is updated past B-031-T01 and restarted, the owner runs docs/live-index-install.md section 7. Expected: index-token is -rw-------; a tools/list without the token answers 401; nerv tools token coordinator status says a token is set and the Workshop reads the index; claude mcp list shows coordinator Connected. Reply ok",
+    "2026-12-23, closed, every point seen: the token file is -rw-------; a tools/list without the token answers 401 (checked by an agent on 127.0.0.1:7380); the owner reports \"coordinator token: set\" from nerv tools token coordinator status, and the Workshop reads the index; the owner registered the index in Claude Code, and claude mcp get coordinator (Claude Code 2.1.357) says User config, http, Connected"
   ],
   "dependsOn": [
     "B-031-T01"
@@ -29,9 +30,9 @@
     "size": "small",
     "estimate": "0 h agent, 0.25 h owner",
     "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
+    "reviewed": "2026-12-23",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "category": "owner-check",
@@ -43,6 +44,10 @@
     {
       "pr": 418,
       "note": "recorded"
+    },
+    {
+      "pr": 503,
+      "note": "closed"
     }
   ]
 }
