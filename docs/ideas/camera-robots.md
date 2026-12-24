@@ -96,3 +96,25 @@ Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Duck and beni 2 different i
 - **The camera robot**: kept as an idea, either Beni bought or an equivalent, which may be a DIY wheeled-leg robot like the Diablo reference. The Printables #1533590 self-balancing robot stays listed as the cheap build.
 
 The recommendation above to skip Beni is superseded: choosing the duck does not drop the camera robot.
+
+## Robot ducks compared (2026-12-24)
+
+Pasted by the owner in chat ("worth savying for the duck bot idea"); the last column says what a web search confirmed.
+
+| Project | Who | Size and purpose | Hardware | Confirmed 2026-12-24 |
+|---|---|---|---|---|
+| **OpenBDX (Darkwing)** | Community (Mimir Reynisson, Jaime Machuca, Florian Bieregger) | Full-size replica, about 14 main joints and 2 antennas | two NVIDIA Jetson Orin NX, CNC and 3D-printed parts, high-torque actuators | nothing found |
+| **Open Duck Mini v2** | Antoine Pirrone (sponsored by Hugging Face and Pollen Robotics) | DIY, about 42 cm, about $400 in parts | Raspberry Pi Zero 2 W, 14 Feetech STS3215 servos, 3D-printed frame | the Pi and the servo type; not the height or the cost |
+| **Microduck** | Pollen Robotics / Hugging Face | about 25 cm, $399 assembled | Rockchip RK3566, 15 Dynamixel XL330 motors, camera, ToF sensor, moving beak | price (before tax and shipping), size, RK3566, 15 motors, camera, 8×8 ToF, beak; not the motor model |
+| **XGO-Duck** | Luwu Dynamics | DIY, about 25 cm, an open-hardware take on Microduck | Arduino UNO Q, 15 Feetech HD-1910 servos, 3D-printed frame | the board and the servos; not the height |
+
+**What changes from the evaluation above:** it says no duck is sold fully assembled. Microduck now is: pre-orders at
+$399 before tax and shipping, for Europe too, with shipping announced to start before Christmas 2026. That is close to the parts cost
+of a DIY duck (€330 – €415) without the 20 – 35 h of building. Microduck and Open Duck Mini v2 are also two different
+robots, which the evaluation lists together. No choice is made here.
+
+Sources: [Microduck shop](https://store.pollen-robotics.com/products/microduck),
+[Microduck](https://pollen-robotics.com/microduck/),
+[XGO-Duck on Arduino Project Hub](https://projecthub.arduino.cc/luwudynamics/xgo-duck-a-robot-duck-that-learned-to-walk-2ee980),
+[Hackster on XGO-Duck](https://www.hackster.io/news/the-diy-alternative-to-microduck-1eb833470f6a),
+[Open Duck Mini (mirror)](https://gitee.com/janl/Open_Duck_Mini).

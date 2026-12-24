@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-056-T06",
+  "parent": "F-056",
+  "title": "Try speaking to the Mosaico: record on the device, Italian and English speech to text on the Mac, with invented questions",
+  "goal": "It is known whether push-to-talk through the Mosaico understands Italian well enough and fast enough",
+  "status": "planned",
+  "acceptance": [
+    "Holding a button on the device records, releasing it stops, and the screen shows that it is recording; whether Lua can read the AI button is recorded",
+    "At least 20 invented questions in Italian and 20 in English (sorties, queues, printer, reminders) are turned into text on the Mac without a cloud service; the share understood and the time from release to text are measured, over USB serial and Bluetooth LE",
+    "A spoken Italian answer made on the Mac plays on the device; recordings are deleted after the test; no NERV data and no credential is on the device",
+    "The result is in docs/ideas/mosaico.md, with what a narrow right to ask questions would need from 𖣂 NERV"
+  ],
+  "dependsOn": [
+    "F-056-T05"
+  ],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-24 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-24",
+    "agentHours": 4
+  },
+  "category": "hardware",
+  "prs": [
+    {
+      "pr": 508,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}
