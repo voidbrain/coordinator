@@ -184,6 +184,37 @@ No custom firmware is needed: esp-claw has an Anthropic preset, set at run time.
   that can leak, hence the low limit. With Wi-Fi off, which the panel allows, the console is out of reach.
 - This Claude is separate from NERV and gets no NERV access. The panel works without it.
 
+### Speaking with Misato
+
+Owner, 2026-12-24 (quote): "i would also use its mic and dunno if has stt capabilities. to speak with misato, check
+sorties, queues, etc. it is only en/cn tho so dunno italian."
+
+**Italian is possible, because the Mac does the listening, not the Mosaico.** The Mosaico only records and plays.
+
+1. Hold the button and speak. The Mosaico records while it is held, and shows that it is recording.
+2. The sound goes to the Mac app over the panel's link and is deleted once it is text.
+3. The Mac turns it into text on the device itself, in Italian or English (Apple's speech framework, the choice of
+   NERV's own voice evaluation of 2026-11-15; the Mac app does not have it yet).
+4. The panel shows the words it understood; a tap sends them to Misato.
+5. The answer is shown on the screen and spoken with the Mac's Italian or English voice.
+
+What is known (documentation read 2026-12-24, not tried on the device):
+
+- esp-claw documents no speech recognition. Its Lua `audio` module records PCM, encodes Opus or AAC, and plays files.
+- Espressif's own library (ESP-SR) knows spoken commands in English and Chinese only on this chip. Its wake words cover
+  more languages, but Italian is not named. So: a button, no wake word.
+- Lua can read a button being pressed, held and released; whether it sees the AI button is not stated.
+- There is no ready-made audio over Bluetooth. Short Opus recordings as ordinary Bluetooth data may be fast enough:
+  measure it. USB is the easier link here too.
+
+Limits:
+
+- First only questions that read: sorties, queues, printer, reminders. **No approval by voice**, and nothing that
+  changes something.
+- The Mac app's credential in 𖣂 NERV is read-only and cannot ask Misato anything. A narrow "ask" right needs its own
+  security decision in NERV.
+- Anyone in the room could press the button and hear the answer: private content such as mail stays out.
+
 ### Order of work
 
 1. **Try it on the device ([F-056-T05](../work/tasks/F-056-T05.json)).** A Lua app on the stock firmware shows the three
@@ -194,7 +225,9 @@ No custom firmware is needed: esp-claw has an Anthropic preset, set at run time.
 3. **The sender in 𖣂 NERV**, as a record in NERV's own backlog: a switch in Settings, and the Bluetooth permission if
    Bluetooth is chosen. Check there that the read-only credential reaches what the pages need: the printer's progress
    is not in the answers the Mac app reads today, so the Printer page may need a small read-only addition or come later.
-4. **The compass**, as already planned (F-056-T02 to T04).
+4. **Voice**, once the panel works: try the microphone, the link and Italian
+   ([F-056-T06](../work/tasks/F-056-T06.json)), then the "ask" right in NERV.
+5. **The compass**, as already planned (F-056-T02 to T04).
 
 The 65 mAh battery means the panel lives on a USB cable. A firmware update may erase the device: copy anything worth
 keeping first.
@@ -202,9 +235,12 @@ keeping first.
 Sources: esp-claw [models](https://esp-claw.com/en/guides/models-and-channels/),
 [web console](https://esp-claw.com/en/guides/web-console/),
 [security](https://esp-claw.com/en/develop/architecture/security-model/),
-[apps](https://esp-claw.com/en/guides/create-apps/), [ble](https://esp-claw.com/en/reference/lua/modules/ble/) and
+[apps](https://esp-claw.com/en/guides/create-apps/), [ble](https://esp-claw.com/en/reference/lua/modules/ble/),
+[audio](https://esp-claw.com/en/reference/lua/modules/audio/), [button](https://esp-claw.com/en/reference/lua/modules/button/) and
 [lvgl](https://esp-claw.com/en/reference/lua/modules/lvgl/); ESP-IDF
-[Bluetooth LE on the ESP32-S31](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-guides/ble/overview.html).
+[Bluetooth LE on the ESP32-S31](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-guides/ble/overview.html);
+ESP-SR [spoken commands](https://docs.espressif.com/projects/esp-sr/en/latest/speech_command_recognition/README.html) and
+[wake words](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/README.html).
 
 ## Recommendation: no fork of esp-claw at first
 
