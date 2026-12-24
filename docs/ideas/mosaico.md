@@ -170,6 +170,10 @@ security decision in 𖣂 NERV.
 - Seen: Claw's speech setting is Espressif's "Trial" service or Qwen, set to Chinese. Italian is not checked.
 - Claw's web console has no password. The SDK's version asks for a pairing code shown on the screen.
 
+**Where things live (recommended):** the firmware in a repository of its own; the hardware as a design in
+🏗️ Blueprints: the parts list (Mosaico, GPS module, cables), the GPS wiring, and the printed holder or case, for one
+device and for several side by side. Blueprints holds no firmware.
+
 **Look:** pixel font and squares, black or white background, one orange, red only when something is wrong; dark as the
 everyday mode, because black pixels are off on this screen. The owner has seen drawings with invented data.
 
