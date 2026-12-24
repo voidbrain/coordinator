@@ -108,6 +108,75 @@ Two ways to receive the backpack's telemetry:
 - **Battery:** 65 mAh will not last a field session with the screen, radios and GPS on. Power it from the radio's USB port
   or a small power bank (to measure in [F-056-T02](../work/tasks/F-056-T02.json)).
 
+## The new shape: a NERV Idea (2026-12-24, evening)
+
+Owner, 2026-12-24 (quotes): "i think i'll add more mosaico since they can work together and standalone"; "radio elrs
+backpack to mosaico via esp now for drone compass / radar (a dedicated part) / nerv part (status and interact) / wifi
+mqtt and bluetooth with iphone / mac / standalone or multiple mosaico, dashboard will adapt"; "id prefer total control
+so maybe a fork?"; "can be a standalone nerv device instead of a buddy?"; "i'd avoid a third party app for nerv".
+
+Where this section and the older plan below differ, this one holds. Read in Espressif's source on 2026-12-24; only
+what is marked "seen" was tried on the device.
+
+**Recommended (the owner's choice, F-056-T01): one NERV Idea of our own on Espressif's
+[Idea SDK](https://github.com/esp-mosaico/mosaico-idea-sdk) (Apache-2.0), not a fork.** An Idea is a complete
+firmware application. We own every screen and what it sends; the SDK is a pinned dependency for display, touch, sound,
+Wi-Fi setup and updates. Vibe Mode sits in its own partition and stays as the way back.
+
+- The device has one place for an application, so a NERV Idea replaces Claw or USB Device while it is installed. The
+  compass and NERV are therefore two parts of **one** Idea, not two Ideas.
+- The SDK can include the Claw agent, with its Anthropic backend, as an optional part. Its Lua hardware modules stay off.
+- Bluetooth is off in the SDK and is an allowed option (LE, one connection). MQTT's client is included. ESP-NOW
+  belongs to ESP-IDF; neither the SDK nor Claw uses it, so that part is ours.
+
+| Part | Link | Notes |
+|---|---|---|
+| **Drone**: compass and radar | ELRS backpack over **ESP-NOW** | position and battery frames; listens only |
+| **NERV**: status, then interaction | **MQTT over Wi-Fi** | one small message server on the Mac, password and encryption; NERV itself stays on 127.0.0.1 |
+| **iPhone or Mac nearby** | **Bluetooth LE** | in the field and at the office; an iPhone needs a native app |
+
+**ESP-NOW, from the [backpack's source](https://github.com/ExpressLRS/Backpack) (37f7b45)**
+
+- The radio's Backpack setting Telemetry must be ESPNOW or WiFi: ESP-NOW is sent in both, not when it is Off.
+- The backpack sends to the address made from the binding phrase, without encryption, and every bound receiver takes
+  that same address. So several Mosaicos may hear one radio; to try. The phrase is a secret: never in Git.
+- It starts on Wi-Fi channel 1. A Mosaico on home Wi-Fi follows the router's channel, so it hears the drone only when
+  the router is on channel 1 too. In the field: ESP-NOW and Bluetooth. At home: MQTT.
+- Two devices with one address must not join the same Wi-Fi network: the bound address is used only while listening
+  to the radio.
+
+**One or several.** Each Mosaico works alone and shows all its pages. With more, each says on MQTT that it is there,
+and each can be given one page (approvals, queues, printer, radar); when one leaves, the others show its page again.
+Mosaico to Mosaico over ESP-NOW, such as one picture across two screens, comes later.
+
+**Alone, without NERV**
+
+| Works alone | Needs NERV on a Mac |
+|---|---|
+| compass and radar; clock; a chat with Claude over Wi-Fi, with its own API key | sorties, queues, coding jobs, approvals, Misato's memory, the printer |
+
+It can be a small NERV device of its own, but not run 𖣂 NERV: that needs a Mac's programs, repositories and storage.
+Claude takes no sound, so speech alone would need another online service; near the Mac, the Mac does it.
+
+**Interaction** starts with harmless presses (change page, refresh, ask). Approving from a device still needs its own
+security decision in 𖣂 NERV.
+
+**Corrections to the plan below**
+
+- Seen: the official Claw firmware, also after its update on 2026-12-24, offers apps 29 modules, without `ble`,
+  `mqtt`, UDP or HMAC. A Lua app cannot carry the panel over Bluetooth.
+- Seen: Espressif's USB Device Idea makes the Mosaico a second Mac screen with a microphone and speaker, through its
+  Mac app. The owner does not want a third-party app for NERV: not used.
+- Seen: Claw's speech setting is Espressif's "Trial" service or Qwen, set to Chinese. Italian is not checked.
+- Claw's web console has no password. The SDK's version asks for a pairing code shown on the screen.
+
+**Look:** pixel font and squares, black or white background, one orange, red only when something is wrong; dark as the
+everyday mode, because black pixels are off on this screen. The owner has seen drawings with invented data.
+
+**Order:** the owner's choice (F-056-T01); the NERV Idea with invented data in the SDK's simulator
+([F-056-T07](../work/tasks/F-056-T07.json)); on the device, with a yes for the installation; MQTT; the drone part;
+Bluetooth; several devices.
+
 ## Plan: the NERV status panel (2026-12-24)
 
 The device has arrived. Owner, 2026-12-24 (quotes): "yes, plan the mosaico as a nerv status panel / evaluate
@@ -242,11 +311,11 @@ Sources: esp-claw [models](https://esp-claw.com/en/guides/models-and-channels/),
 ESP-SR [spoken commands](https://docs.espressif.com/projects/esp-sr/en/latest/speech_command_recognition/README.html) and
 [wake words](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/README.html).
 
-## Recommendation: no fork of esp-claw at first
+## Recommendation: no fork
 
-Depend on esp-claw upstream and keep the NERV-specific code (the NERV endpoint, the compass page, the board
-configuration) as our own component in our own repository. Fork only if upstream refuses a change we need: a fork
-of a project this active costs a merge every week.
+Build our own Idea on Espressif's SDK (see "The new shape"): full control of the application, with the SDK pinned and
+updated when we choose. Fork the SDK only if it refuses a change we need: a fork of a project this active costs a
+merge every week.
 
 ## Open questions
 

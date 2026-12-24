@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "F-056-T07",
+  "parent": "F-056",
+  "title": "A first NERV Idea with invented data, in the Idea SDK's simulator",
+  "goal": "The panel's look and its behaviour alone and with others are known before anything is installed on the Mosaico",
+  "status": "planned",
+  "acceptance": [
+    "After the owner's choice in F-056-T01: an Idea on a pinned version of Espressif's Idea SDK shows Home, Queues, Printer and a radar page in the pixel look, dark and light, Italian and English, from invented data, in the SDK's simulator",
+    "Down, sign-in expired and old data never look healthy; a page given to another Mosaico comes back when that one leaves",
+    "The firmware builds; recorded: its size, how it is installed and how to go back to Claw. Nothing is installed on the device without the owner's yes"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "large",
+    "estimate": "6 h agent",
+    "basis": "Estimated 2026-12-24 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-24",
+    "agentHours": 6
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ]
+}
