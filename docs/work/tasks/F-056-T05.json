@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-056-T05",
+  "parent": "F-056",
+  "title": "Try the NERV status panel on the device: a Lua app on stock esp-claw, fed from the Mac over USB serial and Bluetooth LE with invented data",
+  "goal": "It is known whether USB serial or Bluetooth carries the panel on the stock firmware, before 𖣂 NERV gets a sender",
+  "status": "planned",
+  "acceptance": [
+    "A Lua app on the stock firmware shows the pages Home, Queues and Printer from docs/ideas/mosaico.md in Italian and English, and greys data older than two minutes",
+    "A small test sender on the Mac writes invented status over USB serial, if Lua can read it, and over Bluetooth LE; measured for each: the time from a change to the screen, lost messages, reconnection after the Mac sleeps and after the panel restarts, and a run of at least 8 hours on USB power (memory, heat); for Bluetooth also the range in the flat, with Wi-Fi on and off",
+    "Recorded: the installed firmware version and which modules it includes (ble, lvgl, USB serial, UDP, HMAC, the motor), whether a forged or repeated message is dropped, how a full pairing list is cleared, and the minutes on battery alone",
+    "The panel shows NERV down, sign-in expired and a lost link each as not healthy; the result and the choice are in docs/ideas/mosaico.md; no NERV data and no credential was put on the device"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/mosaico.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "4 h agent",
+    "basis": "Estimated 2026-12-24 at agent speed: the Lua app, a test sender for two links, the measurements and the report; the 8-hour run is not counted. Not a measurement.",
+    "reviewed": "2026-12-24",
+    "agentHours": 4
+  },
+  "category": "hardware",
+  "prs": [
+    {
+      "pr": 507,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

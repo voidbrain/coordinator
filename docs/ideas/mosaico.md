@@ -108,6 +108,104 @@ Two ways to receive the backpack's telemetry:
 - **Battery:** 65 mAh will not last a field session with the screen, radios and GPS on. Power it from the radio's USB port
   or a small power bank (to measure in [F-056-T02](../work/tasks/F-056-T02.json)).
 
+## Plan: the NERV status panel (2026-12-24)
+
+The device has arrived. Owner, 2026-12-24 (quotes): "yes, plan the mosaico as a nerv status panel / evaluate
+bluetooth. / a double use iphone / elrs radio was already planned", and "how do i connect claude to esp mosaico ai esp
+claw? / probably custom firmware will be needed". The compass and its iPhone link above stay as planned; the panel is
+the first, read-only part of the companion.
+
+### What it shows
+
+One glance, no private text: counts and states only, never a message, a mail subject or an approval's content.
+
+| Page | Shows |
+|---|---|
+| Home | all well, needs a look or down; how many things wait for the owner's yes; the age of the data |
+| Queues | running, waiting and stopped |
+| Printer | percent and time left, or why it stopped |
+
+- Each message says how NERV is (`ok`, `down` or `sign-in expired`) and how old its last good reading is; the panel
+  counts on from there with its own timer, so it needs no clock. Data older than two minutes is greyed with its age. A
+  lost link, a stopped NERV and an expired sign-in (30 days) never look healthy.
+- Italian and English, accents included. If Lua can drive the motor, it buzzes once for a new approval: the message
+  carries a number that grows with each one, so a reconnection does not buzz again.
+- "Why it stopped" is one of a fixed set of codes worded on the panel, never NERV's own text or a file name.
+- **It approves nothing.** Approval from a device needs its own security decision in 𖣂 NERV, whose
+  native-approvals contract keeps paired native clients read-only.
+
+### Which link
+
+| Link | For | Against | Use |
+|---|---|---|---|
+| **Bluetooth LE from the Mac** | NERV keeps listening on this Mac only; no NERV credential on the panel; Wi-Fi stays free | needs a sender in the Mac app and the macOS Bluetooth permission; one room's range; stops when the Mac sleeps | **the panel, when it stands away from the Mac** |
+| Wi-Fi to NERV | works through the whole house | NERV listens on 127.0.0.1 only, so it needs a new network door, and a credential on a device whose web console has no password | not now |
+| USB serial | no radio, and the cable is there for power | tied to one Mac by the cable, not a wall charger; not checked whether a Lua app can read it | **tried first**: if it works and the panel stays cabled to the Mac, it is the simplest |
+| Bluetooth LE to an iPhone | works in the field and at the office | needs a native iPhone app (Safari has no Web Bluetooth) | later, with the compass |
+
+The sender is 𖣂 NERV's menu-bar app (`native/NervMenuBar`): it is already paired with a read-only credential. It
+connects to the panel, writes a small status message on each change and at least once a minute, and nothing else.
+
+What esp-claw's documentation says about Bluetooth (read 2026-12-24; not yet tried on the device):
+
+- Its Lua `ble` module is a **peripheral with a GATT server**, up to three peers, MTU up to 517. The Mac, and later an
+  iPhone, connect to it. It cannot scan or connect out, which this design does not need.
+- Pairing is "Just Works" by default: encrypted, but without proof of who is connecting. A stranger in range could try
+  to pair and write a false status, or fill the three places. So pairing is not trusted: each message carries a
+  counter and a signature (HMAC) made with a random key used for this panel only, and the panel drops the rest. The
+  spike checks that Lua can do this and how a full or stale pairing list is cleared, which Lua cannot do itself.
+- `ble` and `ble_hid` (media keys, keyboard, mouse) cannot advertise at the same time.
+- Espressif's guide gives the chip Bluetooth Classic too, but the ESP-IDF pages for the ESP32-S31 list LE only: plan no Classic audio.
+- Bluetooth next to Wi-Fi is not described there: measure it.
+
+### The panel and the radio on one device
+
+| Mode | Bluetooth LE | Wi-Fi radio | Firmware |
+|---|---|---|---|
+| Panel at the desk | the Mac writes the status | home Wi-Fi, only for the Claude chat | stock esp-claw with a Lua app |
+| Compass in the field | iPhone | the ELRS backpack, over UDP | to check: whether Lua can read UDP |
+| Compass in the field | iPhone | the ELRS backpack, over ESP-NOW | **custom build**: esp-claw lists no ESP-NOW Lua module |
+
+One GATT service serves both: a status message written to the device, and later the compass's readings sent from it.
+The switch between modes stays as in the connection design above.
+
+### Claude on the device
+
+No custom firmware is needed: esp-claw has an Anthropic preset, set at run time.
+
+1. With the Mosaico awake and on the same Wi-Fi, open `http://esp-claw.local/` or `http://<its address>/`.
+2. System Settings, "LLM & Image Generation": choose Anthropic, enter an API key, press "Fetch models" and choose one.
+3. Save, then ask it something in its chat.
+
+- It needs an API key from the Claude Console, billed by use. Make one for this device only, in its own workspace with
+  a low monthly spend limit, so it can be revoked alone.
+- esp-claw's web console is plain HTTP without a password, and its pages do not say that the stored key is encrypted.
+  Anyone on the same network, or a web page open on a computer there, may be able to reach it: treat that key as one
+  that can leak, hence the low limit. With Wi-Fi off, which the panel allows, the console is out of reach.
+- This Claude is separate from NERV and gets no NERV access. The panel works without it.
+
+### Order of work
+
+1. **Try it on the device ([F-056-T05](../work/tasks/F-056-T05.json)).** A Lua app on the stock firmware shows the three
+   pages from invented data sent by a small test sender on the Mac, over USB serial and over Bluetooth. No NERV data,
+   no new firmware.
+2. **Decide from the result**, USB or Bluetooth. A module that exists but is not in the stock firmware needs our own
+   build; one that does not exist (ESP-NOW, managing pairings) needs a component of our own. Neither needs a fork.
+3. **The sender in 𖣂 NERV**, as a record in NERV's own backlog: a switch in Settings, and the Bluetooth permission if
+   Bluetooth is chosen. Check there that the read-only credential reaches what the pages need: the printer's progress
+   is not in the answers the Mac app reads today, so the Printer page may need a small read-only addition or come later.
+4. **The compass**, as already planned (F-056-T02 to T04).
+
+The 65 mAh battery means the panel lives on a USB cable. A firmware update may erase the device: copy anything worth
+keeping first.
+
+Sources: esp-claw [models](https://esp-claw.com/en/guides/models-and-channels/),
+[web console](https://esp-claw.com/en/guides/web-console/),
+[security](https://esp-claw.com/en/develop/architecture/security-model/),
+[apps](https://esp-claw.com/en/guides/create-apps/), [ble](https://esp-claw.com/en/reference/lua/modules/ble/) and
+[lvgl](https://esp-claw.com/en/reference/lua/modules/lvgl/); ESP-IDF
+[Bluetooth LE on the ESP32-S31](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s31/api-guides/ble/overview.html).
+
 ## Recommendation: no fork of esp-claw at first
 
 Depend on esp-claw upstream and keep the NERV-specific code (the NERV endpoint, the compass page, the board
