@@ -35,7 +35,12 @@
     "agentHours": 4
   },
   "category": "hardware",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 508,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "solution-planning"
   ]
