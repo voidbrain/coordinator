@@ -145,6 +145,20 @@ Wi-Fi setup and updates. Vibe Mode sits in its own partition and stays as the wa
 - Two devices with one address must not join the same Wi-Fi network: the bound address is used only while listening
   to the radio.
 
+**Radar without a GPS module** (owner, 2026-12-24: "can also work using movement without real gps connected? getting
+from iphone position + heading by movement?"). The drone still needs its own GPS. The pilot's position, best first:
+
+1. the iPhone's, over Bluetooth (needs the native app);
+2. the take-off point: the drone's first good fix, right while the pilot stays there; no iPhone, no module;
+3. steps and heading counted from the last known position: drifts, so it is shown as approximate, with its age.
+
+A GPS module on the Mosaico becomes optional. Heading comes from the Mosaico's own magnetometers and motion sensor, also
+standing still; the iPhone's direction of travel, while walking, corrects it. To measure: how much the radio, the
+speaker and the magnetic connectors disturb the compass. An old or approximate position never looks exact.
+
+**Chat** is with Misato (owner, 2026-12-24: "misato chat?"): NERV's own, over MQTT, once NERV has a narrow right to
+ask. Without NERV the chat says so; a Claude-only offline mode with its own key is optional and comes later.
+
 **One or several.** Each Mosaico works alone and shows all its pages. With more, each says on MQTT that it is there,
 and each can be given one page (approvals, queues, printer, radar); when one leaves, the others show its page again.
 Mosaico to Mosaico over ESP-NOW, such as one picture across two screens, comes later.
@@ -153,7 +167,7 @@ Mosaico to Mosaico over ESP-NOW, such as one picture across two screens, comes l
 
 | Works alone | Needs NERV on a Mac |
 |---|---|
-| compass and radar; clock; a chat with Claude over Wi-Fi, with its own API key | sorties, queues, coding jobs, approvals, Misato's memory, the printer |
+| compass and radar; clock; optionally an offline chat with Claude, with its own API key | sorties, queues, coding jobs, approvals, Misato's memory, the printer |
 
 It can be a small NERV device of its own, but not run 𖣂 NERV: that needs a Mac's programs, repositories and storage.
 Claude takes no sound, so speech alone would need another online service; near the Mac, the Mac does it.
