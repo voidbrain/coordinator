@@ -14,7 +14,12 @@ const MANUAL =
 // B-035: an acceptance line measured after a date or release, or checked in the live folder or service, is not
 // proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
 const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
-const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
+const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)|\b(?:live|running|installed) service\b/i;
+// B-045: wording that says something is not yet shown, or that asks for a run of each kind, is an open condition a
+// merge cannot prove. "Still to show" is settled by a later dated line that says it was shown.
+const OPEN = /\b(?:left open|open):|\bCI runs? of each\b/i;
+const STILL = /\bstill to show\b/i;
+const SHOWN = /^\d{4}-\d{2}-\d{2}.*\b(?:shown|showed|seen)\b/i;
 const KEPT = /^(\d{4}-\d{2}-\d{2})(?:, | \(closing sweep #\d+\): )kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
@@ -81,6 +86,9 @@ export function closeStep(text, { id, prs, day: today }) {
   if (kept && !prs.some(since)) return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
   if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
   if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
+  if (lines.some((v) => OPEN.test(v))) return { skip: 'its acceptance names something not yet shown' };
+  if (lines.some((v, i) => STILL.test(v) && !lines.slice(i + 1).some((w) => SHOWN.test(w))))
+    return { skip: 'its acceptance names something still to show' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;

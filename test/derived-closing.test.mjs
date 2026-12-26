@@ -167,6 +167,39 @@ test('a step whose file is no longer implemented, has a manual check, or is not 
   assert.match(closeStep(null, args).skip, /no task file/);
 });
 
+// B-045-T01: a merge proves only what a merge can show; an acceptance that names a run of each kind, a note that says
+// "Open:", "Left open:" or "Still to show", or a live or owner check keeps the step open. Wording invented after
+// blueprints F-027-T01 and NERV #2585.
+test('a step whose acceptance names something a merge cannot prove is left open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const open = (acceptance) => closeStep(task('F-001-T01', { acceptance }), args);
+  const base = '2026-12-14, implemented: invented evidence';
+  for (const acceptance of [
+    [
+      'Shown by one CI run of each: a records-only PR and a code PR',
+      base,
+      '2026-12-14, implemented: Open: one CI run of each kind',
+    ],
+    ['Invented acceptance', '2026-12-14, implemented: Open: one reused and one full run on main'],
+    ['Invented acceptance', '2026-12-14, implemented: Open: the check runs only after a fresh dry run'],
+    ['Invented acceptance', '2026-12-14, implemented: Left open: the second run'],
+    ['Invented acceptance', '2026-12-14, implemented: Still to show: a full Windows run'],
+    ['Checked on the running service after the install', base],
+    ['The owner confirms the install', base],
+  ])
+    assert.match(open(acceptance).skip ?? '', /./, acceptance.join(' | '));
+  // Still to show, then a later line that gives it: the step closes.
+  assert.ok(
+    open([
+      'Invented acceptance',
+      '2026-12-14, implemented: Still to show: a full Windows run',
+      '2026-12-15, shown: the full Windows run passed on #7',
+    ]).content,
+  );
+  // The steps the tests above close still close.
+  assert.ok(open(['Invented acceptance', base]).content);
+});
+
 function fakeGitHub({ existing = [], openBot = [] } = {}) {
   const calls = { opened: [], read: [], pushed: [] };
   const files = new Map();
