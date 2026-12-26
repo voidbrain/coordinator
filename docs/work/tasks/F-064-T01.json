@@ -4,11 +4,12 @@
   "parent": "F-064",
   "title": "The live index accepts a step's landing history (next 🦺 Harness release)",
   "goal": "The live index accepts a step's landing history (next 🦺 Harness release)",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The Coordinator runs the first Harness release with project-harness:F-155-T06; an invented step with evidence, results and history is in the live index with its values and gives no problem row; the running service has the update.",
     "2026-12-22, implemented by F-062-T01 (#490, Harness 14.13.0): test/harness-step-fields.test.mjs indexes an invented step with evidence, results and history, with its values and no problem row; the coordinator reports that the running service has 3bcfb3f since 19:01 and rebuilt its index at 19:02. This step carries an evidence entry itself, so the index holds a real one",
-    "Left open: a live check, read F-064-T01 once from the running service with the index token"
+    "Left open: a live check, read F-064-T01 once from the running service with the index token",
+    "2026-12-26, verified on main by a reader who did not build it, closed: harness-step-fields.test.mjs \"F-062: a step with evidence, results and history\" passes. The open live check is done: the running service returned coordinator:F-064-T01 on 2026-12-26, evidence entry included, no error."
   ],
   "dependsOn": [
     "project-harness:F-155-T06",
@@ -30,8 +31,8 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
     "agentHours": 0
   },
   "category": "code",
