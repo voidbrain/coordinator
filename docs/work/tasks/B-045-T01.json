@@ -4,10 +4,11 @@
   "parent": "B-045",
   "title": "Failing test first, then leave a step open while its acceptance names something a merge cannot prove",
   "goal": "Failing test first, then leave a step open while its acceptance names something a merge cannot prove",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A failing test committed first: closeStep leaves open a step whose acceptance asks for a CI run of each kind, says 'Open:' or 'Left open:' for something not yet shown, or names a live or owner check, with the wording of blueprints F-027-T01 as a fixture; the steps the current tests close still close; npm test and CI pass",
-    "2026-12-24, added from the review of NERV #2585: 'Still to show' in a step's own text leaves it open too, unless a later line in the step gives what was still to show. That PR closed six such steps, among them NERV:B-568-T02 ('Still to show: a full Windows run'), NERV:F-264-T01 ('Open: one reused and one full run on main') and NERV:B-501-T03 ('Open: … only after a fresh dry run'); their wording joins the fixtures"
+    "2026-12-24, added from the review of NERV #2585: 'Still to show' in a step's own text leaves it open too, unless a later line in the step gives what was still to show. That PR closed six such steps, among them NERV:B-568-T02 ('Still to show: a full Windows run'), NERV:F-264-T01 ('Open: one reused and one full run on main') and NERV:B-501-T03 ('Open: … only after a fresh dry run'); their wording joins the fixtures",
+    "2026-12-26, implemented on job branch coding/job-b-045-t01-f6119824: failing test committed first, then the fix in src/derived-closing.mjs (open-condition wording now leaves a step open; a later dated line saying shown, showed or seen settles the pending-show wording, an assumption the owner may refine)"
   ],
   "dependsOn": [],
   "resources": [
@@ -29,7 +30,7 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
