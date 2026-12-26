@@ -9,7 +9,8 @@
     "A Lua app on the stock firmware shows the pages Home, Queues and Printer from docs/ideas/mosaico.md in Italian and English, and greys data older than two minutes",
     "A small test sender on the Mac writes invented status over USB serial, if Lua can read it, and over Bluetooth LE; measured for each: the time from a change to the screen, lost messages, reconnection after the Mac sleeps and after the panel restarts, and a run of at least 8 hours on USB power (memory, heat); for Bluetooth also the range in the flat, with Wi-Fi on and off",
     "Recorded: the installed firmware version and which modules it includes (ble, lvgl, USB serial, UDP, HMAC, the motor), whether a forged or repeated message is dropped, how a full pairing list is cleared, and the minutes on battery alone",
-    "The panel shows NERV down, sign-in expired and a lost link each as not healthy; the result and the choice are in docs/ideas/mosaico.md; no NERV data and no credential was put on the device"
+    "The panel shows NERV down, sign-in expired and a lost link each as not healthy; the result and the choice are in docs/ideas/mosaico.md; no NERV data and no credential was put on the device",
+    "2026-12-24, the official firmware has no ble, mqtt, UDP or HMAC module for Lua (seen on the device), so a Lua app cannot carry the panel; F-056-T07 takes its place if the owner chooses an own Idea"
   ],
   "dependsOn": [],
   "resources": [
