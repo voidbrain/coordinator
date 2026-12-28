@@ -4,7 +4,7 @@ export const LINKS_FILE = 'docs/design/ecosystem/links.json';
 const START = '<!-- links:start -->';
 const END = '<!-- links:end -->';
 const STEP = /^[a-z][a-z0-9-]*:[BF]-\d{3}-T\d{2}$/;
-const FIELDS = ['from', 'to', 'meaning', 'works', 'needs', 'note'];
+const FIELDS = ['from', 'to', 'meaning', 'works', 'needs', 'note', 'installed'];
 
 /** Every project's name by its id: the repositories of .solution.json and the solution itself. */
 export const labelsOf = (manifest) =>
@@ -23,6 +23,8 @@ function problemOf(l, meanings, labels, seen) {
   if (typeof l.works !== 'boolean') return 'works must be true or false';
   if (l.works && l.needs !== undefined) return 'works, so it needs no step';
   if (!l.works && !l.needs && !l.note) return 'does not work yet, so it needs a step or a note';
+  if (l.installed !== undefined && (l.works || l.installed !== true))
+    return 'installed is true, on a planned link only';
   if (l.needs !== undefined && !STEP.test(l.needs)) return 'needs must be a step, repo:F-001-T01';
 }
 
@@ -77,6 +79,61 @@ export function withTable(page, table) {
   const to = page.indexOf(END);
   if (from < 0 || to < from) throw Error(`The page needs ${START} and ${END}`);
   return `${page.slice(0, from)}${START}\n${table}\n${page.slice(to)}`;
+}
+
+// F-061-T05: what a project's files show, as a rule of the picture. The Harness link is a .harness.json; a shared
+// package's link is a dependency on it. The links that ask, warn or draw show in an MCP server, a base's settings, not
+// in a repository: they are not checked here.
+const ASSET_MEANING = { ui: 'screens', evaluation: 'tests', logic: 'logic' };
+const DEPENDENCIES = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+/** The project's package files as objects, or null when one is not valid JSON. */
+const packagesOf = ({ pkgs }) => {
+  try {
+    return pkgs.map((text) => JSON.parse(text));
+  } catch {
+    return null;
+  }
+};
+const dependsOn = (file, name) =>
+  packagesOf(file).some((pkg) => DEPENDENCIES.some((k) => Object.hasOwn(pkg?.[k] ?? {}, name)));
+
+/** Each difference between the links and the projects' files, in words. `files` has, by project id, the text of its
+ * .harness.json on main (null when it is not there) and of every package.json (`pkgs`: a workspace's parts too), or null
+ * for a repository that could not be read: that one is unknown, never fine. The solution's own package.json is not read
+ * for the shared packages. A planned link with `installed` says that the package is there and what is planned is its use. */
+export function ecosystemDifferences({ manifest, links: { links }, files }) {
+  const labels = labelsOf(manifest);
+  const ids = Object.keys(labels);
+  const unknown = ids.filter((id) => !files[id] || !packagesOf(files[id]));
+  const found = [
+    ...unknown.map((id) => `${labels[id]} could not be read, so its links are unknown`),
+    ...ids
+      .filter((id) => !links.some((l) => l.from === id || l.to === id))
+      .map((id) => `${labels[id]} is in .solution.json but in no link`),
+  ];
+  const compare = (giver, meaning, fileName, shows, skip = []) => {
+    for (const to of ids.filter((id) => id !== giver && !skip.includes(id) && !unknown.includes(id))) {
+      const link = links.find((l) => l.from === giver && l.to === to && l.meaning === meaning);
+      const shown = shows(files[to]);
+      const name = `${giver} to ${to}, ${meaning}`;
+      if (link?.works && !shown)
+        found.push(`${name}: the link works, but ${labels[to]}'s ${fileName} does not show it`);
+      else if (shown && !link)
+        found.push(`${name}: ${labels[to]}'s ${fileName} shows it, but the links file does not have it`);
+      else if (link?.installed && !shown)
+        found.push(`${name}: the link says it is installed, but ${labels[to]}'s ${fileName} does not show it`);
+      else if (shown && !link.works && !link.installed)
+        found.push(`${name}: ${labels[to]}'s ${fileName} shows it, but the link is still planned`);
+    }
+  };
+  const harness = links.find((l) => l.meaning === 'rules')?.from;
+  if (harness) compare(harness, 'rules', '.harness.json', (f) => f.harness !== null);
+  for (const asset of manifest.sharedAssets ?? [])
+    if (ASSET_MEANING[asset.kind])
+      compare(asset.component, ASSET_MEANING[asset.kind], 'package.json', (f) => dependsOn(f, asset.package), [
+        manifest.id,
+      ]);
+  return found;
 }
 
 // In these two the arrow starts at who asks, so the project at its end is the one that gives.
