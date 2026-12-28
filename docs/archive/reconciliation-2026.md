@@ -475,3 +475,7 @@ Idea only, no record: the DJI ROMO commanded by NERV ([docs/ideas/dji-romo.md](.
 ## 2026-12-28 — Full audit on main `3400592`
 
 [#515](https://github.com/voidbrain/coordinator/pull/515): [the report](../audits/2026-12-28-coordinator-full.md), all eight areas. Opened B-051, B-052, B-053, F-069 and the step B-033-T02 from its findings; F-006-T04 planned beside it. Records only.
+
+## 2026-12-28 — main `3012dfc`
+
+Records whose steps were all closed, read again on main by a reader who did not build them, records only ([#521](https://github.com/voidbrain/coordinator/pull/521)): B-031, B-043, B-046, F-034, F-060 and F-064 archived.

@@ -1,0 +1,1 @@
+Owner in chat: several Mosaicos, alone or together; a drone part over ESP-NOW and a NERV part over MQTT, Bluetooth for iPhone and Mac; total control preferred; no third-party app for NERV. The plan is in docs/ideas/mosaico.md, "The new shape"; the choice of an own Idea or a fork stays in F-056-T01
