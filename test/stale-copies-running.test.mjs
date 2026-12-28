@@ -24,5 +24,5 @@ test('a copy older than a day that appears while the service runs is removed; a 
   for (const f of [old, `${old}-journal`]) utimesSync(join(dir, f), twoDaysAgo, twoDaysAgo);
   const deadline = Date.now() + 5000;
   while (Date.now() < deadline && readdirSync(dir).includes(old)) await new Promise((r) => setTimeout(r, 20));
-  assert.deepEqual(readdirSync(dir).sort(), [fresh, 'index.sqlite']);
+  assert.deepEqual(readdirSync(dir).sort(), ['index.sqlite', fresh]);
 });

@@ -4,7 +4,7 @@
   "parent": "B-033",
   "title": "Failing test first, then remove old copies while the service runs, not only when it starts",
   "goal": "A copy left by a rebuild that a restart cut goes within a day, also when the service is not started again",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A failing test first: a copy older than a day that is there while serve runs is removed within a day, and one that a running rebuild uses stays",
     "Audit 2026-12-28: the data folder holds a copy made 2026-12-24 15:41 UTC; the last start was at 17:19 UTC that day, when it was too young, and none came since. B-033-T01's live check can pass once this runs"

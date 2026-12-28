@@ -97,3 +97,11 @@ export function removeStaleCopies(db, log) {
     }
   }
 }
+
+// B-033-T02: the same removal while serve runs (hourly by default), so a copy a restart cut short goes within a day
+// also when the service is not started again. Returns the function that stops it.
+export function sweepStaleCopies(db, log, everyMs = 60 * 60 * 1000) {
+  const timer = setInterval(() => removeStaleCopies(db, log), everyMs);
+  timer.unref();
+  return () => clearInterval(timer);
+}
