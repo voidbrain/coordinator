@@ -471,3 +471,7 @@ Closing sweep #500, records only: B-044-T01, F-061-T03, F-061-T07 and F-062-T02 
 ## 2026-12-24 — main `2d79024`
 
 Idea only, no record: the DJI ROMO commanded by NERV ([docs/ideas/dji-romo.md](../ideas/dji-romo.md)), lowest priority, owner 2026-12-24 ([#506](https://github.com/voidbrain/coordinator/pull/506)).
+
+## 2026-12-28 — Full audit on main `3400592`
+
+[#515](https://github.com/voidbrain/coordinator/pull/515): [the report](../audits/2026-12-28-coordinator-full.md), all eight areas. Opened B-051, B-052, B-053, F-069 and the step B-033-T02 from its findings; F-006-T04 planned beside it. Records only.
