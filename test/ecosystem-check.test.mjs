@@ -40,7 +40,7 @@ test('files that agree with the links give no difference', () => {
 });
 
 test('a link said to work that the files do not show is named', () => {
-  const files = { ...all, tool: repo({ harness: false }), app: repo() };
+  const files = { ...all, tool: repo({ harness: false, deps: { '@x/ui': '1' } }), app: repo() };
   assert.deepEqual(diff(agreed, files), [
     "rules to tool, rules: the link works, but Tool's .harness.json does not show it",
     "ui to app, screens: the link works, but App's package.json does not show it",
@@ -56,9 +56,9 @@ test('what the files show that is missing or still planned is named', () => {
     link('ui', 'app', 'screens', { works: false, note: 'later' }),
   ];
   assert.deepEqual(diff(links, all), [
-    "ui to tool, screens: Tool's package.json shows it, but the links file does not have it",
     "rules to tool, rules: Tool's .harness.json shows it, but the link is still planned",
     "ui to app, screens: App's package.json shows it, but the link is still planned",
+    "ui to tool, screens: Tool's package.json shows it, but the links file does not have it",
   ]);
 });
 

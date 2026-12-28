@@ -79,6 +79,56 @@ export function withTable(page, table) {
   return `${page.slice(0, from)}${START}\n${table}\n${page.slice(to)}`;
 }
 
+// F-061-T05: what a project's files show, as a rule of the picture. The Harness link is a .harness.json; a shared
+// package's link is a dependency on it. The links that ask, warn or draw show in an MCP server, a base's settings, not
+// in a repository: they are not checked here.
+const ASSET_MEANING = { ui: 'screens', evaluation: 'tests', logic: 'logic' };
+const DEPENDENCIES = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'];
+const dependsOn = (pkg, name) => {
+  try {
+    const json = JSON.parse(pkg ?? '{}');
+    return DEPENDENCIES.some((k) => Object.hasOwn(json[k] ?? {}, name));
+  } catch {
+    return false;
+  }
+};
+
+/** Each difference between the links and the projects' files, in words. `files` has, by project id, the text of its
+ * .harness.json and package.json on main (null when the file is not there), or null for a repository that could not be
+ * read: that one is unknown, never fine. The solution's own package.json is not read for the shared packages. */
+export function ecosystemDifferences({ manifest, links: { links }, files }) {
+  const labels = labelsOf(manifest);
+  const ids = Object.keys(labels);
+  const unknown = ids.filter((id) => !files[id]);
+  const found = [
+    ...unknown.map((id) => `${labels[id]} could not be read, so its links are unknown`),
+    ...ids
+      .filter((id) => !links.some((l) => l.from === id || l.to === id))
+      .map((id) => `${labels[id]} is in .solution.json but in no link`),
+  ];
+  const compare = (giver, meaning, fileName, shows, skip = []) => {
+    for (const to of ids.filter((id) => id !== giver && !skip.includes(id) && !unknown.includes(id))) {
+      const link = links.find((l) => l.from === giver && l.to === to && l.meaning === meaning);
+      const shown = shows(files[to]);
+      const name = `${giver} to ${to}, ${meaning}`;
+      if (link?.works && !shown)
+        found.push(`${name}: the link works, but ${labels[to]}'s ${fileName} does not show it`);
+      else if (shown && !link)
+        found.push(`${name}: ${labels[to]}'s ${fileName} shows it, but the links file does not have it`);
+      else if (shown && !link.works)
+        found.push(`${name}: ${labels[to]}'s ${fileName} shows it, but the link is still planned`);
+    }
+  };
+  const harness = links.find((l) => l.meaning === 'rules')?.from;
+  if (harness) compare(harness, 'rules', '.harness.json', (f) => f.harness !== null);
+  for (const asset of manifest.sharedAssets ?? [])
+    if (ASSET_MEANING[asset.kind])
+      compare(asset.component, ASSET_MEANING[asset.kind], 'package.json', (f) => dependsOn(f.pkg, asset.package), [
+        manifest.id,
+      ]);
+  return found;
+}
+
 // In these two the arrow starts at who asks, so the project at its end is the one that gives.
 const ASKING = new Set(['asks', 'design']);
 const plain = (note) => note.replaceAll(/\[([^\]]+)\]\([^)]*\)/g, '$1');
