@@ -4,11 +4,12 @@
   "parent": "B-053",
   "title": "Failing test first, then fill step_hours in buildFromClone",
   "goal": "Failing test first, then fill step_hours in buildFromClone",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A failing test committed first: a cache built by buildFromClone holds step_hours and trend_stats answers hours from it; after the service's update trend_stats answers hours for the coordinator; npm test and CI pass",
     "2026-12-28, the read of the hours stays a problem row and never a throw, also when git ends before it has read its input: that write error is not caught today (write EPIPE at src/step-hours.mjs:22, the one red main run since the last audit, 50787902086 of 2026-12-21). It matters once the service calls it; a test with a git that ends at once, failing first",
-    "2026-12-28, implemented: buildFromClone fills step_hours, and a write that git breaks off is a problem row; test/live-index.test.mjs and test/trend-store.test.mjs, failing first. Left: after the service's update trend_stats answers hours for the coordinator"
+    "2026-12-28, implemented: buildFromClone fills step_hours, and a write that git breaks off is a problem row; test/live-index.test.mjs and test/trend-store.test.mjs, failing first. Left: after the service's update trend_stats answers hours for the coordinator",
+    "2026-12-28, closed (derived closing, F-034-T02): #515 merged 2026-12-28 and #516 merged 2026-12-28, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -29,7 +30,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
