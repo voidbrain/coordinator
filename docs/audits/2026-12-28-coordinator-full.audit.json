@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-28T06:23:27.000Z",
+  "baseline": "3400592a440d514e4674a848f6179fb1b1a4fd1a",
+  "report": "docs/audits/2026-12-28-coordinator-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: The serve path read in full (`src/cli.mjs`, `mcp.mjs`, `poller.mjs`, `rebuild-worker.mjs`, `derived-closing.mjs`, `live-index.mjs`, `clones.mjs`, `reservations.mjs`, `merged-prs.mjs`, `runs.mjs`, `step-hours.mjs`, `screen.mjs`, `ecosystem.mjs`), most of `work-graph.mjs`, the argument checks and loader of `read-tools.mjs`, and the diff of the rest of `src/` since the last full audit. Exports of `src/` searched for uses: 14 have none in another source file (12 of them only in tests or their own file, 2 only their own file), none is dead code. `npm run lint` clean. Findings 1, 2, 3.",
+      "limits": "The rest of `read-tools.mjs`, the areas, events, gap-review, positions, proposals and solution-add modules by diff only; the copied Harness tools by comparison with the template, not line by line."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: Traced from the poll to the answer: fetch, rebuild in a worker, the move over the cache, the read tools; number reservations; the daily closing from GitHub's answers to its PR. Findings 1 and 2 found with the audit's own server, cache and invented GitHub answers; finding 3 by building this repository's cache both ways and by one read call to the running service.",
+      "limits": "The write calls of the closing were not made; its live runs read from the log only."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: `npm test` on the baseline: 349 tests, 349 pass, 0 fail (39.2 s, Node 26). The one red run on `main` since the last audit has its cause (finding 3). The tests of the hours call the function directly, so none saw that the service does not (finding 3). Every new source module has a test file.",
+      "limits": "Coverage is not measured (`coverage` off). Not run on Node 24 here; CI does."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: README and AGENTS.md read against code; every `npm run` they and the install page name exists; the ecosystem table made again with `npm run ecosystem:table` leaves no difference; style and links pass in `check:rules` and `check:backlog`.",
+      "limits": "The copied Harness guides and the generated views were not read again.",
+      "readme": "current: components, commands, Node version, token files, serve and the folder table agree with the code"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: Stamp 14.14.0: all 80 copied files equal that release byte for byte. `check-harness --strict` and `check:freshness` name 14.16.0, which waits in #514 (F-067) for this audit. `check:tooling`, `check:maintenance`, `check:rules`, `check:integrations` pass. `check:rule-load`: 23 warnings over budget, always-loaded rules about 4,381 of 3,500 tokens. The architecture review is 32 days old (finding 6).",
+      "limits": "The content of 14.16.0 was reviewed for its own PR, not again here."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: Both workflows read-only by default and actions pinned by commit; branch protection holds for administrators, `check` required; no open code-scanning, Dependabot or secret-scanning alert; no repository secrets; `npm run deps:audit` clean, no runtime dependency. Tokens and the index token are in files only the owner can read; the service listens on this Mac only and compares its token in constant time. A search of the tracked files outside the archive for keys, addresses and home paths found none. Findings 1 and 2.",
+      "limits": "The running service got one ordinary read call and no test of its limits. The rights of the two GitHub tokens were not read from GitHub."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: `main` since 2026-12-20: CI 51 green and 1 red, CodeQL 53 green, Maintenance freshness 8 green; the baseline's own run 52129965399 is green. The running service is at 8320e5d (#499), started 2026-12-24; nothing in `src/` changed between it and the baseline, so it runs `main`'s source. Its last rebuild was 2026-12-28 06:16 UTC. Findings 4 and 5.",
+      "limits": "The service was not restarted or updated; an update stays the owner's step."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-28-coordinator-full.md: 15 active records and 275 steps read: 256 closed, 18 planned, 1 implemented. `check:work`, `check:backlog`, `check:dependencies`, `check:queue`, `check:overlap`, `check:archive-recap` and `check:solution` (12 sources) pass. Findings 5 and 7.",
+      "limits": "The other repositories' backlogs have their own audits; the cross-project audit of 2026-12-21 is the last for all."
+    }
+  },
+  "findings": [
+    {
+      "id": "unreadable-address-not-answered",
+      "text": "Confirmed defect: code, security: `src/mcp.mjs`. [B-051](../work/records/B-051.md): B-051-T01, failing test first; the auditor has the exact form. An address the server cannot read has no answer of its own. Shown with a server of the audit's own.",
+      "evidence": "src/mcp.mjs"
+    },
+    {
+      "id": "bot-pr-known-by-branch-name-alone",
+      "text": "Confirmed defect: logic, security: `src/derived-closing.mjs`, `openBotPr`. [B-052](../work/records/B-052.md): B-052-T01. The bot's open PR is known by its branch name alone; `findPr` beside it also asks for the owner. Shown with invented answers.",
+      "evidence": "src/derived-closing.mjs"
+    },
+    {
+      "id": "step-hours-not-filled-by-the-service",
+      "text": "Confirmed defect: logic, tests: `src/clones.mjs`, `src/step-hours.mjs`. [B-053](../work/records/B-053.md): B-053-T01, both causes. The service's build never fills `step_hours`; only the local rebuild does. The running service answers every closed step of this repository as unestimated (35 of 35, 46 of 46, 23 of 23 in three weeks). Its git call also lets a write error through when git ends early: the red run 50787902086 of 2026-12-21.",
+      "evidence": "src/clones.mjs"
+    },
+    {
+      "id": "old-copies-removed-only-at-start",
+      "text": "Incomplete agreed work: delivery: `src/live-index.mjs`, the data folder. [B-033](../work/records/B-033.md): new step B-033-T02; T01 stays implemented. A rebuild copy of 2026-12-24 15:41 UTC (7 MB) is still there: old copies go only when the service starts, and it has not started since 17:19 UTC that day.",
+      "evidence": "src/live-index.mjs"
+    },
+    {
+      "id": "finished-prs-and-branch-waiting",
+      "text": "Context: delivery, backlog: open PRs and branches. Review #510; repair or close #509; delete the branch; the conflicts belong to those repositories. No new record. #510 (B-045-T01) is green and untouched since 2026-12-26; #509 (an idea) is red since 2026-12-24; the branch of the closed PR #436 is still on the remote, as on 2026-12-20. The service's log says that open closing PRs in other repositories hold the next ones there; those of 2026-12-24 in FPVBuddy, openbando and hobo have conflicts.",
+      "evidence": "https://github.com/voidbrain/coordinator/pull/510"
+    },
+    {
+      "id": "architecture-review-overdue",
+      "text": "Incomplete agreed work: harness: `docs/reviews/architecture`. [F-069](../work/records/F-069.md): F-069-T01. The last architecture review is of 2026-11-26, the interval 30 days.",
+      "evidence": "docs/reviews/architecture/2026-11-26.md"
+    },
+    {
+      "id": "records-over-budget-or-closable",
+      "text": "Repeated friction (report only): backlog: F-012, F-025; B-031, B-043, B-046, F-034, F-060, F-064. The next closing sweep closes the six it can prove and moves old evidence of the two to the archive. F-012 (about 1,587 tokens) and F-025 (about 1,579) are over the 1,500-token record budget; the six others have all their steps closed.",
+      "evidence": "docs/work/records/F-012.md"
+    }
+  ]
+}

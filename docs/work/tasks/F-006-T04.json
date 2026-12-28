@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "F-006-T04",
+  "parent": "F-006",
+  "title": "Add Grover's stuck:<actuatorId> alert to the alert tables",
+  "goal": "The alert contract names every alert Grover raises, so NERV and its readers need not rely on the rule for an unknown key",
+  "status": "planned",
+  "acceptance": [
+    "Grover raises stuck:<actuatorId> (level bad) when an output does not switch off and may still be on; it stays while the agent is offline and clears once the agent's status no longer lists the output (grover:B-047, Grover#228, docs/DESIGN.md \"Alert contract\")",
+    "Check: docs/SOLUTION.md's grover night-class table gains stuck:<actuatorId> (bad), Serious, as any other shape already is and as the owner chose for timer: on 2026-12-14 (F-018-T06: a pump or light left on can do damage); the key and level rows of \"How the producers map\" name it; test/night-classes.test.mjs, failing first, reads the row; nothing is edited in a component from this repository"
+  ],
+  "dependsOn": [
+    "grover:B-047-T01"
+  ],
+  "resources": [
+    "docs/SOLUTION.md",
+    "test/night-classes.test.mjs",
+    "docs/work/records/F-006.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Component repositories are read, never written.",
+  "validation": [
+    "The stuck: row exists and a test covers it",
+    "npm run check:fast"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "areas": [
+    "grover-alerts"
+  ],
+  "prs": [
+    {
+      "pr": 515,
+      "note": "recorded"
+    }
+  ]
+}
