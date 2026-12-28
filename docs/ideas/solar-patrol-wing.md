@@ -176,3 +176,15 @@ Every calculation above — wing loading ($W/S$), $L/D$-based cruise power ($P =
 ## Owner decision, 2026-12-14: keep as an idea
 
 Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Keep as idea: the Gremlin is Stage 1; revisit solar after it flies". The Gremlin 640 being built (blueprints:F-009) is Stage 1; the solar wing (Stage 2) stays an idea and is revisited after the Gremlin flies.
+
+## Owner note, 2026-12-28: flying from its own video, an advanced step
+
+Owner 2026-12-28 in chat: "autonomous-drone useful for autonomous wing advanced step". It belongs to step 3 (AI control) of [the owner's three steps per bot](jf-sebastian-army.md): after the Gremlin flies by hand and then flies ArduPilot missions. Nothing starts from this note.
+
+- **What it is:** [benjaminrisbey/autonomous-drone](https://github.com/benjaminrisbey/autonomous-drone) (MIT, read 2026-12-28). A computer on the ground watches a small quad's video, works out where it is and sends stick commands back over ExpressLRS. It follows Saqoosha's tAInyPilot, whose own code was not found in public.
+- **Its state:** simulator only. Its README says that no real drone has flown with it, and that its delay ranges are guesses.
+- **What the wing could reuse:** the way a pilot is trained in simulation with a late, noisy picture; the position estimate that joins a motion model with what the camera sees; stick commands sent by a separate process, so that a crash of the pilot program stops them; the measurement of the video's delay.
+- **What does not carry over:** its physics is a quad's, so the wing keeps Gazebo with ArduPlane; it finds its way by coloured gates in a room; its stop switches the motors off, while a wing must glide, loiter or return home, which ArduPilot's failsafes do; its training is described for Linux with an NVIDIA card.
+- **Where it would help a wing:** landing on a marked spot, or following a line on the ground. Patrols need only GPS missions.
+- **Also seen:** [Saqoosha/ghostline](https://github.com/Saqoosha/ghostline) (MIT) finds a drone's position from its video on a 3D scan of the place. Its notes describe a live version with HDZero video. It could use 🏚️ OpenBando's site models where GPS is poor.
+- **Before any flight:** the video's delay is measured, the pilot takes over with one switch, and the flight stays in sight.
