@@ -1025,7 +1025,13 @@ export function answer(db, name, args, now = new Date()) {
     }
     const days = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
     const gaps = gapReview(c, buildWorkGraph(c, { today: localDay(now) }), projects, done, recordTexts(db, c)).length;
-    const hours = head.snapshot ? Math.floor((now - Date.parse(head.snapshot)) / 3600000) : null;
+    // B-054-T02: snapshot-age uses the oldest repository update and names every stale one; snapshot stays the newest
+    const aged = updated
+      .map((u) => ({ repo: u.repo, at: u.at, ms: u.at ? Date.parse(u.at) : NaN }))
+      .filter((u) => !Number.isNaN(u.ms));
+    const oldest = aged.reduce((a, b) => (!a || b.ms < a.ms ? b : a), null);
+    const hours = oldest ? Math.floor((now - oldest.ms) / 3600000) : null;
+    const repos = aged.filter((u) => Math.floor((now - u.ms) / 3600000) >= 24).map((u) => u.repo);
     // F-033-T31: the newest Bricks release, from the bricks source's row at its cached commit
     const bricks = c.health.find((h) => {
       const s = c.sources.find((x) => x.repo === h.repo);
@@ -1044,7 +1050,7 @@ export function answer(db, name, args, now = new Date()) {
           entry('gap-review', today, gaps ? 'due' : 'fine', { gaps }),
           hours === null
             ? entry('snapshot-age', null, 'unknown')
-            : entry('snapshot-age', head.snapshot.slice(0, 10), hours < 24 ? 'fine' : 'overdue', { hours }),
+            : entry('snapshot-age', oldest.at.slice(0, 10), hours < 24 ? 'fine' : 'overdue', { hours, repos }),
         ],
       },
     };
