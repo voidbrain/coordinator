@@ -14,7 +14,20 @@ const MANUAL =
 // B-035: an acceptance line measured after a date or release, or checked in the live folder or service, is not
 // proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
 const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
-const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
+const LIVE =
+  /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)|\b(?:live|running|installed) service\b|\bafter the (?:live \w+|service|app|base)['’]s (?:update|restart|install)/i;
+// B-045: a run of each kind is an open condition a merge cannot prove. A note that something is left is one too, until
+// a later line gives it: "2026-12-15, shown: …" or "…, the full run that was still to show: …".
+const EACH = /\bCI runs? of each\b/i;
+const LEFT =
+  /\b(?:left open|open|left):(?! nothing\b)|(?<!\bnothing (?:is )?)\b(?:still|left) to (?:show|check|do)\b|\bleft open for\b|\bstays open\b|\b(?:not|no\b[^.:;]*) (?:yet )?(?:been )?(?:shown|seen)\b/i;
+const GIVEN = /^\d{4}-\d{2}-\d{2}, shown:|\bthat (?:was|were) still to show:/i;
+/** True when more was left than later lines gave, read in order. */
+const somethingLeft = (lines) =>
+  lines.reduce((left, line) => {
+    if (LEFT.test(line.replace(GIVEN, ''))) return left + 1;
+    return GIVEN.test(line) ? Math.max(0, left - 1) : left;
+  }, 0) > 0;
 const KEPT = /^(\d{4}-\d{2}-\d{2})(?:, | \(closing sweep #\d+\): )kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
@@ -81,6 +94,8 @@ export function closeStep(text, { id, prs, day: today }) {
   if (kept && !prs.some(since)) return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
   if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
   if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
+  if (lines.some((v) => EACH.test(v))) return { skip: 'its acceptance asks for a CI run of each kind' };
+  if (somethingLeft(lines)) return { skip: 'a note says that something is left to show or do' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
