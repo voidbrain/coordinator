@@ -195,7 +195,8 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     evidence: null,
     gaps,
   });
-  // the answer's snapshot (the newest read, 2026-11-27T09:05Z), 26 hours before: overdue past a day
+  // B-054-T02 changed snapshot-age from the newest read to the oldest update (alpha, 2026-11-27T09:00Z, 27 hours
+  // before) and added repos naming every stale repository (deliberate): overdue past a day
   assert.deepEqual(kind('snapshot-age'), {
     kind: 'snapshot-age',
     trigger: 'event',
@@ -203,7 +204,8 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     next: null,
     state: 'overdue',
     evidence: null,
-    hours: 26,
+    hours: 27,
+    repos: ['alpha', 'beta', 'gamma'],
   });
   // no coordinator row: the stored entries are unknown, never fine
   const d2 = new DatabaseSync(db);
