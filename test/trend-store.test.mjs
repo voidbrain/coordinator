@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
@@ -186,4 +186,30 @@ test('steps keep their baseline and actual agent hours from the task files at th
     rows(db, "SELECT message FROM problems WHERE repo = 'alpha'").at(-1).message,
     /^step hours could not be read/,
   );
+});
+
+test('B-053: a git that ends before it has read its input is a problem row, never a throw', async (t) => {
+  const { db } = history(t);
+  const d = new DatabaseSync(db);
+  const put = d.prepare('INSERT INTO steps (repo, id, file) VALUES (?, ?, ?)');
+  d.exec('BEGIN');
+  // more than a pipe holds, so the write is still going on when git ends
+  for (let i = 0; i < 9000; i++) put.run('alpha', `F-900-${i}`, `docs/work/tasks/F-900-${i}.json`);
+  d.exec('COMMIT');
+  d.close();
+  const bin = temp(t);
+  const path = process.env.PATH;
+  t.after(() => (process.env.PATH = path));
+  for (const code of [0, 1]) {
+    writeFileSync(join(bin, 'git'), `#!/bin/sh\nexit ${code}\n`);
+    chmodSync(join(bin, 'git'), 0o755);
+    process.env.PATH = `${bin}:${path}`;
+    await addStepHours(db, 'alpha', bin);
+    process.env.PATH = path;
+    assert.equal(rows(db, "SELECT message FROM problems WHERE message LIKE 'step hours could not be read%'").length, 1);
+    assert.deepEqual(rows(db, 'SELECT * FROM step_hours'), []);
+    const e = new DatabaseSync(db);
+    e.exec('DELETE FROM problems');
+    e.close();
+  }
 });

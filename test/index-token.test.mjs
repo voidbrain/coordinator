@@ -2,6 +2,7 @@
 // base that cannot read the token file (a NERV job's sandboxed code) reads nothing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { request } from 'node:http';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -138,4 +139,26 @@ test('a reused token file that is empty, truncated or not hex is refused', (t) =
     chmodSync(file, 0o600);
     refused(file, /64 hex/);
   }
+});
+
+// B-051: a sweep of short addresses, sent as they are (fetch would tidy them first).
+test('B-051: every request is answered, whatever its address, with the token and without', async (t) => {
+  const base = await started(t);
+  const status = (path, headers) =>
+    new Promise((done, fail) => {
+      const req = request(base, { path, headers, agent: false, timeout: 2000 }, (res) => {
+        res.resume();
+        res.on('end', () => done(res.statusCode));
+      });
+      req.on('timeout', () => req.destroy(Error('no answer')));
+      req.on('error', fail);
+      req.end();
+    });
+  const right = { authorization: `Bearer ${TOKEN}` };
+  for (let code = 33; code < 127; code++) {
+    const path = `/${String.fromCharCode(code)}`;
+    assert.ok([400, 401].includes(await status(path, {})), path);
+    assert.ok([200, 400, 404].includes(await status(path, right)), path);
+  }
+  assert.equal((await tools(base, right)).status, 200);
 });
