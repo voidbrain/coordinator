@@ -285,7 +285,7 @@ NERV's rules, which bind every producer alike:
 | `probe:<id>:below` or `:above`, probe kind `ph` or `ec` | `warn` | Serious |
 | `feed:<pot>` as `bad` (stopped partway, all switched off) | `bad` | Serious |
 | `timer:<actuatorId>` (a switch not where its timer should have put it, on or off, grover:F-028-T02; owner 2026-12-14, F-018-T06: a pump or light left on can do damage) | `warn` | Serious |
-| `stuck:<actuatorId>` (an output that does not switch off and may still be on; stays while the agent is offline, clears once the agent's status no longer lists the output; grover:B-047; owner 2026-12-14, F-018-T06, as for `timer:`) | `bad` | Serious |
+| `stuck:<actuatorId>` (an output that does not switch off and may still be on; stays while the agent is offline, clears once the agent's status no longer lists the output, or when the owner dismisses it after the output and its agent are both deleted; grover:B-047, B-054; owner 2026-12-14, F-018-T06, as for `timer:`) | `bad` | Serious |
 | `probe:<id>:below` or `:above`, kind `air_temperature`, `water_temperature` or `water_level` | `warn` | Minor |
 | `feed:<pot>` as `warn` (an automatic feed refused) | `warn` | Minor |
 | `agent:<id>` (offline) | `bad` | Minor |
