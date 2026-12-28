@@ -110,6 +110,11 @@ Two ways to receive the backpack's telemetry:
 
 ## The new shape: a NERV Idea (2026-12-24, evening)
 
+**Status, 2026-12-28:** built, in the repository [nerv-mosaico](https://github.com/voidbrain/nerv-mosaico): one Idea of
+our own on the Idea SDK, installed on the owner's Mosaico since 2026-12-24. Its README and docs/PLAN.md say what works;
+this section is the plan of that evening. One part went another way: NERV is reached over HTTPS, on Wi-Fi or through
+the iPhone, with a key for each device, not over MQTT with a message server.
+
 Owner, 2026-12-24 (quotes): "i think i'll add more mosaico since they can work together and standalone"; "radio elrs
 backpack to mosaico via esp now for drone compass / radar (a dedicated part) / nerv part (status and interact) / wifi
 mqtt and bluetooth with iphone / mac / standalone or multiple mosaico, dashboard will adapt"; "id prefer total control
