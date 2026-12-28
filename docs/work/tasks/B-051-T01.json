@@ -4,9 +4,10 @@
   "parent": "B-051",
   "title": "Failing test first, then answer a request whose address cannot be read",
   "goal": "Failing test first, then answer a request whose address cannot be read",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass"
+    "A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass",
+    "2026-12-28, implemented: an address that cannot be read is answered 400; test/index-token.test.mjs sweeps short addresses with and without the token, failing first. Left: the service's update"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,6 +35,10 @@
     {
       "pr": 515,
       "note": "recorded"
+    },
+    {
+      "pr": 516,
+      "note": "implemented"
     }
   ],
   "areas": [

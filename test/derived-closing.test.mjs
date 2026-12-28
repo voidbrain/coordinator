@@ -371,7 +371,7 @@ test('review of #435: the writer finds an open PR on any bot/close-steps- branch
       return new Response(
         JSON.stringify([
           { number: 5, head: { ref: 'feature/x' } },
-          { number: 6, head: { ref: 'bot/close-steps-2026-12-14' } },
+          { number: 6, head: { ref: 'bot/close-steps-2026-12-14', repo: { id: 1 } }, base: { repo: { id: 1 } } },
         ]),
       );
     if (key === 'repos/example/beta/pulls?state=open&per_page=100')
@@ -675,4 +675,25 @@ test('B-036: the GitHub writer pushes a commit on top of the bot branch, never f
   assert.deepEqual(JSON.parse(writes[1].init.body).parents, ['h'.repeat(40)]);
   assert.deepEqual(JSON.parse(writes[2].init.body), { sha: 'n'.repeat(40), force: false });
   assert.ok(!sent.some((s) => /merge/.test(s.key)));
+});
+
+test("B-052: only the repository's own PR counts as the open bot PR, on whatever page it is", async () => {
+  const pr = (number, ref, repo) => ({ number, head: { ref, repo }, base: { repo: { id: 1 } } });
+  const others = Array.from({ length: 98 }, (_, i) => pr(i + 1, `feature/${i}`, { id: 1 }));
+  const pages = {
+    'repos/example/alpha/pulls?state=open&per_page=100': [
+      pr(99, 'bot/close-steps-2026-12-14', { id: 2 }),
+      pr(100, 'bot/close-steps-2026-12-14', null), // its repository is gone
+      ...others,
+    ],
+    'repos/example/alpha/pulls?state=open&per_page=100&page=2': [pr(101, 'bot/close-steps-2026-12-15', { id: 1 })],
+    'repos/example/beta/pulls?state=open&per_page=100': [pr(7, 'bot/close-steps-2026-12-14', { id: 2 })],
+  };
+  const fetch = async (url) => {
+    const page = pages[url.replace('https://api.github.com/', '')];
+    return new Response(JSON.stringify(page ?? {}), { status: page ? 200 : 500 });
+  };
+  const gh = githubWriter({ token: 'invented-write-token', fetch });
+  assert.deepEqual(await gh.openBotPr('example/alpha'), { number: 101, branch: 'bot/close-steps-2026-12-15' });
+  assert.equal(await gh.openBotPr('example/beta'), null);
 });

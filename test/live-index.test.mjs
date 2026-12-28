@@ -1,5 +1,6 @@
 // F-024-T02: the live index service rebuilds its node:sqlite cache from invented fixture checkouts through the harness
 // builder (tools/backlog-index.mjs); the cache is disposable, so deleting it and rebuilding gives the same rows.
+/* global Response */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,7 +8,8 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { dump } from '../tools/backlog-index.mjs';
-import { rebuild, sources } from '../src/live-index.mjs';
+import { buildFromClone } from '../src/clones.mjs';
+import { rebuild, rebuildOne, sources } from '../src/live-index.mjs';
 import { answer } from '../src/read-tools.mjs';
 
 const cli = resolve('src/cli.mjs');
@@ -350,4 +352,27 @@ test('F-042-T01: record_lookup serves a step proposals from its document or its 
   // A bad proposals block is not an unreadable record: its record and steps stay in the graph.
   const graph = answer(db, 'work_graph', {});
   assert.equal(graph.problems.filter((p) => p.kind === 'unreadable-record').length, 0);
+});
+
+test("B-053: the service's build keeps each step's hours, and trend_stats answers them", async (t) => {
+  const { root, hub } = solution(t);
+  const alpha = join(root, 'alpha');
+  rmSync(alpha, { recursive: true, force: true });
+  const hours = { agentHours: 0, baselineAgentHours: 2, actualAgentHours: 3, actualSource: 'stated' };
+  const step = task('F-001-T01');
+  repository(
+    alpha,
+    'alpha',
+    owned({
+      'docs/work/records/F-001.md': recordSource('F-001', 'Invented feature'),
+      'docs/work/tasks/F-001-T01.json': { ...step, status: 'closed', effort: { ...step.effort, ...hours } },
+      'docs/work/tasks/F-001-T02.json': task('F-001-T02'),
+    }),
+  );
+  const db = join(root, 'data', 'index.sqlite');
+  const source = sources(hub).find((s) => s.repo === 'alpha');
+  const fetch = async () => new Response('{}', { status: 500 });
+  await rebuildOne(db, (file) => buildFromClone(file, source, alpha, { fetch }));
+  const [week] = Object.values(answer(db, 'trend_stats', { repo: 'alpha' }).repos.alpha.weekly);
+  assert.deepEqual([week.steps, week.hours, week.accuracy, week.unestimated], [1, 2, 1.5, undefined]);
 });

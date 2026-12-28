@@ -4,9 +4,10 @@
   "parent": "B-052",
   "title": "Failing test first, then compare the repository of the PR's head",
   "goal": "Failing test first, then compare the repository of the PR's head",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A failing test committed first: an open PR whose head is in another repository is not the bot's; the bot's own open PR still holds the next one; npm test and CI pass"
+    "A failing test committed first: an open PR whose head is in another repository is not the bot's; the bot's own open PR still holds the next one; npm test and CI pass",
+    "2026-12-28, implemented: the head's repository is compared by id with the PR's own, on every page of open PRs; test/derived-closing.test.mjs, failing first. Left: the service's update"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,6 +35,10 @@
     {
       "pr": 515,
       "note": "recorded"
+    },
+    {
+      "pr": 516,
+      "note": "implemented"
     }
   ],
   "areas": [
