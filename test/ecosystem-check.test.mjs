@@ -18,7 +18,7 @@ const meanings = { rules: 'Rules gives its rules', screens: 'Ui builds the scree
 const link = (from, to, meaning, more = { works: true }) => ({ from, to, meaning, ...more });
 const repo = ({ harness = true, deps = {} } = {}) => ({
   harness: harness ? '{"version":"1.0.0"}' : null,
-  pkg: JSON.stringify({ dependencies: deps }),
+  pkgs: [JSON.stringify({ dependencies: deps })],
 });
 const diff = (links, files) => ecosystemDifferences({ manifest, links: { meanings, links }, files });
 const all = {
@@ -59,6 +59,27 @@ test('what the files show that is missing or still planned is named', () => {
     "rules to tool, rules: Tool's .harness.json shows it, but the link is still planned",
     "ui to app, screens: App's package.json shows it, but the link is still planned",
     "ui to tool, screens: Tool's package.json shows it, but the links file does not have it",
+  ]);
+});
+
+test('a package that only a part of the project depends on counts (review of #520)', () => {
+  const app = { ...repo(), pkgs: ['{"workspaces":["apps/*"]}', '{"devDependencies":{"@x/ui":"1.0.0"}}'] };
+  assert.deepEqual(diff(agreed, { ...all, app }), []);
+});
+
+test('a package file that is not valid JSON leaves the project unknown', () => {
+  const files = { ...all, app: { ...repo(), pkgs: ['{'] } };
+  assert.deepEqual(diff(agreed, files), ['App could not be read, so its links are unknown']);
+});
+
+test('a planned link may say that the package is already installed, and is held to it', () => {
+  const planned = { works: false, needs: 'app:F-001-T01', installed: true };
+  const links = agreed.map((l) =>
+    l.to === 'app' && l.meaning === 'screens' ? link('ui', 'app', 'screens', planned) : l,
+  );
+  assert.deepEqual(diff(links, all), []);
+  assert.deepEqual(diff(links, { ...all, app: repo() }), [
+    "ui to app, screens: the link says it is installed, but App's package.json does not show it",
   ]);
 });
 
