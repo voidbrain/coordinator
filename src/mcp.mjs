@@ -120,7 +120,12 @@ export function mcpServer(db, screen, token, { reserve } = {}) {
       res.end(body === undefined ? undefined : JSON.stringify(body));
     };
     if (!LOCAL_HOST.test(req.headers.host ?? '')) return reply(421);
-    const url = new URL(req.url, 'http://localhost');
+    let url;
+    try {
+      url = new URL(req.url, 'http://localhost');
+    } catch {
+      return reply(400); // B-051
+    }
     const given = sent(req, url);
     if (given === null || !timingSafeEqual(digest(given), expected)) {
       res.setHeader('www-authenticate', 'Bearer');

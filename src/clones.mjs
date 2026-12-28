@@ -13,6 +13,7 @@ import { addHealth, localReader } from './health.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
 import { addStepDates } from './step-dates.mjs';
+import { addStepHours } from './step-hours.mjs';
 import { addClaims, CLAIMS_REF } from './claims.mjs';
 
 const run = promisify(execFile);
@@ -167,6 +168,7 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addStepDates(file, s.repo, dir);
+  await addStepHours(file, s.repo, dir); // B-053: as the local rebuild does (live-index.mjs buildOne)
   await addProposals(file, s.repo, (sha) => localReader(dir, sha));
   await addClaims(file, s.repo, dir);
   await addPrStates(file, s.repo, s.ownerName, previous, { token, fetch });

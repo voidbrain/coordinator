@@ -16,8 +16,13 @@ const batch = (dir, names) =>
     git.stdout.on('data', (b) => out.push(b));
     git.stderr.on('data', (b) => err.push(b));
     git.on('error', reject);
+    // B-053: a git that ends before it has read every name breaks the write; its close then answers with the reason.
+    let unread = null;
+    git.stdin.on('error', (e) => (unread = e));
     git.on('close', (code) =>
-      code === 0 ? resolve(Buffer.concat(out)) : reject(Error(Buffer.concat(err).toString().trim() || `exit ${code}`)),
+      code === 0 && !unread
+        ? resolve(Buffer.concat(out))
+        : reject(Error(Buffer.concat(err).toString().trim() || unread?.message || `exit ${code}`)),
     );
     git.stdin.end(names.map((n) => `${n}\n`).join(''));
   });
