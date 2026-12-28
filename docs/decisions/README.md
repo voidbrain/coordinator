@@ -12,5 +12,9 @@ A choice still open is not a page yet: its options are open entries of a ` ```pr
 
 | Decision | Date | Status |
 | --- | --- | --- |
+| [Checks on the daily refresh PR](refresh-pr-checks.md) | 2026-11-24 | Superseded: the refresh workflow was retired on 2026-12-05 ([live index](live-index.md)) |
+| [Live index for backlogs and dashboard](live-index.md) | 2026-11-26 | Amended 2026-12-15 |
+| [How a reorder becomes a reviewed PR](solution-order-reorder.md) | 2026-11-27 | Amended 2026-12-28 |
+| [Work graph, critical path and slack](work-graph.md) | 2026-11-27 | Current |
 
 List every page here: its link, its date, and Current, Amended or Superseded by a link.
