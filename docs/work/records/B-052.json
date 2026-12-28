@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-052",
+  "kind": "bug",
+  "title": "Only the bot's own PR counts as the open bot PR",
+  "priority": "P2",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}
