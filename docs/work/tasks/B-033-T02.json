@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "B-033-T02",
+  "parent": "B-033",
+  "title": "Failing test first, then remove old copies while the service runs, not only when it starts",
+  "goal": "A copy left by a rebuild that a restart cut goes within a day, also when the service is not started again",
+  "status": "implemented",
+  "acceptance": [
+    "A failing test first: a copy older than a day that is there while serve runs is removed within a day, and one that a running rebuild uses stays",
+    "Audit 2026-12-28: the data folder holds a copy made 2026-12-24 15:41 UTC; the last start was at 17:19 UTC that day, when it was too young, and none came since. B-033-T01's live check can pass once this runs"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 515,
+      "note": "recorded"
+    },
+    {
+      "pr": 517,
+      "note": "opened by NERV from coding/b-033-t02-00932a72"
+    }
+  ],
+  "areas": [
+    "live-index-migration"
+  ]
+}

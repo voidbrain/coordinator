@@ -253,9 +253,17 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
       return got ? Buffer.from(got.content, 'base64').toString('utf8') : null;
     },
     openBotPr: async (ownerName) => {
-      const open = await call('GET', `repos/${ownerName}/pulls?state=open&per_page=100`);
-      const pr = open.find((p) => p.head?.ref?.startsWith(BOT));
-      return pr ? { number: pr.number, branch: pr.head.ref } : null;
+      // B-052: the head's repository is this one, compared by id (a repository keeps its id when it is renamed).
+      const own = (p) => p.head?.ref?.startsWith(BOT) && p.head.repo && p.head.repo.id === p.base?.repo?.id;
+      for (let page = 1; ; page++) {
+        const open = await call(
+          'GET',
+          `repos/${ownerName}/pulls?state=open&per_page=100${page > 1 ? `&page=${page}` : ''}`,
+        );
+        const pr = open.find(own);
+        if (pr) return { number: pr.number, branch: pr.head.ref };
+        if (open.length < 100) return null;
+      }
     },
     findPr: async (ownerName, branch) => {
       const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);
