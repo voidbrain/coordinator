@@ -167,6 +167,75 @@ test('a step whose file is no longer implemented, has a manual check, or is not 
   assert.match(closeStep(null, args).skip, /no task file/);
 });
 
+// B-045-T01: a merge proves only what a merge can show; an acceptance that names a run of each kind, a note that says
+// "Open:", "Left open:" or "Still to show", or a live or owner check keeps the step open. Wording invented after
+// blueprints F-027-T01 and NERV #2585.
+test('a step whose acceptance names something a merge cannot prove is left open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const open = (acceptance) => closeStep(task('F-001-T01', { acceptance }), args);
+  const base = '2026-12-14, implemented: invented evidence';
+  for (const acceptance of [
+    [
+      'Shown by one CI run of each: a records-only PR and a code PR',
+      base,
+      '2026-12-14, implemented: Open: one CI run of each kind',
+    ],
+    ['Invented acceptance', '2026-12-14, implemented: Open: one reused and one full run on main'],
+    ['Invented acceptance', '2026-12-14, implemented: Open: the check runs only after a fresh dry run'],
+    ['Invented acceptance', '2026-12-14, implemented: Left open: the second run'],
+    ['Invented acceptance', '2026-12-14, implemented: Still to show: a full Windows run'],
+    ['Checked on the running service after the install', base],
+    ['The owner confirms the install', base],
+  ])
+    assert.ok(open(acceptance).skip, acceptance.join(' | '));
+  // Still to show, then a later line that gives it: the step closes.
+  assert.ok(
+    open([
+      'Invented acceptance',
+      '2026-12-14, implemented: Still to show: a full Windows run',
+      '2026-12-15, shown: the full Windows run passed on #7',
+    ]).content,
+  );
+  // The steps the tests above close still close.
+  assert.ok(open(['Invented acceptance', base]).content);
+});
+
+// B-045-T01, review of #510: the real notes of these steps, and what a later line may and may not settle.
+test('a note that something is left keeps the step open until a later line gives it', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const closed = (...notes) =>
+    closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', ...notes] }), args).content !== undefined;
+  const note = '2026-12-14, implemented: Still to show: a full Windows run';
+  for (const open of [
+    ['2026-12-14, implemented: the test fails before. Left: the queue asks once more'],
+    ['2026-12-14, implemented. Left to check: a second run'],
+    ['2026-12-14, implemented. Still to do: run the pack once and compare'],
+    ['2026-12-14, implemented. Not done, left open for a later step: the log'],
+    ['2026-12-14, read on main: the step stays open. The case with dust is not met'],
+    ["After the service's update the tool answers hours"],
+    ["After the live base's update, a new page shows its steps."],
+    // A later line that says it was not shown, or speaks of another thing seen, gives nothing.
+    [note, '2026-12-15, no full Windows run has been shown'],
+    [note, '2026-12-15, the full Windows run is not shown yet'],
+    [note, '2026-12-15, a warning was seen in another job'],
+    [note, '2026-12-15, the full Windows run that was still to show: not shown yet, the runner was full'],
+    // Two things were left and one was given.
+    [note, '2026-12-14, Still to show: a full macOS run', '2026-12-15, shown: the full Windows run passed on #7'],
+    // Given first, then something new is left.
+    [note, '2026-12-15, shown: the full Windows run passed on #7', '2026-12-15, Open: one full macOS run'],
+  ])
+    assert.equal(closed(...open), false, open.join(' | '));
+  for (const done of [
+    [note, '2026-12-15, the full Windows runs that were still to show: 1644, 1211 and 1241 seconds'],
+    [note, '2026-12-15, #7 landed. The Windows time that was still to show: 5.4 s in windows-1'],
+    ['2026-12-14, implemented. Open: one CI run', '2026-12-15, shown: the run passed'],
+    ['2026-12-14, implemented. Nothing is left to check.'],
+    ['2026-12-14, implemented. Left: nothing.'],
+    ['2026-12-14, implemented. Left out: the old page, which has a step of its own'],
+  ])
+    assert.equal(closed(...done), true, done.join(' | '));
+});
+
 function fakeGitHub({ existing = [], openBot = [] } = {}) {
   const calls = { opened: [], read: [], pushed: [] };
   const files = new Map();
