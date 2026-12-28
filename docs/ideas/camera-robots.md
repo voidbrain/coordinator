@@ -118,3 +118,22 @@ Sources: [Microduck shop](https://store.pollen-robotics.com/products/microduck),
 [XGO-Duck on Arduino Project Hub](https://projecthub.arduino.cc/luwudynamics/xgo-duck-a-robot-duck-that-learned-to-walk-2ee980),
 [Hackster on XGO-Duck](https://www.hackster.io/news/the-diy-alternative-to-microduck-1eb833470f6a),
 [Open Duck Mini (mirror)](https://gitee.com/janl/Open_Duck_Mini).
+
+## Navbot-EN01, an open wheeled-leg robot in the Beni family (2026-12-29)
+
+The owner shared [fuwei007/Navbot-EN01](https://github.com/fuwei007/Navbot-EN01) in chat: "save, more like beni family".
+So it belongs to the camera robot's idea, as the open equivalent that could be built, not to the robot duck.
+
+- **Moves like Beni:** two driven wheels on legs that raise and lower it. It has no camera that its page names.
+- **Hardware:** ESP32; brushless wheel motors (simpleFOC, L6234 drivers, AS5600 encoders); FEETECH bus servos in the
+  legs; MPU6050 motion sensor.
+- **Files:** 3D print, CNC and carbon fibre parts, the full STEP model, four circuit boards (EasyEDA), Arduino firmware.
+- **Control:** a joystick page on the robot's own Wi-Fi (WebSocket, JSON), so another program could send commands.
+- **Hardest part, probably:** ordering and soldering the four boards.
+- **Not stated on the page:** licence, price, size, weight and battery. Without a licence, copy no code or files from it
+  into our repositories; ask the author first.
+- **Possible role for the Mosaico:** face, voice and the link to Misato, sending simple commands. Balancing stays on the
+  robot's own ESP32.
+
+Read on 2026-12-29 from the repository's page, its commits (last one 2026-09-24) and one hardware folder; `BOM.xlsx` was
+not read, so there is no cost. No choice is made here, and nothing was bought.
