@@ -14,20 +14,24 @@ const get = (url, raw) =>
     signal: AbortSignal.timeout(15000),
   });
 
-/** A file of the repository's main: its text, null when the file is not there; throws when it cannot be read. */
-async function onMain(repository, path) {
-  const response = await get(`${API}/${repository}/contents/${path}?ref=main`, true);
-  if (response.status === 404) return null;
+/** A successful answer; throws when the repository cannot be read. */
+async function ok(url, raw = false) {
+  const response = await get(url, raw);
   if (!response.ok) throw Error(`GitHub returned HTTP ${response.status}`);
-  return response.text();
+  return response;
 }
 
-/** The two files of a repository, or null when it cannot be read (a private repository answers 404 to a stranger). */
+/** The text of a repository's .harness.json and of every package.json on main, or null when it cannot be read. */
 async function filesOf(repository) {
   try {
-    const head = await get(`${API}/${repository}`);
-    if (!head.ok) return null;
-    return { harness: await onMain(repository, '.harness.json'), pkg: await onMain(repository, 'package.json') };
+    const { tree, truncated } = await (await ok(`${API}/${repository}/git/trees/main?recursive=1`)).json();
+    if (truncated) return null;
+    const text = async (path) => (await ok(`${API}/${repository}/contents/${path}?ref=main`, true)).text();
+    const paths = tree.map((f) => f.path);
+    return {
+      harness: paths.includes('.harness.json') ? await text('.harness.json') : null,
+      pkgs: await Promise.all(paths.filter((p) => /(^|\/)package\.json$/.test(p)).map(text)),
+    };
   } catch {
     return null;
   }

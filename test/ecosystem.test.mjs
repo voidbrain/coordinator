@@ -74,12 +74,12 @@ test('a link that is not an object is refused by its number, and a pipe in a not
   assert.match(linksTable(r, LABELS), /\| Ant to Bee \(a \\\| b\) \| — \|/);
 });
 
-test("the solution's links: the picture's 57 links and 11 meanings, 4 not working yet", () => {
+test("the solution's links: the picture's 57 links and one made since, 11 meanings, 4 not working yet", () => {
   const labels = labelsOf(JSON.parse(read('.solution.json')));
   const r = parseLinks(read('docs/design/ecosystem/links.json'), labels);
   assert.deepEqual(r.problems, []);
   assert.equal(Object.keys(r.meanings).length, 11);
-  assert.equal(r.links.length, 57);
+  assert.equal(r.links.length, 58);
   assert.deepEqual(
     r.links.filter((l) => !l.works).map((l) => `${l.from} ${l.meaning} ${l.to}`),
     ['bricks screens hobo', 'nerv asks hobo', 'grover warns nerv', 'clay draws nerv'],
