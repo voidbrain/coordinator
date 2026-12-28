@@ -94,7 +94,10 @@ test('serve removes leftover cache copies older than a day when it starts, and k
   writeFileSync(join(root, 'token'), 'fixture-token\n');
   // No network: GitHub's git and API point at nothing.
   writeFileSync(join(root, 'gitconfig'), `[url "file://${join(root, 'none')}/"]\n\tinsteadOf = https://github.com/\n`);
-  const offline = 'globalThis.fetch = async () => { throw Error("offline fixture"); };';
+  // The hourly sweep runs every 50 ms here (B-033-T02).
+  const offline = `globalThis.fetch = async () => { throw Error("offline fixture"); };
+const every = globalThis.setInterval;
+globalThis.setInterval = (f, ms, ...rest) => every(f, ms === 3600000 ? 50 : ms, ...rest);`;
   const child = spawn(
     process.execPath,
     [
@@ -134,6 +137,13 @@ test('serve removes leftover cache copies older than a day when it starts, and k
     files.includes(fresh) && files.includes('index.sqlite') && files.includes('unrelated.next'),
     files.join(', '),
   );
+  // B-033-T02: a copy that becomes a day old while serve runs goes too, without another start.
+  const later = 'index.sqlite.00000000-0000-4000-8000-000000000003.next';
+  writeFileSync(join(data, later), 'invented');
+  utimesSync(join(data, later), twoDaysAgo, twoDaysAgo);
+  while (Date.now() < deadline && existsSync(join(data, later))) await new Promise((r) => setTimeout(r, 50));
+  assert.ok(!existsSync(join(data, later)), 'the running service left a copy older than a day');
+  assert.ok(existsSync(join(data, fresh)), 'the running service removed a younger copy');
 });
 
 // Review of #431: one unreadable or odd entry must never stop serve from starting; it is logged and skipped, and only
