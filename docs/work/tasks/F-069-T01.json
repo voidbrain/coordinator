@@ -6,7 +6,8 @@
   "goal": "Write the architecture review",
   "status": "planned",
   "acceptance": [
-    "docs/reviews/architecture has a dated review made as docs/agents/architecture-review.md says, its findings recorded, and check:freshness no longer names it"
+    "docs/reviews/architecture has a dated review made as docs/agents/architecture-review.md says, its findings recorded, and check:freshness no longer names it",
+    "2026-12-28, partly done on branch coding/f-069-t01-25115019: docs/reviews/architecture/2026-12-28.md holds the repository half, with its findings in B-054 and dated notes on two decision pages. Left: the outside-landscape comparison the procedure asks for; the job was not permitted to use web search. check:freshness no longer names the review, so this step is what keeps that part visible"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,16 +25,22 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. The remaining part is the outside comparison, in a session that may search the web.",
     "reviewed": "2026-12-28",
-    "agentHours": 1
+    "agentHours": 0.25,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1
   },
   "category": "docs",
   "prs": [
     {
       "pr": 515,
       "note": "recorded"
+    },
+    {
+      "pr": 522,
+      "note": "opened by NERV from coding/f-069-t01-25115019"
     }
   ],
   "areas": [

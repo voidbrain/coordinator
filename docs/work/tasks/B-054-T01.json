@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-054-T01",
+  "parent": "B-054",
+  "title": "The contract texts name the two writes and the right snapshot",
+  "goal": "The contract texts name the two writes and the right snapshot",
+  "status": "planned",
+  "acceptance": [
+    "docs/SOLUTION.md, \"Live index contract\", lists reserve_id with its input and output, says which tool writes and where, and defines snapshot and updated as src/read-tools.mjs answers them",
+    "The loop table in docs/SOLUTION.md and the live index lines of AGENTS.md name the daily closing PR, and the opening of \"Alert contract\" no longer says that nothing is implemented; no rule changes"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/SOLUTION.md",
+    "AGENTS.md",
+    "contract:agents-md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.5
+  },
+  "category": "docs",
+  "areas": [
+    "maintenance"
+  ]
+}

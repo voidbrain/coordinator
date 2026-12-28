@@ -16,3 +16,5 @@ Owner decision, 2026-11-27 ~00:10 CET, in chat ("ok" to the recommendation): **(
 - Open a PR, never write `main`, never merge.
 
 Recorded in F-025-T01 (this note) and F-025-T02 (the decision). T03 builds the validated rewrite the PR carries; T04 is the owner's try.
+
+Amended 2026-12-28 ([architecture review](../reviews/architecture/2026-12-28.md)): the order is `docs/solution-order.json` since F-032-T04; the path above is the file of the time. The decision and its guard rails are unchanged.
