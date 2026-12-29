@@ -19,11 +19,12 @@
   "id": "F-067-T08",
   "title": "`gap_review` stops repeating what is false",
   "goal": "`gap_review` stops repeating what is false",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: failing tests first; a project with a pack in `evals/gauntlet/` counts as having cases; a word counts as the project Blocks only as 🧊, `blocks:` or `voidbrain/blocks`; a project that installs Bricks and uses no part of it is named, with its open step; the four false findings of today are gone.",
     "Why: the same four were read and refused by hand twice or more.",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-gap-review.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-gap-review.md",
+    "2026-12-29: built (branch coding/job-f-067-t08-68e72564): a pack in evals/gauntlet/ counts as cases; Blocks is named only as 🧊, blocks: or voidbrain/blocks; a sentence that starts about the past is no need; a project that installs a shared UI package and mentions it in no source file is named with its open step. Tested on invented repositories; still to see: that the four findings of today are gone once the live service runs this"
   ],
   "resources": [
     "src/**",
@@ -35,6 +36,16 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 2
-  }
+    "agentHours": 0
+  },
+  "prs": [
+    {
+      "pr": 532,
+      "note": "opened by NERV from coding/f-067-t08-68e72564"
+    },
+    {
+      "pr": 539,
+      "note": "reviewed and landed together"
+    }
+  ]
 }

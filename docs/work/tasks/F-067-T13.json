@@ -19,11 +19,12 @@
   "id": "F-067-T13",
   "title": "No typed version in `docs/SOLUTION.md`",
   "goal": "No typed version in `docs/SOLUTION.md`",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: the compatibility table says what must agree and where each project pins it, and points to the command or tool that reads the value; a check refuses a new \"read <date>\" figure there.",
     "Why: the table said Bricks 0.40.0 is the newest and that Hobo and OpenBando do not use it. Both are wrong a week later.",
-    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md",
+    "2026-12-29: built on branch coding/f-067-t13-29f12e7e: the table in docs/SOLUTION.md types no version and names where each project pins it; test/solution-versions.test.mjs refuses a \"read <date>\" or \"(latest v…\" figure on the page. Nothing is left to check."
   ],
   "resources": [
     "src/**",
@@ -35,6 +36,16 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 1.5
-  }
+    "agentHours": 0
+  },
+  "prs": [
+    {
+      "pr": 535,
+      "note": "opened by NERV from coding/f-067-t13-29f12e7e"
+    },
+    {
+      "pr": 539,
+      "note": "reviewed and landed together"
+    }
+  ]
 }

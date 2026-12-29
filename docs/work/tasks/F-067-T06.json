@@ -23,7 +23,8 @@
   "acceptance": [
     "Acceptance: each proposal of a cross-project audit or gap review has a line with a `repo:ID` or \"declined\" and its reason; a check fails the next report while an earlier one has a proposal without either; proposals 6, 7 and 11 of 21 December are its first three.",
     "Why: 3 of 11 left no trace in eight days.",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md",
+    "2026-12-29: built: `npm run check:proposals` (in check:fast) reads the outcomes in docs/audits/proposals.json and fails while a report before the newest date has a proposal with neither a `repo:ID` nor a \"declined\" and its reason; 2026-12-21 proposals 1 to 5 and 8 have their line. Still to do: proposals 6, 7 and 11 (and 9 and 10) of 21 December need a step or the owner's \"declined\", then the check can be enforced from 2026-12-21 (ENFORCED_FROM in tools/check-proposals.mjs)"
   ],
   "resources": [
     "src/**",
@@ -32,9 +33,19 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "estimate": "0.5 h agent",
+    "basis": "What is left of 2 h after the check, 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 2
-  }
+    "agentHours": 0.5
+  },
+  "prs": [
+    {
+      "pr": 531,
+      "note": "opened by NERV from coding/f-067-t06-98c3d507"
+    },
+    {
+      "pr": 539,
+      "note": "reviewed and landed together"
+    }
+  ]
 }

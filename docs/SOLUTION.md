@@ -131,15 +131,17 @@ Contracts are owned by the component that publishes them; this table links, it d
 
 ### Version compatibility
 
+This table says what must agree and where each project pins it. It types no version: read the value in the file named in "Pinned by" on each repository's `main`, or through the live index's `work_graph` and sources tools; `npm run check:solution` checks the links, and `test/solution-versions.test.mjs` refuses a "read <date>" or "latest v…" figure in this page.
+
 | Consumer | Depends on | Pinned by |
 |---|---|---|
-| Every component | project-harness release | `version` in its `.harness.json`, read 2026-12-22 against the latest v14.11.0: project-harness and openbando on 14.11.0; nerv, bricks and this repository 14.9.1; gauntlet-protocol, grover, hobo, clay and blocks 14.9.0; fpvbuddy and blueprints 14.8.1 |
+| Every component | project-harness release | `version` in its `.harness.json` on `main`; the latest is project-harness's newest release tag |
 | nerv | Grover hub MCP tools | Grover's MCP tool names and `PROTOCOL_VERSION` (MQTT, inside Grover) |
 | nerv (nerv:F-147), agents on the base | coordinator live index MCP tools | the tool names and `version` 1 in the [live index contract](#live-index-contract) (coordinator:F-024-T04) |
-| Every UI component (nerv, grover `apps/client`, fpvbuddy, hobo, openbando) and bricks | Angular 22, the one major for the solution (coordinator:F-012-T01) | `@angular/core` in each `package.json` on `main`, read 2026-12-05: nerv `22.3.2` (root `package.json`, which builds `web/src`), grover `apps/client` `^22.3.0`, fpvbuddy `^22.3.0` (upgraded from 21 in fpvbuddy:F-007, [voidbrain/FPVBuddy#15](https://github.com/voidbrain/FPVBuddy/pull/15); its owner phone check fpvbuddy:F-007-T04 is open), hobo `^22.3.0`, openbando `^22.3.0`, bricks `^22.3.0`. A new major moves every UI component together, as a coordination record here |
-| nerv, fpvbuddy, grover, hobo, clay, blueprints | gauntlet-protocol | the vendored package `@voidbrain/gauntlet-protocol` (`vendor/voidbrain-gauntlet-protocol-<version>.tgz`, not on the npm registry), read 2026-12-21 against the latest tag v0.13.0 (2026-12-15): nerv and fpvbuddy 0.12.0; grover, hobo, clay and blueprints 0.11.1. NERV's domain-pack cases (nerv:F-120) need at least v0.11.0; the first acceptance run (coordinator:F-007-T02) is NERV's [F-126-T02 report](https://github.com/voidbrain/nerv/blob/8682a92/docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md) on 0.11.1 |
-| nerv, grover `apps/client`, fpvbuddy, clay, blueprints (coordinator:F-012-T05) | 🧱 bricks, `@voidbrain/bricks` (latest v0.40.0) | `@voidbrain/bricks` in each `package.json` on `main`, read 2026-12-22: fpvbuddy `0.40.0`, nerv `^0.39.0`, clay `^0.38.0`, grover `apps/client` and blueprints `0.33.0`; hobo and openbando do not depend on it yet (hobo:F-010-T02, openbando:F-060); one release for all: coordinator:F-012-T06 |
-| nerv, grover `apps/hub` | 🧊 blocks, `@voidbrain/web-push` (latest 0.1.0) | `package.json` on `main`, read 2026-12-22: both `0.1.0` |
+| Every UI component (nerv, grover `apps/client`, fpvbuddy, hobo, openbando) and bricks | Angular 22, the one major for the solution (coordinator:F-012-T01) | `@angular/core` in each `package.json` on `main` (nerv's root `package.json` builds `web/src`; grover's is `apps/client`). A new major moves every UI component together, as a coordination record here |
+| nerv, fpvbuddy, grover, hobo, clay, blueprints | gauntlet-protocol | the vendored package `@voidbrain/gauntlet-protocol` (`vendor/voidbrain-gauntlet-protocol-<version>.tgz`, not on the npm registry); the latest is gauntlet-protocol's newest tag. NERV's domain-pack cases (nerv:F-120) need at least v0.11.0; the first acceptance run (coordinator:F-007-T02) is NERV's [F-126-T02 report](https://github.com/voidbrain/nerv/blob/8682a92/docs/evaluations/2026-11-26-f126-t02-gemma4-26b-gauntlet.md) on 0.11.1 |
+| nerv, grover `apps/client`, fpvbuddy, clay, blueprints (coordinator:F-012-T05) | 🧱 bricks, `@voidbrain/bricks` | `@voidbrain/bricks` in each `package.json` on `main`; whether hobo and openbando depend on it is in their own `package.json` (hobo:F-010-T02, openbando:F-060); one release for all: coordinator:F-012-T06 |
+| nerv, grover `apps/hub` | 🧊 blocks, `@voidbrain/web-push` | `@voidbrain/web-push` in each `package.json` on `main` |
 
 The pinned values above are a dated reading, not live status; the owning repositories are authoritative.
 
@@ -169,7 +171,7 @@ Read 2026-12-14 from each repository's `main` at the commit the live index holds
 
 Differences for the owner (coordinator:F-012-T02):
 
-- **fpvbuddy** has its own Bricks theme since fpvbuddy:F-008-T02 (`[data-bx-theme='fpvbuddy']` in `src/fpvbuddy-theme.css`), dark only, with every semantic token above and some of its own (`--fb-*`) that Bricks has no name for; it pins `@voidbrain/bricks` 0.40.0, the latest (read 2026-12-22).
+- **fpvbuddy** has its own Bricks theme since fpvbuddy:F-008-T02 (`[data-bx-theme='fpvbuddy']` in `src/fpvbuddy-theme.css`), dark only, with every semantic token above and some of its own (`--fb-*`) that Bricks has no name for; it pins `@voidbrain/bricks` in its `package.json`.
 - **grover** follows the contract with its own values: a green accent, `'Inter'`, 10 px corners and pill badges, and two local extras (`--gr-radius-lg` 16 px, `--gr-space-10` 2.5 rem) outside Bricks' scales.
 - **nerv** maps its workspace tokens onto `--bx-*` on each wrapper that hosts a Bricks component, not once per theme, and has no info colour; its own text face (Arial) differs from both Bricks themes.
 

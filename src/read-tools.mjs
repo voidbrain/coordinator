@@ -12,14 +12,17 @@ import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
 import { gapReview } from './gap-review.mjs';
+import { cloneGit, filesAt, importsOf, keepFor } from './clone-files.mjs';
+
 import { solutionEvents } from './events.mjs';
 import { labelsOf, LINKS_FILE, parseLinks, projectLinks } from './ecosystem.mjs';
+export { cloneReads } from './clone-files.mjs';
 
 export const VERSION = 1;
 const REF = /^([a-z][a-z0-9-]*):([A-Z]+-\d+(?:-T\d+)?)$/;
 const LABEL = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const MAX_TEXT = 24000; // NERV's tools process drops structured answers above about 32 KB
-const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
+export const DONE_STEPS = new Set(['closed', 'verified', 'completed']);
 const PAGE = 1000; // B-030-T02: nodes in one work_graph page
 // B-030-T05: work_graph graph builds, counted so a test can tell a reused graph from a rebuilt one.
 export let graphBuilds = 0;
@@ -273,43 +276,7 @@ function parse(name, args) {
   return { repo: m[1], id: m[2] };
 }
 
-// B-030-T07: git reads of the local clones, counted so a test can tell a kept read from a new one, and kept until the
-// cache's snapshot changes. Every read names a commit, whose files never change; the snapshot only bounds the memo.
-export let cloneReads = 0;
-let cloneMemo = { snapshot: null, out: new Map() };
-function cloneGit(clone, args, input = '') {
-  const key = JSON.stringify([clone, args, input]);
-  if (!cloneMemo.out.has(key)) {
-    cloneReads++;
-    cloneMemo.out.set(
-      key,
-      execFileSync('git', ['-C', clone, ...args], {
-        input,
-        stdio: ['pipe', 'pipe', 'ignore'],
-        maxBuffer: 256 * 1024 * 1024,
-      }),
-    );
-  }
-  return cloneMemo.out.get(key);
-}
-
 // Every row the tools read, in one pass over the small cache.
-// F-033-T14: files of one clone at one commit, by path, in one `git cat-file --batch`; a path not there is left out.
-function filesAt(clone, commit, paths) {
-  const out = cloneGit(clone, ['cat-file', '--batch'], paths.map((p) => `${commit}:${p}\n`).join(''));
-  const files = new Map();
-  let at = 0;
-  for (const p of paths) {
-    const end = out.indexOf(10, at);
-    const size = / blob (\d+)$/.exec(out.subarray(at, end).toString())?.[1];
-    at = end + 1;
-    if (size === undefined) continue;
-    files.set(p, out.subarray(at, at + Number(size)).toString('utf8'));
-    at += Number(size) + 1;
-  }
-  return files;
-}
-
 // F-036-T03: the ideas of one clone at one commit (docs/ideas/*.md, not its README), by path.
 function ideaFiles(clone, commit) {
   const names = cloneGit(clone, ['ls-tree', '--name-only', commit, 'docs/ideas/'])
@@ -453,8 +420,17 @@ function recordTexts(db, c) {
         }),
       ),
     );
+    // F-067-T08: the packs of evaluation cases in evals/gauntlet/, by name
+    meta.get(s.repo).packs = cloneGit(clone, ['ls-tree', '--name-only', s.commit_sha, 'evals/gauntlet/'])
+      .toString('utf8')
+      .split('\n')
+      .filter((n) => n.endsWith('.json'));
     read.add(s.repo);
   }
+  importsOf(meta, (repo) => [
+    join(dirname(db), 'clones', `${repo}.git`),
+    c.sources.find((s) => s.repo === repo).commit_sha,
+  ]);
   return { read, prose, tasks, meta, notServed };
 }
 
@@ -597,7 +573,7 @@ export function answer(db, name, args, now = new Date()) {
   const want = parse(name, args);
   const snapshot = existsSync(db) ? snapshotOf(db) : null;
   // B-030-T07: a new snapshot starts the clone reads afresh.
-  if (snapshot !== cloneMemo.snapshot) cloneMemo = { snapshot, out: new Map() };
+  keepFor(snapshot);
   // B-030-T05: an unfiltered work_graph is answered from the graph built for this snapshot and day, when there is one.
   const cacheKey =
     name === 'work_graph' && !want.repo && !want.lane && !want.area && !want.target && snapshot
