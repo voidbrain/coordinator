@@ -112,6 +112,18 @@ export function gapReview(c, graph, projects, done, texts) {
           ? `${x.repo}: record the met prerequisites of other repositories (externalMet) so ${x.id} can start`
           : `${x.repo}: ${x.id} waits on nothing: regenerate the views (or drop its ⏳)`,
       });
+    // F-067-T07: each prerequisite of another repository that is done and not recorded, also when the step waits on
+    // something else (when every one is done, the gap above already names the step)
+    const unrecorded = (t.dependsOn ?? []).filter(
+      (d) => !d.startsWith(`${x.repo}:`) && d.includes(':') && !(t.externalMet ?? []).includes(d) && done(d),
+    );
+    if (['planned', 'ready'].includes(x.status) && unrecorded.length && !(waits && deps.every(done)))
+      gaps.push({
+        kind: 'Met prerequisite not recorded',
+        where: `${x.repo}:${x.id}`,
+        evidence: `${x.id} waits on ${unrecorded.join(', ')}, done and not in externalMet`,
+        proposal: `${x.repo}: record ${unrecorded.join(', ')} in the externalMet of ${x.id}`,
+      });
     // the owner's face in the Who cell: an ownerKind not yet acted on, or owner hours still owed once implemented
     const e = t.effort ?? {},
       built = x.status === 'implemented',

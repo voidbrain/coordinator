@@ -58,6 +58,49 @@ export function closable(db) {
   }
 }
 
+/**
+ * F-067-T07: the planned or ready steps that wait on a step of another repository the cache reads as closed or
+ * verified there: [{ repo, id, file, met: ['repo:ID', …] }]. Whether a step already records it is read from main.
+ */
+export function metExternal(db) {
+  const d = new DatabaseSync(db, { readOnly: true });
+  try {
+    const status = d.prepare('SELECT status FROM steps WHERE repo = ? AND id = ?');
+    const found = new Map();
+    for (const s of d.prepare("SELECT repo, id, file FROM steps WHERE status IN ('planned', 'ready')").all()) {
+      const rows = d.prepare('SELECT target FROM depends_on WHERE repo = ? AND item = ?').all(s.repo, s.id);
+      const met = rows
+        .map((r) => r.target)
+        .filter((target) => {
+          const [repo, id] = target.split(':');
+          return id && repo !== s.repo && ['closed', 'verified'].includes(status.get(repo, id)?.status);
+        });
+      if (met.length) found.set(`${s.repo}:${s.id}`, { ...s, met });
+    }
+    return [...found.values()].sort((a, b) =>
+      a.repo === b.repo ? a.id.localeCompare(b.id) : a.repo.localeCompare(b.repo),
+    );
+  } finally {
+    d.close();
+  }
+}
+
+/** A task file's text with its met prerequisites recorded: { content }, or { skip } when main has nothing to add. */
+export function recordMet(text, { id, met }) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { skip: 'no readable task file on main' };
+  }
+  if (data?.id !== id || !['planned', 'ready'].includes(data.status)) return { skip: 'it changed on main' };
+  const have = Array.isArray(data.externalMet) ? data.externalMet : [];
+  const add = met.filter((m) => Array.isArray(data.dependsOn) && data.dependsOn.includes(m) && !have.includes(m));
+  if (!add.length) return { skip: 'already recorded' };
+  data.externalMet = [...have, ...add];
+  return { content: JSON.stringify(data, null, 2) + '\n', added: add };
+}
+
 /** A task file's text closed: { content }, or { skip: reason } when the file on main does not allow it. */
 export function closeStep(text, { id, prs, day: today }) {
   if (typeof text !== 'string') return { skip: 'no task file on main' };
@@ -122,12 +165,28 @@ export function localDay(now = new Date()) {
   return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
 }
 
+// The PR's headline: the steps it closes and the ones whose met prerequisites it records.
+const what = (closed, recorded) =>
+  [
+    closed.length && `close ${plural(closed.length)} on green merges`,
+    recorded.length && `record the met prerequisites of ${plural(recorded.length)}`,
+  ]
+    .filter(Boolean)
+    .join(' and ');
+
 // The PR body: what closes, what stays open and why, and that the bot never merges.
-function body(closed, open, today) {
+function body(closed, open, today, recorded) {
   return [
     `Derived step closing (coordinator F-034-T02), ${today}: each step below read implemented on main, is agent work with automated validation, and every PR it names merged on green CI.`,
     '',
     ...closed.map((s) => `- ${s.id}: ${s.prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`).join(', ')}`),
+    ...(recorded.length
+      ? [
+          '',
+          'Met prerequisites of other repositories, recorded in externalMet (F-067-T07; each is closed there):',
+          ...recorded.map((r) => `- ${r.id}: ${r.met.join(', ')}`),
+        ]
+      : []),
     ...(open.length ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open: ${s.skip}`)] : []),
     '',
     'Opened by the live index once a day for this repository; it never merges. Review and land it like any records PR.',
@@ -140,9 +199,11 @@ function body(closed, open, today) {
  */
 export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
   const byRepo = Map.groupBy(closable(db), (s) => s.repo);
+  const metByRepo = Map.groupBy(metExternal(db), (s) => s.repo);
   const opened = [];
   for (const s of sources) {
     const steps = byRepo.get(s.repo) ?? [];
+    const waiting = metByRepo.get(s.repo) ?? [];
     const branch = `${BOT}${day}`;
     let pr;
     try {
@@ -179,7 +240,7 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         }
         continue;
       }
-      if (!steps.length) {
+      if (!steps.length && !waiting.length) {
         await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
         continue;
       }
@@ -196,7 +257,17 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
           files.push({ path: step.file, content: out.content });
         }
       }
-      if (!closed.length) {
+      // F-067-T07: a prerequisite closed in another repository is recorded in the same pull request.
+      const recorded = [];
+      const metFiles = [];
+      for (const step of waiting) {
+        const out = recordMet(await github.readFile(s.ownerName, step.file, parent), step);
+        if (out.content) {
+          recorded.push({ id: step.id, met: out.added });
+          metFiles.push({ path: step.file, content: out.content });
+        }
+      }
+      if (!closed.length && !recorded.length) {
         log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
         await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
         continue;
@@ -206,21 +277,31 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         parent,
         base: 'main',
         branch,
-        title: `Close ${plural(closed.length)} on green merges (derived closing, ${day})`,
-        body: body(closed, open, day),
-        message: `records: close ${plural(closed.length)} on green merges (derived closing, ${day})`,
-        files,
+        title: `${what(closed, recorded).replace(/^./, (c) => c.toUpperCase())} (derived closing, ${day})`,
+        body: body(closed, open, day, recorded),
+        message: `records: ${what(closed, recorded)} (derived closing, ${day})`,
+        files: [...files, ...metFiles],
       });
       // B-036: the PR number exists only now; naming it in each closed step lets check:pr-record pass on first CI.
-      await github.pushFiles({
-        ownerName: s.ownerName,
-        branch,
-        parent: pr.commit,
-        message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
-        files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+      if (closed.length)
+        await github.pushFiles({
+          ownerName: s.ownerName,
+          branch,
+          parent: pr.commit,
+          message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
+          files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+        });
+      log(
+        `${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}` +
+          (recorded.length ? `, recording the met prerequisites of ${plural(recorded.length)}` : ''),
+      );
+      opened.push({
+        repo: s.repo,
+        number: pr.number,
+        url: pr.url,
+        steps: closed.map((c) => c.id),
+        met: recorded.map((r) => r.id),
       });
-      log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
-      opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
       await drop(`It has a conflict with main. #${pr.number} closes today's steps instead. Closed by the live index.`);
     } catch (e) {
       log(`${s.repo}: derived closing failed${pr ? ` after opening bot PR #${pr.number}` : ''}: ${e.message}`);
