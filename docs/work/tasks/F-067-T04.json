@@ -37,5 +37,11 @@
     "basis": "What is left of 3 h after the first part, 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 1
-  }
+  },
+  "prs": [
+    {
+      "pr": 528,
+      "note": "built, first part"
+    }
+  ]
 }
