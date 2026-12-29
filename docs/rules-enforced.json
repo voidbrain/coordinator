@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "open": 0,
+  "note": "Survey of 2026-12-29 (F-067-T03): 13 rules were open. Solution rules (the order, \"pending:\", a component, a cross-repository record, references only) are refused by tools/solution-offline.mjs, which CI runs without `|| true`: only a component with no checkout is let through and named; whether a link's target exists in a component, and the rest of check --remote, need the network and stay in npm run check:solution. The screen's percent sign, a literal colour, a token written to a file, the lint and format scope and the ignored ledger each have a test. Not decided by a machine: that a new backlog reader brings a test (the reviewer). The deny-by-default tools/ui-own.mjs of the Harness is not copied here: only literal colours are refused (owner's question open: copy it?).",
+  "rules": {
+    "53442927": {
+      "rule": "A component record closes on its own criteria; never hold it open for integratio",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "54e75f06": {
+      "rule": "Components own their work. Records, statuses and history stay in each component'",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "8c009620": {
+      "rule": "Components are listed in [.solution.json](.solution.json) (`nerv`, `gauntlet-pro",
+      "by": "text",
+      "why": "a map of files; its own list can go stale: nerv-mosaico is not in it"
+    },
+    "fd626e4f": {
+      "rule": "[docs/BACKLOG.md](docs/BACKLOG.md) holds cross-repository work only: contracts, ",
+      "by": "check",
+      "check": "test/repo-scope.test.mjs",
+      "proof": "test/repo-scope.test.mjs"
+    },
+    "2e33d906": {
+      "rule": "The gap review proposes missing records and steps to the repositories that would",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "394f4c1c": {
+      "rule": "The live index sums remaining agent and owner hours across all backlogs, the coo",
+      "by": "check",
+      "check": "test/screen.test.mjs",
+      "proof": "test/screen.test.mjs"
+    },
+    "ceec03bb": {
+      "rule": "The solution views are the live index's read tools, rendered by 𖣂 NERV's Worksh",
+      "by": "text",
+      "why": "says what was retired"
+    },
+    "f69f6eb9": {
+      "rule": "[docs/solution-order.json](docs/solution-order.json) is the owner's order across",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "ce6ce744": {
+      "rule": "An item may be ordered before its record merges: its note starts with \"pending: ",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "e85c4118": {
+      "rule": "Taking the first ready item and changing the order only on the owner's instructi",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "543851e7": {
+      "rule": "**A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "bc79a3c6": {
+      "rule": "Here `node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset",
+      "by": "text",
+      "why": "describes a command; solution-add.test.mjs tests it"
+    },
+    "eabc18f2": {
+      "rule": "**A cross-repository record**: a B-/F- record in `docs/work/records/` (written w",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "3a6d7a1b": {
+      "rule": "**A UI component or view** (the live index's screen): first search 🧱 Bricks, th",
+      "by": "check",
+      "check": "test/ui-tokens.test.mjs",
+      "proof": "test/ui-tokens.test.mjs"
+    },
+    "7d3c3aea": {
+      "rule": "Never, from this repository: edit, push to or open PRs on a component repository",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "83ae9511": {
+      "rule": "`check:solution` (and so `check:fast`) runs through `tools/with-gh-token.mjs`: i",
+      "by": "check",
+      "check": "test/with-gh-token.test.mjs",
+      "proof": "test/with-gh-token.test.mjs"
+    },
+    "bd78f178": {
+      "rule": "Here the project's own tools and tests are formatted and linted, copied harness ",
+      "by": "check",
+      "check": "lint",
+      "proof": "test/repo-scope.test.mjs"
+    },
+    "94db5fdc": {
+      "rule": "A project tool that reads a backlog adds a test with invented data; an unknown l",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "a837855f": {
+      "rule": "Here that is also integration acceptance between components, recorded in `docs/S",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "db8fa0ad": {
+      "rule": "The live index is a cache of each repository's `main`, fetched every 5 minutes; ",
+      "by": "text",
+      "why": "a fact with advice to read the time"
+    },
+    "e258d7fc": {
+      "rule": "A component's local checkout can be behind GitHub, and the manifest's checkout p",
+      "by": "text",
+      "why": "a fact about the commands"
+    },
+    "f9079850": {
+      "rule": "`GH_TOKEN` is passed in the environment for a refresh, never written to a file. ",
+      "by": "check",
+      "check": "test/token-not-written.test.mjs",
+      "proof": "test/token-not-written.test.mjs"
+    },
+    "067b23d3": {
+      "rule": "A component's work is referenced, never recorded here. <!-- project -->",
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "c63a033c": {
+      "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request; this project has no components a check could read"
+    },
+    "843d6ca5": {
+      "rule": "Files: `.solution.json` (manifest, with an `emoji` per repository and at the top",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "400ce74b": {
+      "rule": "Closed order items (B-001, B-058): an order item that closed in its repository (",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "ef59bb33": {
+      "rule": "Order format: the template's since F-004-T02 (`.solution.json` `order`; `N. repo",
+      "by": "check",
+      "check": "test/solution-offline.test.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "255fe82b": {
+      "rule": "Check: CI runs `node tools/solution.mjs check --offline` and fails only on its `",
+      "by": "check",
+      "check": "test/solution-offline.test.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "4f0d257b": {
+      "rule": "Cross-repository prerequisites: a step here that waits on a component step names",
+      "by": "text",
+      "why": "It explains how check:work, which the harness tests, reads a prerequisite in another repository"
+    },
+    "c17eaae2": {
+      "rule": "Retired (F-004-T05, 2026-11-25): the project's own overview (`tools/solution-ove",
+      "by": "text",
+      "why": "It says what is gone and where the reasons are"
+    },
+    "6bdbed01": {
+      "rule": "Retired (F-033-T06, 2026-12-05; owner 2026-12-03): `docs/SOLUTION-DASHBOARD.md`,",
+      "by": "text",
+      "why": "It says what is gone and where the reasons are"
+    },
+    "ed7ef400": {
+      "rule": "Gap review: the live index's `gap_review` tool (`src/gap-review.mjs`, the kinds ",
+      "by": "check",
+      "check": "test/gap-review.test.mjs",
+      "proof": "test/gap-review.test.mjs"
+    },
+    "e3f0e987": {
+      "rule": "Hours: each backlog's total line, else its open records' Remaining cells; Unknow",
+      "by": "check",
+      "check": "test/read-tools.test.mjs",
+      "proof": "test/read-tools.test.mjs"
+    },
+    "c61b072a": {
+      "rule": "Files: `docs/work/records/`, `docs/work/tasks/`, `docs/SOLUTION.md`.",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "9d2299e4": {
+      "rule": "A record here owns a contract, a compatibility decision, an end-to-end acceptanc",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "defa381e": {
+      "rule": "It holds references, documentation and generated views, and one small read-only ",
+      "by": "check",
+      "check": "test/live-index.test.mjs",
+      "proof": "test/live-index.test.mjs"
+    }
+  },
+  "without": {
+    "31e3ebe1": "Said here in this project's own words: rule 3a6d7a1b, answered below"
+  },
+  "procedures": {
+    "5d54bacb": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "4e539ad9": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "d01550c7": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "ea31d17e": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "9a65bc11": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "26970ed8": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "1c080806": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "2d06836a": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "8e9b8669": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "494f5b5c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "5f6ab418": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "9a9af9bf": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "8aea13dc": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "d94b5c6c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "1114dc0f": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "ffd86902": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "e5663e37": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "118326b7": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "235b41cd": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "b02035ae": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "8fa95391": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "de7edb1e": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "ae87461b": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "f0a2d51c": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "82f222e0": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "148e39d0": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "58328d4f": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "f162bea9": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "7a3938ff": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "2f8a1fbc": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "774ff9fe": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "5b0dabfe": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "a491c86b": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "a549da9c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "d6794b38": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "24c5639b": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "4204ed03": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "acc2f535": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "794f5ca8": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "0f0c7270": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "15ff8025": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "1367187c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "60c76c8c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "15013c8d": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "0e21d618": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "059c6099": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "ab327dea": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "0b1bc598": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "b7298580": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "fcbd4c88": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "d4427d2c": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "3f9fe07e": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "e2a67fce": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "bc73bbb8": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "4dd847e5": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "416ff8be": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "687b6525": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "b4ed52f9": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "0c5a2aa6": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "51091d2b": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "5372fff6": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "2d596163": {
+      "by": "judgement",
+      "who": "the cross-project auditor"
+    },
+    "aa6215f0": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    }
+  }
+}

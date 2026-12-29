@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { A, B, cache } from './fixture-cache.mjs';
 import { answer } from '../src/read-tools.mjs';
+import { noteFetch } from '../src/clones.mjs';
 
 test('work_graph nodes carry their state and block, and the answer carries the source problems', (t) => {
   const g = answer(cache(t), 'work_graph', {});
@@ -194,7 +195,8 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     evidence: null,
     gaps,
   });
-  // the answer's snapshot (the newest read, 2026-11-27T09:05Z), 26 hours before: overdue past a day
+  // B-054-T02 changed snapshot-age from the newest read to the oldest update (alpha, 2026-11-27T09:00Z, 27 hours
+  // before) and added repos naming every stale repository (deliberate): overdue past a day
   assert.deepEqual(kind('snapshot-age'), {
     kind: 'snapshot-age',
     trigger: 'event',
@@ -202,7 +204,8 @@ test('F-033-T25: project_health answers one solution row', (t) => {
     next: null,
     state: 'overdue',
     evidence: null,
-    hours: 26,
+    hours: 27,
+    repos: ['alpha', 'beta', 'gamma'],
   });
   // no coordinator row: the stored entries are unknown, never fine
   const d2 = new DatabaseSync(db);
@@ -220,6 +223,30 @@ test('F-033-T25: project_health answers one solution row', (t) => {
       ['cross-project-audit', 'unknown', null],
     ],
   );
+});
+
+// B-054-T02: one stale repository shows in snapshot-age even while the other repositories keep fetching; snapshot
+// itself stays the newest update time.
+test('B-054-T02: snapshot-age is overdue and names a stale repository while snapshot stays newest', (t) => {
+  const db = cache(t);
+  const now = new Date('2026-11-30T09:00:00.000Z');
+  noteFetch(db, 'alpha', null, '2026-11-27T09:00:00.000Z');
+  noteFetch(db, 'alpha', 'git fetch failed: invented reason');
+  noteFetch(db, 'beta', null, '2026-11-30T09:00:00.000Z');
+  noteFetch(db, 'gamma', null, '2026-11-30T09:00:00.000Z');
+  const h = answer(db, 'project_health', {}, now);
+  assert.equal(h.snapshot, '2026-11-30T09:00:00.000Z');
+  const age = h.solution.activities.find((a) => a.kind === 'snapshot-age');
+  assert.deepEqual(age, {
+    kind: 'snapshot-age',
+    trigger: 'event',
+    last: '2026-11-27',
+    next: null,
+    state: 'overdue',
+    evidence: null,
+    hours: 72,
+    repos: ['alpha'],
+  });
 });
 
 // F-033-T31: each project's Bricks version (its package.json dependency) and the newest Bricks release tag, read from

@@ -33,6 +33,20 @@ test('the summary counts open records and the hours of open steps; an unreadable
   assert.match(row(summary, '>gamma<'), /<td>unknown<\/td><td>unknown<\/td><td>unknown<\/td>/);
 });
 
+// the hours are the projects' own estimates, as hours only: no percentage anywhere on the screen
+test('no hours or progress on the screen is a percentage', async (t) => {
+  const db = await ordered(t, ORDER_FILES);
+  const files = {
+    '.solution.json': JSON.stringify({ id: 'alpha' }),
+    'docs/areas.json': JSON.stringify({ areas: [{ id: 'core', title: 'Core' }] }),
+    'docs/solution-areas.json': JSON.stringify({ items: [{ ref: 'alpha:core' }] }),
+  };
+  await addAreas(db, 'alpha', () => ({ read: async (path) => files[path] ?? null }));
+  const html = screen(db, '');
+  assert.ok(html.includes('<h2>Areas'));
+  assert.doesNotMatch(html.slice(html.indexOf('<body')), /%/); // the stylesheet's own widths are not on the page's text
+});
+
 test("the owner's turn and the open work link each item to its file at the commit", (t) => {
   const html = screen(cache(t), '');
   const waiting = html.slice(html.indexOf('<h2>Waiting'), html.indexOf('<h2>Open work'));

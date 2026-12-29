@@ -9,6 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 3 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
@@ -3336,6 +3337,225 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-28
+
+### B-031
+
+**A NERV coding job's code reads the live index on 127.0.0.1:7380 without authentication**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: both steps closed: the token is needed since #418, and the owner gave it to its readers (#503).
+
+| | |
+|---|---|
+| **Issue** | The live index (F-024-T04) answers its MCP read tools and screen on 127.0.0.1:7380 with no authentication, by design (loopback only). NERV's coding jobs keep loopback open in their sandbox (owner decision nerv:B-378-T03, C: NERV's own loopback services get a token, the rest stays open), so a job's code can call record_lookup, waiting_on_me or blocked_by and read every repository's record titles, private ones included, and commit them to its branch. Found by the security review of NERV PR #1758 (nerv:B-378), 2026-12-15. |
+| **Reproduce** | From any local process (as a job's sandboxed code is): curl -s -X POST http://127.0.0.1:7380/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' answers the tool list without a token |
+| **Check** | A call to /mcp or / without the index's token is refused; NERV and the owner's Claude Code still read it with the token, kept in a file a NERV job cannot read (outside its sandbox allow list); failing-first tests for no token, a wrong one and the right one |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: both steps closed: the token is needed since #418, and the owner gave it to its readers (#503). 2026-12-16: Night sweep: B-031-T01 closed. #418 merged on green CI; the live service runs main b6ed4ab since 2026-12-16 01:45Z, index-token is -rw-------, and /mcp, / and a wrong Bearer answer 401. Open: B-031-T02, the owner gives NERV and Claude Code the token (docs/live-index-install.md section 7). 2026-12-15: B-031-T01 implemented (queue CP, branch queue/cp-1215, [#418](https://github.com/voidbrain/coordinator/pull/418)): `serve` makes `<data>/index-token` (64 hex characters, mode 600) and every request to /mcp, / or any other path needs it as `Authorization: Bearer`, the screen also as `/?token=` (answered with `Referrer-Policy: no-referrer`); compared as SHA-256 digests with `timingSafeEqual`. Failing tests first (test/index-token.test.mjs: none, wrong, right, the file). Contract (docs/SOLUTION.md) and install page section 7 updated. Until the owner runs B-031-T02 after the service update, NERV, the herdr mod and the owner's Claude Code get 401. Follow-up for 𖣂 NERV: its live index card links the screen without the token (runtime-tools.ts, `new URL('/', server.url)`); with the cookie flow below the card can keep linking `/` once the owner has opened `/?token=` once in that browser, so NERV needs no change. 2026-12-15: security review of #418 fixed on the same branch, failing tests first: a token file found at start is refused (an error naming the file and the fix: delete it and restart) if it is a symbolic link, not a plain file, has any group or other mode bit, or holds less than 64 hex characters; `/?token=` with the right token answers `303` to `/` with `index_token` as an HttpOnly, SameSite=Strict cookie on `/`, accepted for the screen only (`/mcp` stays Bearer only), and a wrong, empty or off-path `?token=` answers `401` with no cookie; the Bearer scheme is matched in any case (RFC 7235). Install page sections 6 and 7: open the screen once with `?token=`, then bookmark the plain address. Residual: a browser cookie is per host, not per port, so another loopback service the browser visits at 127.0.0.1 is sent the cookie (HttpOnly keeps it from page scripts). Needs the fresh security review's sign-off before merge. 2026-12-15: opened; first step B-031-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: test/index-token.test.mjs passes, and the running service answers 401 without a token on /mcp and on /. |
+| Reviewed | 2026-12-15 |
+
+</details>
+
+---
+
+### B-043
+
+**AGENTS.md and README.md list fewer components than .solution.json**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-043-T01 closed: #481, #482.
+
+| | |
+|---|---|
+| **Issue** | AGENTS.md (Architecture) names eight components and README.md (component table) seven, while .solution.json holds eleven: clay, blueprints and blocks are missing from both, bricks from README.md. Found in the B-040-T01 work. |
+| **Reproduce** | Compare the Components line of AGENTS.md and the table of README.md with the repository ids in .solution.json. |
+| **Check** | Both name every component of .solution.json, or point to it without a copied list. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-043-T01 closed: #481, #482. 2026-12-22: opened; first step B-043-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: AGENTS.md and README.md name every component of .solution.json. |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-046
+
+**Agent rules describe the project as it is on main**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: B-046-T01 closed: #501.
+
+| | |
+|---|---|
+| **Issue** | AGENTS.md says to write a cross-repository record in docs/BACKLOG.md, a generated file that Git ignores; the audit procedures wait for the alert contract, which exists, and name closed records. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | The rule names docs/work/records/; the audit links the alert contract; no procedure names a closed record as the place to report. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: B-046-T01 closed: #501. 2026-12-23: opened; first step B-046-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: AGENTS.md names docs/work/records/ as the place to write; the audit procedure links the alert contract. |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### F-034
+
+**Live index, phase 2: IDs, derived step closing, decisions pending, no header catch-up**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: all six steps closed; S11 was not built, by the owner's answer of 2026-12-15.
+
+| | |
+|---|---|
+| **Issue** | Planned in the decision page (decisions/live-index.md, "Steps, if approved", S9 to S11) but not a record yet. Owner 2026-12-03 in a 𖣂 nerv session agreed to record it, with one addition: the backlog header move and reconciliation log, bookkeeping the phase-1 measurements count, are not covered by S9 to S11. |
+| **Reproduce** | Read decisions/live-index.md: phase 2 is a table row with no record; 𖣂 nerv's 2026-12-03 reconciliation still moved the header and listed 48 PRs by hand. |
+| **Check** | S9 ID reservation, S10 derived step closing with one batched bot PR per repository per day, and the header rule (freshness warns only on a merged PR whose step is still open; project-harness:F-123), each released and in use; starts after F-024-T08's measurements and F-020-T04/T05 accept the rule changes. S11 (decisions pending) is not built: 𖣂 NERV's Your turn tab is the place (owner, 2026-12-15). |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: all six steps closed; S11 was not built, by the owner's answer of 2026-12-15. 2026-12-21: Reconcile sweep 2026-12-21: F-034-T03 stays open as an owner step. #435 merged the copy-paste page (docs/live-index-install.md section 8). Signs the token is in place: the service's data folder has a github-write-token file dated 2026-12-16, and the service log shows the daily bot opening PRs (nerv#2050 on 2026-12-19). The owner confirms and replies ok to close it. 2026-12-16: Night sweep: F-034-T01 (#426; the live service created reservations.sqlite on 2026-12-16 01:26 CET) and F-034-T05 (#430) closed on green CI. Open: F-034-T02 and the owner's F-034-T03. 2026-12-15: F-034-T01 (S9, reserve_id) implemented in [#426](https://github.com/voidbrain/coordinator/pull/426). 2026-12-15, not run (queue CP, branch queue/cp-1215, [#418](https://github.com/voidbrain/coordinator/pull/418)): F-034-T01, F-034-T02 and F-034-T04 skipped. The measurements are in, but the phase 2 decision has no recorded owner answer ("The decision stays the owner's, through F-034"), phase 2 changes rules (naming PRs by hand, closing after CI, choosing IDs), S9 and S11 add the first writes to an index decided read-only (F-025, decision b), and S10's write token or GitHub App is an owner choice. New owner step F-034-T06 asks the decision; T01, T02 and T04 now depend on it. 2026-12-15: F-024-T08's [two weeks of measurements](../reviews/live-index/2026-12-15.md) are in: ID collisions rose to 22 (8, then 14 a week), "name PR" commits stay at about one per merged PR, mechanical bookkeeping PRs 9.6% against a target under 5%. F-020 closed on 2026-12-02, so this record holds the phase 2 decision ([#416](https://github.com/voidbrain/coordinator/pull/416)). 2026-12-03: opened on the owner's instruction in a 𖣂 nerv session. Waits on F-024-T08 and F-020. 2026-12-15 (~22:30 CET), phase 2 decision (F-034-T06, recorded in [#422](https://github.com/voidbrain/coordinator/pull/422)): owner in chat: "all first 2 ok. Pending decisions, isnt it already the 'your turn' page in nerv?". S9 (F-034-T01, ID reservation) and S10 (F-034-T02, closing steps on a green merge) accepted and may start; a write token or GitHub App for the bot PRs stays the owner step F-034-T03. S11 is not built as a separate tool: 𖣂 NERV's Your turn tab already lists the owner's open decision steps from every repository through the live index's work_graph, so F-034-T04 closed, not built. F-034-T06 (added by [#418](https://github.com/voidbrain/coordinator/pull/418)) closed on this answer in [#426](https://github.com/voidbrain/coordinator/pull/426). 2026-12-16 (queue QA5, branch queue/qa5-1216, [#435](https://github.com/voidbrain/coordinator/pull/435)): F-034-T02 (S10) implemented: src/derived-closing.mjs and one daily bot PR per repository from serve, built and tested with a fake GitHub client; it writes nothing until the owner places the write token (F-034-T03, [docs/live-index-install.md](../live-index-install.md), section 8). Needs a fresh-context design review before landing. Review fixes on the same branch: no new bot PR while an earlier one is open, main's PRs must match the cache, manual cues read in acceptance too. The bot checks neither flake history nor live wiring, so a human review of each bot PR is that check. 2026-12-15 (queue XB, branch queue/xb-1215, [#430](https://github.com/voidbrain/coordinator/pull/430)): F-034-T05 (header rule) implemented: workItems.views "live" adopted from project-harness:F-123, no ledger header and no published views; freshness reads merged PRs per step. PR / evidence: Plan: [#176](https://github.com/voidbrain/coordinator/pull/176); [#251](https://github.com/voidbrain/coordinator/pull/251); [#255](https://github.com/voidbrain/coordinator/pull/255)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-03 |
+| Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: the reservation and derived-closing tests pass; both are in use (the bot's daily PRs, last #518); workItems.views is live. A closing that a note should have stopped is B-045. |
+| Reviewed | 2026-12-03 |
+
+</details>
+
+---
+
+### F-060
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: F-060-T01 closed: #483, #490.
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (0.7 min, 1 job, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: F-060-T01 closed: #483, #490. 2026-12-22: opened; first step F-060-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | 2026-12-28, by a reader who did not build it: both kinds of CI run are named in the step (51136615729 for records only, 51128077733 for code), and verification is on at the records level on main 3012dfc. |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-064
+
+**The live index accepts a step's landing history (next 🦺 Harness release)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-28: F-064-T01 closed: #490, #491.
+
+| | |
+|---|---|
+| **Issue** | The Coordinator reads every project's steps with its own copy of the Harness tools. A copy from before the release with project-harness:F-155-T06 refuses a step that has the history field, so that project's record drops out of the live index as a problem. The Harness lander starts writing the field with project-harness:F-155-T03, which waits for this step. |
+| **Reproduce** | Give an invented step a history entry and read its project with the Coordinator's tools/backlog-index.mjs: Invalid task identity/status. |
+| **Check** | The Coordinator runs the first Harness release with project-harness:F-155-T06; an invented step with evidence, results and history is in the live index with its values and gives no problem row; the running service has the update. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-28: F-064-T01 closed: #490, #491. 2026-12-22: opened; first step F-064-T01. 2026-12-22: F-064-T01 done by #490 (F-062-T01, Harness 14.13.0). Left: read F-064-T01 once from the running service, with the index token, after this record is on main.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: test/harness-step-fields.test.mjs passes; the read from the running service is in the step, 2026-12-26. |
+| Reviewed | 2026-12-22 |
 
 </details>
 

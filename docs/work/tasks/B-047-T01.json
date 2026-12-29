@@ -4,9 +4,10 @@
   "parent": "B-047",
   "title": "The test run removes the temporary folders it makes",
   "goal": "The test run removes the temporary folders it makes",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "After the test run the temporary folder holds no new folder of ours, also when a test fails. NERV's way, one temporary folder for each test file's process (nerv:B-596), covers every file at once."
+    "After the test run the temporary folder holds no new folder of ours, also when a test fails. NERV's way, one temporary folder for each test file's process (nerv:B-596), covers every file at once.",
+    "Test: test/test-temp.test.mjs"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,6 +35,10 @@
     {
       "pr": 504,
       "note": "recorded"
+    },
+    {
+      "pr": 544,
+      "note": "built"
     }
   ],
   "areas": [

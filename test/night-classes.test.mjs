@@ -24,3 +24,17 @@ test('the grover night-class table classes a timer:<actuatorId> alert as Serious
   assert.equal(rows.length, 1, 'one timer: row in the grover table');
   assert.deepEqual(rows[0].slice(1), ['`warn`', 'Serious']);
 });
+
+// F-006-T04: grover:B-047, key stuck:<actuatorId> (an output that does not switch off), owner class as for timer:.
+test('the grover night-class table classes a stuck:<actuatorId> alert as Serious', () => {
+  const rows = groverRows().filter(([shape]) => shape.startsWith('`stuck:<actuatorId>`'));
+  assert.equal(rows.length, 1, 'one stuck: row in the grover table');
+  assert.deepEqual(rows[0].slice(1), ['`bad`', 'Serious']);
+});
+
+test('"How the producers map" names the stuck:<actuatorId> key and its bad level', () => {
+  const map = solution.split('### How the producers map')[1]?.split('### Heartbeat')[0] ?? '';
+  const row = (field) => map.split('\n').find((line) => line.startsWith(`| \`${field}\``)) ?? '';
+  assert.match(row('key'), /`stuck:<actuatorId>`/);
+  assert.match(row('level'), /`bad`:[^|]*output that does not switch off/);
+});

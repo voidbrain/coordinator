@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-055-T03",
+  "parent": "B-055",
+  "title": "The template named by its address is read, so each project's latest harness release is known",
+  "goal": "project_health names the latest release for every project",
+  "status": "implemented",
+  "acceptance": [
+    "Test: test/template-name.test.mjs, committed failing first (in test/health.test.mjs)",
+    "Found by the project keeper's first reading, 2026-12-29: latestRelease was missing for every project"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/health.mjs", "src/template-name.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 543,
+      "note": "built"
+    }
+  ]
+}

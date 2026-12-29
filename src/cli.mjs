@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
 import { dailyBotPrs, githubWriter, localDay } from './derived-closing.mjs';
-import { rebuild, removeStaleCopies, sources } from './live-index.mjs';
+import { rebuild, removeStaleCopies, sources, sweepStaleCopies } from './live-index.mjs';
 import { noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { indexToken, mcpServer } from './mcp.mjs';
@@ -105,6 +105,7 @@ if (o.command === 'rebuild') {
   }
   const db = join(o.data, 'index.sqlite');
   removeStaleCopies(db, log); // B-033: copies left by rebuilds a restart cut short
+  sweepStaleCopies(db, log); // B-033-T02: and again every hour while it runs
   const bricks = sources(o.checkout).find((s) => s.repo === 'bricks')?.checkout;
   let access;
   try {

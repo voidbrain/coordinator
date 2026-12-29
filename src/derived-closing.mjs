@@ -14,7 +14,20 @@ const MANUAL =
 // B-035: an acceptance line measured after a date or release, or checked in the live folder or service, is not
 // proven by a green merge; a step a closing sweep kept implemented waits for a PR merged after that dated note.
 const LATER = /\bSuccess,|\b(?:a|one|two|three|\d+) (?:days?|weeks?|months?) after\b/i;
-const LIVE = /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)/i;
+const LIVE =
+  /\blive (?:folder|rerun|check)\b|\bin the live\b(?! index)|\b(?:live|running|installed) service\b|\bafter the (?:live \w+|service|app|base)['’]s (?:update|restart|install)/i;
+// B-045: a run of each kind is an open condition a merge cannot prove. A note that something is left is one too, until
+// a later line gives it: "2026-12-15, shown: …" or "…, the full run that was still to show: …".
+const EACH = /\bCI runs? of each\b/i;
+const LEFT =
+  /\b(?:left open|open|left):(?! nothing\b)|(?<!\bnothing (?:is )?)\b(?:still|left) to (?:show|check|do)\b|\bleft open for\b|\bstays open\b|\b(?:not|no\b[^.:;]*) (?:yet )?(?:been )?(?:shown|seen)\b/i;
+const GIVEN = /^\d{4}-\d{2}-\d{2}, shown:|\bthat (?:was|were) still to show:/i;
+/** True when more was left than later lines gave, read in order. */
+const somethingLeft = (lines) =>
+  lines.reduce((left, line) => {
+    if (LEFT.test(line.replace(GIVEN, ''))) return left + 1;
+    return GIVEN.test(line) ? Math.max(0, left - 1) : left;
+  }, 0) > 0;
 const KEPT = /^(\d{4}-\d{2}-\d{2})(?:, | \(closing sweep #\d+\): )kept implemented\b/;
 const BOT = 'bot/close-steps-';
 const day = (iso) => String(iso ?? '').slice(0, 10);
@@ -43,6 +56,49 @@ export function closable(db) {
   } finally {
     d.close();
   }
+}
+
+/**
+ * F-067-T07: the planned or ready steps that wait on a step of another repository the cache reads as closed or
+ * verified there: [{ repo, id, file, met: ['repo:ID', …] }]. Whether a step already records it is read from main.
+ */
+export function metExternal(db) {
+  const d = new DatabaseSync(db, { readOnly: true });
+  try {
+    const status = d.prepare('SELECT status FROM steps WHERE repo = ? AND id = ?');
+    const found = new Map();
+    for (const s of d.prepare("SELECT repo, id, file FROM steps WHERE status IN ('planned', 'ready')").all()) {
+      const rows = d.prepare('SELECT target FROM depends_on WHERE repo = ? AND item = ?').all(s.repo, s.id);
+      const met = rows
+        .map((r) => r.target)
+        .filter((target) => {
+          const [repo, id] = target.split(':');
+          return id && repo !== s.repo && ['closed', 'verified'].includes(status.get(repo, id)?.status);
+        });
+      if (met.length) found.set(`${s.repo}:${s.id}`, { ...s, met });
+    }
+    return [...found.values()].sort((a, b) =>
+      a.repo === b.repo ? a.id.localeCompare(b.id) : a.repo.localeCompare(b.repo),
+    );
+  } finally {
+    d.close();
+  }
+}
+
+/** A task file's text with its met prerequisites recorded: { content }, or { skip } when main has nothing to add. */
+export function recordMet(text, { id, met }) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { skip: 'no readable task file on main' };
+  }
+  if (data?.id !== id || !['planned', 'ready'].includes(data.status)) return { skip: 'it changed on main' };
+  const have = Array.isArray(data.externalMet) ? data.externalMet : [];
+  const add = met.filter((m) => Array.isArray(data.dependsOn) && data.dependsOn.includes(m) && !have.includes(m));
+  if (!add.length) return { skip: 'already recorded' };
+  data.externalMet = [...have, ...add];
+  return { content: JSON.stringify(data, null, 2) + '\n', added: add };
 }
 
 /** A task file's text closed: { content }, or { skip: reason } when the file on main does not allow it. */
@@ -81,6 +137,8 @@ export function closeStep(text, { id, prs, day: today }) {
   if (kept && !prs.some(since)) return { skip: `a closing sweep kept implemented on ${kept}; no PR merged since` };
   if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
   if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
+  if (lines.some((v) => EACH.test(v))) return { skip: 'its acceptance asks for a CI run of each kind' };
+  if (somethingLeft(lines)) return { skip: 'a note says that something is left to show or do' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
@@ -107,12 +165,28 @@ export function localDay(now = new Date()) {
   return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
 }
 
+// The PR's headline: the steps it closes and the ones whose met prerequisites it records.
+const what = (closed, recorded) =>
+  [
+    closed.length && `close ${plural(closed.length)} on green merges`,
+    recorded.length && `record the met prerequisites of ${plural(recorded.length)}`,
+  ]
+    .filter(Boolean)
+    .join(' and ');
+
 // The PR body: what closes, what stays open and why, and that the bot never merges.
-function body(closed, open, today) {
+function body(closed, open, today, recorded) {
   return [
     `Derived step closing (coordinator F-034-T02), ${today}: each step below read implemented on main, is agent work with automated validation, and every PR it names merged on green CI.`,
     '',
     ...closed.map((s) => `- ${s.id}: ${s.prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`).join(', ')}`),
+    ...(recorded.length
+      ? [
+          '',
+          'Met prerequisites of other repositories, recorded in externalMet (F-067-T07; each is closed there):',
+          ...recorded.map((r) => `- ${r.id}: ${r.met.join(', ')}`),
+        ]
+      : []),
     ...(open.length ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open: ${s.skip}`)] : []),
     '',
     'Opened by the live index once a day for this repository; it never merges. Review and land it like any records PR.',
@@ -121,20 +195,29 @@ function body(closed, open, today) {
 
 /**
  * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
- * ({ head, readFile, openBotPr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
+ * ({ head, readFile, openBotPr, conflicts, closePr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
  */
 export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
   const byRepo = Map.groupBy(closable(db), (s) => s.repo);
+  const metByRepo = Map.groupBy(metExternal(db), (s) => s.repo);
   const opened = [];
   for (const s of sources) {
-    const steps = byRepo.get(s.repo);
-    if (!steps) continue;
+    const steps = byRepo.get(s.repo) ?? [];
+    const waiting = metByRepo.get(s.repo) ?? [];
     const branch = `${BOT}${day}`;
     let pr;
     try {
       // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
       const earlier = await github.openBotPr(s.ownerName);
-      if (earlier) {
+      // F-067-T04: one with a conflict never lands and would block every later one. It is made again from today's main
+      // on a branch of its own day, and closed only once the new one is open or nothing is left to close.
+      const stuck = earlier && earlier.branch !== branch && (await github.conflicts(s.ownerName, earlier.number));
+      const drop = async (why) => {
+        if (!stuck) return;
+        await github.closePr({ ownerName: s.ownerName, number: earlier.number, comment: why });
+        log(`${s.repo}: closed bot PR #${earlier.number}, which had a conflict`);
+      };
+      if (earlier && !stuck) {
         log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
         // B-037: a second push that failed left its steps without the number; name it now.
         const parent = await github.head(s.ownerName, earlier.branch);
@@ -157,6 +240,10 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         }
         continue;
       }
+      if (!steps.length && !waiting.length) {
+        await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
+        continue;
+      }
       if (await github.findPr(s.ownerName, branch)) continue;
       const parent = await github.head(s.ownerName, 'main');
       const closed = [];
@@ -170,8 +257,19 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
           files.push({ path: step.file, content: out.content });
         }
       }
-      if (!closed.length) {
+      // F-067-T07: a prerequisite closed in another repository is recorded in the same pull request.
+      const recorded = [];
+      const metFiles = [];
+      for (const step of waiting) {
+        const out = recordMet(await github.readFile(s.ownerName, step.file, parent), step);
+        if (out.content) {
+          recorded.push({ id: step.id, met: out.added });
+          metFiles.push({ path: step.file, content: out.content });
+        }
+      }
+      if (!closed.length && !recorded.length) {
         log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
+        await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
         continue;
       }
       pr = await github.openPr({
@@ -179,21 +277,32 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         parent,
         base: 'main',
         branch,
-        title: `Close ${plural(closed.length)} on green merges (derived closing, ${day})`,
-        body: body(closed, open, day),
-        message: `records: close ${plural(closed.length)} on green merges (derived closing, ${day})`,
-        files,
+        title: `${what(closed, recorded).replace(/^./, (c) => c.toUpperCase())} (derived closing, ${day})`,
+        body: body(closed, open, day, recorded),
+        message: `records: ${what(closed, recorded)} (derived closing, ${day})`,
+        files: [...files, ...metFiles],
       });
       // B-036: the PR number exists only now; naming it in each closed step lets check:pr-record pass on first CI.
-      await github.pushFiles({
-        ownerName: s.ownerName,
-        branch,
-        parent: pr.commit,
-        message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
-        files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+      if (closed.length)
+        await github.pushFiles({
+          ownerName: s.ownerName,
+          branch,
+          parent: pr.commit,
+          message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
+          files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+        });
+      log(
+        `${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}` +
+          (recorded.length ? `, recording the met prerequisites of ${plural(recorded.length)}` : ''),
+      );
+      opened.push({
+        repo: s.repo,
+        number: pr.number,
+        url: pr.url,
+        steps: closed.map((c) => c.id),
+        met: recorded.map((r) => r.id),
       });
-      log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
-      opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
+      await drop(`It has a conflict with main. #${pr.number} closes today's steps instead. Closed by the live index.`);
     } catch (e) {
       log(`${s.repo}: derived closing failed${pr ? ` after opening bot PR #${pr.number}` : ''}: ${e.message}`);
     }
@@ -249,6 +358,15 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
         if (pr) return { number: pr.number, branch: pr.head.ref };
         if (open.length < 100) return null;
       }
+    },
+    // true or false once GitHub has compared the branch with main, null while it has not
+    conflicts: async (ownerName, number) => {
+      const { mergeable } = await call('GET', `repos/${ownerName}/pulls/${number}`);
+      return typeof mergeable === 'boolean' ? !mergeable : null;
+    },
+    closePr: async ({ ownerName, number, comment }) => {
+      await call('POST', `repos/${ownerName}/issues/${number}/comments`, { body: comment });
+      await call('PATCH', `repos/${ownerName}/pulls/${number}`, { state: 'closed' });
     },
     findPr: async (ownerName, branch) => {
       const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);

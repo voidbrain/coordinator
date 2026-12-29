@@ -4,112 +4,8 @@
 // day. GitHub is an injected fake client here (no token, no network, no real PR). Invented data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
-import { write } from '../tools/backlog-index.mjs';
 import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
-
-const step = (repo, id, status, extra = {}) => ({
-  repo,
-  id,
-  parent: id.slice(0, 5),
-  title: `Invented ${id}`,
-  status,
-  owner_kind: null,
-  agent_hours: 0,
-  owner_hours: null,
-  file: `docs/work/tasks/${id}.json`,
-  category: 'code',
-  ...extra,
-});
-const pr = (repo, item, number, state, ci, merged_at = state === 'merged' ? '2026-12-14T10:00:00Z' : null) => ({
-  repo,
-  item,
-  number,
-  state,
-  merged_at,
-  ci,
-  file: `docs/work/tasks/${item}.json`,
-});
-const source = (repo) => ({
-  repo,
-  owner_name: `example/${repo}`,
-  ref: 'main',
-  commit_sha: 'a'.repeat(40),
-  read_at: '2026-12-15T09:00:00.000Z',
-  layout: 'source-owned',
-});
-
-function cache(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'derived closing '));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const db = join(dir, 'index.sqlite');
-  write(db, 'alpha', source('alpha'), {
-    records: [],
-    steps: [
-      step('alpha', 'F-001-T01', 'implemented'), // merged, green: closable
-      step('alpha', 'F-001-T02', 'implemented'), // two PRs, both merged green: closable
-      step('alpha', 'F-001-T03', 'planned'), // not implemented
-      step('alpha', 'F-001-T04', 'implemented', { owner_kind: 'procedure' }), // the owner's
-      step('alpha', 'F-001-T05', 'implemented', { category: 'owner-check' }),
-      step('alpha', 'F-001-T06', 'implemented'), // CI failed
-      step('alpha', 'F-001-T07', 'implemented'), // CI pending
-      step('alpha', 'F-001-T08', 'implemented'), // one merged, one still open
-      step('alpha', 'F-001-T09', 'implemented'), // no PR named
-      step('alpha', 'F-001-T10', 'closed'),
-      step('alpha', 'F-001-T11', 'implemented', { category: 'night-run' }),
-      step('alpha', 'F-001-T12', 'implemented'), // CI unknown
-      step('alpha', 'F-001-T13', 'implemented'), // its PR closed without merging
-    ],
-    depends_on: [],
-    prs: [
-      pr('alpha', 'F-001-T01', 7, 'merged', 'success'),
-      pr('alpha', 'F-001-T02', 8, 'merged', 'success'),
-      pr('alpha', 'F-001-T02', 9, 'merged', 'success', '2026-12-15T08:00:00Z'),
-      pr('alpha', 'F-001-T04', 10, 'merged', 'success'),
-      pr('alpha', 'F-001-T05', 11, 'merged', 'success'),
-      pr('alpha', 'F-001-T06', 12, 'merged', 'failure'),
-      pr('alpha', 'F-001-T07', 13, 'merged', 'pending'),
-      pr('alpha', 'F-001-T08', 14, 'merged', 'success'),
-      pr('alpha', 'F-001-T08', 15, 'open', null),
-      pr('alpha', 'F-001-T10', 16, 'merged', 'success'),
-      pr('alpha', 'F-001-T11', 17, 'merged', 'success'),
-      pr('alpha', 'F-001-T12', 18, 'merged', null),
-      pr('alpha', 'F-001-T13', 19, 'closed', 'success', null),
-    ],
-    problems: [],
-  });
-  write(db, 'beta', source('beta'), {
-    records: [],
-    steps: [step('beta', 'B-002-T01', 'implemented'), step('beta', 'B-002-T02', 'planned')],
-    depends_on: [],
-    prs: [pr('beta', 'B-002-T01', 3, 'merged', 'success')],
-    problems: [],
-  });
-  return db;
-}
-
-// The PRs each task file names on main, as the cache read them.
-const NAMED = { 'F-001-T01': [7], 'F-001-T02': [8, 9], 'B-002-T01': [3] };
-const task = (id, extra = {}) =>
-  JSON.stringify(
-    {
-      version: 1,
-      id,
-      parent: id.slice(0, 5),
-      title: `Invented ${id}`,
-      status: 'implemented',
-      acceptance: ['Invented acceptance', '2026-12-14, implemented: invented evidence'],
-      validation: ['npm run check:fast', 'npm test', 'CI'],
-      effort: { size: 'small', estimate: '1 h', agentHours: 1 },
-      category: 'code',
-      prs: (NAMED[id] ?? [7]).map((n) => ({ pr: n, note: 'implements' })),
-      ...extra,
-    },
-    null,
-    2,
-  ) + '\n';
+import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
   const db = cache(t);
@@ -167,37 +63,74 @@ test('a step whose file is no longer implemented, has a manual check, or is not 
   assert.match(closeStep(null, args).skip, /no task file/);
 });
 
-function fakeGitHub({ existing = [], openBot = [] } = {}) {
-  const calls = { opened: [], read: [], pushed: [] };
-  const files = new Map();
-  return {
-    calls,
-    files,
-    head: async (ownerName) => `${ownerName.length}`.padStart(40, 'c'),
-    readFile: async (ownerName, path, sha) => {
-      calls.read.push({ ownerName, path, sha });
-      return files.get(`${ownerName}:${path}`) ?? null;
-    },
-    findPr: async (ownerName, branch) =>
-      existing.includes(`${ownerName}:${branch}`) ||
-      calls.opened.some((o) => `${o.ownerName}:${o.branch}` === `${ownerName}:${branch}`)
-        ? { number: 99, state: 'open' }
-        : null,
-    openBotPr: async (ownerName) =>
-      openBot.includes(ownerName) ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null,
-    openPr: async (input) => {
-      calls.opened.push(input);
-      return { number: 100 + calls.opened.length, url: `https://example.invalid/pr/${100 + calls.opened.length}` };
-    },
-    // B-036: the client's second write, naming the opened PR on the bot branch.
-    pushFiles: async (input) => calls.pushed.push(input),
-  };
-}
-const LIST = [
-  { repo: 'alpha', ownerName: 'example/alpha' },
-  { repo: 'beta', ownerName: 'example/beta' },
-  { repo: 'gamma', ownerName: 'example/gamma' },
-];
+// B-045-T01: a merge proves only what a merge can show; an acceptance that names a run of each kind, a note that says
+// "Open:", "Left open:" or "Still to show", or a live or owner check keeps the step open. Wording invented after
+// blueprints F-027-T01 and NERV #2585.
+test('a step whose acceptance names something a merge cannot prove is left open', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const open = (acceptance) => closeStep(task('F-001-T01', { acceptance }), args);
+  const base = '2026-12-14, implemented: invented evidence';
+  for (const acceptance of [
+    [
+      'Shown by one CI run of each: a records-only PR and a code PR',
+      base,
+      '2026-12-14, implemented: Open: one CI run of each kind',
+    ],
+    ['Invented acceptance', '2026-12-14, implemented: Open: one reused and one full run on main'],
+    ['Invented acceptance', '2026-12-14, implemented: Open: the check runs only after a fresh dry run'],
+    ['Invented acceptance', '2026-12-14, implemented: Left open: the second run'],
+    ['Invented acceptance', '2026-12-14, implemented: Still to show: a full Windows run'],
+    ['Checked on the running service after the install', base],
+    ['The owner confirms the install', base],
+  ])
+    assert.ok(open(acceptance).skip, acceptance.join(' | '));
+  // Still to show, then a later line that gives it: the step closes.
+  assert.ok(
+    open([
+      'Invented acceptance',
+      '2026-12-14, implemented: Still to show: a full Windows run',
+      '2026-12-15, shown: the full Windows run passed on #7',
+    ]).content,
+  );
+  // The steps the tests above close still close.
+  assert.ok(open(['Invented acceptance', base]).content);
+});
+
+// B-045-T01, review of #510: the real notes of these steps, and what a later line may and may not settle.
+test('a note that something is left keeps the step open until a later line gives it', () => {
+  const args = { id: 'F-001-T01', prs: [{ number: 7, merged_at: '2026-12-14T10:00:00Z' }], day: '2026-12-16' };
+  const closed = (...notes) =>
+    closeStep(task('F-001-T01', { acceptance: ['Invented acceptance', ...notes] }), args).content !== undefined;
+  const note = '2026-12-14, implemented: Still to show: a full Windows run';
+  for (const open of [
+    ['2026-12-14, implemented: the test fails before. Left: the queue asks once more'],
+    ['2026-12-14, implemented. Left to check: a second run'],
+    ['2026-12-14, implemented. Still to do: run the pack once and compare'],
+    ['2026-12-14, implemented. Not done, left open for a later step: the log'],
+    ['2026-12-14, read on main: the step stays open. The case with dust is not met'],
+    ["After the service's update the tool answers hours"],
+    ["After the live base's update, a new page shows its steps."],
+    // A later line that says it was not shown, or speaks of another thing seen, gives nothing.
+    [note, '2026-12-15, no full Windows run has been shown'],
+    [note, '2026-12-15, the full Windows run is not shown yet'],
+    [note, '2026-12-15, a warning was seen in another job'],
+    [note, '2026-12-15, the full Windows run that was still to show: not shown yet, the runner was full'],
+    // Two things were left and one was given.
+    [note, '2026-12-14, Still to show: a full macOS run', '2026-12-15, shown: the full Windows run passed on #7'],
+    // Given first, then something new is left.
+    [note, '2026-12-15, shown: the full Windows run passed on #7', '2026-12-15, Open: one full macOS run'],
+  ])
+    assert.equal(closed(...open), false, open.join(' | '));
+  for (const done of [
+    [note, '2026-12-15, the full Windows runs that were still to show: 1644, 1211 and 1241 seconds'],
+    [note, '2026-12-15, #7 landed. The Windows time that was still to show: 5.4 s in windows-1'],
+    ['2026-12-14, implemented. Open: one CI run', '2026-12-15, shown: the run passed'],
+    ['2026-12-14, implemented. Nothing is left to check.'],
+    ['2026-12-14, implemented. Left: nothing.'],
+    ['2026-12-14, implemented. Left out: the old page, which has a step of its own'],
+  ])
+    assert.equal(closed(...done), true, done.join(' | '));
+});
 
 test('opens one batched bot PR per repository per day, from main, and never merges', async (t) => {
   const db = cache(t);

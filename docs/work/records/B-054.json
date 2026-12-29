@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-054",
+  "kind": "bug",
+  "title": "The live index contract says what the service does",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-29T13:12:00.000Z",
+  "baseline": "490a4fb3d758461fa100408bbd440e8a558e7f10",
+  "report": "docs/audits/2026-12-29-cross-project.md",
+  "areas": {
+    "backlog": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-cross-project.md: the 11 proposals of 2026-12-21 verified; every prerequisite of another project read in the step files of the twelve repositories at their main revisions; audit manifests, review dates, Harness versions, shared-package pins, scheduled runs, open closing pull requests and the security baseline settings per repository",
+      "limits": "Text and code, not a live run. Check 6: tests that do not run or cannot fail were not read."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "docs/audits/2026-12-29-cross-project.md: DOMAINS read by hand; BACKUPS, CREDENTIALS and the version table of SOLUTION compared with the holders' main; out-of-date rows listed, not corrected",
+      "limits": "Only the solution-level pages; README not compared."
+    }
+  },
+  "findings": [
+    {
+      "id": "cross-2026-12-29-1",
+      "text": "The daily closing is stuck: 11 open pull requests stop the next ones, 7 of them with conflicts; 22 of the 45 steps they name are still open",
+      "evidence": "src/derived-closing.mjs"
+    },
+    {
+      "id": "cross-2026-12-29-2",
+      "text": "Two projects wait for the owner's answer on settings of the security baseline",
+      "evidence": "docs/SOLUTION.md"
+    },
+    {
+      "id": "cross-2026-12-29-3",
+      "text": "Three of the 11 proposals of 2026-12-21 have neither a step nor a recorded refusal",
+      "evidence": "docs/audits/2026-12-21-cross-project.md"
+    },
+    {
+      "id": "cross-2026-12-29-4",
+      "text": "The full audit of Blocks is overdue since 2026-12-27",
+      "evidence": "https://github.com/voidbrain/blocks/blob/main/docs/audits/2026-12-20-full.md"
+    }
+  ]
+}
