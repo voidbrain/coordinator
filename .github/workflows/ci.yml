@@ -68,7 +68,10 @@ jobs:
         run: npm run format:check && npm run lint
       - name: Overview readers and gap review on the fixtures
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
-        run: npm test
+        run: npm run test:coverage
+      - name: Code coverage table, enforced
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
+        run: node tools/coverage-table.mjs --check --github
       # these read docs/work (two of them from the commit), so they run on every PR; a records-only PR skips the step
       # above (F-060)
       - name: Tests that read this repository's own records (always)
@@ -114,13 +117,19 @@ jobs:
         run: npm run check:source-sizes
       - name: Safety rules in AGENTS, procedures on demand
         run: node tools/check-rules.mjs
+
+      - name: No secret, personal data or real place in a tracked file
+        run: npm run check:private
+
+      - name: No export or file that nothing uses
+        run: npm run check:unused
       - name: Rule load budgets (warnings only)
         run: node tools/rule-load.mjs --check
       - name: A formatter check and a linter exist and run in CI
         run: node tools/check-tooling.mjs
       # component checkouts are absent here and are named as not read; every other finding fails (test/solution-offline.test.mjs)
       - name: Solution manifest, order and links (offline)
-        run: node tools/solution-offline.mjs
+        run: npm run check:solution
 
       - name: Optional backlog dependency validation
         run: |

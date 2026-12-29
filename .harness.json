@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "16.0.1",
   "stacks": [
     "core",
     "solution"
@@ -92,7 +92,9 @@
     "tools/ci-commands.mjs": "core/tools/ci-commands.mjs",
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
-    "tools/harness-files.json": "core/tools/harness-files.json"
+    "tools/harness-files.json": "core/tools/harness-files.json",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs"
   },
   "forked": {},
   "freshness": {
@@ -341,18 +343,15 @@
     "maxLines": 600,
     "exclude": []
   },
-  "off": {
-    "coverage": {
-      "reason": "The coverage of the index has never been measured, so there is no floor to hold it to; the step measures it and switches the check on",
-      "step": "F-067-T03"
-    },
-    "check:solution": {
-      "reason": "With --remote it reads the main branch of every other project, so it runs in check:fast on the Mac; in CI only the offline part runs, and its findings do not fail the build yet: the step decides which of them must",
-      "step": "F-067-T03"
-    },
-    "check:ecosystem": {
-      "reason": "It reads other projects over the network, so it runs each morning in ecosystem.yml and not on a pull request, where a change elsewhere would be no fault of this one",
-      "step": "F-067-T03"
-    }
+  "coverage": {
+    "summary": "coverage/coverage-summary.json",
+    "folders": [
+      "src/"
+    ],
+    "drop": 2,
+    "enforce": true
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }

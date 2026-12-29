@@ -27,9 +27,17 @@ export function offlineFindings(report) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const tool = join(dirname(fileURLToPath(import.meta.url)), 'solution.mjs');
-  const run = spawnSync(process.execPath, [tool, 'check', '--offline', '--json', ...process.argv.slice(2)], {
-    encoding: 'utf8',
-  });
+  // `npm run check:solution`: on a person's computer every project's main is read too; in CI a change elsewhere is no
+  // fault of this pull request, so the offline part decides.
+  if (process.argv.includes('--remote-at-home') && !process.env.CI)
+    process.exit(spawnSync(process.execPath, [tool, 'check', '--remote'], { stdio: 'inherit' }).status ?? 1);
+  const run = spawnSync(
+    process.execPath,
+    [tool, 'check', '--offline', '--json', ...process.argv.slice(2).filter((a) => a !== '--remote-at-home')],
+    {
+      encoding: 'utf8',
+    },
+  );
   let report;
   try {
     report = JSON.parse(run.stdout);

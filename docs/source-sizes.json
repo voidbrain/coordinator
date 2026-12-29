@@ -2,6 +2,6 @@
   "src/health.mjs": 835,
   "src/read-tools.mjs": 1557,
   "src/work-graph.mjs": 726,
-  "test/derived-closing.test.mjs": 768,
+  "test/derived-closing.test.mjs": 632,
   "test/health.test.mjs": 1046
 }
