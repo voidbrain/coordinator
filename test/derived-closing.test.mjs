@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
-import { pr, cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
   const db = cache(t);
