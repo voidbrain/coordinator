@@ -9,3 +9,4 @@ tools/*
 *.yml
 *.yaml
 !tools/with-gh-token.mjs
+!tools/solution-offline.mjs

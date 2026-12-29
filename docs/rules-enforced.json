@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "open": 13,
+  "open": 0,
+  "note": "Survey of 2026-12-29 (F-067-T03): 13 rules were open. Solution rules (the order, \"pending:\", a component, a cross-repository record, references only) are refused by tools/solution-offline.mjs, which CI runs without `|| true`: only a component with no checkout is let through and named; whether a link's target exists in a component, and the rest of check --remote, need the network and stay in npm run check:solution. The screen's percent sign, a literal colour, a token written to a file, the lint and format scope and the ignored ledger each have a test. Not decided by a machine: that a new backlog reader brings a test (the reviewer). The deny-by-default tools/ui-own.mjs of the Harness is not copied here: only literal colours are refused (owner's question open: copy it?).",
   "rules": {
     "54e75f06": {
       "rule": "Components own their work. Records, statuses and history stay in each component'",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "review reads the prose; a check could refuse status words beside a repo:ID"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     },
     "56e70ac5": {
       "rule": "Components are listed in [.solution.json](.solution.json) (`nerv`, `gauntlet-pro",
@@ -15,9 +16,9 @@
     },
     "0b61d441": {
       "rule": "[docs/BACKLOG.md](docs/BACKLOG.md) holds cross-repository work only: contracts, ",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "checked by tools/work-items.mjs check and .gitignore docs/BACKLOG.md (ci.yml); its proof is not named"
+      "by": "check",
+      "check": "test/repo-scope.test.mjs",
+      "proof": "test/repo-scope.test.mjs"
     },
     "c273be6c": {
       "rule": "The gap review proposes missing records and steps to the repositories that would",
@@ -26,9 +27,9 @@
     },
     "394f4c1c": {
       "rule": "The live index sums remaining agent and owner hours across all backlogs, the coo",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "a screen test that no hours line holds a percent sign"
+      "by": "check",
+      "check": "test/screen.test.mjs",
+      "proof": "test/screen.test.mjs"
     },
     "ceec03bb": {
       "rule": "The solution views are the live index's read tools, rendered by 𖣂 NERV's Worksh",
@@ -37,15 +38,15 @@
     },
     "612b4775": {
       "rule": "[docs/solution-order.json](docs/solution-order.json) is the owner's order across",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "checked by ci.yml \"Solution order format\" (tools/solution.mjs check --offline); its proof is not named"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     },
     "ce6ce744": {
       "rule": "An item may be ordered before its record merges: its note starts with \"pending: ",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "solution.mjs check --remote in CI: an item whose note starts with \"pending:\" and whose record exists on main fails"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     },
     "745d0a2f": {
       "rule": "Taking the first ready item and changing the order only on the owner's instructi",
@@ -54,9 +55,9 @@
     },
     "543851e7": {
       "rule": "**A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "run npm run check:solution (with GITHUB_TOKEN) in ci.yml and let every problem fail"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     },
     "bc79a3c6": {
       "rule": "Here `node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset",
@@ -65,15 +66,15 @@
     },
     "eabc18f2": {
       "rule": "**A cross-repository record**: a B-/F- record in `docs/work/records/` (written w",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "the same: check:solution --remote in ci.yml"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     },
     "3a6d7a1b": {
       "rule": "**A UI component or view** (the live index's screen): first search 🧱 Bricks, th",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "NERV PR 3020 tools/ui-own.mjs (deny by default: any hand-built part, look or copied piece), moved to the Harness and required in every Angular project; the coordinator has no check:conventions at all; its screen is HTML in src/screen.mjs, so the check must read .mjs"
+      "by": "check",
+      "check": "test/ui-tokens.test.mjs",
+      "proof": "test/ui-tokens.test.mjs"
     },
     "7d3c3aea": {
       "rule": "Never, from this repository: edit, push to or open PRs on a component repository",
@@ -82,21 +83,20 @@
     },
     "83ae9511": {
       "rule": "`check:solution` (and so `check:fast`) runs through `tools/with-gh-token.mjs`: i",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "checked by coordinator test/*.test.mjs (ci.yml npm test): with-gh-token.test.mjs; its proof is not named"
+      "by": "check",
+      "check": "test/with-gh-token.test.mjs",
+      "proof": "test/with-gh-token.test.mjs"
     },
     "bd78f178": {
       "rule": "Here the project's own tools and tests are formatted and linted, copied harness ",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "checked by eslint.config.mjs ignores ...copied; format:check, lint (ci.yml); its proof is not named"
+      "by": "check",
+      "check": "lint",
+      "proof": "test/repo-scope.test.mjs"
     },
     "94db5fdc": {
       "rule": "A project tool that reads a backlog adds a test with invented data; an unknown l",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "keep the tests; that a new reader has one is review"
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
     },
     "a837855f": {
       "rule": "Here that is also integration acceptance between components, recorded in `docs/S",
@@ -115,15 +115,15 @@
     },
     "f9079850": {
       "rule": "`GH_TOKEN` is passed in the environment for a refresh, never written to a file. ",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "GitHub push protection stops real tokens; add a test that no tool writes the variable"
+      "by": "check",
+      "check": "test/token-not-written.test.mjs",
+      "proof": "test/token-not-written.test.mjs"
     },
     "067b23d3": {
       "rule": "A component's work is referenced, never recorded here. <!-- project -->",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "as 54e75f06; merge the two rules"
+      "by": "check",
+      "check": "tools/solution-offline.mjs",
+      "proof": "test/solution-offline.test.mjs"
     }
   },
   "without": {
