@@ -1,6 +1,6 @@
 # Dormant checks, 2026-11-26
 
-First run of check 6 of the [cross-project audit](../agents/cross-project-audit.md#6-dormant-checks) (`solution:F-017-T06`), at the owner's request of 2026-11-26: "check for other untracked forgotten procedures, audits, tests". Scoped report: procedure settings (area `harness`), test wiring (area `tests`) and CI workflows (area `delivery`) of the nine repositories; it is not a full audit of this repository or of any component. It reads and proposes only: nothing was created or changed in a component.
+First run of check 6 of the [cross-project audit](../agents/cross-project-checks.md#6-dormant-checks) (`solution:F-017-T06`), at the owner's request of 2026-11-26: "check for other untracked forgotten procedures, audits, tests". Scoped report: procedure settings (area `harness`), test wiring (area `tests`) and CI workflows (area `delivery`) of the nine repositories; it is not a full audit of this repository or of any component. It reads and proposes only: nothing was created or changed in a component.
 
 ## Baseline
 
