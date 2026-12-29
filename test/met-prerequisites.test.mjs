@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { write } from '../tools/backlog-index.mjs';
 import { dailyBotPrs } from '../src/derived-closing.mjs';
 import { gapReview } from '../src/gap-review.mjs';
-import { step, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { step, fakeGitHub, LIST, fakeProof } from './derived-closing-fixtures.mjs';
 
 const source = (repo) => ({
   repo,
@@ -56,7 +56,14 @@ const taskFile = (extra = {}) =>
 test('the daily closing records a met prerequisite of another project in the same pull request', async (t) => {
   const gh = fakeGitHub();
   gh.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile());
-  const out = await dailyBotPrs({ db: cache(t), list: LIST, github: gh, day: '2026-12-29', log: () => {} });
+  const out = await dailyBotPrs({
+    db: cache(t),
+    list: LIST,
+    github: gh,
+    proof: fakeProof(),
+    day: '2026-12-29',
+    log: () => {},
+  });
   assert.deepEqual(
     out.map((o) => [o.repo, o.number]),
     [['alpha', 101]],
@@ -76,14 +83,28 @@ test('a prerequisite already recorded as met, or a file that changed on main, op
   const recorded = fakeGitHub();
   recorded.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile({ externalMet: ['beta:B-002-T03'] }));
   assert.deepEqual(
-    await dailyBotPrs({ db: cache(t), list: LIST, github: recorded, day: '2026-12-29', log: () => {} }),
+    await dailyBotPrs({
+      db: cache(t),
+      list: LIST,
+      github: recorded,
+      proof: fakeProof(),
+      day: '2026-12-29',
+      log: () => {},
+    }),
     [],
     'after one run the count is 0',
   );
   const moved = fakeGitHub();
   moved.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile({ status: 'implemented' }));
   assert.deepEqual(
-    await dailyBotPrs({ db: cache(t), list: LIST, github: moved, day: '2026-12-29', log: () => {} }),
+    await dailyBotPrs({
+      db: cache(t),
+      list: LIST,
+      github: moved,
+      proof: fakeProof(),
+      day: '2026-12-29',
+      log: () => {},
+    }),
     [],
   );
 });

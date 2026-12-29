@@ -2,14 +2,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dailyBotPrs, githubWriter } from '../src/derived-closing.mjs';
-import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { cache, task, fakeGitHub, LIST, fakeProof } from './derived-closing-fixtures.mjs';
 
 test('an earlier bot PR with a conflict is made again from main, then closed; never the other way round', async (t) => {
   const db = cache(t);
   const gh = fakeGitHub({ openBot: ['example/alpha'], conflict: true });
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
   const lines = [];
-  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  const out = await dailyBotPrs({
+    db,
+    list: LIST,
+    github: gh,
+    proof: fakeProof(),
+    day: '2026-12-16',
+    log: (l) => lines.push(l),
+  });
   assert.deepEqual(
     out.map((o) => [o.repo, o.number]),
     [['alpha', 101]],
@@ -29,7 +36,10 @@ test('one with a conflict and nothing left to close is only closed, also when th
   const db = cache(t);
   const gh = fakeGitHub({ openBot: ['example/alpha', 'example/gamma'], conflict: true });
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01', { status: 'closed' }));
-  assert.deepEqual(await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} }), []);
+  assert.deepEqual(
+    await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} }),
+    [],
+  );
   assert.deepEqual(
     gh.calls.closed.map((c) => c.ownerName),
     ['example/alpha', 'example/gamma'],
@@ -40,7 +50,10 @@ test('without a conflict, or while GitHub has not said, the earlier one stays; s
   for (const conflict of [false, null]) {
     const gh = fakeGitHub({ openBot: ['example/alpha'], conflict });
     gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
-    assert.deepEqual(await dailyBotPrs({ db: cache(t), list: LIST, github: gh, day: '2026-12-16', log: () => {} }), []);
+    assert.deepEqual(
+      await dailyBotPrs({ db: cache(t), list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} }),
+      [],
+    );
     assert.deepEqual(gh.calls.closed, []);
   }
   const same = fakeGitHub({
@@ -49,7 +62,7 @@ test('without a conflict, or while GitHub has not said, the earlier one stays; s
     existing: ['example/alpha:bot/close-steps-2026-12-15'],
   });
   same.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
-  await dailyBotPrs({ db: cache(t), list: LIST, github: same, day: '2026-12-15', log: () => {} });
+  await dailyBotPrs({ db: cache(t), list: LIST, github: same, proof: fakeProof(), day: '2026-12-15', log: () => {} });
   assert.deepEqual(
     [same.calls.closed, same.calls.opened],
     [[], []],
@@ -61,7 +74,7 @@ test('when the new one cannot be opened the old one stays open', async (t) => {
   const gh = fakeGitHub({ openBot: ['example/alpha'], conflict: true });
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
   gh.openPr = () => Promise.reject(Error('HTTP 502'));
-  await dailyBotPrs({ db: cache(t), list: LIST, github: gh, day: '2026-12-16', log: () => {} });
+  await dailyBotPrs({ db: cache(t), list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} });
   assert.deepEqual(gh.calls.closed, []);
 });
 

@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
-import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { cache, task, fakeGitHub, LIST, fakeProof } from './derived-closing-fixtures.mjs';
 
 test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
   const db = cache(t);
@@ -139,7 +139,14 @@ test('opens one batched bot PR per repository per day, from main, and never merg
   gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02', { status: 'closed' })); // closed meanwhile
   gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
   const lines = [];
-  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  const out = await dailyBotPrs({
+    db,
+    list: LIST,
+    github: gh,
+    proof: fakeProof(),
+    day: '2026-12-16',
+    log: (l) => lines.push(l),
+  });
   assert.deepEqual(
     out.map((o) => [o.repo, o.number, o.steps]),
     [
@@ -167,7 +174,10 @@ test('opens one batched bot PR per repository per day, from main, and never merg
 
   // The same day again: each repository already has its PR, so none is opened and no file is read.
   const reads = gh.calls.read.length;
-  assert.deepEqual(await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} }), []);
+  assert.deepEqual(
+    await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} }),
+    [],
+  );
   assert.equal(gh.calls.opened.length, 2);
   assert.equal(gh.calls.read.length, reads);
 });
@@ -177,10 +187,17 @@ test('a repository whose PR for the day exists, or whose every step is left open
   const gh = fakeGitHub({ existing: ['example/alpha:bot/close-steps-2026-12-17'] });
   gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01', { validation: ['Owner check'] }));
   const lines = [];
-  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-17', log: (l) => lines.push(l) });
+  const out = await dailyBotPrs({
+    db,
+    list: LIST,
+    github: gh,
+    proof: fakeProof(),
+    day: '2026-12-17',
+    log: (l) => lines.push(l),
+  });
   assert.deepEqual(out, []);
   assert.equal(gh.calls.opened.length, 0);
-  assert.ok(lines.some((l) => /beta: no step to close: B-002-T01: left open: validation is not automated/.test(l)));
+  assert.ok(lines.some((l) => /beta: no step to close: B-002-T01: left open for the owner: its text names/.test(l)));
 });
 
 test('one repository failing does not stop the others', async (t) => {
@@ -192,7 +209,14 @@ test('one repository failing does not stop the others', async (t) => {
     head: async (o) => (o === 'example/alpha' ? Promise.reject(Error('HTTP 502')) : gh.head(o)),
   };
   const lines = [];
-  const out = await dailyBotPrs({ db, list: LIST, github: failing, day: '2026-12-16', log: (l) => lines.push(l) });
+  const out = await dailyBotPrs({
+    db,
+    list: LIST,
+    github: failing,
+    proof: fakeProof(),
+    day: '2026-12-16',
+    log: (l) => lines.push(l),
+  });
   assert.deepEqual(
     out.map((o) => o.repo),
     ['beta'],
@@ -289,12 +313,19 @@ test('review of #435: a repository with an open bot PR from an earlier day gets 
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
   gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01'));
   const lines = [];
-  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  const out = await dailyBotPrs({
+    db,
+    list: LIST,
+    github: gh,
+    proof: fakeProof(),
+    day: '2026-12-16',
+    log: (l) => lines.push(l),
+  });
   assert.deepEqual(
     out.map((o) => o.repo),
     ['beta'],
   );
-  assert.ok(lines.includes('alpha: bot PR #98 (bot/close-steps-2026-12-15) is still open; none opened'));
+  assert.ok(lines.includes('alpha: bot PR #98 was still open; added: close 1 step on green merges'));
 });
 
 test('review of #435: the writer finds an open PR on any bot/close-steps- branch', async () => {
@@ -389,7 +420,7 @@ test('B-036: after opening the PR, the bot names it in each closed step’s prs 
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
   gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02'));
   gh.files.set('example/beta:docs/work/tasks/B-002-T01.json', task('B-002-T01', { status: 'closed' }));
-  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} });
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} });
   assert.deepEqual(
     out.map((o) => [o.repo, o.number]),
     [['alpha', 101]],
@@ -427,11 +458,11 @@ test('B-037: a later poll names its number in an open bot PR whose steps lack it
   gh.openBotPr = async (o) => (o === 'example/alpha' ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null);
   const closed = closeStep(task('F-001-T01'), { ...ARGS, day: '2026-12-15' }).content;
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', closed);
-  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02')); // left open by the bot: untouched
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02', { validation: ['Owner check'] })); // left open by the bot: untouched
   const pushed = [];
   gh.pushFiles = async (input) => pushed.push(input);
   const lines = [];
-  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: (l) => lines.push(l) });
   assert.equal(pushed.length, 1);
   assert.equal(pushed[0].branch, 'bot/close-steps-2026-12-15');
   assert.equal(pushed[0].parent, await gh.head('example/alpha', 'bot/close-steps-2026-12-15'));
@@ -443,7 +474,7 @@ test('B-037: a later poll names its number in an open bot PR whose steps lack it
   assert.ok(lines.some((l) => /alpha: .*#98/.test(l)));
   // Already named: the next poll pushes nothing.
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', pushed[0].files[0].content);
-  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-17', log: () => {} });
+  await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-17', log: () => {} });
   assert.equal(pushed.length, 1);
 });
 
@@ -453,7 +484,7 @@ test('B-037: the failure log names the bot PR when the second push throws after 
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', task('F-001-T01'));
   gh.pushFiles = async () => Promise.reject(Error('HTTP 502'));
   const lines = [];
-  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: (l) => lines.push(l) });
+  await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: (l) => lines.push(l) });
   assert.ok(
     lines.some((l) => /alpha: derived closing failed/.test(l) && /#101/.test(l) && /HTTP 502/.test(l)),
     lines.join('\n'),
@@ -468,7 +499,7 @@ test('B-037: pushFiles gets the commit openPr made as its expected parent', asyn
   gh.openPr = async (input) => ({ ...(await openPr(input)), commit: 'k'.repeat(40) });
   const pushed = [];
   gh.pushFiles = async (input) => pushed.push(input);
-  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-16', log: () => {} });
+  await dailyBotPrs({ db, list: LIST, github: gh, proof: fakeProof(), day: '2026-12-16', log: () => {} });
   assert.equal(pushed[0].parent, 'k'.repeat(40));
 });
 

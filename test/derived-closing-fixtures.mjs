@@ -26,6 +26,16 @@ export const pr = (repo, item, number, state, ci, merged_at = state === 'merged'
   ci,
   file: `docs/work/tasks/${item}.json`,
 });
+const record = (repo, id) => ({
+  repo,
+  id,
+  kind: 'feature',
+  title: `Invented ${id}`,
+  status: 'open',
+  priority: '🔶 P2',
+  file: `docs/work/records/${id}.json`,
+  archived: 0,
+});
 const source = (repo) => ({
   repo,
   owner_name: `example/${repo}`,
@@ -40,7 +50,7 @@ export function cache(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const db = join(dir, 'index.sqlite');
   write(db, 'alpha', source('alpha'), {
-    records: [],
+    records: [record('alpha', 'F-001')],
     steps: [
       step('alpha', 'F-001-T01', 'implemented'), // merged, green: closable
       step('alpha', 'F-001-T02', 'implemented'), // two PRs, both merged green: closable
@@ -75,7 +85,7 @@ export function cache(t) {
     problems: [],
   });
   write(db, 'beta', source('beta'), {
-    records: [],
+    records: [record('beta', 'B-002')],
     steps: [step('beta', 'B-002-T01', 'implemented'), step('beta', 'B-002-T02', 'planned')],
     depends_on: [],
     prs: [pr('beta', 'B-002-T01', 3, 'merged', 'success')],
@@ -94,7 +104,7 @@ export const task = (id, extra = {}) =>
       parent: id.slice(0, 5),
       title: `Invented ${id}`,
       status: 'implemented',
-      acceptance: ['Invented acceptance', '2026-12-14, implemented: invented evidence'],
+      acceptance: ['Invented acceptance: test/invented.test.mjs', '2026-12-14, implemented: invented evidence'],
       validation: ['npm run check:fast', 'npm test', 'CI'],
       effort: { size: 'small', estimate: '1 h', agentHours: 1 },
       category: 'code',
@@ -106,7 +116,7 @@ export const task = (id, extra = {}) =>
   ) + '\n';
 
 export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {}) {
-  const calls = { opened: [], read: [], pushed: [], closed: [] };
+  const calls = { opened: [], read: [], pushed: [], closed: [], described: [] };
   const files = new Map();
   return {
     calls,
@@ -124,6 +134,7 @@ export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {
     openBotPr: async (ownerName) =>
       openBot.includes(ownerName) ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null,
     conflicts: async () => conflict,
+    describePr: async (input) => calls.described.push(input),
     closePr: async (input) => calls.closed.push({ ...input, after: calls.opened.length }),
     openPr: async (input) => {
       calls.opened.push(input);
@@ -133,6 +144,18 @@ export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {
     pushFiles: async (input) => calls.pushed.push(input),
   };
 }
+// B-056: the proof's reader: every pull request merged green with the named test in it, main green at its merge.
+export const fakeProof = ({ main = 'success', pr: answer = {} } = {}) => ({
+  tree: async () => new Set(['test/invented.test.mjs']),
+  pr: async () => ({
+    state: 'merged',
+    ci: 'success',
+    sha: 'e'.repeat(40),
+    files: ['test/invented.test.mjs'],
+    ...answer,
+  }),
+  mainCi: async () => main,
+});
 export const LIST = [
   { repo: 'alpha', ownerName: 'example/alpha' },
   { repo: 'beta', ownerName: 'example/beta' },
