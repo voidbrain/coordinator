@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dailyBotPrs, githubWriter } from '../src/derived-closing.mjs';
-import { step, cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 test('an earlier bot PR with a conflict is made again from main, then closed; never the other way round', async (t) => {
   const db = cache(t);

@@ -4,10 +4,8 @@
 // day. GitHub is an injected fake client here (no token, no network, no real PR). Invented data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { join } from 'node:path';
-import { write } from '../tools/backlog-index.mjs';
 import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
-import { step, pr, cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { pr, cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
   const db = cache(t);
