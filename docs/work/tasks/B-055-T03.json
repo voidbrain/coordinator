@@ -6,12 +6,12 @@
   "goal": "project_health names the latest release for every project",
   "status": "implemented",
   "acceptance": [
-    "Test: test/health.test.mjs, committed failing first",
+    "Test: test/template-name.test.mjs, committed failing first (in test/health.test.mjs)",
     "Found by the project keeper's first reading, 2026-12-29: latestRelease was missing for every project"
   ],
   "dependsOn": [],
   "resources": [
-    "src/health.mjs"
+    "src/health.mjs", "src/template-name.mjs"
   ],
   "capabilities": [
     "bounded-edit"

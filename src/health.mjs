@@ -1,7 +1,7 @@
 // F-024-T09: each repository's harness release and newest audit date, in a `health` table of the cache beside the
-// builder's own tables (the builder's schema has no column for them and is not edited here). Read at the commit the
-// builder recorded in `sources`, so the row and the backlog rows come from the same tree; the screen shows a row only
-// while its commit is the source's, and anything missing reads as unknown (null), never as current.
+// builder's own tables. Read at the commit the builder recorded in `sources`, so both come from the same tree; the
+// screen shows a row only while its commit is the source's, and anything missing reads as unknown (null).
+import { templateOf } from './template-name.mjs';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -24,13 +24,6 @@ const COLUMNS = [
   'harness_opt_ins',
 ];
 const SHA = /^[a-f0-9]{40}$/;
-
-/** The owner/name of the template a project follows: written as such, or as an object with its GitHub address. */
-export function templateOf(harness) {
-  const t = harness?.template;
-  if (typeof t === 'string') return t || null;
-  return /^https:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(t?.repo ?? '')?.[1] ?? null;
-}
 
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
 // future. `read(path)` answers a file's text or null; `list(dir)` its entry names ([] when absent).

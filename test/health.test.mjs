@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
-import { healthOf, loadHealth, localReader, templateOf } from '../src/health.mjs';
+import { healthOf, loadHealth, localReader } from '../src/health.mjs';
 import { rebuild, sources } from '../src/live-index.mjs';
 import { screen } from '../src/screen.mjs';
 import { answer } from '../src/read-tools.mjs';
@@ -429,19 +429,6 @@ test('F-033-T33: project_health serves the findings a committed audit manifest l
   assert.deepEqual(audit.runs.at(-1).findings, [
     { id: 'f-1', text: 'An invented finding.', evidence: 'docs/invented.md' },
   ]);
-});
-
-// B-055-T03: harness 9 and later name the template as an object with its address; the latest release was unknown for
-// every project that did.
-test('the template is read from its address too, so the latest release is known', () => {
-  for (const [template, name] of [
-    ['example/harness', 'example/harness'],
-    [{ path: '../harness', repo: 'https://github.com/example/harness' }, 'example/harness'],
-    [{ path: '../harness', repo: 'https://github.com/example/harness.git' }, 'example/harness'],
-    [{ path: '../harness' }, null],
-    [undefined, null],
-  ])
-    assert.equal(templateOf({ template }), name);
 });
 
 // F-033-T20 (owner 2026-12-05: "t20 event"): the rule review and the behaviour checks have no interval in the template,
