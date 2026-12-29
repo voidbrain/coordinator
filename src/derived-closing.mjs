@@ -136,20 +136,27 @@ function body(closed, open, today) {
 
 /**
  * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
- * ({ head, readFile, openBotPr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
+ * ({ head, readFile, openBotPr, conflicts, closePr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
  */
 export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
   const byRepo = Map.groupBy(closable(db), (s) => s.repo);
   const opened = [];
   for (const s of sources) {
-    const steps = byRepo.get(s.repo);
-    if (!steps) continue;
+    const steps = byRepo.get(s.repo) ?? [];
     const branch = `${BOT}${day}`;
     let pr;
     try {
       // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
       const earlier = await github.openBotPr(s.ownerName);
-      if (earlier) {
+      // F-067-T04: one with a conflict never lands and would block every later one. It is made again from today's main
+      // on a branch of its own day, and closed only once the new one is open or nothing is left to close.
+      const stuck = earlier && earlier.branch !== branch && (await github.conflicts(s.ownerName, earlier.number));
+      const drop = async (why) => {
+        if (!stuck) return;
+        await github.closePr({ ownerName: s.ownerName, number: earlier.number, comment: why });
+        log(`${s.repo}: closed bot PR #${earlier.number}, which had a conflict`);
+      };
+      if (earlier && !stuck) {
         log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
         // B-037: a second push that failed left its steps without the number; name it now.
         const parent = await github.head(s.ownerName, earlier.branch);
@@ -172,6 +179,10 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         }
         continue;
       }
+      if (!steps.length) {
+        await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
+        continue;
+      }
       if (await github.findPr(s.ownerName, branch)) continue;
       const parent = await github.head(s.ownerName, 'main');
       const closed = [];
@@ -187,6 +198,7 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
       }
       if (!closed.length) {
         log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
+        await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
         continue;
       }
       pr = await github.openPr({
@@ -209,6 +221,7 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
       });
       log(`${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}`);
       opened.push({ repo: s.repo, number: pr.number, url: pr.url, steps: closed.map((c) => c.id) });
+      await drop(`It has a conflict with main. #${pr.number} closes today's steps instead. Closed by the live index.`);
     } catch (e) {
       log(`${s.repo}: derived closing failed${pr ? ` after opening bot PR #${pr.number}` : ''}: ${e.message}`);
     }
@@ -264,6 +277,15 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
         if (pr) return { number: pr.number, branch: pr.head.ref };
         if (open.length < 100) return null;
       }
+    },
+    // true or false once GitHub has compared the branch with main, null while it has not
+    conflicts: async (ownerName, number) => {
+      const { mergeable } = await call('GET', `repos/${ownerName}/pulls/${number}`);
+      return typeof mergeable === 'boolean' ? !mergeable : null;
+    },
+    closePr: async ({ ownerName, number, comment }) => {
+      await call('POST', `repos/${ownerName}/issues/${number}/comments`, { body: comment });
+      await call('PATCH', `repos/${ownerName}/pulls/${number}`, { state: 'closed' });
     },
     findPr: async (ownerName, branch) => {
       const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);
