@@ -25,6 +25,13 @@ const COLUMNS = [
 ];
 const SHA = /^[a-f0-9]{40}$/;
 
+/** The owner/name of the template a project follows: written as such, or as an object with its GitHub address. */
+export function templateOf(harness) {
+  const t = harness?.template;
+  if (typeof t === 'string') return t || null;
+  return /^https:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(t?.repo ?? '')?.[1] ?? null;
+}
+
 // The version in `.harness.json` and the newest audit date among docs/audits entries named YYYY-MM-DD…, none in the
 // future. `read(path)` answers a file's text or null; `list(dir)` its entry names ([] when absent).
 // F-033-T21: `changed(path)` answers the day a file last changed at the commit and `readAll(paths)` many files at once;
@@ -334,7 +341,7 @@ export async function healthOf({
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
-    template: text(harness?.template),
+    template: templateOf(harness),
     reviews: JSON.stringify(reviews),
   };
 }
