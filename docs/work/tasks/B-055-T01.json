@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-055-T01",
+  "parent": "B-055",
+  "title": "Keep the last good rows of a project that cannot be read, and read many pull requests as a list",
+  "goal": "Keep the last good rows of a project that cannot be read, and read many pull requests as a list",
+  "status": "implemented",
+  "acceptance": [
+    "Test: test/first-read.test.mjs, committed failing first",
+    "Seen on the live service: every project of .solution.json is back after its restart"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/clones.mjs",
+    "src/poller.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}
