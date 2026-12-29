@@ -1,7 +1,10 @@
 // F-067-T12: npm run audit:count prints the countable part of the cross-project audit, read-only, from GitHub's main of
-// every project. A project or a fact that cannot be read is "unknown", never clean. Needs a token (npm script sets it).
+// every project (the steps from the live index's clones). A project or a fact that cannot be read is "unknown", never clean. Needs a token (npm script sets it).
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { auditCount } from '../src/audit-count.mjs';
+import { filesAt } from '../src/clone-files.mjs';
 
 const API = 'https://api.github.com/repos';
 const get = (url, raw) =>
@@ -60,21 +63,24 @@ async function botsOf(base) {
   return data && data.filter((pr) => pr.user?.type === 'Bot').map(({ number, title }) => ({ number, title }));
 }
 
-async function tasksOf(base, paths) {
+/**
+ * Every step of a project at `commit`, from the live index's clone: one read, where GitHub would take a request a file.
+ * Null (unknown) when there is no clone or it has not fetched that commit yet.
+ */
+async function tasksOf(id, commit, paths) {
   const files = paths.filter((p) => /^docs\/work\/tasks\/[^/]+\.json$/.test(p));
   if (!files.length) return null;
-  const tasks = [];
-  for (let i = 0; i < files.length; i += 8) {
-    const batch = await Promise.all(
-      files.slice(i, i + 8).map((p) => tried(async () => JSON.parse(await (await ok(`${base}/contents/${p}?ref=main`, true)).text()))),
-    );
-    if (batch.includes(null)) return null;
-    tasks.push(...batch.map(({ id, status, dependsOn, externalMet }) => ({ id, status, dependsOn, externalMet })));
-  }
-  return tasks;
+  return tried(() => {
+    const read = filesAt(join(homedir(), '.coordinator-index', 'clones', `${id}.git`), commit, files);
+    if (read.size !== files.length) return null;
+    return [...read.values()].map((text) => {
+      const { id: step, status, dependsOn, externalMet } = JSON.parse(text);
+      return { id: step, status, dependsOn, externalMet };
+    });
+  });
 }
 
-async function readProject({ repository }) {
+async function readProject({ id, repository }) {
   const base = `${API}/${repository}`;
   const tree = await tried(() => json(`${base}/git/trees/main?recursive=1`));
   if (!tree || tree.truncated) return null;
@@ -87,7 +93,7 @@ async function readProject({ repository }) {
   return {
     harness: harnessText ? ((await tried(async () => JSON.parse(harnessText).version)) ?? null) : null,
     pkgs: pkgs.filter(Boolean),
-    tasks: await tasksOf(base, paths),
+    tasks: await tasksOf(id, tree.sha, paths),
     settings: await settingsOf(base, paths),
     runs: await runsOf(base),
     bots: await botsOf(base),

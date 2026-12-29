@@ -26,7 +26,7 @@ test('a prerequisite that is done in another project and not recorded is listed'
         {
           id: 'F-001-T01',
           status: 'planned',
-          dependsOn: ['ui:F-002-T01', 'ui:F-002-T02', 'ui:F-002-T03'],
+          dependsOn: ['ui:F-002-T01', 'ui:F-002-T02', 'ui:F-002-T03', 'ui:F-002-T04', 'ui:F-002-T05'],
           externalMet: ['ui:F-002-T02'],
         },
       ],
@@ -37,11 +37,17 @@ test('a prerequisite that is done in another project and not recorded is listed'
         { id: 'F-002-T01', status: 'closed' },
         { id: 'F-002-T02', status: 'closed' },
         { id: 'F-002-T03', status: 'planned' },
+        // built, not yet checked by another: still to wait for, as the live index counts it
+        { id: 'F-002-T04', status: 'implemented' },
+        { id: 'F-002-T05', status: 'verified' },
       ],
     }),
   ];
   const { text, found } = auditCount({ manifest, projects });
-  assert.deepEqual(found.prerequisites, ['app:F-001-T01 waits on ui:F-002-T01, done and not recorded']);
+  assert.deepEqual(found.prerequisites, [
+    'app:F-001-T01 waits on ui:F-002-T01, done and not recorded',
+    'app:F-001-T01 waits on ui:F-002-T05, done and not recorded',
+  ]);
   assert.match(text, /app:F-001-T01 waits on ui:F-002-T01/);
   assert.doesNotMatch(text, /F-002-T02, done/);
 });

@@ -1,7 +1,8 @@
 // F-067-T12: the countable part of the cross-project audit, from what each project's main shows. Pure: tools/audit-count.mjs
 // reads GitHub and hands the facts over. A project or a fact that could not be read is null and prints "unknown", never
 // as clean. Decisions, contracts and false alarms stay by hand (docs/agents/cross-project-audit.md).
-const DONE = new Set(['closed', 'implemented', 'done']);
+import { DONE_STEPS as DONE } from './read-tools.mjs';
+
 const SETTINGS = {
   secretScanning: 'secret scanning',
   pushProtection: 'push protection',
