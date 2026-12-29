@@ -22,6 +22,7 @@ The project is **Coordinator**, the solution coordinator for the voidbrain proje
 - **A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`, checkout `path`, `ref`, `backlog`), describe its contracts in `docs/SOLUTION.md` and run `npm run check:solution`.
 - Here `node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset> --reason=<text>]` writes that manifest entry, refusing an invalid or duplicate name (F-046). <!-- project -->
 - **A cross-repository record**: a B-/F- record in `docs/work/records/` (written with `npm run new -- record`) with its links in the `components` list of `<ID>.json` (`["repo:ID", …]`, as in `F-006.json`); `npm run check:solution` then checks each link exists.
+- Before any UI change (templates, styles, user-facing text) read the style guide with `npm run new -- style-guide`: it prints [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md) with the component entries kept one per file in `docs/style-guide/entries/`; its voice, tokens, type and spacing; `var(--…)` tokens, never a new literal colour. A new token or shared component updates it in the same change.
 - **A UI component or view** (the live index's screen): first search 🧱 Bricks, the solution's shared UI library, and this project's own parts (the style guide's UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
 
 ### Checks before you finish
@@ -34,9 +35,9 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 - Asks first: material changes to an adopted upfront feature plan (BACKLOG-RULES, "Optional upfront feature plans"); a decision or check a record marks 🧑; repository settings (branch protection, required checks, secrets) and dismissing a code-scanning alert; rewriting published history or force-pushing; deleting what it did not create (except, by the sweep alone, an old, unused leftover on its fixed list and a clean, pushed, idle, unused, merged worktree, never the primary or a detached one other than a finished coding job's: [parallel work](docs/agents/parallel-work.md), "Free the lane's disk"); a harness change it cannot place as project or template ("Changing a harness file").
 - Before it ends a session or removes a worktree, it stops every process it started there (tests, watchers, servers, landers such as `merge-when-green`): one left running holds the folder, the ports and the machine.
 - Never: merge with a failing or pending check, or bypass the branch protection. A project narrows this list with a project line.
-- Never, from this repository: edit, push to or open PRs on a component repository or the template, or change a component checkout (reads only). <!-- project -->
 - Optional push guard: `node tools/guard.mjs install` makes git refuse a push to `main`, a force-push and an archive rewrite, citing these rules (APPLY.md, "Push guard"; a Claude Code adapter does so before a command runs and also refuses an agent briefed without `npm run new -- brief`, a PR updated from `main`, a merge outside the lander and a primary-checkout install). A refused operation the owner approves runs once with `HARNESS_GUARD_ALLOW=<rule>`; never set it without that approval.
 - Never remove a safeguard (an ownership, evidence, privacy or safety rule) because it is old or rarely triggered, and never rewrite governing rules unattended: consolidating rules keeps every requirement ([rule review](docs/agents/rule-review.md), "Periodic rule consolidation").
+- Never, from this repository: edit, push to or open PRs on a component repository or the template, or change a component checkout (reads only). <!-- project -->
 <!-- safety:end -->
 
 ```bash

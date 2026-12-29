@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "parent": "F-067",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-067-T04",
+  "title": "The daily closing finishes what it opens",
+  "goal": "The daily closing finishes what it opens",
+  "status": "planned",
+  "acceptance": [
+    "Acceptance: a failing test first; when its earlier pull request has a conflict, the closing makes it again from today's `main` with today's steps, or closes it when none is left; one that is green and older than a day is named in `project_health` and to the owner; after one run no closing pull request has a conflict.",
+    "Why: an open one blocks the next by design (`src/derived-closing.mjs`, `dailyBotPrs`), so one conflict stops the project's closing for good. Open: coordinator#518, nerv#2702, gauntlet-protocol#263, project-harness#723, FPVBuddy#178, Grover#233, openbando#376, hobo#156, bricks#730, Clay#83, Blueprints#120. All passed their checks. They name 45 steps: 23 were closed another way since, and 22 still wait (bricks 12; coordinator, gauntlet-protocol and project-harness 3 each; grover 1). The audit of 28 December left the conflicts to each project; seven projects with the same conflict have one cause, and it is here.",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 3
+  }
+}

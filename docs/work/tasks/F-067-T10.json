@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "parent": "F-067",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-067-T10",
+  "title": "`project_health` answers short, and in full only when asked",
+  "goal": "`project_health` answers short, and in full only when asked",
+  "status": "planned",
+  "acceptance": [
+    "Acceptance: a failing test first; without arguments the answer has one short row per project (version, what is overdue, what is not in order) and stays under 8,000 characters for twelve projects; `project` gives one project in full; old runs come only on request; NERV's Workshop, which reads the full answer, is moved in agreement with nerv before the default changes.",
+    "Why: about 32,000 tokens for each question about the state of the projects. The planned project keepers will ask it often.",
+    "Found by the review of 2026-12-29: docs/reviews/token/2026-12-29.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 3
+  }
+}

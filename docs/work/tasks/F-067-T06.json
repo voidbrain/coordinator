@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "parent": "F-067",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-067-T06",
+  "title": "A proposal ends as a step or as a recorded \"no\"",
+  "goal": "A proposal ends as a step or as a recorded \"no\"",
+  "status": "planned",
+  "acceptance": [
+    "Acceptance: each proposal of a cross-project audit or gap review has a line with a `repo:ID` or \"declined\" and its reason; a check fails the next report while an earlier one has a proposal without either; proposals 6, 7 and 11 of 21 December are its first three.",
+    "Why: 3 of 11 left no trace in eight days.",
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 2
+  }
+}

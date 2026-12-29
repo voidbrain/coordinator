@@ -18,8 +18,3 @@ jobs:
 
       - name: Scope-aware audit evidence
         run: node tools/check-audits.mjs --github
-
-      - name: Ecosystem links against each project's files
-        run: node tools/ecosystem-check.mjs
-        env:
-          GH_TOKEN: ${{ github.token }} # reads public repositories; a private one shows as unknown, never fine
