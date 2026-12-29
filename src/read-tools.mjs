@@ -569,7 +569,28 @@ const deepFreeze = (v) => {
   return v;
 };
 
-export function answer(db, name, args, now = new Date()) {
+// B-055-T02: a service that started from a commit older than main's code. `running` is { repo, commit }: the repository
+// the service runs from and the commit it started at; main is that repository's cached commit. Newer code is a commit
+// since then under src/ or tools/; the answer names both commits and when the oldest such commit was made.
+function serviceAge(c, db, running) {
+  const main = running && c.sources.find((s) => s.repo === running.repo)?.commit_sha;
+  const clone = join(dirname(db), 'clones', `${running?.repo}.git`);
+  if (!main || main === running.commit || !existsSync(clone)) return null;
+  let times;
+  try {
+    times = cloneGit(clone, ['log', '--format=%ct', `${running.commit}..${main}`, '--', 'src', 'tools'])
+      .toString()
+      .split('\n')
+      .filter(Boolean);
+  } catch {
+    return null; // a start commit the clone does not have: nothing is claimed
+  }
+  if (!times.length) return null;
+  const since = new Date(Number(times.at(-1)) * 1000).toISOString().slice(0, 19);
+  return { running: running.commit, main, since: `${since}Z` };
+}
+
+export function answer(db, name, args, now = new Date(), running = null) {
   const want = parse(name, args);
   const snapshot = existsSync(db) ? snapshotOf(db) : null;
   // B-030-T07: a new snapshot starts the clone reads afresh.
@@ -1016,6 +1037,7 @@ export function answer(db, name, args, now = new Date()) {
     return {
       ...head,
       projects,
+      service: serviceAge(c, db, running),
       latestBricks: bricks?.release_tag ?? null,
       solution: {
         repo: Array.isArray(stored) ? row.repo : null,

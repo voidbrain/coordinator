@@ -6,6 +6,7 @@
 // <data>/clones, updated with git fetch; GitHub's API is asked only for PRs, CI runs and PR state. F-034-T02: with a
 // write token in <data>/github-write-token (owner step F-034-T03), serve opens one derived-closing bot PR per
 // repository per day after a poll; without the file it opens none.
+import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -125,7 +126,17 @@ if (o.command === 'rebuild') {
         { token },
       ),
   });
-  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access, { reserve });
+  // B-055-T02: the commit this service started from, so project_health can say when main has moved on.
+  let running = null;
+  try {
+    running = {
+      repo: list[0].repo,
+      commit: execFileSync('git', ['-C', o.checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+    };
+  } catch (e) {
+    log(`start commit unknown: ${e.message}`);
+  }
+  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access, { reserve, running });
   mcp.on('error', (e) => {
     log(`MCP server: ${e.message}`);
     process.exit(1);
