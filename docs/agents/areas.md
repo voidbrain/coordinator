@@ -14,6 +14,11 @@ Detailed rules and lessons for each part of the project, kept out of AGENTS.md s
 - Gap review: the live index's `gap_review` tool (`src/gap-review.mjs`, the kinds the retired template page described), shown on 𖣂 NERV's Workshop Summary tab; procedure in [gap review](gap-review.md). A false positive becomes a B- record here.
 - Hours: each backlog's total line, else its open records' Remaining cells; Unknown otherwise, and the solution total then reads "at least". Runway: agent steps whose prerequisites are done or doable, across repositories; cycles and unknown prerequisites are blocks, never loops.
 
+- Hours (live index): it sums remaining agent and owner hours across all backlogs, the coordinator's included, labelled as each project's own estimates, and "at least" when a backlog cannot be read. Its agent runway counts agent steps doable before a block, across repositories (`repo:ID` prerequisites).
+- Views: order, runway, blocks, owner steps, project health, gap review, remaining hours and sources. The backlog ledger moved to live views in F-034-T05 (built views, Harness 13.0.0, B-027, before).
+- Order state: `work_graph` is shown on 𖣂 NERV's Workshop Order tab. Taking the first ready item and changing the order only on the owner's instruction are rules of the [solution profile](solution-profile.md), "Solution order". Ready relies on each component's ⏳/🧑 markup and record states, and an authored backlog without Depends on can show Ready too early.
+- Adding a component: `node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset> --reason=<text>]` writes the manifest entry and refuses an invalid or duplicate name (F-046).
+
 ## Cross-repository backlog
 
 - Files: `docs/work/records/`, `docs/work/tasks/`, `docs/SOLUTION.md`.

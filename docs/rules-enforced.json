@@ -24,17 +24,6 @@
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
-    "394f4c1c": {
-      "rule": "The live index sums remaining agent and owner hours across all backlogs, the coo",
-      "by": "open",
-      "step": "F-067-T03",
-      "note": "a screen test that no hours line holds a percent sign"
-    },
-    "ceec03bb": {
-      "rule": "The solution views are the live index's read tools, rendered by 𖣂 NERV's Worksh",
-      "by": "text",
-      "why": "says what was retired"
-    },
     "612b4775": {
       "rule": "[docs/solution-order.json](docs/solution-order.json) is the owner's order across",
       "by": "open",
@@ -47,21 +36,11 @@
       "step": "F-067-T03",
       "note": "solution.mjs check --remote in CI: an item whose note starts with \"pending:\" and whose record exists on main fails"
     },
-    "745d0a2f": {
-      "rule": "Taking the first ready item and changing the order only on the owner's instructi",
-      "by": "judgement",
-      "who": "the independent reviewer of the pull request"
-    },
     "543851e7": {
       "rule": "**A component**: add it to `.solution.json` (unique lowercase `id`, `owner/name`",
       "by": "open",
       "step": "F-067-T03",
       "note": "run npm run check:solution (with GITHUB_TOKEN) in ci.yml and let every problem fail"
-    },
-    "bc79a3c6": {
-      "rule": "Here `node tools/solution-add.mjs <owner/name> [--emoji=E] [--skip=<shared asset",
-      "by": "text",
-      "why": "describes a command; solution-add.test.mjs tests it"
     },
     "eabc18f2": {
       "rule": "**A cross-repository record**: a B-/F- record in `docs/work/records/` (written w",
@@ -124,6 +103,22 @@
       "by": "open",
       "step": "F-067-T03",
       "note": "as 54e75f06; merge the two rules"
+    },
+    "66f10619": {
+      "rule": "The solution views are the live index's read tools, rendered by 𖣂 NERV's Worksh",
+      "by": "open",
+      "step": "F-067-T03",
+      "note": "a screen test that no hours line holds a percent sign"
+    },
+    "ab45bc5f": {
+      "rule": "Here the live index gives each item's state (`work_graph`); read its record firs",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "f7ff0c4b": {
+      "rule": "Here `node tools/solution-add.mjs <owner/name>` writes that manifest entry (opti",
+      "by": "text",
+      "why": "describes a command; solution-add.test.mjs tests it"
     }
   },
   "without": {
