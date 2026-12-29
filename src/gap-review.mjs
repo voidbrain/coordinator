@@ -7,6 +7,9 @@ import { groupBy } from './work-graph.mjs';
 
 const NEED =
   /\b(?:wait|waits|waiting|request|requests|requested|need|needs|needed|depend|depends|dependency|requires|required|blocked|tracked|recorded in|from that repository)\b/i;
+const BLOCKS = /🧊|(?<![\w-])blocks:|voidbrain\/blocks/;
+// a sentence about the past ("Earlier: blocked on …") is history, not a need
+const PAST = /^\W*(?:earlier|formerly|previously|was|were|had|used to)\b/i;
 const OWNER_HUMAN = new Set(['Procedure', 'Decision', 'Both']);
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const plain = (text) =>
@@ -43,11 +46,16 @@ export function gapReview(c, graph, projects, done, texts) {
   const names = new Map(
     repos.map((s) => [
       s.repo,
-      new RegExp(
-        [...new Set([s.repo, s.owner_name?.split('/')[1]].filter(Boolean))]
-          .map((x) => (x.length > 3 ? `(?<![\\w-])${esc(x)}(?![\\w-])` : `\`${esc(x)}\`|(?<![\\w-])${esc(x)}:[BF]-\\d`))
-          .join('|'),
-      ),
+      // F-067-T08: "blocks" is also a verb: the project Blocks is only 🧊, `blocks:` or voidbrain/blocks
+      s.repo === 'blocks'
+        ? BLOCKS
+        : new RegExp(
+            [...new Set([s.repo, s.owner_name?.split('/')[1]].filter(Boolean))]
+              .map((x) =>
+                x.length > 3 ? `(?<![\\w-])${esc(x)}(?![\\w-])` : `\`${esc(x)}\`|(?<![\\w-])${esc(x)}:[BF]-\\d`,
+              )
+              .join('|'),
+          ),
     ]),
   );
   const prose = new Map([...texts.prose].map(([k, v]) => [k, plain(v)]));
@@ -57,7 +65,7 @@ export function gapReview(c, graph, projects, done, texts) {
       for (const b of repos.filter((x) => x.repo !== a.repo)) {
         const sentence = (prose.get(`${a.repo}:${r.id}`) ?? '')
           .split(/(?<=[.;])\s+|\n+|\s*\|\s*/)
-          .find((t) => names.get(b.repo).test(t) && NEED.test(t));
+          .find((t) => names.get(b.repo).test(t) && NEED.test(t) && !PAST.test(t.trim()));
         if (!sentence) continue;
         // a reference into B that resolves is its counterpart; so is any open record of B that names A
         const resolved = [
@@ -175,7 +183,7 @@ export function gapReview(c, graph, projects, done, texts) {
         proposal: `${p.repo}: a record "Reconcile to harness v${p.latestRelease}", done in a session of that repository`,
       });
   }
-  gaps.push(...sharedAssetGaps(texts.meta ?? new Map()));
+  gaps.push(...sharedAssetGaps(texts.meta ?? new Map(), c.steps, done));
   return gaps;
 }
 
@@ -185,7 +193,7 @@ export function gapReview(c, graph, projects, done, texts) {
 // reason is not a gap. Heuristics: a prompt to read the code, not proof.
 const UI = /^(@angular\/core|react|vue|svelte|lit)$/;
 const MCP = /^@modelcontextprotocol\/(server|sdk)$/;
-function sharedAssetGaps(meta) {
+function sharedAssetGaps(meta, steps, done) {
   const gaps = [];
   const [hub, manifest] = [...meta].find(([, m]) => Array.isArray(m['.solution.json']?.sharedAssets)) ?? [];
   if (!hub) return gaps;
@@ -231,6 +239,19 @@ function sharedAssetGaps(meta) {
           evidence: `${repo} depends on ${ui} but not on ${a.package}, and records no skip`,
           proposal: `${repo}: build its screens with ${a.package}, or ${skip}`,
         });
+      // installed, and no source file mentions it: named with the project's open step that names the library
+      if (a.kind === 'ui' && used.includes(a.package) && !m.imports?.includes(a.package)) {
+        const word = new RegExp(`${esc(a.id)}|${esc(a.package)}`, 'i');
+        const open = steps.find((s) => s.repo === repo && !done(`${s.repo}:${s.id}`) && word.test(s.title));
+        gaps.push({
+          kind: 'Shared UI library installed, not used',
+          where: repo,
+          evidence: `${repo} installs ${a.package} and no source file uses it; ${open ? `its open step is ${repo}:${open.id}` : 'no open step names it'}`,
+          proposal: open
+            ? `${repo}: ${open.id} builds its screens with ${a.package}`
+            : `${repo}: a step to build its screens with ${a.package}, or drop the package`,
+        });
+      }
       for (const d of a.kind === 'logic'
         ? used.filter((d) => ownPackages.has(d) && ownPackages.get(d) !== repo && !assetPackages.has(d))
         : [])
@@ -241,7 +262,7 @@ function sharedAssetGaps(meta) {
           proposal: `${a.component}: a package for what ${repo} imports from ${ownPackages.get(d)}, or ${skip}`,
         });
       const mcp = used.find((d) => MCP.test(d));
-      if (a.kind === 'evaluation' && mcp && !m['.harness.json']?.evaluations?.length)
+      if (a.kind === 'evaluation' && mcp && !m['.harness.json']?.evaluations?.length && !m.packs?.length)
         gaps.push({
           kind: 'Model-facing work without an evaluation case',
           where: repo,

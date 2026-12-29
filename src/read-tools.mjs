@@ -416,6 +416,44 @@ function withNotes(clone, commit, file, id, text) {
 // record's Markdown and its open steps' JSON. A repository without a clone or with an authored ledger is named in
 // notServed, never read as having no gaps; an unreadable one is already in the answer's unknown.
 const META = ['.solution.json', 'package.json', 'web/package.json', '.harness.json'];
+// F-067-T08: of the shared UI packages the manifest declares, those a project's source files mention (`imports` in its
+// meta); a project that installs one and mentions it nowhere is named by the gap review. `where(repo)` gives the
+// clone and the commit.
+function importsOf(meta, where) {
+  const assets = [...meta.values()].find((m) => Array.isArray(m['.solution.json']?.sharedAssets))?.['.solution.json']
+    .sharedAssets;
+  for (const a of (assets ?? []).filter((x) => x.kind === 'ui' && x.package)) {
+    for (const [repo, m] of meta) {
+      const installed = ['package.json', 'web/package.json'].some(
+        (f) => a.package in { ...m[f]?.dependencies, ...m[f]?.devDependencies },
+      );
+      if (!installed) continue;
+      const [clone, commit] = where(repo);
+      let used = false;
+      try {
+        used =
+          cloneGit(clone, [
+            'grep',
+            '-l',
+            '-F',
+            a.package,
+            commit,
+            '--',
+            '*.ts',
+            '*.js',
+            '*.mjs',
+            '*.html',
+            '*.css',
+            '*.scss',
+          ]).length > 0;
+      } catch {
+        // git grep exits 1 when nothing matches
+      }
+      (m.imports ??= []).push(...(used ? [a.package] : []));
+    }
+  }
+}
+
 function recordTexts(db, c) {
   const read = new Set(),
     prose = new Map(),
@@ -453,8 +491,17 @@ function recordTexts(db, c) {
         }),
       ),
     );
+    // F-067-T08: the packs of evaluation cases in evals/gauntlet/, by name
+    meta.get(s.repo).packs = cloneGit(clone, ['ls-tree', '--name-only', s.commit_sha, 'evals/gauntlet/'])
+      .toString('utf8')
+      .split('\n')
+      .filter((n) => n.endsWith('.json'));
     read.add(s.repo);
   }
+  importsOf(meta, (repo) => [
+    join(dirname(db), 'clones', `${repo}.git`),
+    c.sources.find((s) => s.repo === repo).commit_sha,
+  ]);
   return { read, prose, tasks, meta, notServed };
 }
 
