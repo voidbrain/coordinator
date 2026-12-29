@@ -34,5 +34,10 @@
   "areas": [
     "live-index-migration"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 543,
+      "note": "built"
+    }
+  ]
 }
