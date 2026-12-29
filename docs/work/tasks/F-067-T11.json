@@ -19,11 +19,12 @@
   "id": "F-067-T11",
   "title": "This project's own rules back under budget",
   "goal": "This project's own rules back under budget",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: the project's lines in `AGENTS.md` are shorter than today's 1,280 tokens; check 6 of `cross-project-audit.md` has its own page and both are under 2,000; each moved sentence is named in the PR; no safety line moves; `check:rules` passes.",
     "Why: project-harness:F-173-T20 trims the shared text. It should not have to guess at the lines only this project owns.",
-    "Found by the review of 2026-12-29: docs/reviews/token/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/token/2026-12-29.md",
+    "2026-12-29: done by the harness 17 change (PR #537, #538): check:rule-load is within its budgets and fails above them now. A queue's own change for this, PR #533, was closed as overtaken. Left: a check by someone other than the builder"
   ],
   "resources": [
     "src/**",
@@ -32,15 +33,19 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "prs": [
     {
       "pr": 537,
       "note": "built"
+    },
+    {
+      "pr": 540,
+      "note": "the queue's records joined"
     }
   ]
 }
