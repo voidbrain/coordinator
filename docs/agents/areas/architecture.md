@@ -4,7 +4,7 @@ Moved out of AGENTS.md, word for word, so a session starts with less to read. Re
 
 ## About the project
 
-It holds references, documentation and generated views, and one small read-only service, the live index (coordinator:F-024; owner decision 2026-11-26, "coordinator" owns it): `src/` and `service/`, Node 24 with `node:sqlite`, a cache rebuilt from git through `tools/backlog-index.mjs` that never writes a record.
+- It holds references, documentation and generated views, and one small read-only service, the live index (coordinator:F-024; owner decision 2026-11-26, "coordinator" owns it): `src/` and `service/`, Node 24 with `node:sqlite`, a cache rebuilt from git through `tools/backlog-index.mjs` that never writes a record.
 
 ## Commands
 

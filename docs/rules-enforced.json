@@ -3,6 +3,11 @@
   "open": 0,
   "note": "Survey of 2026-12-29 (F-067-T03): 13 rules were open. Solution rules (the order, \"pending:\", a component, a cross-repository record, references only) are refused by tools/solution-offline.mjs, which CI runs without `|| true`: only a component with no checkout is let through and named; whether a link's target exists in a component, and the rest of check --remote, need the network and stay in npm run check:solution. The screen's percent sign, a literal colour, a token written to a file, the lint and format scope and the ignored ledger each have a test. Not decided by a machine: that a new backlog reader brings a test (the reviewer). The deny-by-default tools/ui-own.mjs of the Harness is not copied here: only literal colours are refused (owner's question open: copy it?).",
   "rules": {
+    "53442927": {
+      "rule": "A component record closes on its own criteria; never hold it open for integratio",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
     "54e75f06": {
       "rule": "Components own their work. Records, statuses and history stay in each component'",
       "by": "check",
@@ -129,6 +134,71 @@
       "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
       "by": "judgement",
       "who": "the independent reviewer of the pull request; this project has no components a check could read"
+    },
+    "843d6ca5": {
+      "rule": "Files: `.solution.json` (manifest, with an `emoji` per repository and at the top",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "400ce74b": {
+      "rule": "Closed order items (B-001, B-058): an order item that closed in its repository (",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "ef59bb33": {
+      "rule": "Order format: the template's since F-004-T02 (`.solution.json` `order`; `N. repo",
+      "by": "check",
+      "check": "test/solution-offline.test.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "255fe82b": {
+      "rule": "Check: CI runs `node tools/solution.mjs check --offline` and fails only on its `",
+      "by": "check",
+      "check": "test/solution-offline.test.mjs",
+      "proof": "test/solution-offline.test.mjs"
+    },
+    "4f0d257b": {
+      "rule": "Cross-repository prerequisites: a step here that waits on a component step names",
+      "by": "text",
+      "why": "It explains how check:work, which the harness tests, reads a prerequisite in another repository"
+    },
+    "c17eaae2": {
+      "rule": "Retired (F-004-T05, 2026-11-25): the project's own overview (`tools/solution-ove",
+      "by": "text",
+      "why": "It says what is gone and where the reasons are"
+    },
+    "6bdbed01": {
+      "rule": "Retired (F-033-T06, 2026-12-05; owner 2026-12-03): `docs/SOLUTION-DASHBOARD.md`,",
+      "by": "text",
+      "why": "It says what is gone and where the reasons are"
+    },
+    "ed7ef400": {
+      "rule": "Gap review: the live index's `gap_review` tool (`src/gap-review.mjs`, the kinds ",
+      "by": "check",
+      "check": "test/gap-review.test.mjs",
+      "proof": "test/gap-review.test.mjs"
+    },
+    "e3f0e987": {
+      "rule": "Hours: each backlog's total line, else its open records' Remaining cells; Unknow",
+      "by": "check",
+      "check": "test/read-tools.test.mjs",
+      "proof": "test/read-tools.test.mjs"
+    },
+    "c61b072a": {
+      "rule": "Files: `docs/work/records/`, `docs/work/tasks/`, `docs/SOLUTION.md`.",
+      "by": "text",
+      "why": "It says where the code is"
+    },
+    "9d2299e4": {
+      "rule": "A record here owns a contract, a compatibility decision, an end-to-end acceptanc",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "defa381e": {
+      "rule": "It holds references, documentation and generated views, and one small read-only ",
+      "by": "check",
+      "check": "test/live-index.test.mjs",
+      "proof": "test/live-index.test.mjs"
     }
   },
   "without": {
