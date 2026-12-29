@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "16.0.1",
   "stacks": [
     "core",
     "solution"
@@ -92,7 +92,9 @@
     "tools/ci-commands.mjs": "core/tools/ci-commands.mjs",
     "tools/check-private.mjs": "core/tools/check-private.mjs",
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
-    "tools/harness-files.json": "core/tools/harness-files.json"
+    "tools/harness-files.json": "core/tools/harness-files.json",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs"
   },
   "forked": {},
   "freshness": {
@@ -354,5 +356,8 @@
       "reason": "It reads other projects over the network, so it runs each morning in ecosystem.yml and not on a pull request, where a change elsewhere would be no fault of this one",
       "step": "F-067-T03"
     }
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
   }
 }

@@ -124,6 +124,11 @@
       "by": "open",
       "step": "F-067-T03",
       "note": "as 54e75f06; merge the two rules"
+    },
+    "c63a033c": {
+      "rule": "Before any UI change (templates, styles, user-facing text) read the style guide ",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request; this project has no components a check could read"
     }
   },
   "without": {
