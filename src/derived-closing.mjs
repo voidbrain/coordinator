@@ -5,6 +5,7 @@
 // each task file is read again from main and left open when it changed. Writing needs the separate write token or
 // GitHub App of the owner step F-034-T03: `githubWriter({ token })` is the only place that uses it.
 import { DatabaseSync } from 'node:sqlite';
+import { prove, readable, unfinished } from './closing-proof.mjs';
 
 const AGENT_WORK = new Set(['code', 'docs', 'research']);
 // A validation or acceptance line that needs a person, a device or a look is not automated acceptance (review of
@@ -34,8 +35,12 @@ const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
 const plural = (n) => `${n} step${n === 1 ? '' : 's'}`;
 
-/** The steps the cache proposes closed: [{ repo, id, file, prs: [{ number, merged_at }] }], by repository and id. */
-export function closable(db) {
+/**
+ * The steps the cache proposes closed: [{ repo, id, file, prs: [{ number, merged_at }] }], by repository and id. B-056:
+ * `unread` takes in those with a merged PR whose CI the index never read, which the proof asks for, and gives each its
+ * record's priority.
+ */
+export function closable(db, { unread = false } = {}) {
   const d = new DatabaseSync(db, { readOnly: true });
   try {
     const steps = d
@@ -43,14 +48,19 @@ export function closable(db) {
       .all()
       .filter((s) => s.category === null || AGENT_WORK.has(s.category));
     const prs = d.prepare('SELECT number, state, merged_at, ci FROM prs WHERE repo = ? AND item = ? ORDER BY number');
+    const record = d.prepare(
+      'SELECT r.priority FROM steps s JOIN records r ON r.repo = s.repo AND r.id = s.parent WHERE s.repo = ? AND s.id = ?',
+    );
+    const green = (p) => p.state === 'merged' && (p.ci === 'success' || (unread && p.ci === null));
     return steps
       .map((s) => ({ ...s, rows: prs.all(s.repo, s.id) }))
-      .filter((s) => s.rows.length && s.rows.every((p) => p.state === 'merged' && p.ci === 'success'))
+      .filter((s) => s.rows.length && s.rows.every(green))
       .map((s) => ({
         repo: s.repo,
         id: s.id,
         file: s.file,
         prs: s.rows.map((p) => ({ number: p.number, merged_at: p.merged_at })),
+        ...(unread ? { priority: /P\d/.exec(record.get(s.repo, s.id)?.priority)?.[0] } : {}),
       }))
       .sort((a, b) => (a.repo === b.repo ? a.id.localeCompare(b.id) : a.repo.localeCompare(b.repo)));
   } finally {
@@ -101,8 +111,11 @@ export function recordMet(text, { id, met }) {
   return { content: JSON.stringify(data, null, 2) + '\n', added: add };
 }
 
-/** A task file's text closed: { content }, or { skip: reason } when the file on main does not allow it. */
-export function closeStep(text, { id, prs, day: today }) {
+/**
+ * A task file's text closed: { content }, or { skip: reason } when the file on main does not allow it. B-056: `proved`,
+ * the tests the proof found on main, takes the place of the look for words that need a person: the proof reads them.
+ */
+export function closeStep(text, { id, prs, day: today, proved }) {
   if (typeof text !== 'string') return { skip: 'no task file on main' };
   let data;
   try {
@@ -119,7 +132,8 @@ export function closeStep(text, { id, prs, day: today }) {
   if (named.length !== new Set(named).size || named.length !== judged.length || judged.some((n) => !named.includes(n)))
     return { skip: `its PRs on main (${named.map((n) => `#${n}`).join(', ') || 'none'}) differ from the merged ones` };
   const lines = [data.validation, data.acceptance].flatMap((l) => (Array.isArray(l) ? l : []));
-  if (lines.some((v) => typeof v !== 'string' || MANUAL.test(v))) return { skip: 'validation is not automated' };
+  if (lines.some((v) => typeof v !== 'string' || (!proved && MANUAL.test(v))))
+    return { skip: 'validation is not automated' };
   const note = lines
     .filter((v) => KEPT.test(v))
     .sort()
@@ -138,7 +152,7 @@ export function closeStep(text, { id, prs, day: today }) {
   if (lines.some((v) => LATER.test(v))) return { skip: 'its acceptance is a later measure' };
   if (lines.some((v) => LIVE.test(v))) return { skip: 'its acceptance is a live check' };
   if (lines.some((v) => EACH.test(v))) return { skip: 'its acceptance asks for a CI run of each kind' };
-  if (somethingLeft(lines)) return { skip: 'a note says that something is left to show or do' };
+  if (somethingLeft(lines.map(unfinished))) return { skip: 'a note says that something is left to show or do' };
   data.status = 'closed';
   if (data.effort && typeof data.effort === 'object') {
     if ('agentHours' in data.effort) data.effort.agentHours = 0;
@@ -147,7 +161,7 @@ export function closeStep(text, { id, prs, day: today }) {
   const merged = list(prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`));
   data.acceptance = [
     ...(Array.isArray(data.acceptance) ? data.acceptance : []),
-    `${today}, closed (derived closing, F-034-T02): ${merged}, on green CI; validation automated`,
+    `${today}, closed (derived closing, F-034-T02): ${merged}, on green CI; ${proved ? `${list(proved)} on main, green there at the merge` : 'validation automated'}`,
   ];
   return { content: JSON.stringify(data, null, 2) + '\n' };
 }
@@ -177,7 +191,7 @@ const what = (closed, recorded) =>
 // The PR body: what closes, what stays open and why, and that the bot never merges.
 function body(closed, open, today, recorded) {
   return [
-    `Derived step closing (coordinator F-034-T02), ${today}: each step below read implemented on main, is agent work with automated validation, and every PR it names merged on green CI.`,
+    `Derived step closing (coordinator F-034-T02), ${today}: each step below read implemented on main, is agent work on a P2 or lower record outside security, and names a test that is on main, that one of its PRs changed, and that was green on the PR and on main at the merge (B-056).`,
     '',
     ...closed.map((s) => `- ${s.id}: ${s.prs.map((p) => `#${p.number} merged ${day(p.merged_at)}`).join(', ')}`),
     ...(recorded.length
@@ -187,24 +201,70 @@ function body(closed, open, today, recorded) {
           ...recorded.map((r) => `- ${r.id}: ${r.met.join(', ')}`),
         ]
       : []),
-    ...(open.length ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open: ${s.skip}`)] : []),
+    ...(open.length
+      ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open${s.who ? ` for ${s.who}` : ''}: ${s.skip}`)]
+      : []),
     '',
     'Opened by the live index once a day for this repository; it never merges. Review and land it like any records PR.',
   ].join('\n');
 }
 
+/** The PR's title, body and commit message for what `derive` found. */
+const words = ({ closed, open, recorded }, today) => ({
+  title: `${what(closed, recorded).replace(/^./, (c) => c.toUpperCase())} (derived closing, ${today})`,
+  text: body(closed, open, today, recorded),
+  message: `records: ${what(closed, recorded)} (derived closing, ${today})`,
+});
+
+/**
+ * What one repository's main at `parent` allows: the steps closed and the ones that record a met prerequisite, each with
+ * its file's new text, and the steps left open with the reason and who checks them (B-056).
+ */
+async function derive({ ownerName, steps, waiting, github, proof, parent, day: today }) {
+  const closed = [];
+  const open = [];
+  const recorded = [];
+  let tree;
+  for (const step of steps) {
+    const text = await github.readFile(ownerName, step.file, parent);
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      // closeStep says what is wrong with the file
+    }
+    let out = data?.status === 'implemented' ? readable(data, step) : closeStep(text, { ...step, day: today });
+    if (out.tests) {
+      tree ??= await proof.tree(ownerName, parent);
+      out = await prove({ ownerName, prs: step.prs, tests: out.tests, tree, github: proof });
+    }
+    if (out.proved)
+      out = { who: 'an independent reader', ...closeStep(text, { ...step, day: today, proved: out.proved }) };
+    if (out.skip) open.push({ id: step.id, skip: out.skip, who: out.who });
+    else closed.push({ ...step, content: out.content });
+  }
+  // F-067-T07: a prerequisite closed in another repository is recorded in the same pull request.
+  for (const step of waiting) {
+    const out = recordMet(await github.readFile(ownerName, step.file, parent), step);
+    if (out.content) recorded.push({ id: step.id, file: step.file, met: out.added, content: out.content });
+  }
+  return { closed, open, recorded };
+}
+
 /**
  * Opens at most one bot PR per repository for `day`, on branch bot/close-steps-<day>. `github` is the injected client
- * ({ head, readFile, openBotPr, conflicts, closePr, findPr, openPr, pushFiles }; githubWriter below is the real one). Resolves to the PRs opened.
+ * ({ head, readFile, openBotPr, conflicts, closePr, findPr, openPr, pushFiles, describePr }; githubWriter below is the
+ * real one), `proof` the read-only one (closingReader in closing-proof.mjs). Resolves to the PRs opened.
  */
-export async function dailyBotPrs({ db, list: sources, github, day, log = () => {} }) {
-  const byRepo = Map.groupBy(closable(db), (s) => s.repo);
+export async function dailyBotPrs({ db, list: sources, github, proof, day, log = () => {} }) {
+  const byRepo = Map.groupBy(closable(db, { unread: true }), (s) => s.repo);
   const metByRepo = Map.groupBy(metExternal(db), (s) => s.repo);
   const opened = [];
   for (const s of sources) {
     const steps = byRepo.get(s.repo) ?? [];
     const waiting = metByRepo.get(s.repo) ?? [];
     const branch = `${BOT}${day}`;
+    const from = (parent) => derive({ ownerName: s.ownerName, steps, waiting, github, proof, parent, day });
     let pr;
     try {
       // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
@@ -218,9 +278,37 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
         log(`${s.repo}: closed bot PR #${earlier.number}, which had a conflict`);
       };
       if (earlier && !stuck) {
-        log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; none opened`);
-        // B-037: a second push that failed left its steps without the number; name it now.
         const parent = await github.head(s.ownerName, earlier.branch);
+        // B-056: what became closable since goes into the open one, which holds nothing back. Its branch is then today's
+        // main with everything it closes, joined to what it was, so nothing is forced and main's newer files stay.
+        const main = await github.head(s.ownerName, 'main');
+        const now = await from(main);
+        const there = async (path) => JSON.parse((await github.readFile(s.ownerName, path, parent)) ?? '{}');
+        const added = { closed: [], recorded: [] };
+        for (const c of now.closed) if ((await there(c.file)).status !== 'closed') added.closed.push(c);
+        for (const r of now.recorded) {
+          const have = (await there(r.file)).externalMet ?? [];
+          if (r.met.some((m) => !have.includes(m))) added.recorded.push(r);
+        }
+        if (added.closed.length || added.recorded.length) {
+          const { title, text, message } = words(now, day);
+          await github.pushFiles({
+            ownerName: s.ownerName,
+            branch: earlier.branch,
+            parent,
+            main,
+            message,
+            files: [
+              ...now.closed.map((c) => ({ path: c.file, content: namePr(c.content, earlier.number, day) })),
+              ...now.recorded.map((r) => ({ path: r.file, content: r.content })),
+            ],
+          });
+          await github.describePr({ ownerName: s.ownerName, number: earlier.number, title, body: text });
+          log(`${s.repo}: bot PR #${earlier.number} was still open; added: ${what(added.closed, added.recorded)}`);
+          continue;
+        }
+        log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; nothing to add to it`);
+        // B-037: a second push that failed left its steps without the number; name it now.
         const files = [];
         for (const step of steps) {
           const text = await github.readFile(s.ownerName, step.file, parent);
@@ -246,41 +334,25 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
       }
       if (await github.findPr(s.ownerName, branch)) continue;
       const parent = await github.head(s.ownerName, 'main');
-      const closed = [];
-      const open = [];
-      const files = [];
-      for (const step of steps) {
-        const out = closeStep(await github.readFile(s.ownerName, step.file, parent), { ...step, day });
-        if (out.skip) open.push({ id: step.id, skip: out.skip });
-        else {
-          closed.push(step);
-          files.push({ path: step.file, content: out.content });
-        }
-      }
-      // F-067-T07: a prerequisite closed in another repository is recorded in the same pull request.
-      const recorded = [];
-      const metFiles = [];
-      for (const step of waiting) {
-        const out = recordMet(await github.readFile(s.ownerName, step.file, parent), step);
-        if (out.content) {
-          recorded.push({ id: step.id, met: out.added });
-          metFiles.push({ path: step.file, content: out.content });
-        }
-      }
+      const today = await from(parent);
+      const { closed, open, recorded } = today;
       if (!closed.length && !recorded.length) {
-        log(`${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open: ${o.skip}`).join('; ')}`);
+        log(
+          `${s.repo}: no step to close: ${open.map((o) => `${o.id}: left open${o.who ? ` for ${o.who}` : ''}: ${o.skip}`).join('; ')}`,
+        );
         await drop('It has a conflict with main, and none of its steps is still to close. Closed by the live index.');
         continue;
       }
+      const { title, text, message } = words(today, day);
       pr = await github.openPr({
         ownerName: s.ownerName,
         parent,
         base: 'main',
         branch,
-        title: `${what(closed, recorded).replace(/^./, (c) => c.toUpperCase())} (derived closing, ${day})`,
-        body: body(closed, open, day, recorded),
-        message: `records: ${what(closed, recorded)} (derived closing, ${day})`,
-        files: [...files, ...metFiles],
+        title,
+        body: text,
+        message,
+        files: [...closed, ...recorded].map((f) => ({ path: f.file, content: f.content })),
       });
       // B-036: the PR number exists only now; naming it in each closed step lets check:pr-record pass on first CI.
       if (closed.length)
@@ -289,7 +361,7 @@ export async function dailyBotPrs({ db, list: sources, github, day, log = () => 
           branch,
           parent: pr.commit,
           message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
-          files: files.map((f) => ({ path: f.path, content: namePr(f.content, pr.number, day) })),
+          files: closed.map((c) => ({ path: c.file, content: namePr(c.content, pr.number, day) })),
         });
       log(
         `${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}` +
@@ -331,14 +403,21 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
     return response.json();
   };
   const path = (p) => p.split('/').map(encodeURIComponent).join('/');
-  // One commit of every file on the parent; resolves to its sha.
-  const commit = async (ownerName, parent, message, files) => {
-    const tree = (await call('GET', `repos/${ownerName}/git/commits/${parent}`)).tree.sha;
+  // One commit of every file on the parent; resolves to its sha. With `main`, the files stand on main's tree and the
+  // commit joins both (B-056).
+  const commit = async (ownerName, parent, message, files, main) => {
+    const tree = (await call('GET', `repos/${ownerName}/git/commits/${main ?? parent}`)).tree.sha;
     const next = await call('POST', `repos/${ownerName}/git/trees`, {
       base_tree: tree,
       tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })),
     });
-    return (await call('POST', `repos/${ownerName}/git/commits`, { message, tree: next.sha, parents: [parent] })).sha;
+    return (
+      await call('POST', `repos/${ownerName}/git/commits`, {
+        message,
+        tree: next.sha,
+        parents: [parent, ...(main ? [main] : [])],
+      })
+    ).sha;
   };
   return {
     head: async (ownerName, ref = 'main') => (await call('GET', `repos/${ownerName}/git/ref/heads/${ref}`)).object.sha,
@@ -368,6 +447,8 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
       await call('POST', `repos/${ownerName}/issues/${number}/comments`, { body: comment });
       await call('PATCH', `repos/${ownerName}/pulls/${number}`, { state: 'closed' });
     },
+    describePr: ({ ownerName, number, title, body: text }) =>
+      call('PATCH', `repos/${ownerName}/pulls/${number}`, { title, body: text }),
     findPr: async (ownerName, branch) => {
       const head = encodeURIComponent(`${ownerName.split('/')[0]}:${branch}`);
       const [pr] = await call('GET', `repos/${ownerName}/pulls?state=all&head=${head}&per_page=1`);
@@ -381,8 +462,8 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
     },
     // B-036: one more commit on `parent`, the commit the caller last saw on the bot branch (B-037: not a re-read
     // head); a moved branch fails the non-forced update rather than being overwritten.
-    pushFiles: async ({ ownerName, branch, parent, message, files }) => {
-      const sha = await commit(ownerName, parent, message, files);
+    pushFiles: async ({ ownerName, branch, parent, main, message, files }) => {
+      const sha = await commit(ownerName, parent, message, files, main);
       await call('PATCH', `repos/${ownerName}/git/refs/heads/${branch}`, { sha, force: false });
     },
   };

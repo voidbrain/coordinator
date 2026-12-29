@@ -373,15 +373,17 @@ async function optInsOf(harness, read) {
 async function sweepDebt({ harness, dir, names, readAll, merged, changed, today }) {
   const days = merged ? merged() : null;
   const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
-  const unknown = {
+  const unknown = (reason) => ({
     kind: 'backlog-freshness',
     trigger: 'event',
     last: null,
     next: null,
     state: 'unknown',
     evidence: null,
-  };
-  if (!days || !texts) return unknown;
+    reason,
+  });
+  if (!days) return unknown('the history of main could not be read');
+  if (!texts) return unknown('the step files could not be read');
   const steps = [],
     prs = new Set();
   let since = null;
@@ -390,7 +392,7 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
     try {
       s = JSON.parse(t ?? 'null');
     } catch {
-      return unknown;
+      return unknown(`${names[texts.indexOf(t)]} is not JSON`);
     }
     const named = Array.isArray(s?.prs) ? s.prs.map((p) => p?.pr) : [];
     if (s?.status !== 'implemented' || !named.length || !named.every((n) => days.has(n))) continue;
@@ -556,9 +558,11 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
     const runs = runsOf(await api('actions/runs?event=schedule&per_page=100'));
     if (!runs) out.push(unknown('scheduled-workflows'));
     else {
+      const failedAt = new Map();
       const workflows = scheduled.map(({ path, days }) => {
         const r = runs.find((r) => String(r.path ?? '').split('@')[0] === path && r.status === 'completed');
         const last = r ? day(r) : null;
+        if (r && FAILED.has(r.conclusion)) failedAt.set(path, r);
         const late = last && (Date.parse(today) - Date.parse(last)) / 86_400_000 > days + 1;
         return {
           path,
@@ -568,6 +572,22 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
           state: !last ? 'never run' : late || FAILED.has(r.conclusion) ? 'overdue' : 'fine',
         };
       });
+      // B-056: which jobs failed, and at which step, so that a notice can say why
+      for (const w of workflows) {
+        const r = failedAt.get(w.path);
+        if (!r) continue;
+        const jobs = (await api(`actions/runs/${r.id}/jobs?per_page=100`))?.jobs;
+        w.failed = {
+          run: r.html_url ?? null,
+          jobs: (Array.isArray(jobs) ? jobs : [])
+            .filter((j) => FAILED.has(j.conclusion))
+            .map((j) => ({
+              name: j.name,
+              conclusion: j.conclusion,
+              step: j.steps?.find((x) => FAILED.has(x.conclusion))?.name ?? null,
+            })),
+        };
+      }
       const states = workflows.map((w) => w.state);
       const dated = workflows
         .map((w) => w.last)
@@ -622,6 +642,25 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
         )
       : unknown('dependency-currency'),
   );
+  // B-056: the derived closing's own pull request while it waits to land; after a day somebody is told
+  const closing = (Array.isArray(open) ? open : [])
+    .filter((p) => p.head?.ref?.startsWith('bot/close-steps-') && p.head.repo?.id === p.base?.repo?.id)
+    .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))[0];
+  if (closing) {
+    const since = String(closing.created_at).slice(0, 10);
+    out.push(
+      entry(
+        'closing-pull-request',
+        since,
+        Date.parse(today) - Date.parse(since) > 86_400_000 ? 'overdue' : 'due',
+        closing.html_url ?? null,
+        {
+          number: closing.number,
+          since,
+        },
+      ),
+    );
+  }
   const closed = await api('pulls?state=closed&per_page=100');
   const branches = await api('branches?per_page=100');
   if (!Array.isArray(closed) || !Array.isArray(branches)) out.push(unknown('housekeeping'));
@@ -650,7 +689,11 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
 }
 
 const git = (cwd, ...args) =>
-  execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  execFileSync('git', ['-C', cwd, ...args], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 256 * 1024 * 1024, // B-056: a long history is over Node's 1 MB, and then read as unknown
+  });
 const missing = (fn) => {
   try {
     return fn();

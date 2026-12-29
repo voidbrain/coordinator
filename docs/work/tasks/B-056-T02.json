@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "B-056-T02",
+  "parent": "B-056",
+  "title": "project_health names the failed job of a scheduled run and a closing pull request that is still open",
+  "goal": "NERV can say in words what failed and what waits",
+  "status": "implemented",
+  "acceptance": [
+    "Test: test/github-health.test.mjs, committed failing first"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/health.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Built 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ]
+}
