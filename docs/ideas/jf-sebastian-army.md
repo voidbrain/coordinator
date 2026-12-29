@@ -363,10 +363,11 @@ Owner 2026-12-30 in chat: "create jf", asked with its place right after the rule
 not start with wrong one". The repository [voidbrain/jf-sebastian-army](https://github.com/voidbrain/jf-sebastian-army)
 exists (public, MIT). J0's condition, blueprints:F-006-T01, had been met before, and no step had carried it out.
 
-- **The robot is not chosen yet.** The evaluation called Printables #1533590 the simplest form, "a body, two wheel
-  joints, an IMU". An [article on that design](https://www.hackster.io/news/build-your-own-arduino-powered-self-balancing-robot-9701119f0c20)
-  describes legs with two joints each, driven by servos. The owner chooses between the plain two-wheeler and the one with
-  legs, from pictures; the robot's model and scenarios wait for it, the foundation does not.
+- **The first robot has legs.** The evaluation called Printables #1533590 the simplest form, "a body, two wheel joints,
+  an IMU". An [article on that design](https://www.hackster.io/news/build-your-own-arduino-powered-self-balancing-robot-9701119f0c20)
+  describes legs with two joints each, driven by servos. Shown a plain two-wheeler (A) and one with legs (B), the owner
+  chose: "b. skip a". So the model has six driven joints (hip, knee and wheel on each side), and phase 1 adds standing
+  up, crouching and keeping level over a bump to the three scenarios above.
 - **Its files are not copied:** the model's page names no licence. 🏗️ Blueprints draws our own.
 - **The camera pilot belongs here,** owner: "the drone / wing camera pilot like tainyai fits too". A drone or the wing
   that flies from its own video is trained in simulation first, in phase 3 ([what was read about it](solar-patrol-wing.md)).
