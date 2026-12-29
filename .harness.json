@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "16.0.1",
+  "version": "17.0.0",
   "stacks": [
     "core",
     "solution"
@@ -94,7 +94,10 @@
     "tools/rules-enforced.json": "core/tools/rules-enforced.json",
     "tools/harness-files.json": "core/tools/harness-files.json",
     "tools/check-unused.mjs": "core/tools/check-unused.mjs",
-    "tools/left-processes.mjs": "core/tools/left-processes.mjs"
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs"
   },
   "forked": {},
   "freshness": {
@@ -299,7 +302,8 @@
     "estimation": {
       "since": "2026-11-24"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": []
   },
   "workUsage": {
     "enabled": true,
