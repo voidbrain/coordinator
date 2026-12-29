@@ -343,19 +343,13 @@
     "maxLines": 600,
     "exclude": []
   },
-  "off": {
-    "coverage": {
-      "reason": "The coverage of the index has never been measured, so there is no floor to hold it to; the step measures it and switches the check on",
-      "step": "F-067-T03"
-    },
-    "check:solution": {
-      "reason": "With --remote it reads the main branch of every other project, so it runs in check:fast on the Mac; in CI only the offline part runs, and its findings do not fail the build yet: the step decides which of them must",
-      "step": "F-067-T03"
-    },
-    "check:ecosystem": {
-      "reason": "It reads other projects over the network, so it runs each morning in ecosystem.yml and not on a pull request, where a change elsewhere would be no fault of this one",
-      "step": "F-067-T03"
-    }
+  "coverage": {
+    "summary": "coverage/coverage-summary.json",
+    "folders": [
+      "src/"
+    ],
+    "drop": 2,
+    "enforce": true
   },
   "overlap": {
     "index": "~/.coordinator-index/index.sqlite"

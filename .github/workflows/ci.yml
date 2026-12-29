@@ -68,7 +68,10 @@ jobs:
         run: npm run format:check && npm run lint
       - name: Overview readers and gap review on the fixtures
         if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
-        run: npm test
+        run: npm run test:coverage
+      - name: Code coverage table, enforced
+        if: steps.plan.outputs.records_only != 'true' && steps.tree.outputs.tree_passed != 'true'
+        run: node tools/coverage-table.mjs --check --github
       # these read docs/work (two of them from the commit), so they run on every PR; a records-only PR skips the step
       # above (F-060)
       - name: Tests that read this repository's own records (always)
@@ -124,12 +127,9 @@ jobs:
         run: node tools/rule-load.mjs --check
       - name: A formatter check and a linter exist and run in CI
         run: node tools/check-tooling.mjs
-      - name: Solution order format (offline; component checkouts are absent here, so only order problems fail)
-        run: |
-          out=$(node tools/solution.mjs check --offline 2>&1) || true
-          printf '%s\n' "$out"
-          printf '%s\n' "$out" | grep -q '^Solution ' || { echo "::error::tools/solution.mjs check did not run"; exit 1; }
-          if printf '%s\n' "$out" | grep -q '^order:'; then echo "::error::docs/solution-order.json has problems (above)"; exit 1; fi
+      # component checkouts are absent here and are named as not read; every other finding fails (test/solution-offline.test.mjs)
+      - name: Solution manifest, order and links (offline)
+        run: npm run check:solution
 
       - name: Optional backlog dependency validation
         run: |
