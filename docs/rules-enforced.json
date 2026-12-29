@@ -9,18 +9,18 @@
       "check": "tools/solution-offline.mjs",
       "proof": "test/solution-offline.test.mjs"
     },
-    "56e70ac5": {
+    "8c009620": {
       "rule": "Components are listed in [.solution.json](.solution.json) (`nerv`, `gauntlet-pro",
       "by": "text",
       "why": "a map of files; its own list can go stale: nerv-mosaico is not in it"
     },
-    "0b61d441": {
+    "fd626e4f": {
       "rule": "[docs/BACKLOG.md](docs/BACKLOG.md) holds cross-repository work only: contracts, ",
       "by": "check",
       "check": "test/repo-scope.test.mjs",
       "proof": "test/repo-scope.test.mjs"
     },
-    "c273be6c": {
+    "2e33d906": {
       "rule": "The gap review proposes missing records and steps to the repositories that would",
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
@@ -36,7 +36,7 @@
       "by": "text",
       "why": "says what was retired"
     },
-    "612b4775": {
+    "f69f6eb9": {
       "rule": "[docs/solution-order.json](docs/solution-order.json) is the owner's order across",
       "by": "check",
       "check": "tools/solution-offline.mjs",
@@ -48,7 +48,7 @@
       "check": "tools/solution-offline.mjs",
       "proof": "test/solution-offline.test.mjs"
     },
-    "745d0a2f": {
+    "e85c4118": {
       "rule": "Taking the first ready item and changing the order only on the owner's instructi",
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
