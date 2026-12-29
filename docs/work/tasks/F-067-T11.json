@@ -37,5 +37,11 @@
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 1.5
-  }
+  },
+  "prs": [
+    {
+      "pr": 533,
+      "note": "opened by NERV from coding/f-067-t11-026b80b4"
+    }
+  ]
 }
