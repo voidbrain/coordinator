@@ -1,0 +1,62 @@
+{
+  "2026-12-29-cross-project.audit.json": {
+    "cross-2026-12-29-1": {
+      "by": "step",
+      "ref": "F-067-T04",
+      "date": "2026-12-29"
+    },
+    "cross-2026-12-29-2": {
+      "by": "step",
+      "ref": "F-067-T05",
+      "date": "2026-12-29"
+    },
+    "cross-2026-12-29-3": {
+      "by": "step",
+      "ref": "F-067-T06",
+      "date": "2026-12-29"
+    },
+    "cross-2026-12-29-4": {
+      "by": "fixed",
+      "ref": "blocks#23",
+      "date": "2026-12-29"
+    }
+  },
+  "2026-12-28-coordinator-full.audit.json": {
+    "unreadable-address-not-answered": {
+      "by": "fixed",
+      "ref": "#516",
+      "date": "2026-12-28"
+    },
+    "bot-pr-known-by-branch-name-alone": {
+      "by": "fixed",
+      "ref": "#516",
+      "date": "2026-12-28"
+    },
+    "step-hours-not-filled-by-the-service": {
+      "by": "fixed",
+      "ref": "#516",
+      "date": "2026-12-28"
+    },
+    "old-copies-removed-only-at-start": {
+      "by": "fixed",
+      "ref": "#517",
+      "date": "2026-12-28"
+    },
+    "finished-prs-and-branch-waiting": {
+      "by": "nothing",
+      "why": "#510 and #509 merged; only one stale bot branch remains",
+      "date": "2026-12-29",
+      "confirmed": "Claude Opus, reading after the Sonnet agent that proposed it"
+    },
+    "architecture-review-overdue": {
+      "by": "step",
+      "ref": "F-069-T01",
+      "date": "2026-12-29"
+    },
+    "records-over-budget-or-closable": {
+      "by": "step",
+      "ref": "F-067-T17",
+      "date": "2026-12-29"
+    }
+  }
+}
