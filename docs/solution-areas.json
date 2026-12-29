@@ -1,5 +1,7 @@
 {
   "items": [
+    { "ref": "project-harness:rules-enforced", "note": "owner 2026-12-29: \"so next to be built is today findings: all harness rules, on all projects, all checks, trim rules, enforcing\"; before new features" },
+    { "ref": "nerv:rules-enforced", "note": "owner 2026-12-29: roles, tokens, script before skill before agent; asked \"Shouldnt be the live index?\"" },
     { "ref": "project-harness:one-version", "note": "owner 2026-12-07: \"prioritize backlogs and code reordering\"; one version of each thing first" },
     { "ref": "coordinator:one-version" },
     { "ref": "bricks:one-version" },

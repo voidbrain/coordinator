@@ -110,6 +110,8 @@ jobs:
         run: node tools/maintenance.mjs check
       - name: Scope-aware audit evidence
         run: node tools/check-audits.mjs --github
+      - name: Source file sizes
+        run: npm run check:source-sizes
       - name: Safety rules in AGENTS, procedures on demand
         run: node tools/check-rules.mjs
       - name: Rule load budgets (warnings only)

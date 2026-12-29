@@ -37,6 +37,7 @@
     "nerv": "ops-security"
   },
   "areas": {
+    "nerv:rules-enforced": "index-planning",
     "coordinator:grover-alerts": "domain-hardware",
     "coordinator:security-baseline": "ops-security",
     "fpvbuddy:bricks-adoption": "ui-bricks",
