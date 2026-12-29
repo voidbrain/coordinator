@@ -1,7 +1,7 @@
 // F-024-T09: each repository's harness release and newest audit date, in a `health` table of the cache beside the
-// builder's own tables (the builder's schema has no column for them and is not edited here). Read at the commit the
-// builder recorded in `sources`, so the row and the backlog rows come from the same tree; the screen shows a row only
-// while its commit is the source's, and anything missing reads as unknown (null), never as current.
+// builder's own tables. Read at the commit the builder recorded in `sources`, so both come from the same tree; the
+// screen shows a row only while its commit is the source's, and anything missing reads as unknown (null).
+import { templateOf } from './template-name.mjs';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -334,7 +334,7 @@ export async function healthOf({
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
-    template: text(harness?.template),
+    template: templateOf(harness),
     reviews: JSON.stringify(reviews),
   };
 }
