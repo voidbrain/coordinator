@@ -43,6 +43,10 @@
     {
       "pr": 534,
       "note": "opened by NERV from coding/f-067-t12-d7677db9"
+    },
+    {
+      "pr": 539,
+      "note": "reviewed and landed together"
     }
   ]
 }
