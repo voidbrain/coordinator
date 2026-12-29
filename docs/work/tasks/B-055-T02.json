@@ -35,5 +35,10 @@
   "areas": [
     "live-index-migration"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 546,
+      "note": "opened by NERV from coding/b-055-t02-177d5ff8"
+    }
+  ]
 }
