@@ -138,6 +138,8 @@ jobs:
       # component checkouts are absent here and are named as not read; every other finding fails (test/solution-offline.test.mjs)
       - name: Solution manifest, order and links (offline)
         run: npm run check:solution
+      - name: Every proposal of a review ends as a step or a recorded no
+        run: npm run check:proposals
 
       - name: Optional backlog dependency validation
         run: |
