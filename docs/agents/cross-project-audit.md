@@ -7,9 +7,10 @@ Each component audits itself ([audit](audit.md)), and the gap review finds steps
 ## Run it
 
 1. Run the gap review first: [gap review](gap-review.md), "Run it".
-2. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
-3. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
-4. Record the run in its report, `docs/audits/<date>-cross-project.md`: the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
+2. Run `npm run audit:count` (read-only, needs `gh auth login` or `GH_TOKEN`). It counts what a command can count, from each project's `main`: prerequisites of another project that are done and not recorded (check 1), the Harness, Bricks, Blocks and Gauntlet versions behind the newest, the five settings of the security baseline (check 6), failed scheduled runs (check 6) and the bot's open pull requests. What it cannot read says "unknown": report that as not run, never as clean. Copy its output into the report. By hand stay only what it cannot count: decisions (check 2), contracts (check 3), duplication (check 4), audit cadence (check 5), backups and credentials (check 7), the other dormant checks of check 6, and the false alarms among its lines.
+3. Read every component listed in [.solution.json](../../.solution.json) on GitHub at its `ref` (`main`), not the local checkouts, which can be behind. Note each component's commit SHA: every finding cites the revision it was read at.
+4. Run the seven checks below against every component backlog, this repository's own backlog, [the domain map](../DOMAINS.md), [SOLUTION](../SOLUTION.md) and [the solution order](../solution-order.json); check 6 also reads each component's settings, test scripts and CI, and check 7 reads [BACKUPS](../BACKUPS.md) and [CREDENTIALS](../CREDENTIALS.md).
+5. Record the run in its report, `docs/audits/<date>-cross-project.md`: the date, the SHAs read, each check's result with an evidence link per finding, and "no findings" for a check that found none. A check you could not run is reported as not run, with the reason, never as clean.
 
 ## The seven checks
 
@@ -86,4 +87,4 @@ Never edit, push to or open a PR on a component repository from this repository 
 ## Limits
 
 - Checks 1 to 3 read text and can be wrong both ways: a reference can be written without a `repo:ID`, and a decision can be recorded only in a conversation. "No findings" does not prove the repositories agree.
-- Checks 1, 5 and 6 are done by hand until the solution tool reports them; the proposal to automate checks 1 and 5 went to 🦺 project-harness (`coordinator:F-017-T03`, [proposal](../proposals/cross-project-audit-checks.md)). No harness file is edited here.
+- `audit:count` (`coordinator:F-067-T12`) does the counting of checks 1 and 6 and the version comparison; check 5 is still by hand until the solution tool reports it. The proposal to automate checks 1 and 5 went to 🦺 project-harness (`coordinator:F-017-T03`, [proposal](../proposals/cross-project-audit-checks.md)). No harness file is edited here.
