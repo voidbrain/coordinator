@@ -6,9 +6,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { write } from '../tools/backlog-index.mjs';
-import { dailyBotPrs } from '../src/derived-closing.mjs';
 import { gapReview } from '../src/gap-review.mjs';
-import { step, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { step, dailyBotPrs, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 const source = (repo) => ({
   repo,

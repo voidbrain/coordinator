@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-053-T03",
+  "parent": "B-053",
+  "title": "The live index says when a step's hours were counted anew, and its hours before",
+  "goal": "A reader never takes a lower figure of hours left for finished work when only the way of counting changed",
+  "status": "implemented",
+  "acceptance": [
+    "work_graph nodes carry hoursRecount (on, before) when their hours come from closed steps like them: the first such day and the hours until then; null otherwise; test committed first",
+    "2026-12-30, implemented: test/first-hours.test.mjs committed failing first. Live after the next restart of the service, on the owner's word, together with B-053-T02"
+  ],
+  "dependsOn": [
+    "B-053-T02"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 551,
+      "note": "implemented"
+    }
+  ]
+}

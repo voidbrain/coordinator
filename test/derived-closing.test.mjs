@@ -4,8 +4,8 @@
 // day. GitHub is an injected fake client here (no token, no network, no real PR). Invented data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { closable, closeStep, dailyBotPrs, githubWriter, localDay } from '../src/derived-closing.mjs';
-import { cache, task, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
+import { closable, closeStep, githubWriter, localDay } from '../src/derived-closing.mjs';
+import { cache, task, dailyBotPrs, fakeGitHub, LIST } from './derived-closing-fixtures.mjs';
 
 test('proposes closed only implemented, automated steps whose every named PR merged on green CI', (t) => {
   const db = cache(t);
@@ -180,7 +180,7 @@ test('a repository whose PR for the day exists, or whose every step is left open
   const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-17', log: (l) => lines.push(l) });
   assert.deepEqual(out, []);
   assert.equal(gh.calls.opened.length, 0);
-  assert.ok(lines.some((l) => /beta: no step to close: B-002-T01: left open: validation is not automated/.test(l)));
+  assert.ok(lines.some((l) => /beta: no step to close: B-002-T01: left open for the owner: its text names/.test(l)));
 });
 
 test('one repository failing does not stop the others', async (t) => {
@@ -294,7 +294,7 @@ test('review of #435: a repository with an open bot PR from an earlier day gets 
     out.map((o) => o.repo),
     ['beta'],
   );
-  assert.ok(lines.includes('alpha: bot PR #98 (bot/close-steps-2026-12-15) is still open; none opened'));
+  assert.ok(lines.includes('alpha: bot PR #98 was still open; added: close 1 step on green merges'));
 });
 
 test('review of #435: the writer finds an open PR on any bot/close-steps- branch', async () => {
@@ -427,7 +427,7 @@ test('B-037: a later poll names its number in an open bot PR whose steps lack it
   gh.openBotPr = async (o) => (o === 'example/alpha' ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null);
   const closed = closeStep(task('F-001-T01'), { ...ARGS, day: '2026-12-15' }).content;
   gh.files.set('example/alpha:docs/work/tasks/F-001-T01.json', closed);
-  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02')); // left open by the bot: untouched
+  gh.files.set('example/alpha:docs/work/tasks/F-001-T02.json', task('F-001-T02', { validation: ['Owner check'] }));
   const pushed = [];
   gh.pushFiles = async (input) => pushed.push(input);
   const lines = [];

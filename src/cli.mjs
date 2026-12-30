@@ -12,9 +12,10 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
+import { closingReader, landedAs } from './closing-proof.mjs';
 import { dailyBotPrs, githubWriter, localDay } from './derived-closing.mjs';
 import { rebuild, removeStaleCopies, sources, sweepStaleCopies } from './live-index.mjs';
-import { noteFetch, syncClone } from './clones.mjs';
+import { clonePath, noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { indexToken, mcpServer } from './mcp.mjs';
 import { reservations, takenNames } from './reservations.mjs';
@@ -171,7 +172,24 @@ if (o.command === 'rebuild') {
       if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from local clones`);
       if (writer && closedOn !== localDay()) {
         closedOn = localDay();
-        await dailyBotPrs({ db, list, github: writer, day: closedOn, log });
+        await dailyBotPrs({
+          db,
+          list,
+          github: writer,
+          proof: closingReader({
+            token,
+            landed: (ownerName, sha) =>
+              landedAs(
+                clonePath(
+                  o.data,
+                  list.find((s) => s.ownerName === ownerName),
+                ),
+                sha,
+              ),
+          }),
+          day: closedOn,
+          log,
+        });
       }
     } catch (e) {
       try {
