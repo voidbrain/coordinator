@@ -4,7 +4,7 @@
   "parent": "B-033",
   "title": "Failing test, then remove .next copies of stopped rebuilds",
   "goal": "Failing test, then remove .next copies of stopped rebuilds",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release.",
     "2026-12-16, kept implemented (closing sweep): #431 merged on green CI, but the live check fails: leftover index.sqlite.*.next files are still in the live folder (the acceptance says it holds none a day after the release). Removed from bot PR #436, which was closed",
@@ -12,7 +12,8 @@
     "2026-12-21 10:45Z, kept implemented (closing sweep): live read after the service restart at 10:26:58Z: ~/.coordinator-index holds no .next file (the 2026-12-19 copy is gone). The acceptance is a live check, not automated: close at the next sweep if the folder still holds none a day on.",
     "2026-12-21 13:40Z, kept implemented (coordinator lane triage): ~/.coordinator-index holds two .next copies again, made at 11:13:41Z and 13:31:38Z, each a few seconds before a service restart (index.log: serve started 11:13:47Z and 13:31:42Z), so a restart that cuts a rebuild still leaves its copy; neither is a day old yet, so the day-old cleanup at start has not had its turn. Next: read the folder after the first service start past 2026-12-22 11:14Z; if the 11:13Z copy survives that start, reopen the step. Frequent restarts can keep a copy under a day old in the folder; whether the acceptance should then read \"none older than a day\" is for the step's next review.",
     "2026-12-22, kept implemented (closing sweep): live read at 10:00Z: ~/.coordinator-index holds five .next copies and one journal, made 2026-12-21 between 11:13Z and 14:36Z; none is a day old, and the service has run since 2026-12-21 17:15Z, so the cleanup at start has not had its turn. Missing: read the folder after the first service start past 2026-12-22 14:36Z; if one of these copies survives it, reopen the step.",
-    "2026-12-26, read on main: the step stays open. Left: The live folder still holds a copy older than a day: the service started 2026-12-24 18:19, when it was too young, and cleans only at a start."
+    "2026-12-26, read on main: the step stays open. Left: The live folder still holds a copy older than a day: the service started 2026-12-24 18:19, when it was too young, and cleans only at a start.",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/stale-copies.test.mjs. Read live on 2026-12-30: the copy of 2026-12-24 is gone, and the only .next file is of 2026-12-29 21:43, made by the restart of that minute, less than a day old. A restart can always leave one such copy, so the live line is read as \"none older than a day\", which is what B-033-T02 builds"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 1.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-15 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -68,6 +69,10 @@
     {
       "pr": 511,
       "note": "implemented"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ],
   "areas": [

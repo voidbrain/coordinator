@@ -12,6 +12,7 @@ import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
 import { gapReview } from './gap-review.mjs';
+import { serviceAge } from './service-age.mjs';
 import { cloneGit, filesAt, importsOf, keepFor } from './clone-files.mjs';
 
 import { solutionEvents } from './events.mjs';
@@ -153,7 +154,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; read at the commit the backlog rows come from, null when unknown or read from another commit. F-033-T35: harnessOptIns, each harness opt-in read from the project's .harness.json at the indexed commit (builtViews, jsonRecords, axePerRoute from tools/axe-routes.mjs among its harness files, entities from docs/entities.json, auditEnforced, coverageEnforced, pinnedCiActions, workOrder, estimates): on, off, or absent when the file does not name it; null for a cache from before it.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; service (B-055-T02): null when the running service has main's code, else running, main and since (when newer code reached main), or state unknown with its reason; read at the commit the backlog rows come from, null when unknown or read from another commit. F-033-T35: harnessOptIns, each harness opt-in read from the project's .harness.json at the indexed commit (builtViews, jsonRecords, axePerRoute from tools/axe-routes.mjs among its harness files, entities from docs/entities.json, auditEnforced, coverageEnforced, pinnedCiActions, workOrder, estimates): on, off, or absent when the file does not name it; null for a cache from before it.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -541,6 +542,12 @@ export function load(db) {
   }
 }
 
+// B-053-T02: the hours in the task file an archived step last held, as a step_hours row; the graph already parsed it.
+function archivedHours(task) {
+  const effort = task ? JSON.parse(task).effort : null;
+  return effort && { baseline_agent_hours: effort.baselineAgentHours, actual_agent_hours: effort.actualAgentHours };
+}
+
 // B-030-T05: the cache file's snapshot: its identity (a rebuild moves a new file over it) and its SQLite change
 // counter (header bytes 24-27, raised by every write transaction, as noteFetch's in-place write). Read from one open
 // file, before load(): a write that lands between them leaves the cached graph under a key no later read gives.
@@ -569,7 +576,7 @@ const deepFreeze = (v) => {
   return v;
 };
 
-export function answer(db, name, args, now = new Date()) {
+export function answer(db, name, args, now = new Date(), running = null) {
   const want = parse(name, args);
   const snapshot = existsSync(db) ? snapshotOf(db) : null;
   // B-030-T07: a new snapshot starts the clone reads afresh.
@@ -926,7 +933,14 @@ export function answer(db, name, args, now = new Date()) {
     const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     // F-033-T28: the day a step first read implemented and closed on the default branch (null when unknown or not yet).
     const days = new Map(c.stepDates.map((r) => [`${r.repo}:${r.id}`, r]));
+    // B-053-T02: what the step was first estimated at and what it really took (null when unknown).
+    const hours = new Map(c.stepHours.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
+      const h = hours.get(n.id) ?? archivedHours(days.get(n.id)?.task);
+      n.firstHours = h?.baseline_agent_hours ?? days.get(n.id)?.first_hours ?? null;
+      n.actualHours = h?.actual_agent_hours ?? n.actualHours;
+      n.hoursFrom = h?.hours_from ?? null;
+      n.hoursRecount = h?.recounted_on ? { on: h.recounted_on, before: h.hours_before } : null;
       n.implementedOn = days.get(n.id)?.implemented_on ?? null;
       n.closedOn = days.get(n.id)?.closed_on ?? null;
       const s = view.states.get(n.id);
@@ -1016,6 +1030,7 @@ export function answer(db, name, args, now = new Date()) {
     return {
       ...head,
       projects,
+      service: serviceAge(c, db, running),
       latestBricks: bricks?.release_tag ?? null,
       solution: {
         repo: Array.isArray(stored) ? row.repo : null,

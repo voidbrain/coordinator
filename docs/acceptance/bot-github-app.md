@@ -51,13 +51,14 @@ a new one.
 
 1. On the App's page, open **Install App** in the left column and press **Install** next to `voidbrain`.
 2. Choose **Only select repositories** and select every repository the live index reads. Today that is
-   twelve: `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`,
-   `openbando`, `hobo`, `bricks`, `Clay`, `Blueprints` and `blocks` (`voidbrain/coordinator` and the
+   thirteen: `coordinator`, `nerv`, `gauntlet-protocol`, `project-harness`, `FPVBuddy`, `Grover`,
+   `openbando`, `hobo`, `bricks`, `Clay`, `Blueprints`, `blocks` and
+   `jf-sebastian-army` (`voidbrain/coordinator` and the
    `repositories` of `.solution.json`). A repository added to `.solution.json` later is added here too
    (Settings → Applications → Installed GitHub Apps → `voidbrain-coordinator-bot` → Configure).
 3. Press **Install**.
 
-Expected: the page that opens lists the twelve repositories and the permissions "Read access to
+Expected: the page that opens lists the thirteen repositories and the permissions "Read access to
 metadata" and "Read and write access to code and pull requests". Its address ends in
 `/settings/installations/<number>`: that number is the installation ID.
 

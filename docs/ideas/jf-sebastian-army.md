@@ -356,3 +356,20 @@ Owner 2026-12-14 in chat (`coordinator:F-027-T03`): "Worlds as code ok" and "ok 
 One improvement, for real places: they come from 🏚️ OpenBando's 3D site models, the bando model or a point cloud rebuilt from flight video (openbando:F-053), imported as simulator worlds (a MuJoCo mesh, a Gazebo model), instead of heightmaps from photos or elevation data. OpenBando exports a site as a mesh with its scale, origin and axes: openbando:F-064 ([openbando#327](https://github.com/voidbrain/openbando/pull/327)), created in its own repository. The import into a world is 👺's, once its repository exists (J0). This answers the [owner note of 2026-12-13](#owner-note-2026-12-13-openbando-as-a-source) for the place models; replaying a flight log against the simulated drone stays open.
 
 The other ideas (the small robots, the solar wing, the water drone) are still the owner's to decide in `coordinator:F-027-T03`.
+
+## Started, 2026-12-30
+
+Owner 2026-12-30 in chat: "create jf", asked with its place right after the rules and roles work, and "got a pic? would
+not start with wrong one". The repository [voidbrain/jf-sebastian-army](https://github.com/voidbrain/jf-sebastian-army)
+exists (public, MIT). J0's condition, blueprints:F-006-T01, had been met before, and no step had carried it out.
+
+- **The first robot has legs.** The evaluation called Printables #1533590 the simplest form, "a body, two wheel joints,
+  an IMU". An [article on that design](https://www.hackster.io/news/build-your-own-arduino-powered-self-balancing-robot-9701119f0c20)
+  describes legs with two joints each, driven by servos. Shown a plain two-wheeler (A) and one with legs (B), the owner
+  chose: "b. skip a". So the model has six driven joints (hip, knee and wheel on each side), and phase 1 adds standing
+  up, crouching and keeping level over a bump to the three scenarios above.
+- **Its files are not copied:** the model's page names no licence. 🏗️ Blueprints draws our own.
+- **The camera pilot belongs here,** owner: "the drone / wing camera pilot like tainyai fits too". A drone or the wing
+  that flies from its own video is trained in simulation first, in phase 3 ([what was read about it](solar-patrol-wing.md)).
+
+Joined the solution the same day ([F-070](../work/records/F-070.md)); its own backlog holds the work from here on.
