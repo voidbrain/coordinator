@@ -118,11 +118,6 @@ jobs:
       - name: Safety rules in AGENTS, procedures on demand
         run: node tools/check-rules.mjs
 
-      - name: main and the published versions are protected
-        run: npm run check:switches
-        env:
-          GH_TOKEN: ${{ github.token }}
-
       - name: What a session reads stays small
         run: npm run check:rule-load
 
@@ -131,7 +126,7 @@ jobs:
 
       - name: No export or file that nothing uses
         run: npm run check:unused
-      - name: Rule load budgets (warnings only)
+      - name: Rule load budgets
         run: node tools/rule-load.mjs --check
       - name: A formatter check and a linter exist and run in CI
         run: node tools/check-tooling.mjs
@@ -166,3 +161,20 @@ jobs:
         env:
           HARNESS_HOME: ${{ runner.temp }}/project-harness
         run: node tools/check-freshness.mjs --github
+
+  # A job of its own, as in the harness (F-173-T32): it reads this repository's settings on GitHub, not the code, so every
+  # other check can be green before the owner has set them. Never `continue-on-error`: check:rules refuses it.
+  switches:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # project: the live index service needs Node 24 (coordinator:F-024-T02)
+
+      - name: The switches outside this repository that its rules rest on are on (F-173)
+        env:
+          GH_TOKEN: ${{ github.token }} # reads this repository's branch protection
+        run: npm run check:switches
