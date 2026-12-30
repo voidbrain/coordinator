@@ -4,11 +4,12 @@
   "parent": "B-054",
   "title": "The contract texts name the two writes and the right snapshot",
   "goal": "The contract texts name the two writes and the right snapshot",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "docs/SOLUTION.md, \"Live index contract\", lists reserve_id with its input and output, says which tool writes and where, and defines snapshot and updated as src/read-tools.mjs answers them",
     "The loop table in docs/SOLUTION.md and the live index lines of AGENTS.md name the daily closing PR, and the opening of \"Alert contract\" no longer says that nothing is implemented; no rule changes",
-    "2026-12-30, implemented: docs/SOLUTION.md was already right on every point; AGENTS.md names both writes. No test: it changes only documents. Nothing is left to check."
+    "2026-12-30, implemented: docs/SOLUTION.md was already right on every point; AGENTS.md names both writes. No test: it changes only documents. Nothing is left to check.",
+    "2026-12-30, read on main by a reader who did not build it, closed: docs/SOLUTION.md:199-221 lists reserve_id with input and output, says which tool writes, and defines snapshot and updated; AGENTS.md names both writes. No test: documents only"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "docs",
   "areas": [
@@ -45,6 +46,10 @@
     {
       "pr": 552,
       "note": "built"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

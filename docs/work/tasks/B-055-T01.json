@@ -4,10 +4,11 @@
   "parent": "B-055",
   "title": "Keep the last good rows of a project that cannot be read, and read many pull requests as a list",
   "goal": "Keep the last good rows of a project that cannot be read, and read many pull requests as a list",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Test: test/first-read.test.mjs, committed failing first",
-    "Seen on the live service: every project of .solution.json is back after its restart"
+    "Seen on the live service: every project of .solution.json is back after its restart",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/first-read.test.mjs:43 and :82, run by this reader on 2026-12-30 at 7793769b: green. Read live on 2026-12-30: the service, started 2026-12-29 21:43, answers for all 12 projects with no read error"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,9 +27,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h agent",
-    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-29",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "category": "code",
@@ -39,6 +40,10 @@
     {
       "pr": 542,
       "note": "built"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }
