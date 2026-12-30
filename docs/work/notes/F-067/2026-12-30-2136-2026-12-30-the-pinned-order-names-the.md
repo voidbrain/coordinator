@@ -1,0 +1,1 @@
+2026-12-30: the pinned order names the parts of the steps that were split, 284 entries in place of 139. The clean-up comes first and in the owner's order ("no" to putting features' foundations before it), then the foundations, then the rest. In front: the approval cards, and what keeps queues from standing still (nerv F-239-T09, F-185-T62, F-239-T10).
