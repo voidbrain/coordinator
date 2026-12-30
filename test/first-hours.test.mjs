@@ -1,0 +1,110 @@
+// B-053-T02: work_graph says what a step was first estimated at and what it really took. Closing a step sets its hours
+// left to 0, so a reader could hold no real hours against an estimate. Invented fixture repository, no network.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { write } from '../tools/backlog-index.mjs';
+import { bothParts } from './fixture-cache.mjs';
+import { addStepDates } from '../src/step-dates.mjs';
+import { addStepHours } from '../src/step-hours.mjs';
+
+const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
+const git = (dir, ...args) =>
+  execFileSync('git', ['-C', dir, '-c', 'user.name=F', '-c', 'user.email=f@example.invalid', ...args], {
+    encoding: 'utf8',
+    env,
+  }).trim();
+
+function world(t) {
+  const work = mkdtempSync(join(tmpdir(), 'first hours '));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const tasks = join(work, 'docs/work/tasks');
+  mkdirSync(tasks, { recursive: true });
+  git(work, 'init', '-q', '-b', 'main');
+  const put = (id, status, effort) =>
+    writeFileSync(
+      join(tasks, `${id}.json`),
+      JSON.stringify({ version: 1, id, parent: 'F-001', title: `Invented ${id}`, status, effort }, null, 2),
+    );
+  const commit = () => (git(work, 'add', '-A'), git(work, 'commit', '-qm', 'x'));
+  put('F-001-T01', 'planned', { agentHours: 2 });
+  put('F-001-T02', 'planned', { agentHours: 3 });
+  put('F-001-T03', 'planned', { agentHours: 4 });
+  put('F-001-T04', 'planned', { agentHours: 1 });
+  put('F-001-T05', 'planned', { ownerHours: 1 });
+  commit();
+  put('F-001-T01', 'planned', { agentHours: 1 });
+  commit();
+  put('F-001-T01', 'closed', { agentHours: 0, actualAgentHours: 0.25 });
+  put('F-001-T02', 'closed', { agentHours: 0, baselineAgentHours: 5 });
+  put('F-001-T04', 'planned', {
+    agentHours: 0.25,
+    baselineAgentHours: 1,
+    basis: 'Invented. New hours from closed steps 2026-12-30: 24 feature steps of this project, medium.',
+  });
+  put('F-001-T03', 'closed', { agentHours: 0, actualAgentHours: 0.5 });
+  commit();
+  rmSync(join(tasks, 'F-001-T03.json')); // archived
+  commit();
+  const db = join(work, 'index.sqlite');
+  const step = (id, status, agent_hours) => ({
+    repo: 'alpha',
+    id,
+    parent: 'F-001',
+    title: `Invented ${id}`,
+    status,
+    owner_kind: null,
+    agent_hours,
+    owner_hours: null,
+    file: `docs/work/tasks/${id}.json`,
+  });
+  write(
+    db,
+    'alpha',
+    {
+      repo: 'alpha',
+      owner_name: 'example/alpha',
+      ref: 'main',
+      commit_sha: git(work, 'rev-parse', 'HEAD'),
+      read_at: new Date().toISOString(),
+      layout: 'source-owned',
+    },
+    {
+      records: [],
+      steps: [
+        step('F-001-T01', 'closed', 0),
+        step('F-001-T02', 'closed', 0),
+        step('F-001-T04', 'planned', 0.25),
+        step('F-001-T05', 'planned', null),
+      ],
+      depends_on: [],
+      prs: [],
+      problems: [],
+    },
+  );
+  const node = () => {
+    const nodes = new Map(bothParts(db, {}, new Date()).nodes.map((n) => [n.stepId, n]));
+    return (id) => [nodes.get(id).firstHours, nodes.get(id).actualHours, nodes.get(id).hoursFrom];
+  };
+  return { work, db, node };
+}
+
+test('B-053-T02: a step carries its first estimate and its real hours, also once closed or archived', async (t) => {
+  const { work, db, node } = world(t);
+  await addStepDates(db, 'alpha', work);
+  await addStepHours(db, 'alpha', work);
+  const of = node();
+  assert.deepEqual(of('F-001-T01'), [2, 0.25, null], 'the first hours in its history, not the last ones');
+  assert.deepEqual(of('F-001-T02'), [5, null, null], 'the baseline it names itself comes first');
+  assert.deepEqual(of('F-001-T03'), [4, 0.5, null], 'archived');
+  assert.deepEqual(of('F-001-T04'), [1, null, 'samples'], 'its hours come from closed steps like it');
+  assert.deepEqual(of('F-001-T05'), [null, null, null], 'the owner’s own step has none');
+});
+
+test('B-053-T02: a cache built before this says null, never a guess', (t) => {
+  const { node } = world(t);
+  assert.deepEqual(node()('F-001-T04'), [null, null, null]);
+});
