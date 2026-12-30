@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-067-T18",
+  "parent": "F-067",
+  "title": "`nerv-mosaico` is listed with the other projects and follows the same rules",
+  "goal": "`nerv-mosaico` is listed with the other projects and follows the same rules",
+  "status": "planned",
+  "acceptance": [
+    "`.solution.json` names it, with its folder and backlog; docs/SOLUTION.md has its row. It is private: no page here shows its text, only its name and that it is private",
+    "It takes the Harness first, in its own repository; until it has a backlog in the shared form, the live index says so and does not fail",
+    "The five security settings that a private repository cannot have on this GitHub plan are written as not available, never as on",
+    "2026-12-30, the owner drops an old picture of all rules, because NERV's Rules section replaces it; that picture had `nerv-mosaico` too, and NERV does not know it. NERV reads each project from the live index's clones, so with this step it gets its line there. Done only when that line is seen, with its rules read; before the Harness is in, it is shown as not read, never as green and never left out. No page, log or fixture of a public repository holds a rule of it"
+  ],
+  "dependsOn": [
+    "F-067-T09"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1.5
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 560,
+      "note": "the owner's answers of 2026-12-30"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
