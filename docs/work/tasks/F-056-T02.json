@@ -2,15 +2,15 @@
   "version": 1,
   "id": "F-056-T02",
   "parent": "F-056",
-  "title": "Spike on the device: flash esp-claw, receive telemetry over UDP and ESP-NOW with BLE to an iPhone, read the GPS, measure the battery, report",
-  "goal": "The real device's limits are known before any firmware is planned",
+  "title": "Measure on the Mosaico what is still unknown: the radio beside Bluetooth, the GPS module, the battery",
+  "goal": "The device's limits are known where the panel's plan still guesses",
   "status": "planned",
   "acceptance": [
-    "esp-claw flashed on the Mosaico from upstream (no fork) and its demo runs",
-    "A listener firmware receives the backpack's telemetry by both routes and shows a packet counter for each: Wi-Fi UDP on port 14550 (joined to the backpack's Wi-Fi), and ESP-NOW (with what it needs recorded: the binding-phrase-derived MAC as on a VRx backpack, and a channel that matches any joined network), each while BLE to an iPhone stays connected; the copy-paste steps for the owner's radio check (F-056-T03) are written in docs/ideas/mosaico.md",
+    "The telemetry over ESP-NOW is received while Bluetooth to an iPhone stays connected, with a packet count; the copy-paste steps for the owner's radio check (F-056-T03) are written in docs/ideas/mosaico.md. Wi-Fi UDP is tried only if ESP-NOW does not hold beside Bluetooth",
     "The GPS module on the expansion connector is read (NMEA over a UART, reusing the TinyGPSPlus reading of ~/Projects/ELRS/t3s3) and its fix is shown on the screen",
     "Battery life measured with the screen, Wi-Fi or BLE and the GPS on, and whether the radio's USB port or a small power bank powers it",
-    "Whether USB can act as a HID or a video sink is noted; the report is in docs/ideas/mosaico.md"
+    "Whether USB can act as a HID or a video sink is noted; the report is in docs/ideas/mosaico.md",
+    "2026-12-30, reworded: flashing esp-claw and its demo are overtaken by the Idea of our own (F-056-T07), which already receives the telemetry over ESP-NOW. The GPS line counts only if the owner chooses a module (F-056-T01)"
   ],
   "dependsOn": [
     "F-056-T01",
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "6 h agent",
-    "basis": "Estimated 2026-12-15 at agent speed, once the device has arrived: flashing, a listener for two routes plus BLE, the GPS reading (ported from the T3-S3 sketches), a battery run and the report. Not a measurement.",
-    "reviewed": "2026-12-15",
-    "agentHours": 6
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-15 at agent speed, once the device has arrived: flashing, a listener for two routes plus BLE, the GPS reading (ported from the T3-S3 sketches), a battery run and the report. Not a measurement. Lowered 2026-12-30 from 6 h: the firmware and the ESP-NOW receiver exist.",
+    "reviewed": "2026-12-30",
+    "agentHours": 3
   },
   "category": "hardware",
   "prs": [
