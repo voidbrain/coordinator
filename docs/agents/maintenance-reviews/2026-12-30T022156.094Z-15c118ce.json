@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-30T02:21:56.094Z",
+  "inputs": {
+    "AGENTS.md": "710153209e8dda4dbed42f3cfe19a709953b05f7bd8c01afaee3c87c52c232e3"
+  },
+  "measurements": {
+    "samples": 7,
+    "latestAt": "2026-12-30T02:21:55.687Z",
+    "operations": {
+      "adoption": {
+        "samples": 1,
+        "durationMs": {
+          "observed": 1,
+          "missing": 0,
+          "median": 540668
+        },
+        "conflicts": {
+          "observed": 1,
+          "missing": 0,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 1,
+          "missing": 0,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 1,
+          "missing": 0,
+          "median": 0
+        }
+      },
+      "reconciliation": {
+        "samples": 6,
+        "durationMs": {
+          "observed": 6,
+          "missing": 0,
+          "median": 284290.5
+        },
+        "conflicts": {
+          "observed": 2,
+          "missing": 4,
+          "median": 0
+        },
+        "unnecessaryPrompts": {
+          "observed": 2,
+          "missing": 4,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 4,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "B-054-T01: the project line says what the live index writes, read against src/reservations.mjs and src/derived-closing.mjs; no rule added, changed or removed; the reading limits hold"
+    }
+  ]
+}
