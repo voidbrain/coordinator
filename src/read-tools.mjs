@@ -939,6 +939,7 @@ export function answer(db, name, args, now = new Date()) {
       n.firstHours = h?.baseline_agent_hours ?? days.get(n.id)?.first_hours ?? null;
       n.actualHours = h?.actual_agent_hours ?? n.actualHours;
       n.hoursFrom = h?.hours_from ?? null;
+      n.hoursRecount = h?.recounted_on ? { on: h.recounted_on, before: h.hours_before } : null;
       n.implementedOn = days.get(n.id)?.implemented_on ?? null;
       n.closedOn = days.get(n.id)?.closed_on ?? null;
       const s = view.states.get(n.id);
