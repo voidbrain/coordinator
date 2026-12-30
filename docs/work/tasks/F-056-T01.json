@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "🧑 The owner chooses where the firmware lives (a new repository, or inside 🚁 FPVBuddy or 𖣂 NERV), which use comes first (compass or companion), and which GPS module goes on the Mosaico and how it attaches to the expansion connector; the answer and its date are recorded on F-056 and in docs/ideas/mosaico.md",
-    "2026-12-15 ~22:00, owner in chat: \"wait it arrived\": the choice (firmware home, first use, GPS module) waits until the Mosaico device arrives; nothing else changes"
+    "2026-12-15 ~22:00, owner in chat: \"wait it arrived\": the choice (firmware home, first use, GPS module) waits until the Mosaico device arrives; nothing else changes",
+    "2026-12-30, two of the three are answered: the first use is NERV's status (\"yes, plan the mosaico as a nerv status panel\", 2026-12-24), and it has a repository of its own (question 23 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md, \"groups 1 and 2 ok\"). Left: the GPS module. docs/ideas/mosaico.md calls it optional, in no words of the owner; so this step stays open for that one"
   ],
   "dependsOn": [],
   "resources": [
@@ -45,6 +46,10 @@
     {
       "pr": 497,
       "note": "recorded"
+    },
+    {
+      "pr": 560,
+      "note": "the owner's answers of 2026-12-30"
     }
   ],
   "areas": [
