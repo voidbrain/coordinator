@@ -2,6 +2,8 @@
 // from its task file at the cached commit in one `git cat-file --batch` (tools/backlog-index.mjs is a copied harness
 // file and keeps no hours but the remaining ones). Kept in a `step_hours` table, rebuilt per repository on every
 // refresh; a failed read is a problem row, never a throw.
+// B-053-T02: `hours_from` is `samples` when the hours come from closed steps like it, which NERV's estimator says in
+// the basis (nerv:F-258-T10).
 import { spawn } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -46,6 +48,7 @@ function blobs(buffer) {
   return found;
 }
 
+const FROM_SAMPLES = /New hours from closed steps \d{4}-\d{2}-\d{2}: /;
 const hours = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 export async function addStepHours(db, repo, dir) {
@@ -54,6 +57,8 @@ export async function addStepHours(db, repo, dir) {
     d.exec(
       'CREATE TABLE IF NOT EXISTS step_hours (repo, id, baseline_agent_hours, actual_agent_hours, PRIMARY KEY (repo, id))',
     );
+    const columns = d.prepare('PRAGMA table_info(step_hours)').all();
+    if (!columns.some((c) => c.name === 'hours_from')) d.exec('ALTER TABLE step_hours ADD COLUMN hours_from');
     d.prepare('DELETE FROM step_hours WHERE repo = ?').run(repo);
     const sha = d.prepare('SELECT commit_sha FROM sources WHERE repo = ?').get(repo)?.commit_sha;
     const steps = d.prepare('SELECT id, file FROM steps WHERE repo = ? AND file IS NOT NULL').all(repo);
@@ -75,7 +80,7 @@ export async function addStepHours(db, repo, dir) {
       return;
     }
     const put = d.prepare(
-      'INSERT INTO step_hours (repo, id, baseline_agent_hours, actual_agent_hours) VALUES (?, ?, ?, ?)',
+      'INSERT INTO step_hours (repo, id, baseline_agent_hours, actual_agent_hours, hours_from) VALUES (?, ?, ?, ?, ?)',
     );
     steps.forEach((s, i) => {
       let effort;
@@ -84,7 +89,8 @@ export async function addStepHours(db, repo, dir) {
       } catch {
         effort = null; // check:work reports a task file that is not JSON
       }
-      put.run(repo, s.id, hours(effort?.baselineAgentHours), hours(effort?.actualAgentHours));
+      const from = FROM_SAMPLES.test(effort?.basis ?? '') ? 'samples' : null;
+      put.run(repo, s.id, hours(effort?.baselineAgentHours), hours(effort?.actualAgentHours), from);
     });
   } finally {
     d.close();

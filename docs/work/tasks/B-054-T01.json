@@ -4,10 +4,11 @@
   "parent": "B-054",
   "title": "The contract texts name the two writes and the right snapshot",
   "goal": "The contract texts name the two writes and the right snapshot",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "docs/SOLUTION.md, \"Live index contract\", lists reserve_id with its input and output, says which tool writes and where, and defines snapshot and updated as src/read-tools.mjs answers them",
-    "The loop table in docs/SOLUTION.md and the live index lines of AGENTS.md name the daily closing PR, and the opening of \"Alert contract\" no longer says that nothing is implemented; no rule changes"
+    "The loop table in docs/SOLUTION.md and the live index lines of AGENTS.md name the daily closing PR, and the opening of \"Alert contract\" no longer says that nothing is implemented; no rule changes",
+    "2026-12-30, implemented: docs/SOLUTION.md was already right on every point; AGENTS.md names both writes. No test: it changes only documents. Nothing is left to check."
   ],
   "dependsOn": [],
   "resources": [
@@ -40,6 +41,10 @@
     {
       "pr": 524,
       "note": "partly: docs/SOLUTION.md; the live index line of AGENTS.md is left"
+    },
+    {
+      "pr": 552,
+      "note": "built"
     }
   ]
 }
