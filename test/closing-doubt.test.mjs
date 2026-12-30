@@ -106,3 +106,10 @@ test('a step’s evidence is read like its acceptance', () => {
   assert.ok(read(said(`Test: ${TEST}`)).tests);
   assert.ok(read(said('The second half is unmet')).claims.includes('The second half is unmet'));
 });
+
+test('the harness’s test files, tools/test-….mjs, are test files here too', () => {
+  const file = 'tools/test-table.mjs';
+  const acceptance = [`An empty row is dropped. Test: ${file}`];
+  const got = readable(JSON.parse(task('F-001-T01', { acceptance })), { priority: 'P2', record: 'An invented record' });
+  assert.deepEqual(got, { tests: [file], claims: ['An empty row is dropped'] });
+});
