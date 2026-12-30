@@ -541,6 +541,12 @@ export function load(db) {
   }
 }
 
+// B-053-T02: the hours in the task file an archived step last held, as a step_hours row; the graph already parsed it.
+function archivedHours(task) {
+  const effort = task ? JSON.parse(task).effort : null;
+  return effort && { baseline_agent_hours: effort.baselineAgentHours, actual_agent_hours: effort.actualAgentHours };
+}
+
 // B-030-T05: the cache file's snapshot: its identity (a rebuild moves a new file over it) and its SQLite change
 // counter (header bytes 24-27, raised by every write transaction, as noteFetch's in-place write). Read from one open
 // file, before load(): a write that lands between them leaves the cached graph under a key no later read gives.
@@ -926,7 +932,14 @@ export function answer(db, name, args, now = new Date()) {
     const view = ownerView(buildWorkGraph(c, { today: localDay(now) }), localDay(now));
     // F-033-T28: the day a step first read implemented and closed on the default branch (null when unknown or not yet).
     const days = new Map(c.stepDates.map((r) => [`${r.repo}:${r.id}`, r]));
+    // B-053-T02: what the step was first estimated at and what it really took (null when unknown).
+    const hours = new Map(c.stepHours.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
+      const h = hours.get(n.id) ?? archivedHours(days.get(n.id)?.task);
+      n.firstHours = h?.baseline_agent_hours ?? days.get(n.id)?.first_hours ?? null;
+      n.actualHours = h?.actual_agent_hours ?? n.actualHours;
+      n.hoursFrom = h?.hours_from ?? null;
+      n.hoursRecount = h?.recounted_on ? { on: h.recounted_on, before: h.hours_before } : null;
       n.implementedOn = days.get(n.id)?.implemented_on ?? null;
       n.closedOn = days.get(n.id)?.closed_on ?? null;
       const s = view.states.get(n.id);

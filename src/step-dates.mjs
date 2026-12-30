@@ -5,6 +5,7 @@
 // a problem row, never a throw.
 // F-033-T29: a step whose task file left the folder keeps, in `task`, the JSON that file last held (so a done node can
 // still name it).
+// B-053-T02: the first agent hours each step was planned with, `first_hours`: closing sets the hours left to 0.
 import { execFile } from 'node:child_process';
 import { dirname, basename } from 'node:path';
 import { promisify } from 'node:util';
@@ -18,12 +19,13 @@ export async function addStepDates(db, repo, dir) {
   const d = new DatabaseSync(db);
   try {
     d.exec('CREATE TABLE IF NOT EXISTS step_dates (repo, id, implemented_on, closed_on, PRIMARY KEY (repo, id))');
-    // A cache from before F-033-T29 lacks the task column, one from before F-043-T04 the last close day.
+    // A cache from before F-033-T29 lacks the task column, one from before F-043-T04 the last close day,
+    // one from before B-053-T02 the first hours.
     const columns = d
       .prepare('PRAGMA table_info(step_dates)')
       .all()
       .map((c) => c.name);
-    for (const column of ['task', 'last_closed_on'])
+    for (const column of ['task', 'last_closed_on', 'first_hours'])
       if (!columns.includes(column)) d.exec(`ALTER TABLE step_dates ADD COLUMN ${column}`);
     d.prepare('DELETE FROM step_dates WHERE repo = ?').run(repo);
     const sha = d.prepare('SELECT commit_sha FROM sources WHERE repo = ?').get(repo)?.commit_sha;
@@ -70,6 +72,7 @@ export async function addStepDates(db, repo, dir) {
       id = null,
       gone = null;
     const tasks = new Map();
+    const firstHours = new Map();
     const of = (step) => {
       if (!dates.has(step)) dates.set(step, { implementedOn: null, closedOn: null, lastClosedOn: null });
       return dates.get(step);
@@ -91,6 +94,8 @@ export async function addStepDates(db, repo, dir) {
         s.lastClosedOn ??= day; // the archive move of a closed step is not a new close
         gone = [];
       } else {
+        const hours = Number(/^\+ {4}"agentHours": ([\d.]+)/.exec(line)?.[1] ?? 0);
+        if (hours > 0 && id && !firstHours.has(id)) firstHours.set(id, hours);
         const status = /^\+ {2}"status": "([^"]+)"/.exec(line)?.[1];
         if (!status || !id) continue;
         const s = of(id);
@@ -103,10 +108,20 @@ export async function addStepDates(db, repo, dir) {
     }
     if (gone) tasks.set(id, gone.join('\n'));
     const put = d.prepare(
-      'INSERT INTO step_dates (repo, id, implemented_on, closed_on, task, last_closed_on) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT INTO step_dates (repo, id, implemented_on, closed_on, task, last_closed_on, first_hours) VALUES (?, ?, ?, ?, ?, ?, ?)',
     );
+    // A step still planned has hours and no days.
+    for (const step of firstHours.keys()) of(step);
     for (const [step, s] of dates)
-      put.run(repo, step, s.implementedOn, s.closedOn, tasks.get(step) ?? null, s.lastClosedOn);
+      put.run(
+        repo,
+        step,
+        s.implementedOn,
+        s.closedOn,
+        tasks.get(step) ?? null,
+        s.lastClosedOn,
+        firstHours.get(step) ?? null,
+      );
     return dates;
   } finally {
     d.close();
