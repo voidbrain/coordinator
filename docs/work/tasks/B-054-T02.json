@@ -4,11 +4,12 @@
   "parent": "B-054",
   "title": "One stale repository shows in snapshot-age",
   "goal": "One stale repository shows in snapshot-age",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A test on an invented cache, one repository last fetched days ago and the others now, is committed first; if it shows that project_health's snapshot-age reads fine, a second commit makes the row overdue and name the repository; if not, the step closes with that evidence",
     "snapshot keeps its meaning (the newest time), so no consumer changes",
-    "2026-12-29, verified on main: 8ce075f committed the failing test first (one repository three days old), 2996cbd made snapshot-age go by the repository not fetched for longest and name the stale ones, in src/read-tools.mjs and test/owner-tools.test.mjs; snapshot still answers the newest time. Nothing is left to check."
+    "2026-12-29, verified on main: 8ce075f committed the failing test first (one repository three days old), 2996cbd made snapshot-age go by the repository not fetched for longest and name the stale ones, in src/read-tools.mjs and test/owner-tools.test.mjs; snapshot still answers the newest time. Nothing is left to check.",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/owner-tools.test.mjs:230, green in main run 52662833857 (7793769b)"
   ],
   "dependsOn": [],
   "resources": [
@@ -29,10 +30,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
   },
   "category": "code",
   "areas": [
@@ -46,6 +47,10 @@
     {
       "pr": 526,
       "note": "opened by NERV from coding/b-054-t02-a8811c11"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

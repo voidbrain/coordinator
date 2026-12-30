@@ -4,14 +4,16 @@
   "parent": "B-055",
   "title": "The template named by its address is read, so each project's latest harness release is known",
   "goal": "project_health names the latest release for every project",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Test: test/template-name.test.mjs, committed failing first (in test/health.test.mjs)",
-    "Found by the project keeper's first reading, 2026-12-29: latestRelease was missing for every project"
+    "Found by the project keeper's first reading, 2026-12-29: latestRelease was missing for every project",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/template-name.test.mjs:7, run by this reader on 2026-12-30 at 7793769b: green. The running service started five minutes before this was merged, so it shows the release after its next restart; the step does not ask for that"
   ],
   "dependsOn": [],
   "resources": [
-    "src/health.mjs", "src/template-name.mjs"
+    "src/health.mjs",
+    "src/template-name.mjs"
   ],
   "capabilities": [
     "bounded-edit"
@@ -25,9 +27,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 h agent",
-    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-29",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "category": "code",
@@ -38,6 +40,10 @@
     {
       "pr": 543,
       "note": "built"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }
