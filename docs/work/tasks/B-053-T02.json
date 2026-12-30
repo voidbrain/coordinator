@@ -35,5 +35,11 @@
   "category": "code",
   "areas": [
     "live-index-migration"
+  ],
+  "prs": [
+    {
+      "pr": 549,
+      "note": "implemented"
+    }
   ]
 }
