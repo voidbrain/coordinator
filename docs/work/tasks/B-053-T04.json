@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-053-T04",
+  "parent": "B-053",
+  "title": "Failing test first: a recorded first estimate of 0 never hides the real one in the history",
+  "goal": "The forecast learns only from real first estimates",
+  "status": "planned",
+  "acceptance": [
+    "work_graph's firstHours is the first agent hours above 0 in the git history when the recorded baseline is 0, and null when there is none: never 0",
+    "trend_stats counts a step whose recorded baseline is 0 the same way: with its real first hours, or as unestimated",
+    "Found by the independent review of #549: firstHours in src/read-tools.mjs takes a recorded 0 before the history. The steps this changes are counted before and after over all projects (at least 19 agent steps on 2026-12-30)"
+  ],
+  "dependsOn": [
+    "B-053-T02"
+  ],
+  "resources": [
+    "src/read-tools.mjs",
+    "src/step-dates.mjs",
+    "test/first-hours.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "live-index-migration"
+  ],
+  "prs": []
+}
