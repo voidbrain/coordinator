@@ -15,7 +15,7 @@
   ],
   "id": "F-059-T02",
   "parent": "F-059",
-  "title": "Owner: create and install the bot's GitHub App",
+  "title": "Owner: create the bot's own app on GitHub, 30 minutes, not urgent",
   "goal": "Owner: create and install the bot's GitHub App",
   "status": "planned",
   "acceptance": [
@@ -38,6 +38,10 @@
     {
       "pr": 560,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 566,
+      "note": "what is left for the owner"
     }
   ],
   "category": "owner-check",

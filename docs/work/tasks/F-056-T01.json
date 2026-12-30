@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-056-T01",
   "parent": "F-056",
-  "title": "Owner: choose where the Mosaico firmware lives, which use comes first and the GPS module",
+  "title": "Owner: one answer, 5 minutes: does the Mosaico get a GPS module, and which one?",
   "goal": "The owner has chosen the firmware home, the first use and the GPS module, so the spike and later records know where they go",
   "status": "planned",
   "acceptance": [
@@ -50,6 +50,10 @@
     {
       "pr": 560,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 566,
+      "note": "what is left for the owner"
     }
   ],
   "areas": [
