@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-057",
+  "kind": "bug",
+  "title": "The daily closing does not name its pull request in the steps where it only records a met prerequisite",
+  "priority": "P2",
+  "opened": "2026-12-30",
+  "reviewed": "2026-12-30"
+}
