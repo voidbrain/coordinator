@@ -44,7 +44,8 @@ test('a step a person must see, answer or use never closes, and the answer names
     '2026-12-22, implemented. Left: a look at the line on a screen',
   ])
     assert.equal(read(lines(line)).who, 'an independent reader', line);
-  assert.equal(readable(step({ ...lines(), ownerKind: 'decision' }), { priority: 'P3' }).who, 'the owner');
+  const asks = step({ ...lines(), effort: { agentHours: 0, ownerKind: 'decision' } });
+  assert.match(readable(asks, { priority: 'P3', record: 'An invented record' }).skip, /an owner decision/);
 });
 
 test('a P1 or a security step waits for an independent reader', () => {
@@ -70,7 +71,13 @@ test('a step with no named test stays open for a reader', () => {
   assert.equal(none.who, 'an independent reader');
 });
 
-const PR = { state: 'merged', ci: 'success', sha: 'a'.repeat(40), files: [TEST, 'src/x.mjs'] };
+const PR = {
+  title: 'An invented change',
+  state: 'merged',
+  ci: 'success',
+  sha: 'a'.repeat(40),
+  files: [TEST, 'src/x.mjs'],
+};
 const github = (over = {}) => ({
   pr: async () => ({ ...PR, ...over.pr }),
   mainCi: async () => over.main ?? 'success',
@@ -126,6 +133,7 @@ test('the reader asks GitHub for the merge, its files, its CI and main’s CI, a
   const answers = {
     'pulls/7': {
       state: 'closed',
+      title: 'Rows',
       merged_at: '2026-12-20T10:00:00Z',
       merge_commit_sha: sha,
       head: { sha: 'c'.repeat(40) },
@@ -149,7 +157,8 @@ test('the reader asks GitHub for the merge, its files, its CI and main’s CI, a
       },
     });
   const reader = fresh();
-  assert.deepEqual(await reader.pr('example/alpha', 7), { state: 'merged', ci: 'success', sha, files: [TEST] });
+  const { title, ...pr } = await reader.pr('example/alpha', 7);
+  assert.deepEqual([title, pr], ['Rows', { state: 'merged', ci: 'success', sha, files: [TEST] }]);
   assert.equal(await reader.mainCi('example/alpha', sha), 'success');
   const run = (path, conclusion) => ({ path: `.github/workflows/${path}.yml`, status: 'completed', conclusion });
   const key = `actions/runs?head_sha=${sha}&event=push&branch=main&per_page=100`;

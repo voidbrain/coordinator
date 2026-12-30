@@ -170,6 +170,7 @@ export const fakeProof = ({ main = 'success', pr: answer = {} } = {}) => ({
     state: 'merged',
     ci: 'success',
     sha: 'e'.repeat(40),
+    title: 'An invented change',
     files: ['test/invented.test.mjs'],
     ...answer,
   }),
