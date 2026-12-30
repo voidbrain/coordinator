@@ -470,7 +470,7 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
 // run), reruns among the newest 20 runs (flaky-test evidence), each scheduled workflow's newest run against its cron,
 // and open code-scanning and Dependabot alerts (counts only; 100 means 100 or more). A refused or unreachable answer
 // reads unknown, never fine. `read` and `list` read the workflow files at the indexed commit.
-export async function githubActivities({ ownerName, branch, read, list, token, fetch, today }) {
+export async function githubActivities({ ownerName, branch, read, list, token, fetch, today, clean }) {
   const api = async (path) => {
     try {
       const response = await fetch(`https://api.github.com/repos/${ownerName}/${path}`, {
@@ -611,7 +611,7 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
         )
       : unknown('dependency-currency'),
   );
-  const closing = closingPull(open, today);
+  const closing = await closingPull(open, today, api, clean);
   if (closing) out.push(entry('closing-pull-request', closing.since, closing.state, closing.url, closing.more));
   const closed = await api('pulls?state=closed&per_page=100');
   const branches = await api('branches?per_page=100');

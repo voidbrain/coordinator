@@ -13,9 +13,10 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
 import { closingReader, landedAs } from './closing-proof.mjs';
+import { cleanUpdate } from './closing-branch.mjs';
 import { dailyBotPrs, githubWriter, localDay } from './derived-closing.mjs';
 import { rebuild, removeStaleCopies, sources, sweepStaleCopies } from './live-index.mjs';
-import { clonePath, noteFetch, syncClone } from './clones.mjs';
+import { clonePath, gitEnv, noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { indexToken, mcpServer } from './mcp.mjs';
 import { reservations, takenNames } from './reservations.mjs';
@@ -146,9 +147,17 @@ if (o.command === 'rebuild') {
     ),
   );
   // F-034-T02: the write token is separate from the read-only one and optional; without it nothing is written.
+  const cloneOf = (ownerName) =>
+    clonePath(
+      o.data,
+      list.find((s) => s.ownerName === ownerName),
+    );
   let writer = null;
   try {
-    writer = githubWriter({ token: readToken(join(o.data, 'github-write-token')) });
+    writer = githubWriter({
+      token: readToken(join(o.data, 'github-write-token')),
+      clean: (ownerName, c) => cleanUpdate(cloneOf(ownerName), gitEnv(o.data, token))(c),
+    });
   } catch (e) {
     log(`derived closing off: ${e.message}`);
   }
@@ -178,14 +187,7 @@ if (o.command === 'rebuild') {
           github: writer,
           proof: closingReader({
             token,
-            landed: (ownerName, sha) =>
-              landedAs(
-                clonePath(
-                  o.data,
-                  list.find((s) => s.ownerName === ownerName),
-                ),
-                sha,
-              ),
+            landed: (ownerName, sha) => landedAs(cloneOf(ownerName), sha),
           }),
           day: closedOn,
           log,

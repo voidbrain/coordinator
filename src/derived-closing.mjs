@@ -5,6 +5,7 @@
 // each task file is read again from main and left open when it changed. Writing needs the separate write token or
 // GitHub App of the owner step F-034-T03: `githubWriter({ token })` is the only place that uses it.
 import { DatabaseSync } from 'node:sqlite';
+import { branchChanges, leftAlone, MADE_BY } from './closing-branch.mjs';
 import { prove, readable } from './closing-proof.mjs';
 
 const AGENT_WORK = new Set(['code', 'docs', 'research']);
@@ -31,8 +32,6 @@ const somethingLeft = (lines) =>
   }, 0) > 0;
 const KEPT = /^(\d{4}-\d{2}-\d{2})(?:, | \(closing sweep #\d+\): )kept implemented\b/;
 const BOT = 'bot/close-steps-';
-// The last line of every commit the bot makes: how it knows its own again (the token may be a person's).
-const MADE_BY = 'Made-by: derived closing (F-034-T02)';
 const day = (iso) => String(iso ?? '').slice(0, 10);
 const list = (words) => new Intl.ListFormat('en', { type: 'conjunction' }).format(words);
 const plural = (n) => `${n} step${n === 1 ? '' : 's'}`;
@@ -289,10 +288,7 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
       const parentOf = earlier && (await github.head(s.ownerName, earlier.branch));
       const there = earlier && (await github.onBranch(s.ownerName, parentOf));
       if (there?.others.length) {
-        const [{ sha, message }] = there.others;
-        log(
-          `${s.repo}: bot PR #${earlier.number} (${earlier.branch}) holds a commit the bot did not make (${sha.slice(0, 7)} "${message.split('\n')[0]}"); left alone`,
-        );
+        log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}): ${leftAlone(there.others)}; left alone`);
         continue;
       }
       const stuck = earlier && earlier.branch !== branch && (await github.conflicts(s.ownerName, earlier.number));
@@ -426,9 +422,10 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
 
 /**
  * The real client, with the write token of F-034-T03 (Contents and Pull requests: read and write on the selected
- * repositories). One commit of every file on the parent, a new branch, then the PR. It has no merge call.
+ * repositories). One commit of every file on the parent, a new branch, then the PR. It has no merge call. `clean(ownerName,
+ * commit)` tells a clean update from main (cleanUpdate in closing-branch.mjs).
  */
-export function githubWriter({ token, fetch = globalThis.fetch }) {
+export function githubWriter({ token, fetch = globalThis.fetch, clean = async () => false }) {
   const call = async (method, path, payload, { missing = false } = {}) => {
     const response = await fetch(`https://api.github.com/${path}`, {
       method,
@@ -468,15 +465,8 @@ export function githubWriter({ token, fetch = globalThis.fetch }) {
       return got ? Buffer.from(got.content, 'base64').toString('utf8') : null;
     },
     // What a branch at `sha` holds beside main: the files, and the commits that are not the bot's as it made them.
-    onBranch: async (ownerName, sha) => {
-      const got = await call('GET', `repos/${ownerName}/compare/main...${sha}`);
-      if (got.total_commits > got.commits.length || got.files.length >= 300) throw Error('too many changes to read');
-      const own = ({ commit: c }) => c.message.endsWith(`\n\n${MADE_BY}`) && c.author.date === c.committer.date;
-      return {
-        files: got.files.map((f) => f.filename),
-        others: got.commits.filter((c) => !own(c)).map((c) => ({ sha: c.sha, message: c.commit.message })),
-      };
-    },
+    onBranch: async (ownerName, sha) =>
+      branchChanges(await call('GET', `repos/${ownerName}/compare/main...${sha}`), (c) => clean(ownerName, c)),
     openBotPr: async (ownerName) => {
       // B-052: the head's repository is this one, compared by id (a repository keeps its id when it is renamed).
       const own = (p) => p.head?.ref?.startsWith(BOT) && p.head.repo && p.head.repo.id === p.base?.repo?.id;
