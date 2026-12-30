@@ -49,7 +49,7 @@ Each row is one kind of link in the picture, in its words. "Works today" was rea
 | Coordinator reads the project's to-do list | all 12 other projects | — |
 | Coordinator tells NERV what comes next | Coordinator to NERV (through the [live index](#live-index-contract)) | — |
 | NERV gives the project coding work, then collects the result | Coordinator; Harness; Bricks; Clay (no job has run there yet); Blocks (no job has run there yet); Gauntlet; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | J. F. Sebastian Army (not on the base yet) |
-| The project builds its screens with Bricks | NERV; Coordinator (only Bricks' styles, on the live index's own screen); Clay; Blueprints; FPVBuddy; Grover | Hobo (the package is installed, no page uses it yet; needs hobo:F-010-T02) |
+| The project builds its screens with Bricks | NERV; Coordinator (only Bricks' styles, on the live index's own screen); Clay; Blueprints; FPVBuddy; Grover | Hobo (the package is installed, no page uses it yet; needs hobo:F-010-T02); OpenBando (the package is installed, no page uses it yet; needs openbando:F-060-T02) |
 | The project uses shared logic from Blocks | NERV; Grover | — |
 | Gauntlet tests the AI in the project | NERV; Clay; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | — |
 | NERV or Blueprints asks the project for data or an action | NERV to Blueprints; NERV to FPVBuddy; NERV to Grover; Blueprints to FPVBuddy (spare parts, only when its `bom_check` tool is called, which NERV is not allowed to do yet) | NERV to Hobo (Hobo's tools are ready, but not connected to NERV: Hobo first gets a background service, then the base registers it) |
