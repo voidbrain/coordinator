@@ -38,5 +38,10 @@
   "areas": [
     "maintenance"
   ],
-  "prs": []
+  "prs": [
+    {
+      "pr": 555,
+      "note": "implements"
+    }
+  ]
 }
