@@ -19,7 +19,8 @@
   "goal": "Owner: create and install the bot's GitHub App",
   "status": "planned",
   "acceptance": [
-    "🧑 Owner follows the F-059-T01 page: creates the App, installs it on the repositories, stores its private key outside Git. Expected: the App shows as installed on every repository the bot writes to. Reply ok"
+    "🧑 Owner follows the F-059-T01 page: creates the App, installs it on the repositories, stores its private key outside Git. Expected: the App shows as installed on every repository the bot writes to. Reply ok",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts; its result is recorded here from that one answer. The steps themselves: docs/acceptance/bot-github-app.md"
   ],
   "dependsOn": [
     "F-059-T01"
@@ -35,7 +36,7 @@
   },
   "prs": [],
   "category": "owner-check",
-  "ownerLink": "docs/acceptance/bot-github-app.md",
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts",
   "areas": [
     "security-baseline"
   ]

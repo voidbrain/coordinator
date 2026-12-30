@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-067-T18",
+  "parent": "F-067",
+  "title": "`nerv-mosaico` is listed with the other projects and follows the same rules",
+  "goal": "`nerv-mosaico` is listed with the other projects and follows the same rules",
+  "status": "planned",
+  "acceptance": [
+    "`.solution.json` names it, with its folder and backlog; docs/SOLUTION.md has its row. It is private: no page here shows its text, only its name and that it is private",
+    "It takes the Harness first, in its own repository; until it has a backlog in the shared form, the live index says so and does not fail",
+    "The five security settings that a private repository cannot have on this GitHub plan are written as not available, never as on"
+  ],
+  "dependsOn": [
+    "F-067-T09"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1.5
+  },
+  "category": "docs",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

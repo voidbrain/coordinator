@@ -23,7 +23,8 @@
   "acceptance": [
     "Acceptance: in the two projects that wait, the owner turns on the settings that are left; the commands of the baseline then answer 204, `true` and `configured`; the first alerts are read. The answer can be given once for both.",
     "Why: owner decision of 2026-11-26 for every project. Both projects began later. Each reported it in its full audits of 20 December and of 27 or 28 December, as a proposal to the owner; no step holds it.",
-    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md"
+    "Found by the review of 2026-12-29: docs/audits/2026-12-29-cross-project.md",
+    "2026-12-30, the owner said yes in chat: \"groups 1 and 2 ok\" (question 22 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md). The two projects are Blueprints and Clay. Read that day: secret scanning and push protection are on in both; Dependabot alerts (404), Dependabot security updates (`false`) and CodeQL (`not-configured`) are off in both. The coordinator session sets these three, no other agent"
   ],
   "resources": [
     "src/**",
@@ -32,12 +33,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-29",
-    "agentHours": 0,
-    "ownerKind": "decision",
-    "ownerHours": 0.25
-  },
-  "ownerLink": "docs/SOLUTION.md#security-baseline"
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
+  }
 }
