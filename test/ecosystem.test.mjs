@@ -82,13 +82,7 @@ test("the solution's links: the picture's 57 links and four made since, 11 meani
   assert.equal(r.links.length, 61);
   assert.deepEqual(
     r.links.filter((l) => !l.works).map((l) => `${l.from} ${l.meaning} ${l.to}`),
-    [
-      'nerv codes jf-sebastian-army',
-      'bricks screens hobo',
-      'nerv asks hobo',
-      'grover warns nerv',
-      'clay draws nerv',
-    ],
+    ['nerv codes jf-sebastian-army', 'bricks screens hobo', 'nerv asks hobo', 'grover warns nerv', 'clay draws nerv'],
   );
   // every project has a link; 👺 J. F. Sebastian Army joined after the picture and has no card there yet
   assert.deepEqual(
