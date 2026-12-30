@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 const OWNER = 'the owner';
 const READER = 'an independent reader';
 
-const TEST_FILE = /(?:[\w@.-]+\/)*[\w@.-]+\.(?:test|spec|browser|e2e)\.[cm]?[jt]sx?\b/g;
+const TEST_FILE = /(?:[\w@.-]+\/)*(?:[\w@.-]+\.(?:test|spec|browser|e2e)|test-[\w@.-]+)\.[cm]?[jt]sx?\b/g;
 const FILES = String.raw`\x60?${TEST_FILE.source}\x60?(?:(?:, and |, | and )\x60?${TEST_FILE.source}\x60?)*`;
 // A line that only names the step's tests: "Tests: a.test.mjs and b.test.mjs, committed failing first", also dated.
 const NAMES = new RegExp(
