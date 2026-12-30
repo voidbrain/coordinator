@@ -36,7 +36,7 @@ npm run check:rule-load   # what every session reads stays small: a long recipe 
 # the other commands: docs/agents/areas/architecture.md, "Commands"
 ```
 
-- `check:solution` (and so `check:fast`) runs through `tools/with-gh-token.mjs`: it uses `GH_TOKEN`, else `GITHUB_TOKEN`, else `gh auth token`; with none it still runs and a failure says to run `gh auth login` or export `GH_TOKEN` (unauthenticated GitHub allows 60 requests an hour). <!-- project -->
+- `check:solution` (so `check:fast` too) finds its GitHub token through `tools/with-gh-token.mjs`; without one GitHub allows 60 requests an hour. <!-- project -->
 - A failing test is evidence until shown otherwise: change its expectation only when the requirement deliberately changed, and say which; otherwise fix the code.
 - A bug fix starts with a committed test that fails without the fix; the fix never edits that test to pass (BACKLOG-RULES, "A bug fix starts with a failing test").
 - Replacing a feature removes its state, helpers and tests too: no dead code.
@@ -108,5 +108,6 @@ Before changing an area, read its section in [docs/agents/areas.md](docs/agents/
 - A component's work is referenced, never recorded here. <!-- project -->
 - Keep a confirmed bug, a candidate fix, an unimplemented feature and a completed check distinct: a merge is not verification, a unit test is not a visual, pointer or device check, a green CI run proves only the checks it ran. Archives and audits are dated evidence, not current status.
 - Before proposing a new record or step, search the backlogs of the repositories concerned (record and task sources, or the coordinator's live index) and cite the existing ID instead of opening a duplicate; updating a named record needs no search.
+- NERV first: a decision, rule, document or plan is written in NERV, or in the one project it is about; an assistant's own notes only link to it.
 - A plan or promise given to the user (steps, a table to build, a later fix) becomes backlog records in the same change, and the reply names them. Nothing promised lives only in the conversation.
 - When a request reads two ways that change the result, name both and ask before working; when the choice is cheap to undo, state the assumption in the record and the PR and go on. Never pick silently.

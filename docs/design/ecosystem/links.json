@@ -58,6 +58,7 @@
     {"from":"bricks","to":"fpvbuddy","meaning":"screens","works":true},
     {"from":"bricks","to":"grover","meaning":"screens","works":true},
     {"from":"bricks","to":"hobo","meaning":"screens","works":false,"needs":"hobo:F-010-T02","installed":true,"note":"the package is installed, no page uses it yet"},
+    {"from":"bricks","to":"openbando","meaning":"screens","works":false,"needs":"openbando:F-060-T02","installed":true,"note":"the package is installed, no page uses it yet"},
     {"from":"blocks","to":"nerv","meaning":"logic","works":true},
     {"from":"blocks","to":"grover","meaning":"logic","works":true},
     {"from":"gauntlet-protocol","to":"nerv","meaning":"tests","works":true},

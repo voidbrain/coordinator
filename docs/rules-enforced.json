@@ -86,8 +86,8 @@
       "by": "judgement",
       "who": "the independent reviewer of the pull request"
     },
-    "83ae9511": {
-      "rule": "`check:solution` (and so `check:fast`) runs through `tools/with-gh-token.mjs`: i",
+    "4ffba03c": {
+      "rule": "`check:solution` (so `check:fast` too) finds its GitHub token through `tools/wit",
       "by": "check",
       "check": "test/with-gh-token.test.mjs",
       "proof": "test/with-gh-token.test.mjs"
