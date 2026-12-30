@@ -105,7 +105,7 @@ export const task = (id, extra = {}) =>
       parent: id.slice(0, 5),
       title: `Invented ${id}`,
       status: 'implemented',
-      acceptance: ['Invented acceptance: test/invented.test.mjs', '2026-12-14, implemented: invented evidence'],
+      acceptance: ['Invented acceptance: test/invented.test.mjs', '2026-12-14, implemented: test/invented.test.mjs'],
       validation: ['npm run check:fast', 'npm test', 'CI'],
       effort: { size: 'small', estimate: '1 h', agentHours: 1 },
       category: 'code',
@@ -116,6 +116,22 @@ export const task = (id, extra = {}) =>
     2,
   ) + '\n';
 
+// What main holds beside the task files: the test the steps name, and every step's record (its text and its title).
+const MAIN = {
+  'test/invented.test.mjs': [
+    "test('Invented acceptance', () => {});",
+    "test('An empty row is dropped', () => {});",
+    '',
+  ].join('\n'),
+};
+const onMain = (path) =>
+  MAIN[path] ??
+  (/^docs\/work\/records\/.*\.json$/.test(path)
+    ? JSON.stringify({ title: 'An invented record' })
+    : /^docs\/work\/records\/.*\.md$/.test(path)
+      ? '# An invented record\n\n## Issue\n\nThe invented table keeps empty rows.\n'
+      : null);
+
 export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {}) {
   const calls = { opened: [], read: [], pushed: [], closed: [], described: [] };
   const files = new Map();
@@ -125,7 +141,7 @@ export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {
     head: async (ownerName) => `${ownerName.length}`.padStart(40, 'c'),
     readFile: async (ownerName, path, sha) => {
       calls.read.push({ ownerName, path, sha });
-      return files.get(`${ownerName}:${path}`) ?? null;
+      return files.get(`${ownerName}:${path}`) ?? onMain(path);
     },
     findPr: async (ownerName, branch) =>
       existing.includes(`${ownerName}:${branch}`) ||
@@ -135,6 +151,8 @@ export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {
     openBotPr: async (ownerName) =>
       openBot.includes(ownerName) ? { number: 98, branch: 'bot/close-steps-2026-12-15' } : null,
     conflicts: async () => conflict,
+    // B-056: what an open closing branch holds beside main: the files it changes, and the commits the bot did not make.
+    onBranch: async () => ({ files: [], others: [] }),
     describePr: async (input) => calls.described.push(input),
     closePr: async (input) => calls.closed.push({ ...input, after: calls.opened.length }),
     openPr: async (input) => {
