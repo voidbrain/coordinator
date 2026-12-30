@@ -371,3 +371,5 @@ exists (public, MIT). J0's condition, blueprints:F-006-T01, had been met before,
 - **Its files are not copied:** the model's page names no licence. 🏗️ Blueprints draws our own.
 - **The camera pilot belongs here,** owner: "the drone / wing camera pilot like tainyai fits too". A drone or the wing
   that flies from its own video is trained in simulation first, in phase 3 ([what was read about it](solar-patrol-wing.md)).
+
+Joined the solution the same day ([F-070](../work/records/F-070.md)); its own backlog holds the work from here on.

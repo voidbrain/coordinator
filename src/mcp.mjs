@@ -43,7 +43,7 @@ const RESERVE = {
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 };
 
-async function handle(db, m, reserve) {
+async function handle(db, m, reserve, running) {
   const { method, params } = m;
   if (method === 'initialize')
     return {
@@ -65,7 +65,7 @@ async function handle(db, m, reserve) {
     if (!TOOLS.some((t) => t.name === params?.name))
       return { error: { code: -32602, message: `unknown tool ${params?.name}` } };
     try {
-      return { result: toolReply(answer(db, params.name, params.arguments ?? {})) };
+      return { result: toolReply(answer(db, params.name, params.arguments ?? {}, new Date(), running)) };
     } catch (e) {
       return { result: { content: [{ type: 'text', text: e.message }], isError: true } };
     }
@@ -105,7 +105,8 @@ const cookie = (req) =>
     ?.slice(COOKIE.length + 1) ?? null;
 
 // F-034-T01: `reserve`, when given, answers the reserve_id tool, behind the same token.
-export function mcpServer(db, screen, token, { reserve } = {}) {
+// B-055-T02: `running` ({ repo, commit }) is what the service started from, for project_health.
+export function mcpServer(db, screen, token, { reserve, running = null } = {}) {
   const expected = digest(token);
   const screenGet = (req, url) => url.pathname === '/' && req.method === 'GET';
   const sent = (req, url) => {
@@ -170,7 +171,7 @@ export function mcpServer(db, screen, token, { reserve } = {}) {
       if (!m || typeof m !== 'object' || Array.isArray(m) || m.jsonrpc !== '2.0')
         return reply(400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'invalid request' } });
       if (m.id === undefined || m.method === undefined) return reply(202); // a notification or a response
-      reply(200, { jsonrpc: '2.0', id: m.id, ...(await handle(db, m, reserve)) });
+      reply(200, { jsonrpc: '2.0', id: m.id, ...(await handle(db, m, reserve, running)) });
     });
   });
 }

@@ -233,3 +233,45 @@ test('F-033-T24: open Dependabot PRs and merged branches left on the remote', as
     ],
   );
 });
+
+// B-056: a person reads which run failed and where, and how long a closing pull request has waited to land.
+test('a failed weekly run is named with its job and step', async () => {
+  const failed = { ...run('Weekly', WEEKLY, '2026-12-04', 'failure'), id: 41, html_url: 'https://example.invalid/41' };
+  const entries = await ask({
+    'actions/runs#schedule': { workflow_runs: [failed, run('Nightly', NIGHTLY, '2026-12-05', 'success')] },
+    'actions/runs/41/jobs': {
+      jobs: [
+        { name: 'plan', conclusion: 'success', steps: [] },
+        { name: 'scan', conclusion: 'cancelled', steps: [] },
+        { name: 'review', conclusion: 'failure', steps: [{ name: 'Audit evidence', conclusion: 'failure' }] },
+      ],
+    },
+  });
+  const { workflows } = entries.find((e) => e.kind === 'scheduled-workflows');
+  assert.deepEqual(workflows.find((w) => w.path === WEEKLY).failed, {
+    run: 'https://example.invalid/41',
+    jobs: [
+      { name: 'scan', conclusion: 'cancelled', step: null },
+      { name: 'review', conclusion: 'failure', step: 'Audit evidence' },
+    ],
+  });
+  assert.ok(!('failed' in workflows.find((w) => w.path === NIGHTLY)));
+});
+
+test('a closing pull request is named while it is open, and is overdue after a day', async () => {
+  const pull = (number, ref, created_at, id = 1) => ({
+    number,
+    created_at,
+    html_url: `https://example.invalid/pull/${number}`,
+    user: { login: 'example' },
+    head: { ref, repo: { id } },
+    base: { repo: { id: 1 } },
+  });
+  const of = async (...open) => (await ask({ pulls: open })).find((e) => e.kind === 'closing-pull-request');
+  assert.equal(await of(pull(3, 'feature/x', '2026-12-01T08:00:00Z')), undefined);
+  assert.equal(await of(pull(4, 'bot/close-steps-2026-12-01', '2026-12-01T08:00:00Z', 2)), undefined, 'a fork');
+  const today = await of(pull(5, 'bot/close-steps-2026-12-05', '2026-12-05T08:00:00Z'));
+  assert.deepEqual([today.state, today.number, today.since], ['due', 5, '2026-12-05']);
+  const old = await of(pull(6, 'bot/close-steps-2026-12-03', '2026-12-03T08:00:00Z'));
+  assert.deepEqual([old.state, old.evidence], ['overdue', 'https://example.invalid/pull/6']);
+});

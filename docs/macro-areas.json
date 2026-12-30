@@ -31,6 +31,7 @@
     "fpvbuddy": "domain-hardware",
     "hobo": "domain-hardware",
     "openbando": "domain-hardware",
+    "jf-sebastian-army": "domain-hardware",
     "gauntlet-protocol": "agents-models",
     "coordinator": "index-planning",
     "project-harness": "index-planning",

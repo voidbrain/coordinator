@@ -43,7 +43,8 @@ function world(t) {
   put('F-001-T04', 'planned', {
     agentHours: 0.25,
     baselineAgentHours: 1,
-    basis: 'Invented. New hours from closed steps 2026-12-30: 24 feature steps of this project, medium.',
+    basis:
+      'Invented. New hours from closed steps 2026-12-30: 24 feature steps of this project, medium; 4 h before, checked by X. New hours from closed steps 2027-01-06: 30 feature steps of this project, medium; 0.1 h before, checked by X.',
   });
   put('F-001-T03', 'closed', { agentHours: 0, actualAgentHours: 0.5 });
   commit();
@@ -87,7 +88,8 @@ function world(t) {
   );
   const node = () => {
     const nodes = new Map(bothParts(db, {}, new Date()).nodes.map((n) => [n.stepId, n]));
-    return (id) => [nodes.get(id).firstHours, nodes.get(id).actualHours, nodes.get(id).hoursFrom];
+    const of = (id) => [nodes.get(id).firstHours, nodes.get(id).actualHours, nodes.get(id).hoursFrom];
+    return Object.assign(of, { recount: (id) => nodes.get(id).hoursRecount });
   };
   return { work, db, node };
 }
@@ -101,6 +103,8 @@ test('B-053-T02: a step carries its first estimate and its real hours, also once
   assert.deepEqual(of('F-001-T02'), [5, null, null], 'the baseline it names itself comes first');
   assert.deepEqual(of('F-001-T03'), [4, 0.5, null], 'archived');
   assert.deepEqual(of('F-001-T04'), [1, null, 'samples'], 'its hours come from closed steps like it');
+  assert.deepEqual(of.recount('F-001-T04'), { on: '2026-12-30', before: 4 }, 'the first change of the way of counting');
+  assert.equal(of.recount('F-001-T01'), null);
   assert.deepEqual(of('F-001-T05'), [null, null, null], 'the owner’s own step has none');
 });
 
