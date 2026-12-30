@@ -4,9 +4,10 @@
   "parent": "F-006",
   "title": "Owner sees a Grover alert arrive through NERV",
   "goal": "Owner sees a Grover alert arrive through NERV",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "Owner sees a Grover alert arrive through NERV"
+    "Owner sees a Grover alert arrive through NERV",
+    "2026-12-30, closed, overtaken by grover:F-008-T03: the same alert, seen by the owner once. F-006-T01 already waits for that step and records the check in docs/SOLUTION.md, so a second look after it would prove nothing new. This is not an answer of the owner: his look stays open there, together with nerv:F-122-T03"
   ],
   "dependsOn": [
     "F-006-T01"
@@ -29,15 +30,20 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Estimated 2026-11-24: raise one out-of-range alert on a running hub and watch it arrive, about 30 minutes. Not a measurement.",
-    "reviewed": "2026-11-24",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-11-24: raise one out-of-range alert on a running hub and watch it arrive, about 30 minutes. Not a measurement. Closed 2026-12-30. No actual: no job time was recorded for it.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0,
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 563,
+      "note": "read against newer work, closed"
+    }
+  ],
   "ownerLink": "docs/SOLUTION.md#integration-acceptance",
   "areas": [
     "grover-alerts"

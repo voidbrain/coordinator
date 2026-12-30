@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "codingRepos of the base has the entry id jf-sebastian-army, localPath the project's checkout, defaultBranch main; NERV has read its settings again",
-    "The link nerv codes jf-sebastian-army in docs/design/ecosystem/links.json works, and its note is gone"
+    "The link nerv codes jf-sebastian-army in docs/design/ecosystem/links.json works, and its note is gone",
+    "2026-12-30, read on this Mac with `nerv tools --names`: jf-sebastian-army is one of NERV's coding repositories. Left: the link in docs/design/ecosystem/links.json still says it does not work, and its note"
   ],
   "dependsOn": [
     "F-070-T01"
@@ -37,6 +38,10 @@
     {
       "pr": 550,
       "note": "recorded"
+    },
+    {
+      "pr": 563,
+      "note": "read against newer work"
     }
   ],
   "areas": [

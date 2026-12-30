@@ -2,18 +2,15 @@
   "version": 1,
   "id": "F-056-T06",
   "parent": "F-056",
-  "title": "Try speaking to the Mosaico: record on the device, Italian and English speech to text on the Mac, with invented questions",
-  "goal": "It is known whether push-to-talk through the Mosaico understands Italian well enough and fast enough",
+  "title": "How well the spoken questions to the Mosaico are understood, with invented questions in Italian and English",
+  "goal": "It is known whether speaking to the Mosaico understands Italian well enough and fast enough",
   "status": "planned",
   "acceptance": [
-    "Holding a button on the device records, releasing it stops, and the screen shows that it is recording; whether Lua can read the AI button is recorded",
-    "At least 20 invented questions in Italian and 20 in English (sorties, queues, printer, reminders) are turned into text on the Mac without a cloud service; the share understood and the time from release to text are measured, over USB serial and Bluetooth LE",
-    "A spoken Italian answer made on the Mac plays on the device; recordings are deleted after the test; no NERV data and no credential is on the device",
-    "The result is in docs/ideas/mosaico.md, with what a narrow right to ask questions would need from 𖣂 NERV"
+    "At least 20 invented questions in Italian and 20 in English (sorties, queues, printer, reminders) are spoken as the panel works today: hold the AI key, the iPhone writes the words down. The share understood and the time from letting go to the text are measured",
+    "The result is in docs/ideas/mosaico.md. No recording is kept, and no NERV data is used",
+    "2026-12-30, reworded: recording on the device and speech to text on the Mac are overtaken, because holding the key and asking is built in nerv-mosaico and the iPhone turns the words into text. An answer read aloud is in that project's own plan. Only the measurement was never made"
   ],
-  "dependsOn": [
-    "F-056-T05"
-  ],
+  "dependsOn": [],
   "resources": [
     "docs/ideas/mosaico.md"
   ],
@@ -29,16 +26,20 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-24 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-24",
-    "agentHours": 4
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-24 at agent speed. Not a measurement. Lowered 2026-12-30 from 4 h: only the measurement is left.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1
   },
   "category": "hardware",
   "prs": [
     {
       "pr": 508,
       "note": "recorded"
+    },
+    {
+      "pr": 563,
+      "note": "read against newer work"
     }
   ],
   "areas": [
