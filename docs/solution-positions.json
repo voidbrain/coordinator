@@ -1,5 +1,8 @@
 {
   "now": [
+    "nerv:F-199-T01",
+    "nerv:F-199-T04",
+    "nerv:F-199-T02",
     "project-harness:B-236-T01",
     "project-harness:F-173-T32",
     "project-harness:F-173-T33",
@@ -47,8 +50,6 @@
     "nerv:F-258-T05",
     "nerv:F-258-T06",
     "nerv:F-258-T07",
-    "nerv:F-199-T02",
-    "nerv:F-199-T04",
     "nerv:F-258-T08",
     "nerv:F-258-T09",
     "nerv:F-235-T02",
