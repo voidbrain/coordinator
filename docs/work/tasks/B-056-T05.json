@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-056-T05",
+  "parent": "B-056",
+  "title": "The last open step of a record is left to the reader who decides on the record",
+  "goal": "No record stays open unnoticed after its last step closed",
+  "status": "implemented",
+  "acceptance": [
+    "the last open step of a record is not closed by the script, and the log says who decides. Test: test/closing-record.test.mjs",
+    "a step whose record has other open steps still closes. Test: test/closing-record.test.mjs",
+    "of two steps that would close a record together one stays, and the pull request names it. Test: test/closing-record.test.mjs"
+  ],
+  "dependsOn": [
+    "B-056-T03"
+  ],
+  "resources": [
+    "src/closing-record.mjs",
+    "src/derived-closing.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": []
+}

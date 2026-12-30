@@ -7,6 +7,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { branchChanges, leftAlone, MADE_BY } from './closing-branch.mjs';
 import { prove, readable } from './closing-proof.mjs';
+import { lastOpen, recordsOfSteps } from './closing-record.mjs';
 
 const AGENT_WORK = new Set(['code', 'docs', 'research']);
 // A validation or acceptance line that needs a person, a device or a look is not automated acceptance (review of
@@ -231,7 +232,7 @@ async function recordText(read, file) {
  * What one repository's main at `parent` allows: the steps closed and the ones that record a met prerequisite, each with
  * its file's new text, and the steps left open with the reason and who checks them (B-056).
  */
-async function derive({ ownerName, steps, waiting, github, proof, parent, day: today }) {
+async function derive({ ownerName, steps, records, waiting, github, proof, parent, day: today }) {
   const closed = [];
   const open = [];
   const recorded = [];
@@ -256,6 +257,11 @@ async function derive({ ownerName, steps, waiting, github, proof, parent, day: t
     if (out.skip) open.push({ id: step.id, skip: out.skip, who: out.who });
     else closed.push({ ...step, content: out.content });
   }
+  // B-056-T05: a record's last open step waits for the reader who decides on the record.
+  for (const { step, skip } of await lastOpen(closed, records, read)) {
+    closed.splice(closed.indexOf(step), 1);
+    open.push({ id: step.id, skip, who: 'an independent reader' });
+  }
   // F-067-T07: a prerequisite closed in another repository is recorded in the same pull request.
   for (const step of waiting) {
     const out = recordMet(await github.readFile(ownerName, step.file, parent), step);
@@ -277,7 +283,8 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
     const steps = byRepo.get(s.repo) ?? [];
     const waiting = metByRepo.get(s.repo) ?? [];
     const branch = `${BOT}${day}`;
-    const from = (parent) => derive({ ownerName: s.ownerName, steps, waiting, github, proof, parent, day });
+    const records = recordsOfSteps(db, s.repo);
+    const from = (parent) => derive({ ownerName: s.ownerName, steps, records, waiting, github, proof, parent, day });
     let pr;
     try {
       // Review of #435: an earlier day's bot PR still open blocks a new one, so open PRs never pile up.
