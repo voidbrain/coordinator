@@ -3571,7 +3571,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 |:---:|---|---|---|
 | 🔵 | ◻️ P2 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. Test: test/index-token.test.mjs.
 
 | | |
 |---|---|
@@ -3582,7 +3582,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. 2026-12-28: opened; first step B-051-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. Test: test/index-token.test.mjs. 2026-12-28: opened; first step B-051-T01.
 
 **Estimates:** No remaining effort.
 
@@ -3607,7 +3607,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 |:---:|---|---|---|
 | 🔵 | ◻️ P2 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. Test: test/derived-closing.test.mjs.
 
 | | |
 |---|---|
@@ -3618,7 +3618,7 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. 2026-12-28: opened; first step B-052-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. Test: test/derived-closing.test.mjs. 2026-12-28: opened; first step B-052-T01.
 
 **Estimates:** No remaining effort.
 
