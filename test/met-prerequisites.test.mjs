@@ -71,6 +71,83 @@ test('the daily closing records a met prerequisite of another project in the sam
   assert.match(opened.body, /F-003-T01/);
 });
 
+// The daily closing's PR of 2026-12-30 only recorded met prerequisites in seven repositories, and none of its steps
+// named it, so check:pr-record refused each of them.
+const FILE = 'docs/work/tasks/F-003-T01.json';
+/** Every task file as the pull request leaves it, by repository. */
+const left = (gh) =>
+  new Map(
+    [...gh.calls.opened, ...gh.calls.pushed].flatMap((c) =>
+      c.files.map((f) => [`${c.ownerName}:${f.path}`, JSON.parse(f.content)]),
+    ),
+  );
+
+test('B-057: a pull request that only records met prerequisites names itself in each step, in every repository', async (t) => {
+  const db = cache(t);
+  // beta and gamma each have a step that waits on what is closed in another repository.
+  for (const [repo, target] of [
+    ['beta', 'alpha:F-009-T01'],
+    ['gamma', 'beta:B-002-T03'],
+  ])
+    write(db, repo, source(repo), {
+      records: [],
+      steps: [step(repo, 'F-003-T01', 'planned'), ...(repo === 'beta' ? [step('beta', 'B-002-T03', 'closed')] : [])],
+      depends_on: [{ ...dep('F-003-T01', target), repo }],
+      prs: [],
+      problems: [],
+    });
+  write(db, 'alpha', source('alpha'), {
+    records: [],
+    steps: [step('alpha', 'F-003-T01', 'planned'), step('alpha', 'F-009-T01', 'closed')],
+    depends_on: [dep('F-003-T01', 'beta:B-002-T03')],
+    prs: [],
+    problems: [],
+  });
+  const gh = fakeGitHub();
+  gh.files.set(`example/alpha:${FILE}`, taskFile({ prs: [{ pr: 7, note: 'planned' }] }));
+  gh.files.set(`example/beta:${FILE}`, taskFile({ dependsOn: ['alpha:F-009-T01'] })); // no pull request named yet
+  gh.files.set(`example/gamma:${FILE}`, taskFile());
+  const out = await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-29', log: () => {} });
+  assert.deepEqual(
+    out.map((o) => o.repo),
+    ['alpha', 'beta', 'gamma'],
+  );
+  const files = left(gh);
+  for (const { repo, number } of out) {
+    const { prs, status, externalMet } = files.get(`example/${repo}:${FILE}`);
+    assert.deepEqual(prs.at(-1), { pr: number, note: 'derived closing 2026-12-29' }, repo);
+    assert.deepEqual([status, externalMet.length], ['planned', 1]);
+  }
+  assert.deepEqual(files.get(`example/alpha:${FILE}`).prs[0], { pr: 7, note: 'planned' }, 'what it named stays');
+});
+
+test('B-057: one still open names itself in what it records now, and in what it recorded before without its number', async (t) => {
+  const added = fakeGitHub({ openBot: ['example/alpha'] });
+  added.files.set(`example/alpha:${FILE}`, taskFile());
+  await dailyBotPrs({ db: cache(t), list: LIST, github: added, day: '2026-12-29', log: () => {} });
+  assert.deepEqual(
+    left(added)
+      .get(`example/alpha:${FILE}`)
+      .prs.map((p) => p.pr),
+    [98],
+  );
+
+  const before = fakeGitHub({ openBot: ['example/alpha'] });
+  before.onBranch = async (ownerName) => ({ files: ownerName === 'example/alpha' ? [FILE] : [], others: [] });
+  before.files.set(`example/alpha:${FILE}`, taskFile({ externalMet: ['beta:B-002-T03'] }));
+  const look = () => dailyBotPrs({ db: cache(t), list: LIST, github: before, day: '2026-12-29', log: () => {} });
+  await look();
+  assert.equal(before.calls.pushed.length, 1);
+  const [file] = before.calls.pushed[0].files;
+  assert.deepEqual(
+    JSON.parse(file.content).prs.map((p) => p.pr),
+    [98],
+  );
+  before.files.set(`example/alpha:${FILE}`, file.content);
+  await look();
+  assert.equal(before.calls.pushed.length, 1, 'named once');
+});
+
 test('a prerequisite already recorded as met, or a file that changed on main, opens nothing', async (t) => {
   const recorded = fakeGitHub();
   recorded.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile({ externalMet: ['beta:B-002-T03'] }));
