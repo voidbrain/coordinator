@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "F-070-T01",
+  "parent": "F-070",
+  "title": "The project in the manifest, the order, the domain map and the links",
+  "goal": "The solution lists the project, its order and its links",
+  "status": "implemented",
+  "acceptance": [
+    ".solution.json has the project, and check:solution finds no problem",
+    "Phase 1 of the project stands right after the enforced rules in docs/solution-areas.json (owner, 2026-12-30)",
+    "The solution page, the domain map and the links name it; a link that does not work yet says so"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 550,
+      "note": "the project joins"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}
