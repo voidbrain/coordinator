@@ -169,12 +169,16 @@ export function closeStep(text, { id, prs, day: today, proved }) {
   return { content: JSON.stringify(data, null, 2) + '\n' };
 }
 
-// A closed task file's text with the bot PR added to its prs.
+// A task file's text with the bot PR added to its prs; a planned step may name none yet.
 function namePr(content, number, today) {
   const data = JSON.parse(content);
-  data.prs = [...data.prs, { pr: number, note: `derived closing ${today}` }];
+  data.prs = [...(data.prs ?? []), { pr: number, note: `derived closing ${today}` }];
   return JSON.stringify(data, null, 2) + '\n';
 }
+
+// Every step the PR changes, closed or with a met prerequisite recorded, with the PR's number in it (B-057).
+const named = ({ closed, recorded }, number, today) =>
+  [...closed, ...recorded].map((s) => ({ path: s.file, content: namePr(s.content, number, today) }));
 
 /** The base's calendar day (YYYY-MM-DD) in its own time zone, as the step days are. */
 export function localDay(now = new Date()) {
@@ -339,10 +343,7 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
             parent,
             main,
             message,
-            files: [
-              ...now.closed.map((c) => ({ path: c.file, content: namePr(c.content, earlier.number, day) })),
-              ...now.recorded.map((r) => ({ path: r.file, content: r.content })),
-            ],
+            files: named(now, earlier.number, day),
           });
           await github.describePr({ ownerName: s.ownerName, number: earlier.number, title, body: text });
           const news = [
@@ -355,18 +356,20 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
         log(`${s.repo}: bot PR #${earlier.number} (${earlier.branch}) is still open; nothing to add to it`);
         // B-037: a second push that failed left its steps without the number; name it now.
         const files = [];
-        for (const step of steps) {
-          const text = await github.readFile(s.ownerName, step.file, parent);
+        const changed = there.files.filter((f) => /\/tasks\/[^/]+\.json$/.test(f));
+        for (const path of new Set([...steps.map((step) => step.file), ...changed])) {
+          const text = await github.readFile(s.ownerName, path, parent);
           const data = text && JSON.parse(text);
-          if (data?.status === 'closed' && Array.isArray(data.prs) && !data.prs.some((p) => p?.pr === earlier.number))
-            files.push({ path: step.file, content: namePr(text, earlier.number, day) });
+          if (!data || (data.status !== 'closed' && !changed.includes(path))) continue;
+          if (!data.prs?.some((p) => p?.pr === earlier.number))
+            files.push({ path, content: namePr(text, earlier.number, day) });
         }
         if (files.length) {
           await github.pushFiles({
             ownerName: s.ownerName,
             branch: earlier.branch,
             parent,
-            message: `records: name #${earlier.number} in the ${plural(files.length)} it closes`,
+            message: `records: name #${earlier.number} in the ${plural(files.length)} it changes`,
             files,
           });
           log(`${s.repo}: named bot PR #${earlier.number} in ${plural(files.length)}`);
@@ -399,15 +402,14 @@ export async function dailyBotPrs({ db, list: sources, github, proof, day, log =
         message,
         files: [...closed, ...recorded].map((f) => ({ path: f.file, content: f.content })),
       });
-      // B-036: the PR number exists only now; naming it in each closed step lets check:pr-record pass on first CI.
-      if (closed.length)
-        await github.pushFiles({
-          ownerName: s.ownerName,
-          branch,
-          parent: pr.commit,
-          message: `records: name #${pr.number} in the ${plural(closed.length)} it closes`,
-          files: closed.map((c) => ({ path: c.file, content: namePr(c.content, pr.number, day) })),
-        });
+      // B-036, B-057: the PR number exists only now; check:pr-record wants it in each step the PR changes.
+      await github.pushFiles({
+        ownerName: s.ownerName,
+        branch,
+        parent: pr.commit,
+        message: `records: name #${pr.number} in the ${plural(closed.length + recorded.length)} it changes`,
+        files: named(today, pr.number, day),
+      });
       log(
         `${s.repo}: opened bot PR #${pr.number} closing ${plural(closed.length)}` +
           (recorded.length ? `, recording the met prerequisites of ${plural(recorded.length)}` : ''),

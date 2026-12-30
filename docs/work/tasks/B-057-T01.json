@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-057-T01",
+  "parent": "B-057",
+  "title": "The daily closing names its own pull request in every step it changes, in every repository",
+  "goal": "No pull request of the daily closing is refused for a missing number",
+  "status": "implemented",
+  "acceptance": [
+    "test/met-prerequisites.test.mjs: a pull request that only records met prerequisites names itself in each step, in every repository; one still open names itself in what it records now, and in what it recorded before without its number",
+    "2026-12-30, implemented, failing tests first. Left: CI, and the next daily closing that only records"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/derived-closing.mjs",
+    "test/met-prerequisites.test.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "live-index-migration"
+  ]
+}
