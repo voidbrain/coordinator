@@ -6,8 +6,9 @@
   "goal": "A finished step closes by itself when that is proved, and never otherwise",
   "status": "implemented",
   "acceptance": [
-    "Test: test/closing-proof.test.mjs, committed failing first",
+    "Tests: test/closing-proof.test.mjs, test/closing-lines.test.mjs, test/closing-branch.test.mjs, committed failing first",
     "An open closing pull request takes in what became closable since, joined to today's main, never forced",
+    "A closing already in an open pull request is taken out when today's rules refuse it; a branch with a commit the bot did not make is left alone",
     "The history of a project of any length is read; an unknown count says why"
   ],
   "dependsOn": [],

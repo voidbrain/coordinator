@@ -1,79 +1,114 @@
-// B-056: what the derived closing (derived-closing.mjs) may prove by itself. A step closes by script only when its own
-// text names a test and nothing in it asks for a person (readable), and GitHub shows that test on main, changed by a
-// pull request of the step, with CI green on the pull request and on main at its merge (prove). Everything else stays
-// open and says who checks it: the owner, or an independent reader. Leaning toward open is right; a false closing is not.
+// B-056: what the derived closing (derived-closing.mjs) may prove by itself. A step closes by script only when each line
+// of its acceptance is matched by something the script can look at: the name of a test in a file the step names, or
+// nothing but named files (readable), and GitHub shows those tests on main and in the step's own merge, green on the pull
+// request and on main (prove). There is no list of words that keep a step open: a line nobody can match does. The rest
+// stays open and says who checks it: the owner, or an independent reader.
 import { execFileSync } from 'node:child_process';
 
 const OWNER = 'the owner';
 const READER = 'an independent reader';
 
 const TEST_FILE = /(?:[\w@.-]+\/)*[\w@.-]+\.(?:test|spec|browser|e2e)\.[cm]?[jt]sx?\b/g;
-// The date of the owner's request says where a step comes from; what was asked stays and is read like any other line.
-const ASKED = /^(?:The )?owner,? (?:on )?\d{4}-\d{2}-\d{2}(?: in chat)?(?=:)/i;
+const FILES = String.raw`\x60?${TEST_FILE.source}\x60?(?:(?:, and |, | and )\x60?${TEST_FILE.source}\x60?)*`;
+// A line that only names the step's tests: "Tests: a.test.mjs and b.test.mjs, committed failing first", also dated.
+const NAMES = new RegExp(
+  String.raw`^(?:\d{4}-\d{2}-\d{2}, (?:implemented|built)[:,]? )?(?:(?:a )?failing (?:browser )?tests? first:? |(?:(?:unit|browser) )?tests?(?:, failing first)?: )?\(?${FILES}\)?(?:, (?:committed )?failing first)?\.?$`,
+  'i',
+);
+// A line that says what a test proves and where: "An empty row is dropped: a.test.mjs".
+const PLACED = new RegExp(String.raw`(?:: ?| \()${FILES}\)?\.?$`);
+// The checks CI runs, which prove() reads.
+const CHECK =
+  /^(?:CI|npm test|npm run (?:build|lint|test|check:[\w:-]+|test:(?:tools|browser|e2e))|The checks in AGENTS\.md, "Checks before you finish"; CI)\.?$/;
+// Two more reasons to ask a reader, and whom: they never let a step close, the lines above do.
 const AUTOMATED = /\b(?:unit and )?browser (?:tests?|jobs?|groups?|specs?)\b|\btest:browser\b|\bscreen readers?\b/gi;
 const PERSON =
   /🧑|\b(?:owner|human|devices?|visual(?:ly)?|manual(?:ly)?|i?phones?|ipad|android|pixel|real|live|screen|screenshots?|pictures?|side-by-side|pointer|browser|mocks?|looks?|looked|eyes?|by hand|hardware|touch|person|someone|compar(?:e[ds]?|ing|isons?)|as before)\b/i;
-// Among those, what only the owner can give: his word or his hands. The rest an independent reader can look at.
 const HIS =
   /🧑|\bowner(?:'s|’s)? (?:\w+ ){0,3}?(?:looks?|sees?|checks?|confirms?|approves?|answers?|decides?|decision|question|runs?|tries|opens?|replies)\b|\b(?:seen|confirmed|approved|checked|tried) by the owner\b|\b(?:real|his) (?:i?phone|ipad|device|printer)\b|\bby hand\b/i;
 const SECURITY =
-  /\b(?:secur\w*|secrets?|credentials?|passwords?|encrypt\w*|(?:un)?auth(?:entic|ori[sz])\w*|oauth|permissions?|privacy|private data|sandbox\w*|vulnerab\w*|signatures?|unsigned|attack\w*|(?:access|api|bot|write|read|session|index|bearer|github) tokens?|xss|csrf|csp)\b/i;
-// What a note says is finished, or is left to CI, which prove() reads.
-const FINISHED =
-  /\bnothing is left to (?:check|do|show)\b|\b0 h remain\b|\bleft: (?:the )?(?:merge(?: on green CI)?|CI)\.?$/gi;
-// A dated note is the builder's or a reader's own word on what was and was not done.
-const DATED = /^\d{4}-\d{2}-\d{2}/;
-const UNDONE =
-  /\b(?:not|never|nobody|no one|unverified|untested|missing|pending|remains?|remaining|still|left|later|waits?|waiting|needs?|open|partly|partial|blocked|reverted|superseded|replaced|failed|until|once|follow-up|to be)\b/i;
+  /\b(?:secur\w*|secrets?|credentials?|passwords?|encrypt\w*|(?:un)?auth(?:entic|ori[sz])\w*|oauth|log ?ins?|permissions?|rights|privacy|private data|sandbox\w*|vulnerab\w*|advisor(?:y|ies)|cve|ghsa|signatures?|unsigned|attack\w*|leak\w*|tokens?|trusted publishing|xss|csrf|csp)\b/i;
 
-/** A line without the words that say it is finished, or that only CI is left. */
-export const unfinished = (line) => line.replace(FINISHED, '');
 const text = (v) => (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string');
 const first = (lines, pattern) => lines.map((l) => pattern.exec(l)?.[0]).find(Boolean);
+const plain = (name) => name.replaceAll('`', '').replace(/\s+/g, ' ').trim().replace(/\.$/, '').toLowerCase();
 
-/** What a task file says, for its record's priority: { tests } when a script can check it, else { skip, who }. */
-export function readable(task, { priority } = {}) {
-  const lines = [...text(task.validation), ...text(task.acceptance)];
-  const plain = [task.title, task.goal, ...lines]
-    .filter(Boolean)
-    .map((l) => l.replace(ASKED, '').replace(TEST_FILE, '').replace(AUTOMATED, ''));
+/**
+ * What a task file says, with its record's priority and text: { tests, claims } when a script can check it (each claim
+ * must be the name of a test in one of the files), else { skip, who }.
+ */
+export function readable(task, { priority, record } = {}) {
+  const acceptance = text(task.acceptance);
+  const lines = [...acceptance, ...text(task.validation)];
   if (task.ownerKind) return { skip: `an owner ${task.ownerKind}`, who: OWNER };
-  const person = first(plain, PERSON);
+  const said = [task.title, task.goal, ...lines]
+    .filter(Boolean)
+    .map((l) => l.replace(TEST_FILE, '').replace(AUTOMATED, ''));
+  const person = first(said, PERSON) ?? first(said, HIS);
   if (person)
     return {
       skip: `its text names something a person sees, says or uses ("${person}")`,
-      who: first(plain, HIS) ? OWNER : READER,
+      who: first(said, HIS) ? OWNER : READER,
     };
   if (!/^P[2-9]$/.test(priority ?? ''))
     return { skip: `its record is ${priority ?? 'of no known priority'}`, who: READER };
-  const guarded = first([...plain, ...text(task.areas), ...text(task.category)], SECURITY);
-  if (guarded) return { skip: `it touches security ("${guarded}")`, who: READER };
-  const undone = first(lines.filter((l) => DATED.test(l)).map(unfinished), UNDONE);
-  if (undone) return { skip: `a note may say something was not checked or is left ("${undone}")`, who: READER };
+  if (!record) return { skip: 'its record could not be read', who: READER };
+  const guarded = first([...said, ...text(task.areas), ...text(task.category), record], SECURITY);
+  if (guarded) return { skip: `it or its record touches security ("${guarded}")`, who: READER };
   const tests = [...new Set(lines.flatMap((l) => l.match(TEST_FILE) ?? []))];
-  return tests.length ? { tests } : { skip: 'it names no test file', who: READER };
+  if (!tests.length) return { skip: 'it names no test file', who: READER };
+  const other = text(task.validation).find((l) => !NAMES.test(l) && !CHECK.test(l));
+  if (other) return { skip: `a script cannot look at its check "${other}"`, who: READER };
+  const claims = acceptance.filter((l) => !NAMES.test(l)).map((l) => l.replace(PLACED, ''));
+  if (!claims.length) return { skip: 'no line of its acceptance says what its test proves', who: READER };
+  return { tests, claims };
+}
+
+/** The names of the tests a file runs, as `plain` writes them; none when anything in the file is skipped. */
+export function testNames(source) {
+  const code = (source ?? '').replace(/\/\*[\s\S]*?\*\//g, '');
+  if (/\.(?:skip|skipIf|todo|fixme|only)\b|\b(?:skip|todo|only):|\bx(?:it|test|describe)\(/.test(code))
+    return new Set();
+  const found = code.matchAll(/^[ \t]*(?:test|it)\(\s*(['"`])((?:\\.|(?!\1)[^\\\n])*)\1\s*,/gm);
+  return new Set([...found].map((m) => plain(m[2].replace(/\\(.)/g, '$1'))));
 }
 
 const same = (path, file) => path === file || (!file.includes('/') && path.endsWith(`/${file}`));
 
-/** Whether GitHub shows what the step's text promises: { proved: tests }, else { skip, who }. `tree` is main's files. */
-export async function prove({ ownerName, prs, tests, tree, github }) {
+/**
+ * Whether GitHub shows what the step's text promises: { proved: tests }, else { skip, who }. `tree` is main's files,
+ * `read(path, sha)` a file's text at main (no sha) or at a commit.
+ */
+export async function prove({ ownerName, prs, tests, claims, tree, github, read }) {
   const open = (skip) => ({ skip, who: READER });
   if (!tree) return open('the files on main could not be read');
-  const gone = tests.find((f) => ![...tree].some((path) => same(path, f)));
+  const paths = tests.map((f) => [...tree].filter((path) => same(path, f)));
+  const gone = tests.find((f, i) => !paths[i].length);
   if (gone) return open(`${gone} is not on main`);
-  const changed = [];
+  const several = tests.find((f, i) => paths[i].length > 1);
+  if (several) return open(`more than one file on main is called ${several}`);
+  const merged = new Set();
+  let changed = false;
   for (const { number } of prs) {
     const pr = await github.pr(ownerName, number);
     if (pr.state !== 'merged') return open(`#${number} is not merged`);
     if (pr.ci !== 'success') return open(`#${number} merged with ${pr.ci ? `its CI at ${pr.ci}` : 'no CI result'}`);
+    const rights = pr.files.find((f) => f.startsWith('.github/'));
+    if (rights) return open(`#${number} changed ${rights}, which runs with the repository's rights`);
     const main = await github.mainCi(ownerName, pr.sha);
     const enough = main === 'without browser tests' && !tests.some((f) => /\bbrowser\b|\be2e\b/.test(f));
     if (main !== 'success' && !enough) return open(`CI on main at the merge of #${number}: ${main}`);
-    changed.push(...pr.files);
+    // The tests this merge brought or changed, as they were when main ran them.
+    for (const [path] of paths)
+      if (pr.files.includes(path)) for (const name of testNames(await read(path, pr.sha))) merged.add(name);
+    if (paths.some(([path]) => pr.files.includes(path))) changed = true;
   }
-  if (!tests.some((f) => changed.some((path) => same(path, f))))
+  if (!changed)
     return open(`none of its pull requests changed ${tests.length > 1 ? 'the tests' : 'the test'} it names`);
+  const now = new Set();
+  for (const [path] of paths) for (const name of testNames(await read(path))) now.add(name);
+  const unmatched = claims.find((c) => !now.has(plain(c)) || !merged.has(plain(c)));
+  if (unmatched) return open(`no test it names is called "${unmatched}"`);
   return { proved: tests };
 }
 

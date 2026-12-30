@@ -140,7 +140,7 @@ export function fakeGitHub({ existing = [], openBot = [], conflict = false } = {
     files,
     head: async (ownerName) => `${ownerName.length}`.padStart(40, 'c'),
     readFile: async (ownerName, path, sha) => {
-      calls.read.push({ ownerName, path, sha });
+      if (!MAIN[path]) calls.read.push({ ownerName, path, sha }); // the test is also read at its merge
       return files.get(`${ownerName}:${path}`) ?? onMain(path);
     },
     findPr: async (ownerName, branch) =>

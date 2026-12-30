@@ -13,17 +13,15 @@ import { cache, fakeGitHub, fakeProof, task } from './derived-closing-fixtures.m
 
 const TEST = 'test/invented.test.mjs';
 const step = (extra = {}) => JSON.parse(task('F-001-T01', extra));
-const read = (extra, priority = 'P2') => readable(step(extra), { priority });
-const lines = (...acceptance) => ({ acceptance: [`A failing test first: ${TEST}`, ...acceptance] });
+const CLAIM = 'An empty row is dropped';
+const read = (extra, priority = 'P2', record = 'An invented record') => readable(step(extra), { priority, record });
+const lines = (...acceptance) => ({ acceptance: [`${CLAIM}: ${TEST}`, ...acceptance] });
 
-test('a step that names its test, on a P2 or P3 record, can be read by a script', () => {
-  assert.deepEqual(read(lines()), { tests: [TEST] });
-  assert.deepEqual(read(lines('The parser drops an empty row'), 'P3'), { tests: [TEST] });
-});
-
-test('the date of the owner’s request and the name of an automated browser test are no check by a person', () => {
-  assert.deepEqual(read(lines('Owner 2026-12-20: "sort the invented table by name"')).tests, [TEST]);
-  assert.deepEqual(read({ acceptance: ['Browser tests, failing first: `test/table.browser.mjs`'] }).tests, [
+test('a step whose lines are its tests, on a P2 or P3 record, can be read by a script', () => {
+  assert.deepEqual(read(lines()), { tests: [TEST], claims: [CLAIM] });
+  assert.deepEqual(read(lines('A full row is kept'), 'P3').claims, [CLAIM, 'A full row is kept']);
+  assert.deepEqual(read(lines('Browser tests, failing first: `test/table.browser.mjs`')).tests, [
+    TEST,
     'test/table.browser.mjs',
   ]);
 });
@@ -52,7 +50,11 @@ test('a step a person must see, answer or use never closes, and the answer names
 test('a P1 or a security step waits for an independent reader', () => {
   assert.match(read(lines(), 'P1').skip, /P1/);
   assert.equal(read(lines(), 'P1').who, 'an independent reader');
-  assert.equal(readable(step(lines()), {}).who, 'an independent reader', 'a priority nobody can read is not low');
+  assert.equal(
+    readable(step(lines()), { record: 'x' }).who,
+    'an independent reader',
+    'a priority nobody can read is not low',
+  );
   for (const extra of [
     { title: 'Refuse an unsigned request (security)' },
     { goal: 'The access token never reaches the page' },
@@ -62,26 +64,10 @@ test('a P1 or a security step waits for an independent reader', () => {
     assert.match(read({ ...lines(), ...extra }).skip, /security/, JSON.stringify(extra));
 });
 
-test('a note that nothing is left, or only CI, does not hold a step', () => {
-  for (const line of [
-    '2026-12-22, implemented. Nothing is left to check.',
-    '2026-12-22, implemented. 0 h remain; left: merge on green CI',
-    '2026-12-22, implemented. Left: CI',
-  ])
-    assert.deepEqual(read(lines(line)).tests, [TEST], line);
-});
-
-test('a step with no named test, or whose own note says something was not checked, stays open', () => {
+test('a step with no named test stays open for a reader', () => {
   const none = read({ acceptance: ['The parser drops an empty row'] });
   assert.match(none.skip, /names no test/);
   assert.equal(none.who, 'an independent reader');
-  for (const line of [
-    '2026-12-22, implemented. Not checked: the installed build',
-    '2026-12-22, implemented; the second half was not run here',
-    '2026-12-22, implemented; still waits for the next release',
-    '2026-12-22, built; the second half is missing',
-  ])
-    assert.match(read(lines(line)).skip, /not checked|left/, line);
 });
 
 const PR = { state: 'merged', ci: 'success', sha: 'a'.repeat(40), files: [TEST, 'src/x.mjs'] };
@@ -89,9 +75,18 @@ const github = (over = {}) => ({
   pr: async () => ({ ...PR, ...over.pr }),
   mainCi: async () => over.main ?? 'success',
 });
+const SOURCE = `test('${CLAIM}', () => {});`;
 const has = (...paths) => new Set(paths);
 const go = (over, tree = has(TEST)) =>
-  prove({ ownerName: 'example/alpha', prs: [{ number: 7 }], tests: [TEST], tree, github: github(over) });
+  prove({
+    ownerName: 'example/alpha',
+    prs: [{ number: 7 }],
+    tests: [TEST],
+    claims: [CLAIM],
+    tree,
+    github: github(over),
+    read: async () => SOURCE,
+  });
 
 test('proved: the test is on main, a pull request of the step wrote it, and main was green at the merge', async () => {
   assert.deepEqual(await go({}), { proved: [TEST] });
@@ -111,14 +106,16 @@ test('what cannot be proved stays open with its reason', async () => {
 test('where main ran no browser tests, a step that names one stays open', async () => {
   const main = 'without browser tests';
   assert.ok((await go({ main })).proved);
-  const tests = read({ acceptance: ['Tests: e2e/space.e2e.ts and src/space.spec.ts'] }).tests;
+  const { tests, claims } = read({ acceptance: [CLAIM, 'Tests: e2e/space.e2e.ts and src/space.spec.ts'] });
   assert.deepEqual(tests, ['e2e/space.e2e.ts', 'src/space.spec.ts']);
   const out = await prove({
     ownerName: 'example/alpha',
     prs: [{ number: 7 }],
     tests,
+    claims,
     tree: has(...tests),
     github: github({ main, pr: { files: tests } }),
+    read: async () => SOURCE,
   });
   assert.match(out.skip, /without browser tests/);
 });
@@ -220,7 +217,8 @@ test('an open closing pull request takes in what became closable since, and hold
   gh.head = async (ownerName, ref) => (ref === 'main' ? 'a' : 'b').repeat(40);
   const main = { [file]: task('F-001-T01', lines()), 'docs/work/tasks/F-001-T02.json': task('F-001-T02', lines()) };
   const branch = { ...main, [file]: task('F-001-T01', { ...lines(), status: 'closed' }) };
-  gh.readFile = async (ownerName, path, sha) => (sha[0] === 'a' ? main : branch)[path] ?? null;
+  const plain = gh.readFile;
+  gh.readFile = async (ownerName, path, sha) => (sha[0] === 'b' ? branch : main)[path] ?? plain(ownerName, path, sha);
   const run = () =>
     dailyBotPrs({
       db: cache(t),
