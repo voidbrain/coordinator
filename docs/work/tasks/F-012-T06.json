@@ -48,5 +48,11 @@
   ],
   "externalMet": [
     "fpvbuddy:F-008-T06"
+  ],
+  "prs": [
+    {
+      "pr": 557,
+      "note": "records its met prerequisites"
+    }
   ]
 }
