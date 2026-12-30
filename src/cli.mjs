@@ -127,13 +127,11 @@ if (o.command === 'rebuild') {
       ),
   });
   // B-055-T02: the commit this service started from, so project_health can say when main has moved on.
-  let running = null;
+  const running = { repo: list[0].repo };
   try {
-    running = {
-      repo: list[0].repo,
-      commit: execFileSync('git', ['-C', o.checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-    };
+    running.commit = execFileSync('git', ['-C', o.checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   } catch (e) {
+    running.error = 'git could not read its checkout';
     log(`start commit unknown: ${e.message}`);
   }
   const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access, { reserve, running });

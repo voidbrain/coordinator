@@ -12,6 +12,7 @@ import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
 import { placeNodes } from './positions.mjs';
 import { gapReview } from './gap-review.mjs';
+import { serviceAge } from './service-age.mjs';
 import { cloneGit, filesAt, importsOf, keepFor } from './clone-files.mjs';
 
 import { solutionEvents } from './events.mjs';
@@ -153,7 +154,7 @@ export const TOOLS = [
   {
     name: 'project_health',
     description:
-      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; read at the commit the backlog rows come from, null when unknown or read from another commit. F-033-T35: harnessOptIns, each harness opt-in read from the project's .harness.json at the indexed commit (builtViews, jsonRecords, axePerRoute from tools/axe-routes.mjs among its harness files, entities from docs/entities.json, auditEnforced, coverageEnforced, pinnedCiActions, workOrder, estimates): on, off, or absent when the file does not name it; null for a cache from before it.",
+      "Each repository's harness version and newest audit date (F-033-T08), and (F-033-T09) the latest release of the template it follows and each periodic review (audit, maintenance, token, architecture, skills…) with its newest evidence date, interval in days, due date and overdue, and (F-033-T16) result: the repository path of the document its last run wrote, null when none, and (F-033-T36) guide: the repository path of the review's guide (reviews.<kind>.doc, else the template's page) and guideSentence: its first sentence, null when the guide cannot be read, and (F-033-T32) runs: each run oldest first with its date, result, skills (the list its manifest or receipt recorded, null when none), findings (F-033-T33: the items its manifest lists, each id, text and evidence, null when none) and openFindings (active records that still name its document, null when unreadable), never tokens; service (B-055-T02): null when the running service has main's code, else running, main and since (when newer code reached main), or state unknown with its reason; read at the commit the backlog rows come from, null when unknown or read from another commit. F-033-T35: harnessOptIns, each harness opt-in read from the project's .harness.json at the indexed commit (builtViews, jsonRecords, axePerRoute from tools/axe-routes.mjs among its harness files, entities from docs/entities.json, auditEnforced, coverageEnforced, pinnedCiActions, workOrder, estimates): on, off, or absent when the file does not name it; null for a cache from before it.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -574,27 +575,6 @@ const deepFreeze = (v) => {
   }
   return v;
 };
-
-// B-055-T02: a service that started from a commit older than main's code. `running` is { repo, commit }: the repository
-// the service runs from and the commit it started at; main is that repository's cached commit. Newer code is a commit
-// since then under src/ or tools/; the answer names both commits and when the oldest such commit was made.
-function serviceAge(c, db, running) {
-  const main = running && c.sources.find((s) => s.repo === running.repo)?.commit_sha;
-  const clone = join(dirname(db), 'clones', `${running?.repo}.git`);
-  if (!main || main === running.commit || !existsSync(clone)) return null;
-  let times;
-  try {
-    times = cloneGit(clone, ['log', '--format=%ct', `${running.commit}..${main}`, '--', 'src', 'tools'])
-      .toString()
-      .split('\n')
-      .filter(Boolean);
-  } catch {
-    return null; // a start commit the clone does not have: nothing is claimed
-  }
-  if (!times.length) return null;
-  const since = new Date(Number(times.at(-1)) * 1000).toISOString().slice(0, 19);
-  return { running: running.commit, main, since: `${since}Z` };
-}
 
 export function answer(db, name, args, now = new Date(), running = null) {
   const want = parse(name, args);
