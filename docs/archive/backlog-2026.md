@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 3 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 5 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
@@ -3556,6 +3556,80 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-22 |
 | Verification | 2026-12-28, by a reader who did not build it, on main 3012dfc: test/harness-step-fields.test.mjs passes; the read from the running service is in the step, 2026-12-26. |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+## Closed 2026-12-30
+
+### B-051
+
+**The live index answers every request, whatever its address**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too.
+
+| | |
+|---|---|
+| **Issue** | An address that src/mcp.mjs cannot read has no answer of its own. Found in the full audit of 2026-12-28 with a server of the audit's own and an invented cache; the running service was not tried. |
+| **Reproduce** | In a test, start mcpServer on a free port and ask for addresses that are no usable path; the auditor has the exact form for the builder. |
+| **Check** | A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. 2026-12-28: opened; first step B-051-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-052
+
+**Only the bot's own PR counts as the open bot PR**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's.
+
+| | |
+|---|---|
+| **Issue** | openBotPr in src/derived-closing.mjs knows the bot's PR by its branch name alone, while findPr beside it also asks for the repository's owner. The daily closing should hold only for a PR of the repository itself. |
+| **Reproduce** | Give githubWriter an invented list of open PRs whose only bot/close-steps- branch is in another repository: openBotPr answers that PR (audit 2026-12-28). |
+| **Check** | A failing test committed first: an open PR whose head is in another repository is not the bot's; the bot's own open PR still holds the next one; npm test and CI pass |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. 2026-12-28: opened; first step B-052-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
