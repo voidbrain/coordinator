@@ -19,13 +19,14 @@
   "id": "F-067-T03",
   "title": "The rules still open in docs/rules-enforced.json get their check, one by one",
   "goal": "No rule here is only a sentence: \"open\" in docs/rules-enforced.json is 0",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Each open rule has a check that refuses a breach and a test that shows the refusal, or is updated or removed; `note` in docs/rules-enforced.json says what the survey of 2026-12-29 found",
     "\"open\" is 0 and check:rules passes",
     "Owner 2026-12-29: \"must be all green in the end. remove or update old rules. ask if in doubt\"",
     "CI runs `solution.mjs check --offline` with `|| true`: each finding it may refuse without the network fails the build, with a test that shows it; what cannot is named",
-    "2026-12-29, built on branch coding/f-067-t03-39a78b60: all 13 rules answered, \"open\" is 0, check:rules passes. CI runs tools/solution-offline.mjs without `|| true` (test/solution-offline.test.mjs: manifest, order, \"pending:\", Components links); a component with no checkout is named as not read, and a link's target in a component needs the network (npm run check:solution). New tests: percent sign (screen), literal colour (ui-tokens), token never written, lint and format scope and the ignored ledger (repo-scope). tools/solution.mjs is a copied file and was not edited. Left for the owner: the Harness's deny-by-default tools/ui-own.mjs is not copied here; only literal colours are refused. Copy it?"
+    "2026-12-29, built on branch coding/f-067-t03-39a78b60: all 13 rules answered, \"open\" is 0, check:rules passes. CI runs tools/solution-offline.mjs without `|| true` (test/solution-offline.test.mjs: manifest, order, \"pending:\", Components links); a component with no checkout is named as not read, and a link's target in a component needs the network (npm run check:solution). New tests: percent sign (screen), literal colour (ui-tokens), token never written, lint and format scope and the ignored ledger (repo-scope). tools/solution.mjs is a copied file and was not edited. Left for the owner: the Harness's deny-by-default tools/ui-own.mjs is not copied here; only literal colours are refused. Copy it?",
+    "2026-12-30, read on main by a reader who did not build it, closed: \"open\" is 0 in docs/rules-enforced.json; test/solution-offline.test.mjs:59-116, green in main run 52662833857 (7793769b). The question about tools/ui-own.mjs falls away: the Harness has no such file on main, and this project has no screen"
   ],
   "resources": [
     "docs/rules-enforced.json",
@@ -33,9 +34,9 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Estimated 2026-12-29 from the count: 13 open rules, about a quarter of an hour each where one check covers several. Not a measurement.",
-    "reviewed": "2026-12-29",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 from the count: 13 open rules, about a quarter of an hour each where one check covers several. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -46,6 +47,10 @@
     {
       "pr": 529,
       "note": "opened by NERV from coding/f-067-t03-39a78b60"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

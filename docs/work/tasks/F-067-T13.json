@@ -19,12 +19,13 @@
   "id": "F-067-T13",
   "title": "No typed version in `docs/SOLUTION.md`",
   "goal": "No typed version in `docs/SOLUTION.md`",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Acceptance: the compatibility table says what must agree and where each project pins it, and points to the command or tool that reads the value; a check refuses a new \"read <date>\" figure there.",
     "Why: the table said Bricks 0.40.0 is the newest and that Hobo and OpenBando do not use it. Both are wrong a week later.",
     "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md",
-    "2026-12-29: built on branch coding/f-067-t13-29f12e7e: the table in docs/SOLUTION.md types no version and names where each project pins it; test/solution-versions.test.mjs refuses a \"read <date>\" or \"(latest v…\" figure on the page. Nothing is left to check."
+    "2026-12-29: built on branch coding/f-067-t13-29f12e7e: the table in docs/SOLUTION.md types no version and names where each project pins it; test/solution-versions.test.mjs refuses a \"read <date>\" or \"(latest v…\" figure on the page. Nothing is left to check.",
+    "2026-12-30, read on main by a reader who did not build it, closed: test/solution-versions.test.mjs:8 and :14, green in main run 52662833857 (7793769b)"
   ],
   "resources": [
     "src/**",
@@ -33,9 +34,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-29",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "prs": [
@@ -46,6 +47,10 @@
     {
       "pr": 539,
       "note": "reviewed and landed together"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

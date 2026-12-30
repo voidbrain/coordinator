@@ -10,6 +10,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
 | [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 5 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 7 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
@@ -3566,6 +3567,45 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 ### B-051
 
 **The live index answers every request, whatever its address**
+### B-033
+
+**Rebuilds leave index.sqlite.*.next files in the live data folder**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/stale-copies.test.mjs. B-033-T01: test/stale-copies.test.mjs. Read live on 2026-12-30: the copy of 2026-12-24 is gone, and the only .next file is of 2026-12-29 21:43, made by the restart of that minute, less than a day old. A restart can always leave one such copy, so the live line is read as "none older than a day", which is what B-033-T02 builds; B-033-T02: test/stale-copies.test.mjs:88-150 (an old copy goes while serve runs, a fresh one stays), green in main run 52662833857 (7793769b).
+
+| | |
+|---|---|
+| **Issue** | On 2026-12-15 the live index's data folder held 15 index.sqlite.<uuid>.next files (about 3 MB each, dated 2026-12-13 to 12-14): rebuild copies that were never moved over the cache nor removed. Likely cause, unconfirmed: a rebuild stopped by the B-030 timeout (the worker is terminated) never reaches rebuildOne's finally that removes its .next copy. |
+| **Reproduce** | ls ~/.coordinator-index/*.next on the base that runs the index (read only; never touch the live folder from a session). |
+| **Check** | A failing test first: a rebuild stopped mid-way (timeout or worker exit) leaves no .next file; serve removes leftover .next files older than a day at start; the live folder holds none a day after the release. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/stale-copies.test.mjs. B-033-T01: test/stale-copies.test.mjs. Read live on 2026-12-30: the copy of 2026-12-24 is gone, and the only .next file is of 2026-12-29 21:43, made by the restart of that minute, less than a day old. A restart can always leave one such copy, so the live line is read as "none older than a day", which is what B-033-T02 builds; B-033-T02: test/stale-copies.test.mjs:88-150 (an old copy goes while serve runs, a fresh one stays), green in main run 52662833857 (7793769b). 2026-12-28: B-033-T02 implemented (branch coding/job-b-033-t02-00932a72): serve now also runs removeStaleCopies every hour (sweepStaleCopies in src/live-index.mjs, started in src/cli.mjs), so a copy older than a day goes within a day without a restart; a younger one, which a running rebuild may use, stays. Evidence: test/stale-copies-running.test.mjs, committed first and failing before the fix. Review of #517 the same day: a log that cannot be written (a full disk) made the hourly look end the service; it no longer does, and test/stale-copies.test.mjs now covers the look of a real `serve`. 0 h agent remain. Open: B-033-T01's live check (the live folder holds none a day after the service runs this code), an owner/base look. 2026-12-16: Night sweep: B-033-T01 stays implemented. #431 merged 2026-12-15 on green CI and the service restarted on it at 23:24Z (log), then on main b6ed4ab at 2026-12-16 01:45Z. Read-only check at 2026-12-16 01:47Z: ~/.coordinator-index holds 0 .next files (the 15 copies of 12-13 and 12-14 are gone). The Check asks for none a day after the release, so the step closes on the same check run on or after 2026-12-17 00:30 CET: ls ~/.coordinator-index/ | grep -c next answers 0. 2026-12-15: review of #431 applied: removeStaleCopies matches only index.sqlite.<uuid>.next and its -journal (index.sqlite.next and index.sqlite.backup.next stay), and logs and skips an entry it cannot stat or remove (a folder, a dangling link, a copy renamed meanwhile, no permission) and an unreadable folder, so serve always starts. Failing tests first (commit 4ad36a1). 2026-12-15: B-033-T01 implemented in #431 (branch queue/xh-1215): rebuildInWorker removes the copy and its journal on every worker exit (answer, abort or crash), not only after an abort; serve removes index.sqlite.*.next and .next-journal files older than a day when it starts (removeStaleCopies in src/live-index.mjs), keeping younger ones that may belong to a running rebuild. Evidence: test/stale-copies.test.mjs (a worker that exits right after the copy, and a real `cli serve` child with old, fresh and unrelated files); it failed before the fix (commit 0e83295). Open: the live folder holds none a day after the release (read-only check of ~/.coordinator-index after the service runs this code for a day). 2026-12-15: opened; first step B-033-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-15 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-045
+
+**Derived closing closes a step whose acceptance still asks for something a merge cannot prove**
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
@@ -3578,11 +3618,19 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | **Issue** | An address that src/mcp.mjs cannot read has no answer of its own. Found in the full audit of 2026-12-28 with a server of the audit's own and an invented cache; the running service was not tried. |
 | **Reproduce** | In a test, start mcpServer on a free port and ask for addresses that are no usable path; the auditor has the exact form for the builder. |
 | **Check** | A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass |
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/derived-closing.test.mjs. B-045-T01: test/derived-closing.test.mjs, run by this reader on 2026-12-30 at 7793769b: green.
+
+| | |
+|---|---|
+| **Issue** | src/derived-closing.mjs (F-034-T02) closes an implemented step when its named PRs merged on green CI, unless a line of its validation or acceptance matches MANUAL, LATER or LIVE or a kept note. An open condition in other words passes: 'Shown by one CI run of each: a records-only PR and a code PR', or a note ending 'Open: one CI run of each kind'. 'Left open:' and similar notes are not read either. |
+| **Reproduce** | Blueprints F-027-T01 on main bf43aff (2026-12-23): its acceptance asks for one CI run of a records-only PR and one of a code PR, and its last note says 'Open: one CI run of each kind'; the bot PR blueprints#109 closed it on #96 and #107 alone. Owner checks and live checks worded outside the patterns pass the same way. |
+| **Check** | A failing test committed first: closeStep leaves open a step whose acceptance asks for a CI run of each kind, says 'Open:' or 'Left open:' for something not yet shown, or names a live or owner check, with the wording of blueprints F-027-T01 as a fixture; the steps the current tests close still close; npm test and CI pass |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. Test: test/index-token.test.mjs. 2026-12-28: opened; first step B-051-T01.
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/derived-closing.test.mjs. B-045-T01: test/derived-closing.test.mjs, run by this reader on 2026-12-30 at 7793769b: green. 2026-12-23: opened; first step B-045-T01.
 
 **Estimates:** No remaining effort.
 
@@ -3594,6 +3642,9 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-28 |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
 
 </details>
 
@@ -3614,11 +3665,63 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | **Issue** | openBotPr in src/derived-closing.mjs knows the bot's PR by its branch name alone, while findPr beside it also asks for the repository's owner. The daily closing should hold only for a PR of the repository itself. |
 | **Reproduce** | Give githubWriter an invented list of open PRs whose only bot/close-steps- branch is in another repository: openBotPr answers that PR (audit 2026-12-28). |
 | **Check** | A failing test committed first: an open PR whose head is in another repository is not the bot's; the bot's own open PR still holds the next one; npm test and CI pass |
+### B-047
+
+**The tests leave their temporary folders on the Mac**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/test-temp.test.mjs. B-047-T01: test/test-temp.test.mjs, green in main run 52662833857 (7793769b).
+
+| | |
+|---|---|
+| **Issue** | `test/reorder.test.mjs` (line 116) and `test/area-edit.test.mjs` (line 167) make a folder with a Git repository per test and never remove it. On 2026-12-23 the owner's Mac held 1,860 `reorder-` and 411 `area-edit-` folders, all older than two days; every scan of its temporary folder is slow. |
+| **Reproduce** | Count the folders named above in the temporary folder, run the test file, count again. |
+| **Check** | After the test run the temporary folder holds no new folder of ours, also when a test fails. NERV's way, one temporary folder for each test file's process (nerv:B-596), covers every file at once. |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. Test: test/derived-closing.test.mjs. 2026-12-28: opened; first step B-052-T01.
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/test-temp.test.mjs. B-047-T01: test/test-temp.test.mjs, green in main run 52662833857 (7793769b). 2026-12-23: opened; first step B-047-T01. 2026-12-29: B-047-T01 implemented; test processes use and remove their own temporary folders.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-054
+
+**The live index contract says what the service does**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: test/owner-tools.test.mjs. B-054-T01: docs/SOLUTION.md:199-221 lists reserve_id with input and output, says which tool writes, and defines snapshot and updated; AGENTS.md names both writes. No test: documents only; B-054-T02: test/owner-tools.test.mjs:230, green in main run 52662833857 (7793769b).
+
+| | |
+|---|---|
+| **Issue** | docs/SOLUTION.md describes the live index as it was before phase 2: no tool writes, reserve_id is missing, and snapshot is called the oldest read time while the code answers the newest. Because it is the newest, the snapshot-age row may also stay fine while one repository has not been fetched for days (not reproduced). |
+| **Reproduce** | Compare "Live index contract" in docs/SOLUTION.md with RESERVE in src/mcp.mjs and with head in src/read-tools.mjs (architecture review 2026-12-28, findings 2 and 3). |
+| **Check** | The contract, the loop table, the alert contract's opening and AGENTS.md agree with the code; a test shows what snapshot-age answers when one repository is stale |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/owner-tools.test.mjs. B-054-T01: docs/SOLUTION.md:199-221 lists reserve_id with input and output, says which tool writes, and defines snapshot and updated; AGENTS.md names both writes. No test: documents only; B-054-T02: test/owner-tools.test.mjs:230, green in main run 52662833857 (7793769b). 2026-12-28: opened from the [architecture review](../reviews/architecture/2026-12-28.md); steps B-054-T01 (the texts) and B-054-T02 (the stale repository). 2026-12-28: #524 corrects docs/SOLUTION.md (B-054-T01) and makes snapshot-age go by the repository not fetched for longest (B-054-T02; reproduced: with one repository three days old the row read fine). Left in B-054-T01: the live index line of AGENTS.md, still "read-only" and "never writes a record". A change there needs a maintenance review, which needs a timed Harness reconciliation of the last seven days; the newest is of 2026-12-21. It goes with the next reconciliation: "`reserve_id` writes only number reservations in its own store, and with a separate write token the service opens at most one daily closing pull request per repository and never merges it".
 
 **Estimates:** No remaining effort.
 

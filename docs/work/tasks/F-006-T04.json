@@ -4,11 +4,12 @@
   "parent": "F-006",
   "title": "Add Grover's stuck:<actuatorId> alert to the alert tables",
   "goal": "The alert contract names every alert Grover raises, so NERV and its readers need not rely on the rule for an unknown key",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Grover raises stuck:<actuatorId> (level bad) when an output does not switch off and may still be on; it stays while the agent is offline and clears once the agent's status no longer lists the output (grover:B-047, Grover#228, docs/DESIGN.md \"Alert contract\")",
     "Check: docs/SOLUTION.md's grover night-class table gains stuck:<actuatorId> (bad), Serious, as any other shape already is and as the owner chose for timer: on 2026-12-14 (F-018-T06: a pump or light left on can do damage); the key and level rows of \"How the producers map\" name it; test/night-classes.test.mjs, failing first, reads the row; nothing is edited in a component from this repository",
-    "2026-12-28: grover:B-047-T01 met (externalMet): closed, Grover#228 on main. The row was read against Grover's DESIGN \"Alert contract\", which since grover:B-054 has a second way to clear it: the owner dismisses it once the output and its agent are both deleted"
+    "2026-12-28: grover:B-047-T01 met (externalMet): closed, Grover#228 on main. The row was read against Grover's DESIGN \"Alert contract\", which since grover:B-054 has a second way to clear it: the owner dismisses it once the output and its agent are both deleted",
+    "2026-12-30, read on main by a reader who did not build it, closed: docs/SOLUTION.md:291 and :311, asked for by test/night-classes.test.mjs:29 and :35, green in main run 52662833857 (7793769b)"
   ],
   "dependsOn": [
     "grover:B-047-T01"
@@ -34,9 +35,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0
   },
   "category": "code",
@@ -51,6 +52,10 @@
     {
       "pr": 519,
       "note": "implemented"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

@@ -4,12 +4,13 @@
 // that reads it from the child's environment: never on a command line, never printed, never stored by git.
 import { execFile } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { buildLocal } from '../tools/backlog-index.mjs';
 import { addProposals } from './proposals.mjs';
 import { addHealth, localReader } from './health.mjs';
+import { cleanUpdate } from './closing-branch.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
 import { addStepDates } from './step-dates.mjs';
@@ -31,6 +32,13 @@ export function askpass(data) {
   return file;
 }
 
+// What git needs in its environment to read a private repository.
+export const gitEnv = (data, token) => ({
+  ...process.env,
+  GIT_TERMINAL_PROMPT: '0',
+  ...(token ? { GIT_ASKPASS: askpass(data), COORDINATOR_GIT_TOKEN: token } : {}),
+});
+
 // Creates the bare clone once, then fetches `s.ref` with its history and its v* tags (F-033-T31: the newest release;
 // no other tags) and answers its commit: project_health
 // dates files and reads the commits since the backlog header (B-014). A clone left shallow by an earlier version is
@@ -38,8 +46,7 @@ export function askpass(data) {
 // throws a short reason and leaves the clone as it was. (Fixtures point github.com elsewhere with git's insteadOf.)
 export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) {
   const dir = clonePath(data, s);
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
-  if (token) Object.assign(env, { GIT_ASKPASS: askpass(data), COORDINATOR_GIT_TOKEN: token });
+  const env = gitEnv(data, token);
   const git = async (...args) =>
     (await run('git', ['-C', dir, ...args], { env, timeout, maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
   if (!existsSync(join(dir, 'HEAD'))) {
@@ -199,7 +206,12 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   } finally {
     d.close();
   }
-  await addHealth(file, s.repo, (sha) => localReader(dir, sha), { branch: s.ref, token, fetch });
+  await addHealth(file, s.repo, (sha) => localReader(dir, sha), {
+    branch: s.ref,
+    token,
+    fetch,
+    clean: cleanUpdate(dir, gitEnv(dirname(dirname(dir)), token)), // the clone is <data>/clones/<repo>.git
+  });
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addStepDates(file, s.repo, dir);

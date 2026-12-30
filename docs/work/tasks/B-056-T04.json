@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-056-T04",
+  "parent": "B-056",
+  "title": "Steps in the harness's closing form are judged by their form, no longer by words about people",
+  "goal": "A new code step whose lines are all names of tests closes by itself",
+  "status": "planned",
+  "acceptance": [
+    "A line `Read by the owner: …` or `Read by an independent reader: …` keeps the step open and says who",
+    "When every line is matched by a test, a word about people in the text no longer keeps the step open; today it holds 377 of the 495 open code steps",
+    "The names of tests are read with the harness's copied file, so both ends have one form",
+    "A dry run over all projects is read by an independent reader before it lands"
+  ],
+  "dependsOn": [
+    "B-056-T03",
+    "project-harness:F-173-T38"
+  ],
+  "resources": [
+    "src/closing-proof.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": []
+}

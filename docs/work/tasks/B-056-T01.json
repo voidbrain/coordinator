@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "B-056-T01",
+  "parent": "B-056",
+  "title": "Failing tests first: close by script only what a script can prove, and say who checks the rest",
+  "goal": "A finished step closes by itself when that is proved, and never otherwise",
+  "status": "implemented",
+  "acceptance": [
+    "Tests: test/closing-proof.test.mjs, test/closing-lines.test.mjs, test/closing-branch.test.mjs, committed failing first",
+    "An open closing pull request takes in what became closable since, joined to today's main, never forced",
+    "A closing already in an open pull request is taken out when today's rules refuse it; a branch with a commit the bot did not make is left alone",
+    "The history of a project of any length is read; an unknown count says why"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/closing-proof.mjs",
+    "src/derived-closing.mjs",
+    "src/health.mjs",
+    "src/cli.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Built 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 548,
+      "note": "built"
+    }
+  ]
+}
