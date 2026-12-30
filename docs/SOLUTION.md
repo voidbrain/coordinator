@@ -4,7 +4,7 @@ This repository owns solution outcomes, shared contracts and integration accepta
 
 ## The triple loop
 
-Twelve projects work as **three loops** on top of **three shared parts** and **six projects** of their own. The picture of this has 12 cards and 57 links (owner 2026-12-22: "nerv ecosystem i would approve"); this chapter uses its words. The differences found between the picture, this page and the projects are in the [review](reviews/2026-12-ecosystem.md) (`coordinator:F-061-T01`).
+Thirteen projects work as **three loops** on top of **three shared parts** and **seven projects** of their own. The picture of this has 12 cards and 57 links, without 👺 J. F. Sebastian Army, which joined on 2026-12-30 (owner 2026-12-22: "nerv ecosystem i would approve"); this chapter uses its words. The differences found between the picture, this page and the projects are in the [review](reviews/2026-12-ecosystem.md) (`coordinator:F-061-T01`).
 
 ```text
    Loop 1, the rules     🦺 Harness       Rules and checks that coding agents follow
@@ -17,7 +17,7 @@ Twelve projects work as **three loops** on top of **three shared parts** and **s
                                           and it runs the coding agents
 
    Shared parts          🧱 Bricks  ·  🧊 Blocks  ·  🤖 Gauntlet
-   Projects              🗿 Clay  ·  🏗️ Blueprints  ·  🚁 FPVBuddy  ·  🪴 Grover  ·  🗺️ Hobo  ·  🏚️ OpenBando
+   Projects              🗿 Clay  ·  🏗️ Blueprints  ·  🚁 FPVBuddy  ·  🪴 Grover  ·  🗺️ Hobo  ·  🏚️ OpenBando  ·  👺 J. F. Sebastian Army
 ```
 
 The loop closes when NERV's coding agents finish a piece of work: the project's to-do list changes, the Coordinator reads it again, and the next piece is known.
@@ -36,6 +36,7 @@ The loop closes when NERV's coding agents finish a piece of work: the project's 
 | **Project** | 🪴 `grover` | Runs the garden | Owns its devices, data and screens |
 | **Project** | 🗺️ `hobo` | Plans trips | Owns its places, trips and screens |
 | **Project** | 🏚️ `openbando` | Builds bandos in 3D to fly | Owns its sites, replays and simulator |
+| **Project** | 👺 `jf-sebastian-army` | Simulates the bots, later controls them | Simulation only until the owner opens phase 2; designs stay in Blueprints |
 
 ### How they are connected
 
@@ -44,14 +45,14 @@ Each row is one kind of link in the picture, in its words. "Works today" was rea
 <!-- links:start -->
 | Link | Works today | Not yet |
 |---|---|---|
-| Harness gives its rules and checks to the project | all 11 other projects | — |
-| Coordinator reads the project's to-do list | all 11 other projects | — |
+| Harness gives its rules and checks to the project | all 12 other projects | — |
+| Coordinator reads the project's to-do list | all 12 other projects | — |
 | Coordinator tells NERV what comes next | Coordinator to NERV (through the [live index](#live-index-contract)) | — |
-| NERV gives the project coding work, then collects the result | Coordinator; Harness; Bricks; Clay (no job has run there yet); Blocks (no job has run there yet); Gauntlet; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | — |
+| NERV gives the project coding work, then collects the result | Coordinator; Harness; Bricks; Clay (no job has run there yet); Blocks (no job has run there yet); Gauntlet; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | J. F. Sebastian Army (the project is not in the settings of the base yet) |
 | The project builds its screens with Bricks | NERV; Coordinator (only Bricks' styles, on the live index's own screen); Clay; Blueprints; FPVBuddy; Grover | Hobo (the package is installed, no page uses it yet; needs hobo:F-010-T02) |
 | The project uses shared logic from Blocks | NERV; Grover | — |
 | Gauntlet tests the AI in the project | NERV; Clay; Blueprints; FPVBuddy; Grover; Hobo; OpenBando | — |
-| NERV or Blueprints asks the project for data or an action | NERV to Blueprints; NERV to FPVBuddy; NERV to Grover; Blueprints to FPVBuddy (spare parts, only when its `bom_check` tool is called, which NERV is not allowed to do yet) | NERV to Hobo (Hobo's tools are ready, but not connected to NERV: Hobo first gets a background service, then the base registers it) |
+| NERV or Blueprints asks the project for data or an action | NERV to Blueprints; NERV to FPVBuddy; NERV to Grover; Blueprints to FPVBuddy (spare parts, only when its `bom_check` tool is called, which NERV is not allowed to do yet) | NERV to Hobo (Hobo's tools are ready, but not connected to NERV: Hobo first gets a background service, then the base registers it); NERV to J. F. Sebastian Army (simulation only; needs jf-sebastian-army:F-004-T01) |
 | A drone in FPVBuddy names its design in Blueprints | FPVBuddy to Blueprints | — |
 | Grover warns NERV, for example when a tank is low | — | Grover to NERV (Grover's alerts and NERV's polling are built, only not connected: the base has no alert source set, and no agent runs in the tent yet, grover:F-005-T04; needs nerv:F-122-T02) |
 | Clay gives NERV its drawings and boards | — | Clay to NERV (needs nerv:F-175-T04) |
@@ -61,7 +62,7 @@ Links the picture does not show: Gauntlet for OpenBando's assistant works since 
 
 ## Project goals
 
-> Owner-approved 2026-12-14 in chat, "ok goals, refresh" (`coordinator:F-028-T02`). Refreshed the same day from each repository's active records at `origin/main`; first drafted 2026-12-02 (`coordinator:F-028-T01`). The solution has twelve repositories: the eleven in `.solution.json` and the coordinator; 🧊 Blocks, created the same day, has no agreed goals yet. IDs are each repository's own.
+> Owner-approved 2026-12-14 in chat, "ok goals, refresh" (`coordinator:F-028-T02`). Refreshed the same day from each repository's active records at `origin/main`; first drafted 2026-12-02 (`coordinator:F-028-T01`). The solution has twelve repositories: the eleven in `.solution.json` and the coordinator; 🧊 Blocks, created the same day, has no agreed goals yet. 👺 J. F. Sebastian Army joined on 2026-12-30 (`coordinator:F-070`); its three phases are in its README. IDs are each repository's own.
 
 - **🦺 Harness (`project-harness`)**
   - UI reuse in every project: the shared library first when building, one drawing per thing, and a check that refuses a hand-built copy (`F-139`); an approved mock lives with its feature and every screen step is checked against it (`F-145`).
@@ -122,6 +123,7 @@ Links the picture does not show: Gauntlet for OpenBando's assistant works since 
 | `clay` | [voidbrain/Clay](https://github.com/voidbrain/Clay) | 🗿 Clay: page specs, mocks and boards drawn with Bricks' parts | An MCP server that reads and edits specs and boards by checked operations (its README, "MCP server"); `@voidbrain/clay`, not published yet; its page in NERV is planned (nerv:F-175-T04); harness consumer |
 | `blueprints` | [voidbrain/Blueprints](https://github.com/voidbrain/Blueprints) | 🏗️ Blueprints: the format of a versioned design (parts list, part files, wiring, notes), its validator and MCP server; the designs themselves are private data | MCP tools used by NERV (its [README](https://github.com/voidbrain/Blueprints/blob/main/README.md#the-mcp-server)); reads FPVBuddy's `list_spares`; harness consumer |
 | `blocks` | [voidbrain/blocks](https://github.com/voidbrain/blocks) | 🧊 Blocks: shared logic, one package per domain; today `@voidbrain/web-push` | Its packages on public npm, imported by nerv and grover; harness consumer |
+| `jf-sebastian-army` | [voidbrain/jf-sebastian-army](https://github.com/voidbrain/jf-sebastian-army) | 👺 J. F. Sebastian Army: the bots' models, worlds, controllers and pass checks in simulation; no real robot before phase 2 | Nothing yet; planned: a robot's design read from Blueprints, MCP tools for NERV (jf-sebastian-army:F-004); harness consumer |
 
 Which domains each component covers, and which ones two or more share, is in the [domain map](DOMAINS.md). Where durable data lives, how each store is backed up today and which stores are rebuildable caches are in the [backups and redundancy inventory](BACKUPS.md) (`coordinator:F-021-T01`). Which credential each component holds, where it is kept and how to revoke it is in the [credentials inventory](CREDENTIALS.md) (`coordinator:F-021-T02`).
 

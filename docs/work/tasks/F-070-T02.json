@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-070-T02",
+  "parent": "F-070",
+  "title": "Owner: the live index's two GitHub tokens can read and write the new repository",
+  "goal": "The index reads the project like the others and its closing pull requests reach it",
+  "status": "planned",
+  "acceptance": [
+    "Both tokens of docs/live-index-install.md (sections 1 and 8) list jf-sebastian-army",
+    "The loop of section 3 prints thirteen lines that end with 200"
+  ],
+  "dependsOn": [
+    "F-070-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "owner-review"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h of the owner",
+    "basis": "An estimate of 2026-12-30: two tokens to edit on GitHub, then one loop to paste.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "solution-planning"
+  ],
+  "ownerLink": "docs/live-index-install.md"
+}
