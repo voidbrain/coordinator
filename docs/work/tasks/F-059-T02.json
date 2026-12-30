@@ -34,7 +34,12 @@
     "ownerHours": 0.5,
     "ownerKind": "procedure"
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 560,
+      "note": "the owner's answers of 2026-12-30"
+    }
+  ],
   "category": "owner-check",
   "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts",
   "areas": [
