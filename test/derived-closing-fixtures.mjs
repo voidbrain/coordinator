@@ -2,6 +2,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { dailyBotPrs as daily } from '../src/derived-closing.mjs';
 import { write } from '../tools/backlog-index.mjs';
 
 export const step = (repo, id, status, extra = {}) => ({
@@ -156,6 +157,8 @@ export const fakeProof = ({ main = 'success', pr: answer = {} } = {}) => ({
   }),
   mainCi: async () => main,
 });
+/** The daily closing with a proof that finds everything (B-056), unless the test gives its own. */
+export const dailyBotPrs = (o) => daily({ proof: fakeProof(), ...o });
 export const LIST = [
   { repo: 'alpha', ownerName: 'example/alpha' },
   { repo: 'beta', ownerName: 'example/beta' },

@@ -1,6 +1,7 @@
 // F-024-T09: each repository's harness release and newest audit date, in a `health` table of the cache beside the
 // builder's own tables. Read at the commit the builder recorded in `sources`, so both come from the same tree; the
 // screen shows a row only while its commit is the source's, and anything missing reads as unknown (null).
+import { closingPull, failedJobs, FAILED, freshnessUnknown } from './github-waiting.mjs';
 import { templateOf } from './template-name.mjs';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -373,17 +374,8 @@ async function optInsOf(harness, read) {
 async function sweepDebt({ harness, dir, names, readAll, merged, changed, today }) {
   const days = merged ? merged() : null;
   const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
-  const unknown = (reason) => ({
-    kind: 'backlog-freshness',
-    trigger: 'event',
-    last: null,
-    next: null,
-    state: 'unknown',
-    evidence: null,
-    reason,
-  });
-  if (!days) return unknown('the history of main could not be read');
-  if (!texts) return unknown('the step files could not be read');
+  if (!days) return freshnessUnknown('the history of main could not be read');
+  if (!texts) return freshnessUnknown('the step files could not be read');
   const steps = [],
     prs = new Set();
   let since = null;
@@ -392,7 +384,7 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
     try {
       s = JSON.parse(t ?? 'null');
     } catch {
-      return unknown(`${names[texts.indexOf(t)]} is not JSON`);
+      return freshnessUnknown(`${names[texts.indexOf(t)]} is not JSON`);
     }
     const named = Array.isArray(s?.prs) ? s.prs.map((p) => p?.pr) : [];
     if (s?.status !== 'implemented' || !named.length || !named.every((n) => days.has(n))) continue;
@@ -424,14 +416,6 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 const ENTRY = /^## (\d{4}-\d{2}-\d{2}) — [A-Za-z0-9._/-]+ `([0-9a-f]{7,40})`$/gm;
 async function backlogFreshness({ harness, ledger, read, list, landed, descends, today }) {
-  const unknown = {
-    kind: 'backlog-freshness',
-    trigger: 'event',
-    last: null,
-    next: null,
-    state: 'unknown',
-    evidence: null,
-  };
   let header = null;
   const m = ledger?.match(/^Current work ledger, reviewed (\d{1,2}) (\w+) (\d{4}) against [^\s`]+ `([0-9a-f]{7,40})`/m);
   if (m && MONTHS.includes(m[2])) {
@@ -448,7 +432,7 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
     if (newest) header = { ...newest, evidence: 'docs/archive' };
   }
   const commits = header && landed ? landed(header.sha) : null;
-  if (!commits || header.last > today) return unknown;
+  if (!commits || header.last > today) return freshnessUnknown('the ledger names no commit of main that could be read');
   const recordsOnly = (files) =>
     files.length > 0 && files.every((f) => /^docs\/(BACKLOG\.md|archive\/|audits\/)/.test(f));
   const prs = [],
@@ -486,7 +470,6 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
 // run), reruns among the newest 20 runs (flaky-test evidence), each scheduled workflow's newest run against its cron,
 // and open code-scanning and Dependabot alerts (counts only; 100 means 100 or more). A refused or unreachable answer
 // reads unknown, never fine. `read` and `list` read the workflow files at the indexed commit.
-const FAILED = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure']);
 export async function githubActivities({ ownerName, branch, read, list, token, fetch, today }) {
   const api = async (path) => {
     try {
@@ -558,11 +541,11 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
     const runs = runsOf(await api('actions/runs?event=schedule&per_page=100'));
     if (!runs) out.push(unknown('scheduled-workflows'));
     else {
-      const failedAt = new Map();
+      const failed = new Map();
       const workflows = scheduled.map(({ path, days }) => {
         const r = runs.find((r) => String(r.path ?? '').split('@')[0] === path && r.status === 'completed');
         const last = r ? day(r) : null;
-        if (r && FAILED.has(r.conclusion)) failedAt.set(path, r);
+        if (r && FAILED.has(r.conclusion)) failed.set(path, r);
         const late = last && (Date.parse(today) - Date.parse(last)) / 86_400_000 > days + 1;
         return {
           path,
@@ -573,21 +556,7 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
         };
       });
       // B-056: which jobs failed, and at which step, so that a notice can say why
-      for (const w of workflows) {
-        const r = failedAt.get(w.path);
-        if (!r) continue;
-        const jobs = (await api(`actions/runs/${r.id}/jobs?per_page=100`))?.jobs;
-        w.failed = {
-          run: r.html_url ?? null,
-          jobs: (Array.isArray(jobs) ? jobs : [])
-            .filter((j) => FAILED.has(j.conclusion))
-            .map((j) => ({
-              name: j.name,
-              conclusion: j.conclusion,
-              step: j.steps?.find((x) => FAILED.has(x.conclusion))?.name ?? null,
-            })),
-        };
-      }
+      for (const w of workflows) if (failed.has(w.path)) w.failed = await failedJobs(api, failed.get(w.path));
       const states = workflows.map((w) => w.state);
       const dated = workflows
         .map((w) => w.last)
@@ -642,25 +611,8 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
         )
       : unknown('dependency-currency'),
   );
-  // B-056: the derived closing's own pull request while it waits to land; after a day somebody is told
-  const closing = (Array.isArray(open) ? open : [])
-    .filter((p) => p.head?.ref?.startsWith('bot/close-steps-') && p.head.repo?.id === p.base?.repo?.id)
-    .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))[0];
-  if (closing) {
-    const since = String(closing.created_at).slice(0, 10);
-    out.push(
-      entry(
-        'closing-pull-request',
-        since,
-        Date.parse(today) - Date.parse(since) > 86_400_000 ? 'overdue' : 'due',
-        closing.html_url ?? null,
-        {
-          number: closing.number,
-          since,
-        },
-      ),
-    );
-  }
+  const closing = closingPull(open, today);
+  if (closing) out.push(entry('closing-pull-request', closing.since, closing.state, closing.url, closing.more));
   const closed = await api('pulls?state=closed&per_page=100');
   const branches = await api('branches?per_page=100');
   if (!Array.isArray(closed) || !Array.isArray(branches)) out.push(unknown('housekeeping'));
