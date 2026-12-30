@@ -51,6 +51,7 @@ A project that deliberately does not use a shared asset for a piece of work reco
 |---|---|---|---|
 | 🧱 bricks | Gauntlet | Not model-facing: UI only | 2026-11-26, [F-016](BACKLOG.md#f-016) |
 | 🧊 blocks | Gauntlet | Not model-facing: domain logic and typed contracts only | 2026-11-26, [F-016](BACKLOG.md#f-016) |
+| 👺 jf-sebastian-army | 🧱 bricks | No UI: a bridge, simulations and MCP tools; NERV shows what they return | 2026-12-30, [F-070](BACKLOG.md#f-070) |
 
 Retired 2026-12-14: 🏚️ openbando's skip of 🧱 bricks (recorded 2026-11-26, openbando:F-054). Owner in chat after the 2026-12-13 gap review (proposal 8): "retire skip"; openbando moves to bricks over time, starting with the floating panel (openbando:F-059, bricks:F-056-T01), through an adoption record in its own backlog.
 
@@ -177,6 +178,15 @@ Created 2026-12-14 (owner on grover:F-008-T09: "a. you create blocks"); npm work
 |---|---|---|
 | Blueprint format | Versioned designs: BOM, part files, print profiles, wiring | [src](https://github.com/voidbrain/Blueprints/tree/main/src), [the folder format](https://github.com/voidbrain/Blueprints/blob/main/README.md#the-folder-format) (blueprints:F-001) |
 | MCP server | Read tools `blueprint_lookup`, `part_file`, `wiring_lookup`, `bom_check`; write tools for files and models, each approved by the owner | [mcp.ts](https://github.com/voidbrain/Blueprints/blob/main/src/mcp.ts), [mcp-writes.ts](https://github.com/voidbrain/Blueprints/blob/main/src/mcp-writes.ts) (blueprints:F-002, blueprints:F-003-T06) |
+
+### 👺 jf-sebastian-army
+
+Started 2026-12-30. Phase 1 is simulation only: nothing in it can reach a real robot, and a check holds that.
+
+| Module | Domain | Code |
+|---|---|---|
+| Bridge | One Python process per simulation run, checked messages, limits and a clean stop | [src](https://github.com/voidbrain/jf-sebastian-army/tree/main/src) (jf-sebastian-army:F-001) |
+| Simulations | A stand-in today; the two-wheeler with legs in MuJoCo, its worlds and pass checks are planned | [sim](https://github.com/voidbrain/jf-sebastian-army/tree/main/sim) (jf-sebastian-army:F-002, jf-sebastian-army:F-003) |
 
 ## Shared domains
 

@@ -1,6 +1,6 @@
 ## Project conventions (Coordinator)
 
-The project is **Coordinator**, the solution coordinator for the voidbrain projects. The repository is `https://github.com/voidbrain/coordinator` (private); the default branch is `main`. Nothing is deployed by an agent: installing it on a base is an owner step (F-024-T07); once installed it reads the sibling checkouts from the primary checkout, which stays on `main`.
+The project is **Coordinator**, the solution coordinator for the voidbrain projects. Repository: `https://github.com/voidbrain/coordinator` (private), default branch `main`. Nothing is deployed by an agent: installing it on a base is an owner step (F-024-T07); once installed it reads the sibling checkouts from the primary checkout, which stays on `main`. Its live index writes ID reservations and one closing PR a day per repository, left for review.
 
 ### Architecture
 
