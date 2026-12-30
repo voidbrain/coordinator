@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 7 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 9 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
@@ -3691,6 +3691,78 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 <summary>Next action, estimates and evidence</summary>
 
 **Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: test/owner-tools.test.mjs. B-054-T01: docs/SOLUTION.md:199-221 lists reserve_id with input and output, says which tool writes, and defines snapshot and updated; AGENTS.md names both writes. No test: documents only; B-054-T02: test/owner-tools.test.mjs:230, green in main run 52662833857 (7793769b). 2026-12-28: opened from the [architecture review](../reviews/architecture/2026-12-28.md); steps B-054-T01 (the texts) and B-054-T02 (the stale repository). 2026-12-28: #524 corrects docs/SOLUTION.md (B-054-T01) and makes snapshot-age go by the repository not fetched for longest (B-054-T02; reproduced: with one repository three days old the row read fine). Left in B-054-T01: the live index line of AGENTS.md, still "read-only" and "never writes a record". A change there needs a maintenance review, which needs a timed Harness reconciliation of the last seven days; the newest is of 2026-12-21. It goes with the next reconciliation: "`reserve_id` writes only number reservations in its own store, and with a separate write token the service opens at most one daily closing pull request per repository and never merges it".
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-051
+
+**The live index answers every request, whatever its address**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. Test: test/index-token.test.mjs.
+
+| | |
+|---|---|
+| **Issue** | An address that src/mcp.mjs cannot read has no answer of its own. Found in the full audit of 2026-12-28 with a server of the audit's own and an invented cache; the running service was not tried. |
+| **Reproduce** | In a test, start mcpServer on a free port and ask for addresses that are no usable path; the auditor has the exact form for the builder. |
+| **Check** | A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: a request whose address cannot be read is answered and the next one too. Test: test/index-token.test.mjs. 2026-12-28: opened; first step B-051-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-052
+
+**Only the bot's own PR counts as the open bot PR**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. Test: test/derived-closing.test.mjs.
+
+| | |
+|---|---|
+| **Issue** | openBotPr in src/derived-closing.mjs knows the bot's PR by its branch name alone, while findPr beside it also asks for the repository's owner. The daily closing should hold only for a PR of the repository itself. |
+| **Reproduce** | Give githubWriter an invented list of open PRs whose only bot/close-steps- branch is in another repository: openBotPr answers that PR (audit 2026-12-28). |
+| **Check** | A failing test committed first: an open PR whose head is in another repository is not the bot's; the bot's own open PR still holds the next one; npm test and CI pass |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #515 and #516 merged on green CI with the failing test first: only a pull request from this repository counts as the bot's. Test: test/derived-closing.test.mjs. 2026-12-28: opened; first step B-052-T01.
 
 **Estimates:** No remaining effort.
 
