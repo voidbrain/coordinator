@@ -13,7 +13,7 @@
   "dependsOn": [
     "F-025-T03",
     "nerv:F-150-T01",
-    "nerv:F-279-T01"
+    "nerv:F-279-T02"
   ],
   "resources": [
     "docs/acceptance/**",
@@ -52,6 +52,10 @@
     {
       "pr": 462,
       "note": "externalMet nerv:F-150-T01 (cross-project audit 2026-12-21)"
+    },
+    {
+      "pr": 565,
+      "note": "waits for F-279-T02"
     }
   ],
   "ownerLink": "docs/acceptance/solution-order-reorder.md",
