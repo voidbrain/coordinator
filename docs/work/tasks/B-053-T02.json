@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "B-053-T02",
+  "parent": "B-053",
+  "title": "The live index says a step's first estimate and its real hours",
+  "goal": "A reader of the live index can hold the real hours of a closed step against its first estimate",
+  "status": "implemented",
+  "acceptance": [
+    "work_graph nodes carry firstHours (the baseline, else the first agent hours in git history), actualHours (the recorded real hours) and hoursFrom (samples when the hours come from closed steps like it), for open, closed and archived steps; null when unknown, never a guess; tests committed first",
+    "2026-12-30, implemented: test/first-hours.test.mjs committed failing first. Before this every closed step answered 0 hours and no real hours, so the forecast of nerv had no sample (nerv:F-258-T10). Live after the next restart of the service, on the owner's word"
+  ],
+  "dependsOn": [
+    "B-053-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
+  },
+  "category": "code",
+  "areas": [
+    "live-index-migration"
+  ]
+}
