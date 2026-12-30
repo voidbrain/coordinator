@@ -4,10 +4,11 @@
   "parent": "B-051",
   "title": "Failing test first, then answer a request whose address cannot be read",
   "goal": "Failing test first, then answer a request whose address cannot be read",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A failing test committed first: every request with an unusable address is answered (400, or 401 without the token) and the next request is answered as before; npm test and CI pass",
-    "2026-12-28, implemented: an address that cannot be read is answered 400; test/index-token.test.mjs sweeps short addresses with and without the token, failing first. Left: the service's update"
+    "2026-12-28, implemented: an address that cannot be read is answered 400; test/index-token.test.mjs sweeps short addresses with and without the token, failing first. Left: the service's update",
+    "2026-12-28, closed (derived closing, F-034-T02): #515 merged 2026-12-28 and #516 merged 2026-12-28, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -39,6 +40,14 @@
     {
       "pr": 516,
       "note": "implemented"
+    },
+    {
+      "pr": 518,
+      "note": "derived closing 2026-12-28"
+    },
+    {
+      "pr": 556,
+      "note": "closed its record"
     }
   ],
   "areas": [

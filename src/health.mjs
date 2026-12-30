@@ -1,7 +1,8 @@
 // F-024-T09: each repository's harness release and newest audit date, in a `health` table of the cache beside the
-// builder's own tables (the builder's schema has no column for them and is not edited here). Read at the commit the
-// builder recorded in `sources`, so the row and the backlog rows come from the same tree; the screen shows a row only
-// while its commit is the source's, and anything missing reads as unknown (null), never as current.
+// builder's own tables. Read at the commit the builder recorded in `sources`, so both come from the same tree; the
+// screen shows a row only while its commit is the source's, and anything missing reads as unknown (null).
+import { closingPull, failedJobs, FAILED, freshnessUnknown } from './github-waiting.mjs';
+import { templateOf } from './template-name.mjs';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -334,7 +335,7 @@ export async function healthOf({
     activities: JSON.stringify(activities),
     harness_version: text(harness?.version),
     last_audit: lastAudit,
-    template: text(harness?.template),
+    template: templateOf(harness),
     reviews: JSON.stringify(reviews),
   };
 }
@@ -373,15 +374,8 @@ async function optInsOf(harness, read) {
 async function sweepDebt({ harness, dir, names, readAll, merged, changed, today }) {
   const days = merged ? merged() : null;
   const texts = readAll ? await readAll(names.map((f) => `${dir}/${f}`)) : null;
-  const unknown = {
-    kind: 'backlog-freshness',
-    trigger: 'event',
-    last: null,
-    next: null,
-    state: 'unknown',
-    evidence: null,
-  };
-  if (!days || !texts) return unknown;
+  if (!days) return freshnessUnknown('the history of main could not be read');
+  if (!texts) return freshnessUnknown('the step files could not be read');
   const steps = [],
     prs = new Set();
   let since = null;
@@ -390,7 +384,7 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
     try {
       s = JSON.parse(t ?? 'null');
     } catch {
-      return unknown;
+      return freshnessUnknown(`${names[texts.indexOf(t)]} is not JSON`);
     }
     const named = Array.isArray(s?.prs) ? s.prs.map((p) => p?.pr) : [];
     if (s?.status !== 'implemented' || !named.length || !named.every((n) => days.has(n))) continue;
@@ -422,14 +416,6 @@ async function sweepDebt({ harness, dir, names, readAll, merged, changed, today 
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 const ENTRY = /^## (\d{4}-\d{2}-\d{2}) — [A-Za-z0-9._/-]+ `([0-9a-f]{7,40})`$/gm;
 async function backlogFreshness({ harness, ledger, read, list, landed, descends, today }) {
-  const unknown = {
-    kind: 'backlog-freshness',
-    trigger: 'event',
-    last: null,
-    next: null,
-    state: 'unknown',
-    evidence: null,
-  };
   let header = null;
   const m = ledger?.match(/^Current work ledger, reviewed (\d{1,2}) (\w+) (\d{4}) against [^\s`]+ `([0-9a-f]{7,40})`/m);
   if (m && MONTHS.includes(m[2])) {
@@ -446,7 +432,7 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
     if (newest) header = { ...newest, evidence: 'docs/archive' };
   }
   const commits = header && landed ? landed(header.sha) : null;
-  if (!commits || header.last > today) return unknown;
+  if (!commits || header.last > today) return freshnessUnknown('the ledger names no commit of main that could be read');
   const recordsOnly = (files) =>
     files.length > 0 && files.every((f) => /^docs\/(BACKLOG\.md|archive\/|audits\/)/.test(f));
   const prs = [],
@@ -484,8 +470,7 @@ async function backlogFreshness({ harness, ledger, read, list, landed, descends,
 // run), reruns among the newest 20 runs (flaky-test evidence), each scheduled workflow's newest run against its cron,
 // and open code-scanning and Dependabot alerts (counts only; 100 means 100 or more). A refused or unreachable answer
 // reads unknown, never fine. `read` and `list` read the workflow files at the indexed commit.
-const FAILED = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure']);
-export async function githubActivities({ ownerName, branch, read, list, token, fetch, today }) {
+export async function githubActivities({ ownerName, branch, read, list, token, fetch, today, clean }) {
   const api = async (path) => {
     try {
       const response = await fetch(`https://api.github.com/repos/${ownerName}/${path}`, {
@@ -556,9 +541,11 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
     const runs = runsOf(await api('actions/runs?event=schedule&per_page=100'));
     if (!runs) out.push(unknown('scheduled-workflows'));
     else {
+      const failed = new Map();
       const workflows = scheduled.map(({ path, days }) => {
         const r = runs.find((r) => String(r.path ?? '').split('@')[0] === path && r.status === 'completed');
         const last = r ? day(r) : null;
+        if (r && FAILED.has(r.conclusion)) failed.set(path, r);
         const late = last && (Date.parse(today) - Date.parse(last)) / 86_400_000 > days + 1;
         return {
           path,
@@ -568,6 +555,8 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
           state: !last ? 'never run' : late || FAILED.has(r.conclusion) ? 'overdue' : 'fine',
         };
       });
+      // B-056: which jobs failed, and at which step, so that a notice can say why
+      for (const w of workflows) if (failed.has(w.path)) w.failed = await failedJobs(api, failed.get(w.path));
       const states = workflows.map((w) => w.state);
       const dated = workflows
         .map((w) => w.last)
@@ -622,6 +611,8 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
         )
       : unknown('dependency-currency'),
   );
+  const closing = await closingPull(open, today, api, clean);
+  if (closing) out.push(entry('closing-pull-request', closing.since, closing.state, closing.url, closing.more));
   const closed = await api('pulls?state=closed&per_page=100');
   const branches = await api('branches?per_page=100');
   if (!Array.isArray(closed) || !Array.isArray(branches)) out.push(unknown('housekeeping'));
@@ -650,7 +641,11 @@ export async function githubActivities({ ownerName, branch, read, list, token, f
 }
 
 const git = (cwd, ...args) =>
-  execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  execFileSync('git', ['-C', cwd, ...args], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    maxBuffer: 256 * 1024 * 1024, // B-056: a long history is over Node's 1 MB, and then read as unknown
+  });
 const missing = (fn) => {
   try {
     return fn();

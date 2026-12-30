@@ -19,12 +19,13 @@
   "id": "F-067-T12",
   "title": "The countable part of the cross-project audit is one command",
   "goal": "The countable part of the cross-project audit is one command",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Acceptance: a failing test first, on invented projects; one read-only command prints, per project, each prerequisite of another project that is done and not recorded, the Harness, Bricks, Blocks and Gauntlet versions behind the newest, the five settings of the security baseline, failed scheduled runs and the bot's open PRs; what it cannot read says \"unknown\"; the audit procedure names it, and keeps by hand only decisions, contracts and false alarms.",
     "Why: the owner's rule is a script before a skill before an agent. Today it took a session to count what a command can count, and the two audits before it left the settings unread.",
     "Found by the review of 2026-12-29: docs/reviews/skills/2026-12-29.md",
-    "2026-12-29, implemented on the job branch coding/job-f-067-t12-d7677db9: npm run audit:count (src/audit-count.mjs, tools/audit-count.mjs), tested on invented projects, named in the cross-project audit procedure. The GitHub reader in tools/audit-count.mjs has not been run against the live projects: its first run is the next audit."
+    "2026-12-29, implemented on the job branch coding/job-f-067-t12-d7677db9: npm run audit:count (src/audit-count.mjs, tools/audit-count.mjs), tested on invented projects, named in the cross-project audit procedure. The GitHub reader in tools/audit-count.mjs has not been run against the live projects: its first run is the next audit.",
+    "2026-12-30, read on main by a reader who did not build it, closed: npm run audit:count, run by this reader on 2026-12-30 against the live projects: it prints the five parts and says \"unknown\" where it cannot read; the audit procedure names it"
   ],
   "resources": [
     "src/**",
@@ -34,8 +35,8 @@
   "effort": {
     "size": "medium",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-29",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
     "baselineAgentHours": 4
   },
@@ -47,6 +48,10 @@
     {
       "pr": 539,
       "note": "reviewed and landed together"
+    },
+    {
+      "pr": 553,
+      "note": "read on main"
     }
   ]
 }

@@ -6,14 +6,17 @@
 // <data>/clones, updated with git fetch; GitHub's API is asked only for PRs, CI runs and PR state. F-034-T02: with a
 // write token in <data>/github-write-token (owner step F-034-T03), serve opens one derived-closing bot PR per
 // repository per day after a poll; without the file it opens none.
+import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { backfillMerged } from './merged-prs.mjs';
+import { closingReader, landedAs } from './closing-proof.mjs';
+import { cleanUpdate } from './closing-branch.mjs';
 import { dailyBotPrs, githubWriter, localDay } from './derived-closing.mjs';
 import { rebuild, removeStaleCopies, sources, sweepStaleCopies } from './live-index.mjs';
-import { noteFetch, syncClone } from './clones.mjs';
+import { clonePath, gitEnv, noteFetch, syncClone } from './clones.mjs';
 import { rebuildInWorker } from './rebuild-worker.mjs';
 import { indexToken, mcpServer } from './mcp.mjs';
 import { reservations, takenNames } from './reservations.mjs';
@@ -125,7 +128,15 @@ if (o.command === 'rebuild') {
         { token },
       ),
   });
-  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access, { reserve });
+  // B-055-T02: the commit this service started from, so project_health can say when main has moved on.
+  const running = { repo: list[0].repo };
+  try {
+    running.commit = execFileSync('git', ['-C', o.checkout, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch (e) {
+    running.error = 'git could not read its checkout';
+    log(`start commit unknown: ${e.message}`);
+  }
+  const mcp = mcpServer(db, () => screen(db, bricks && bricksCss(bricks)), access, { reserve, running });
   mcp.on('error', (e) => {
     log(`MCP server: ${e.message}`);
     process.exit(1);
@@ -136,9 +147,17 @@ if (o.command === 'rebuild') {
     ),
   );
   // F-034-T02: the write token is separate from the read-only one and optional; without it nothing is written.
+  const cloneOf = (ownerName) =>
+    clonePath(
+      o.data,
+      list.find((s) => s.ownerName === ownerName),
+    );
   let writer = null;
   try {
-    writer = githubWriter({ token: readToken(join(o.data, 'github-write-token')) });
+    writer = githubWriter({
+      token: readToken(join(o.data, 'github-write-token')),
+      clean: (ownerName, c) => cleanUpdate(cloneOf(ownerName), gitEnv(o.data, token))(c),
+    });
   } catch (e) {
     log(`derived closing off: ${e.message}`);
   }
@@ -162,7 +181,17 @@ if (o.command === 'rebuild') {
       if (rebuilt.length) log(`rebuilt ${rebuilt.join(', ')} from local clones`);
       if (writer && closedOn !== localDay()) {
         closedOn = localDay();
-        await dailyBotPrs({ db, list, github: writer, day: closedOn, log });
+        await dailyBotPrs({
+          db,
+          list,
+          github: writer,
+          proof: closingReader({
+            token,
+            landed: (ownerName, sha) => landedAs(cloneOf(ownerName), sha),
+          }),
+          day: closedOn,
+          log,
+        });
       }
     } catch (e) {
       try {

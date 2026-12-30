@@ -43,13 +43,7 @@ export function poller({
     const rebuilt = [];
     for (const s of list)
       try {
-        let sha;
-        try {
-          sha = await sync(s);
-        } catch (e) {
-          note(s.repo, e.message);
-          throw e;
-        }
+        const sha = await sync(s);
         note(s.repo, null);
         const fresh = new Map();
         let merged = []; // F-029-T01: merged PRs of a changed pulls answer, handed to the rebuild
@@ -88,6 +82,7 @@ export function poller({
         built.set(s.repo, sha);
         rebuilt.push(s.repo);
       } catch (e) {
+        note(s.repo, e.message); // B-055: its rows are older than main, and the tools say so
         log(`${s.repo}: ${e.message}`);
       }
     return rebuilt;

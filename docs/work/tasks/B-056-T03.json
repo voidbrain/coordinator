@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "B-056-T03",
+  "parent": "B-056",
+  "title": "Failing tests first: a clean update from main does not stop the closing, and a doubtful test or pull request does",
+  "goal": "The daily closing goes on after GitHub's own update of its branch, and never closes on a doubt",
+  "status": "implemented",
+  "acceptance": [
+    "Tests: test/closing-update.test.mjs, test/closing-doubt.test.mjs, committed failing first",
+    "A merge of main whose tree is the one git itself makes does not stop the bot; project_health says why a closing branch is left alone",
+    "Any form of skip, a test inside a condition, a built name, a lock file and security words in the title or paths of a pull request leave the step to a reader"
+  ],
+  "dependsOn": [
+    "B-056-T01"
+  ],
+  "resources": [
+    "src/closing-branch.mjs",
+    "src/closing-proof.mjs",
+    "src/github-waiting.mjs",
+    "src/clones.mjs",
+    "src/cli.mjs"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 h agent",
+    "basis": "Built 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 554,
+      "note": "built"
+    }
+  ]
+}

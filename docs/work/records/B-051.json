@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-051",
-  "kind": "bug",
-  "title": "The live index answers every request, whatever its address",
-  "priority": "P2",
-  "opened": "2026-12-28",
-  "reviewed": "2026-12-28"
-}

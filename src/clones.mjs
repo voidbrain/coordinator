@@ -4,12 +4,13 @@
 // that reads it from the child's environment: never on a command line, never printed, never stored by git.
 import { execFile } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { buildLocal } from '../tools/backlog-index.mjs';
 import { addProposals } from './proposals.mjs';
 import { addHealth, localReader } from './health.mjs';
+import { cleanUpdate } from './closing-branch.mjs';
 import { addOrder } from './order.mjs';
 import { addAreas } from './areas.mjs';
 import { addStepDates } from './step-dates.mjs';
@@ -31,6 +32,13 @@ export function askpass(data) {
   return file;
 }
 
+// What git needs in its environment to read a private repository.
+export const gitEnv = (data, token) => ({
+  ...process.env,
+  GIT_TERMINAL_PROMPT: '0',
+  ...(token ? { GIT_ASKPASS: askpass(data), COORDINATOR_GIT_TOKEN: token } : {}),
+});
+
 // Creates the bare clone once, then fetches `s.ref` with its history and its v* tags (F-033-T31: the newest release;
 // no other tags) and answers its commit: project_health
 // dates files and reads the commits since the backlog header (B-014). A clone left shallow by an earlier version is
@@ -38,8 +46,7 @@ export function askpass(data) {
 // throws a short reason and leaves the clone as it was. (Fixtures point github.com elsewhere with git's insteadOf.)
 export async function syncClone(data, s, { token = '', timeout = 120000 } = {}) {
   const dir = clonePath(data, s);
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
-  if (token) Object.assign(env, { GIT_ASKPASS: askpass(data), COORDINATOR_GIT_TOKEN: token });
+  const env = gitEnv(data, token);
   const git = async (...args) =>
     (await run('git', ['-C', dir, ...args], { env, timeout, maxBuffer: 64 * 1024 * 1024 })).stdout.trim();
   if (!existsSync(join(dir, 'HEAD'))) {
@@ -91,6 +98,8 @@ const ciOf = (runs) =>
         : 'success';
 const final = (p) => (p.state === 'merged' || p.state === 'closed') && p.ci !== 'pending';
 
+const MANY = 30; // unknown PRs above which the list is read
+
 // Each PR's state, merge time and CI, as the builder's remote reads them: the last answer in the cache is kept, and
 // GitHub is asked only for a PR with no final answer (open, unknown, or CI pending). A rate limit (403 or 429) stops
 // the asking at once; the PRs not asked keep their earlier answer.
@@ -117,6 +126,23 @@ async function addPrStates(file, repo, ownerName, previous, { token, fetch }) {
         throw Object.assign(Error(`GitHub returned HTTP ${response.status}`), { status: response.status });
       return response.json();
     };
+    // B-055: many at once (a first read, or a cache that lost them) come as pages of the list; a finished one needs no CI
+    const unknown = new Set(numbers.filter((n) => !previous.has(n)));
+    if (unknown.size > MANY)
+      try {
+        for (let page = 1, list = [0]; unknown.size && list.length; page++) {
+          list = await github(`pulls?state=all&per_page=100&page=${page}`);
+          for (const p of list)
+            if (unknown.delete(p.number) && p.state === 'closed') {
+              const known = { state: p.merged_at ? 'merged' : 'closed', merged_at: p.merged_at ?? null, ci: null };
+              previous.set(p.number, known);
+              set.run(...Object.values(known), repo, p.number);
+            }
+        }
+      } catch (e) {
+        d.prepare('INSERT INTO problems (repo, file, message) VALUES (?, ?, ?)').run(repo, null, e.message);
+        return; // asked again at the next change, never one by one
+      }
     for (const number of numbers.filter((n) => !previous.has(n) || !final(previous.get(n))))
       try {
         const pr = await github(`pulls/${number}`);
@@ -141,6 +167,19 @@ async function addPrStates(file, repo, ownerName, previous, { token, fetch }) {
   }
 }
 
+const settingsProblem = (file, repo) => {
+  const d = new DatabaseSync(file, { readOnly: true });
+  try {
+    return d
+      .prepare(
+        "SELECT message FROM problems JOIN sources USING (repo) WHERE repo = ? AND file = '.harness.json' AND layout = 'unknown'",
+      )
+      .get(repo)?.message;
+  } finally {
+    d.close();
+  }
+};
+
 // One repository's rows from its clone, into `file` (a copy of the cache): the builder reads the clone's committed
 // tree, the health row comes from the same commit, and PR state carries over from the rows `file` held before.
 export async function buildFromClone(file, s, dir, { token = '', fetch = globalThis.fetch } = {}) {
@@ -157,6 +196,9 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
     // no cache yet, or one without the prs table: every PR is asked
   }
   await buildLocal(file, s.repo, dir, s.others);
+  // B-055: settings this version cannot read give no rows; the caller then keeps the last good ones and notes why
+  const e = settingsProblem(file, s.repo);
+  if (e) throw Error(`${s.repo}: its settings cannot be read: ${e}`);
   // The manifest's owner/name, as the remote read records it (not parsed back from the clone's URL).
   const d = new DatabaseSync(file);
   try {
@@ -164,7 +206,12 @@ export async function buildFromClone(file, s, dir, { token = '', fetch = globalT
   } finally {
     d.close();
   }
-  await addHealth(file, s.repo, (sha) => localReader(dir, sha), { branch: s.ref, token, fetch });
+  await addHealth(file, s.repo, (sha) => localReader(dir, sha), {
+    branch: s.ref,
+    token,
+    fetch,
+    clean: cleanUpdate(dir, gitEnv(dirname(dirname(dir)), token)), // the clone is <data>/clones/<repo>.git
+  });
   await addOrder(file, s.repo, (sha) => localReader(dir, sha));
   await addAreas(file, s.repo, (sha) => localReader(dir, sha));
   await addStepDates(file, s.repo, dir);

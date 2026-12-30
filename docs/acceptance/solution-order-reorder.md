@@ -4,7 +4,7 @@ Needs 𖣂 nerv:F-150 released (the sortable live index card) and 🚦 coordinat
 (the rewrite job, #154). About 10 minutes. The guard rails are in
 [the decision](../decisions/solution-order-reorder.md); nothing here writes `main` by itself.
 
-1. In NERV, open the live index card ("Work across projects") and find the solution order list.
+1. In NERV, open the Workshop page and its Order tab: the list there is the solution order.
 2. Drag one item to a new place between two items that do not depend on it and are not its
    prerequisites. Press Save.
 3. Approve the approval card showing the new order. NERV opens a PR in `voidbrain/coordinator`;
