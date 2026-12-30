@@ -30,6 +30,7 @@ test('a step closes when each line is the name of a test in a file it names, or 
   for (const acceptance of [
     [CLAIM],
     [`An empty row is dropped (\`${TEST}\`).`],
+    [`An empty row is dropped. Test: ${TEST}`],
     ['An empty row is dropped', `Test: ${TEST}, committed failing first`],
     [CLAIM, `2026-12-14, implemented: ${TEST}`],
   ]) {
