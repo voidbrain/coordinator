@@ -41,6 +41,10 @@ The live index's screen (`src/screen.mjs`) is one server-rendered HTML page styl
 - Dates are absolute (`2026-10-29`), never "yesterday" or "last week".
 - One owner per fact: link to it rather than restating it. AGENTS for how to work, the backlog for status, the components' backlogs for their work, this guide for voice, README for what the coordinator does.
 
+## Errors in code
+
+- A program says what it could not do. Never catch an error and drop it: answer it (show it, return it, throw it on) or leave a comment beside it that says why nothing is done. `check:rules` refuses a new one in JavaScript and TypeScript and counts those that stand; the list only gets shorter.
+
 ## Keeping it in step
 
 A change to a generator's layout or wording updates this guide in the same PR.
