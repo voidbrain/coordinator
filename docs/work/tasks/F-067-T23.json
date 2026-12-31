@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-067-T23",
+  "parent": "F-067",
+  "title": "A finished step leaves the pinned list by itself",
+  "goal": "The list the owner orders holds only what is still to do",
+  "status": "planned",
+  "acceptance": [
+    "The daily closing takes every pinned step that it finds closed on main out of docs/solution-positions.json, in the pull request it opens anyway; the order of the others does not change. A finished step whose check is still open stays",
+    "Failing test first: a closed step goes, an implemented one and one that cannot be read stay, a changed order is never overwritten",
+    "The owner asked on 2026-12-31 whether finished ones are cleared: by hand until then (15 on 2026-12-27, 26 on 2026-12-31)"
+  ],
+  "dependsOn": [
+    "B-057-T01"
+  ],
+  "resources": [
+    "docs/solution-positions.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-31 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-31",
+    "agentHours": 1
+  },
+  "prs": []
+}
