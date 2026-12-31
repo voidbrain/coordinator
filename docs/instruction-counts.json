@@ -11,8 +11,17 @@
   },
   "doc-length": {},
   "doc-shipped-only": {},
+  "fixed-wait": {
+    "test/reservations.test.mjs": 1
+  },
   "full-marker": {},
   "impact-page": {},
+  "lost-error": {
+    "src/clones.mjs": 1,
+    "src/health.mjs": 1,
+    "src/read-tools.mjs": 1,
+    "src/reservations.mjs": 1
+  },
   "mock-named": {},
   "mock-owner-check": {},
   "one-run-per-head": {},
@@ -21,6 +30,20 @@
   "page-after-code": {
     "docs/work/tasks/F-056-T03.json": 1,
     "docs/work/tasks/F-056-T04.json": 1
+  },
+  "page-names-exist": {
+    "AGENTS.md": 3,
+    "docs/BACKUPS.md": 2,
+    "docs/CREDENTIALS.md": 2,
+    "docs/DOMAINS.md": 2,
+    "docs/SOLUTION.md": 11,
+    "docs/agents/areas.md": 5,
+    "docs/agents/areas/architecture.md": 1,
+    "docs/backlog/closure.md": 1,
+    "docs/backlog/documentation.md": 4,
+    "docs/backlog/ordering.md": 2,
+    "docs/backlog/records-json.md": 1,
+    "docs/backlog/step-fields.md": 1
   },
   "planner-step": {},
   "printed-token": {},
