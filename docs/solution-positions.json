@@ -1,15 +1,9 @@
 {
   "now": [
-    "nerv:F-062-T07",
-    "nerv:F-136-T01",
     "nerv:B-589-T03",
     "nerv:B-555-T05",
     "nerv:B-442-T01",
     "nerv:B-472-T01",
-    "nerv:F-136-T02",
-    "nerv:F-136-T04",
-    "grover:F-026-T04",
-    "blueprints:B-003-T01",
     "clay:B-014-T01",
     "openbando:F-098-T03",
     "nerv:B-651-T06",
@@ -319,7 +313,13 @@
     "nerv:F-152-T10",
     "nerv:F-163-T04",
     "nerv:F-178-T22",
-    "nerv:F-215-T03"
+    "nerv:F-215-T03",
+    "nerv:F-062-T07",
+    "nerv:F-136-T01",
+    "nerv:F-136-T02",
+    "nerv:F-136-T04",
+    "grover:F-026-T04",
+    "blueprints:B-003-T01"
   ],
   "areas": {}
 }
