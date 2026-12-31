@@ -36,7 +36,9 @@ export async function lastOpen(closed, records, read) {
       if (open) break;
     }
     if (open) continue;
-    const skip = `its tests prove it, but it is the last open step of ${record?.parent ?? 'its record'}: whoever closes it reads the record's Check and closes the record too (npm run work:close), adds the missing step, or writes in the record why it stays open`;
+    // harness 18.6.0: a bug record closes with its proof, not with its merge
+    const proof = /^B-/.test(record?.parent) ? ', with its lines Proof seen, Looked for elsewhere, Kept away by' : '';
+    const skip = `its tests prove it, but it is the last open step of ${record?.parent ?? 'its record'}: whoever closes it reads the record's Check and closes the record too (npm run work:close${proof}), adds the missing step, or writes in the record why it stays open`;
     wait.push({ step: mine.at(-1), skip });
   }
   return wait;
