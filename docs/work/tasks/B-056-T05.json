@@ -4,11 +4,12 @@
   "parent": "B-056",
   "title": "The last open step of a record is left to the reader who decides on the record",
   "goal": "No record stays open unnoticed after its last step closed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "the last open step of a record is not closed by the script, and the log says who decides. Test: test/closing-record.test.mjs",
     "a step whose record has other open steps still closes. Test: test/closing-record.test.mjs",
-    "of two steps that would close a record together one stays, and the pull request names it. Test: test/closing-record.test.mjs"
+    "of two steps that would close a record together one stays, and the pull request names it. Test: test/closing-record.test.mjs",
+    "2026-12-31, read on main by a reader who did not build it, closed: #555 is merged; test/closing-record.test.mjs run here, green: the last open step is left and the log says who decides, a step with open neighbours still closes, and of two that would close a record one stays and is named."
   ],
   "dependsOn": [
     "B-056-T03"
@@ -29,9 +30,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-30",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
     "agentHours": 0
   },
   "category": "code",
@@ -42,6 +43,10 @@
     {
       "pr": 555,
       "note": "implements"
+    },
+    {
+      "pr": 579,
+      "note": "read on main"
     }
   ]
 }
