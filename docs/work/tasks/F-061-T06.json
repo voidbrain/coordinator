@@ -9,7 +9,8 @@
     "NERV's registered servers, granted tools and coding repositories live in the base's own settings, not in Git, so CI cannot read them: the check takes the list of names NERV prints on the base, and never reads or prints an address, a token or another setting",
     "Without that list the links to NERV read unknown, not fine",
     "Failing tests first on an invented list",
-    "nerv:F-159-T09 (recorded 2026-12-22) prints the list, `nerv tools --names`: server ids, granted tools and coding repositories as JSON, nothing else. nerv tools alone also prints addresses, so it is not used"
+    "nerv:F-159-T09 (recorded 2026-12-22) prints the list, `nerv tools --names`: server ids, granted tools and coding repositories as JSON, nothing else. nerv tools alone also prints addresses, so it is not used",
+    "2026-12-31, a condition MOVED here from F-061-T05: the links that ask are checked against an MCP server. check:ecosystem compares them with the list that `nerv tools --names` prints; a link that asks for a tool nobody offers is named, and without the list it is unknown."
   ],
   "dependsOn": [
     "F-061-T05",
@@ -17,6 +18,7 @@
   ],
   "resources": [
     "src/ecosystem.mjs",
+    "tools/ecosystem-check.mjs",
     "test/ecosystem.test.mjs",
     "docs/work/records/F-061.md"
   ],
@@ -53,6 +55,10 @@
     {
       "pr": 557,
       "note": "records its met prerequisites"
+    },
+    {
+      "pr": 580,
+      "note": "takes a condition of F-061-T05"
     }
   ],
   "externalMet": [
