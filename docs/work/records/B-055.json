@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-055",
-  "kind": "bug",
-  "title": "A project the live index cannot read stays with its last good rows",
-  "priority": "P1",
-  "opened": "2026-12-29",
-  "reviewed": "2026-12-29"
-}

@@ -4,7 +4,7 @@
   "parent": "B-055",
   "title": "project_health names a running service older than main",
   "goal": "project_health names a running service older than main",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The service knows the commit it started from; project_health says so when main has newer code under src/ or tools/, with both commits and since when",
     "Test: test/service-age.test.mjs, committed failing first",
@@ -28,7 +28,7 @@
   "effort": {
     "size": "small",
     "estimate": "0 h agent",
-    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement.",
+    "basis": "Estimated 2026-12-29 at agent speed. Not a measurement. Closed 2026-12-31. No actual: not measured.",
     "reviewed": "2026-12-29",
     "agentHours": 0
   },
