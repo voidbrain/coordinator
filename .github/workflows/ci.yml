@@ -101,6 +101,9 @@ jobs:
         run: npm run check:archive-recap
       - name: No merge conflict markers in tracked files
         run: node tools/check-conflict-markers.mjs
+
+      - name: check:fast runs every light check of this workflow (F-173)
+        run: npm run check:fast-parts
       - name: The PR names itself in a record (skips pushes and bots)
         run: node tools/check-pr-record.mjs
       - name: Steps added or reworded are not near-copies of open steps (F-129)

@@ -212,6 +212,9 @@ function body(closed, open, today, recorded) {
       ? ['', 'Left open:', ...open.map((s) => `- ${s.id}: left open${s.who ? ` for ${s.who}` : ''}: ${s.skip}`)]
       : []),
     '',
+    // harness 18.6.0: every pull request says what it repairs (check:pr-record)
+    'No repair: it only closes steps that were finished before and records met prerequisites; it closes no record.',
+    '',
     'Opened by the live index once a day for this repository; it never merges. Review and land it like any records PR.',
   ].join('\n');
 }
