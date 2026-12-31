@@ -19,24 +19,25 @@
   "id": "F-067-T07",
   "title": "A met prerequisite is recorded without anyone",
   "goal": "A met prerequisite is recorded without anyone",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "Acceptance: a failing test first; the daily closing also writes `externalMet` for each prerequisite of another project that is closed there, in the same pull request; `gap_review` names each one that is left, also when the step waits on something else; after one run the count of 65 is 0.",
     "Why: repaired by hand on 21 December and larger a week later. Goes after proposal 1 of the cross-project audit: today that pull request would be stuck too.",
     "Found by the review of 2026-12-29: docs/audits/2026-12-29-gap-review.md",
     "2026-12-29, implemented on coding/job-f-067-t07-fc5f44dd: a failing test first (test/met-prerequisites.test.mjs), then the daily closing records `externalMet` in its pull request (metExternal, recordMet in src/derived-closing.mjs) and `gap_review` names each unrecorded one (kind \"Met prerequisite not recorded\"). The first run after the live index is updated is the count of 65 going to 0: that run and the pull request it opens are still to see.",
-    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the count at 0: on 2026-12-30 npm run audit:count still lists about 60 prerequisites. The daily closing does record them (Clay #116), and the earlier bot pull requests that held it up in six projects are merged since; count again after its next run"
+    "2026-12-30, read on main by a reader who did not build it, stays implemented. Missing: the count at 0: on 2026-12-30 npm run audit:count still lists about 60 prerequisites. The daily closing does record them (Clay #116), and the earlier bot pull requests that held it up in six projects are merged since; count again after its next run",
+    "2026-12-31, read on main by a reader who did not build it, back to planned. Missing: a count of 0. On 2026-12-31 audit:count names 4: clay:F-002-T03 and hobo:F-010-T02 are in open closing pull requests (Clay #126, Hobo #192); openbando:F-058-T02 and nerv:F-166-T26 are implemented, and metExternal (src/derived-closing.mjs) reads only planned and ready steps, so the closing never records them. To do, test first: read implemented steps too, or leave them out of the count."
   ],
   "resources": [
-    "src/**",
-    "docs/**",
-    "test/**"
+    "src/derived-closing.mjs",
+    "tools/audit-count.mjs",
+    "test/met-prerequisites.test.mjs"
   ],
   "effort": {
     "size": "small",
     "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-30",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement. Read 2026-12-31: 0.25 h for what is missing.",
+    "reviewed": "2026-12-31",
     "agentHours": 0.25
   },
   "prs": [
@@ -50,6 +51,10 @@
     },
     {
       "pr": 553,
+      "note": "read on main"
+    },
+    {
+      "pr": 579,
       "note": "read on main"
     }
   ]
