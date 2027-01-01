@@ -50,7 +50,7 @@
     {"from":"nerv","to":"grover","meaning":"codes","works":true},
     {"from":"nerv","to":"hobo","meaning":"codes","works":true},
     {"from":"nerv","to":"openbando","meaning":"codes","works":true},
-    {"from":"nerv","to":"jf-sebastian-army","meaning":"codes","works":false,"note":"not on the base yet"},
+    {"from":"nerv","to":"jf-sebastian-army","meaning":"codes","works":true},
     {"from":"bricks","to":"nerv","meaning":"screens","works":true},
     {"from":"bricks","to":"coordinator","meaning":"screens","works":true,"note":"only Bricks' styles, on the live index's own screen"},
     {"from":"bricks","to":"clay","meaning":"screens","works":true},
