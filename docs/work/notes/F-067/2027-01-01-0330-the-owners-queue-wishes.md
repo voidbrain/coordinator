@@ -1,0 +1,1 @@
+2027-01-01: [PR #583](https://github.com/voidbrain/coordinator/pull/583): the owner's two queue wishes (nerv F-185-T78, F-185-T79) stand near the top of the pinned order; two faults, one check and one clean-up step go in lower, three finished steps leave.
