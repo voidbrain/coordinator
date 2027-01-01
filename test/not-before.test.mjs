@@ -77,6 +77,32 @@ test('a step whose date is ahead waits for it, and so does what depends on it; a
   assert.equal(nodes.get('F-001-T05').ownerState, 'Ready');
 });
 
+test('waiting_on_me leaves out an owner step whose date is ahead, counts it apart, and has it back on that day', (t) => {
+  const db = join(mkdtempSync(join(tmpdir(), 'not-before owner ')), 'index.sqlite');
+  t.after(() => rmSync(db, { force: true }));
+  const owner = { owner_kind: 'decision', agent_hours: null, owner_hours: 0.5 };
+  write(db, 'alpha', source, {
+    records: [],
+    steps: [
+      step('F-001-T01', { ...owner }),
+      step('F-001-T02', { ...owner, not_before: '2026-12-15' }),
+      step('F-001-T03', { ...owner, owner_hours: 2, not_before: '2026-12-20' }),
+      step('F-001-T04', { ...owner, owner_hours: 1, not_before: '2026-12-01' }),
+    ],
+    depends_on: [],
+    prs: [],
+    problems: [],
+  });
+  const r = answer(db, 'waiting_on_me', {}, now);
+  assert.deepEqual(r.steps.map((s) => s.id), ['F-001-T01', 'F-001-T04']);
+  assert.equal(r.ownerHours, 1.5);
+  assert.deepEqual(r.waitingForDate, { count: 2, nearest: '2026-12-15' });
+  const later = answer(db, 'waiting_on_me', {}, new Date('2026-12-15T12:00:00Z'));
+  assert.deepEqual(later.steps.map((s) => s.id), ['F-001-T01', 'F-001-T02', 'F-001-T04']);
+  assert.equal(later.ownerHours, 2);
+  assert.deepEqual(later.waitingForDate, { count: 1, nearest: '2026-12-20' });
+});
+
 test('the runway leaves out steps waiting for a date', (t) => {
   const db = cacheDb(t);
   const alpha = answer(db, 'runway', {}, now).runway.find((r) => r.repo === 'alpha');
