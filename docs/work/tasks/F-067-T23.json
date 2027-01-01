@@ -45,6 +45,10 @@
     {
       "pr": 584,
       "note": "31 steps that make the queues smarter go into the pinned order"
+    },
+    {
+      "pr": 585,
+      "note": "Misato's long orders go into the pinned order"
     }
   ]
 }
