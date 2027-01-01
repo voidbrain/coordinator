@@ -45,6 +45,10 @@
     {
       "pr": 159,
       "note": "docs/BACKUPS.md durable data and backups inventory"
+    },
+    {
+      "pr": 589,
+      "note": "the home backup drive; rows read again 2027-01-01"
     }
   ]
 }
