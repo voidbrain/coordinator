@@ -2,6 +2,7 @@
 // read a record's Check, so it leaves that step to a reader. Invented data only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { pullProblems } from '../tools/check-pr-record.mjs';
 import { cache, dailyBotPrs, fakeGitHub, task } from './derived-closing-fixtures.mjs';
 
 const T01 = 'docs/work/tasks/B-002-T01.json';
@@ -54,4 +55,35 @@ test('of two steps that would close a record together one stays, and the pull re
     ['docs/work/tasks/F-001-T01.json'],
   );
   assert.match(pr.body, /F-001-T02: left open for an independent reader: .*last open step of F-001/);
+});
+
+// Harness 18.6.0: a bug record closes with three lines of proof, and every pull request says what it repairs.
+test('a bug record stays open until its three lines are there, and the log names them', async (t) => {
+  const gh = github({
+    [`example/beta:${T01}`]: task('B-002-T01', proved),
+    [`example/beta:${T02}`]: task('B-002-T02', { status: 'closed' }),
+  });
+  assert.match(await run(t, beta, gh), /B-002-T01.*Proof seen, Looked for elsewhere, Kept away by/);
+  assert.equal(gh.calls.opened.length, 0);
+  assert.equal(gh.calls.pushed.length, 0);
+});
+
+test('the pull request says that it repairs nothing, and the check of the harness takes it', async (t) => {
+  const gh = github({
+    [`example/beta:${T01}`]: task('B-002-T01', proved),
+    [`example/beta:${T02}`]: task('B-002-T02', { status: 'planned' }),
+  });
+  await run(t, beta, gh);
+  const [{ title, body, files }] = gh.calls.opened;
+  assert.match(body, /^No repair: \S+ \S+/m);
+  assert.ok(
+    files.every((f) => f.path.startsWith('docs/work/tasks/')),
+    'it closes steps, never a record',
+  );
+  // asked as of a change outside the records, where the line is always asked for
+  const changed = [{ path: 'src/invented.mjs', lines: 1 }];
+  const asked = (text) =>
+    pullProblems({ pull: { title, body: text }, stamp: {}, changed, said: text, finishesB: false, known: [] });
+  assert.deepEqual(asked(body), []);
+  assert.match(asked(body.replace(/^No repair:.*$/m, '')).join(), /eight lines/, 'without it the check would ask');
 });

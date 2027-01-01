@@ -1,0 +1,1 @@
+the owner: "do we clear them once done?", "everything should follow this order", "the fixes you found out goes in the pinned", "in the pinned order by most needed first. add from backlog if something else needed or auspicable, before building new, but not yet pinned".
