@@ -49,6 +49,10 @@
     {
       "pr": 585,
       "note": "Misato's long orders go into the pinned order"
+    },
+    {
+      "pr": 586,
+      "note": "recorded"
     }
   ]
 }
