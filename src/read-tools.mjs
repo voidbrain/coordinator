@@ -937,7 +937,8 @@ export function answer(db, name, args, now = new Date(), running = null) {
     const hours = new Map(c.stepHours.map((r) => [`${r.repo}:${r.id}`, r]));
     for (const n of graph.nodes ?? []) {
       const h = hours.get(n.id) ?? archivedHours(days.get(n.id)?.task);
-      n.firstHours = h?.baseline_agent_hours ?? days.get(n.id)?.first_hours ?? null;
+      // B-053-T04: a recorded baseline of 0 is no estimate: the first hours above 0 in the history stand in, else null.
+      n.firstHours = h?.baseline_agent_hours || (days.get(n.id)?.first_hours ?? null);
       n.actualHours = h?.actual_agent_hours ?? n.actualHours;
       n.hoursFrom = h?.hours_from ?? null;
       n.hoursRecount = h?.recounted_on ? { on: h.recounted_on, before: h.hours_before } : null;
@@ -1374,6 +1375,8 @@ function trendStats(c, { repo, weeks }, now, unknown, db) {
         // an archived task file that was not JSON: counted, without hours
       }
     }
+    // B-053-T04: a recorded baseline of 0 is no estimate: the first hours above 0 in the history, else unestimated.
+    if (effort.baseline === 0) effort.baseline = num(d.first_hours);
     const day = d.last_closed_on ?? d.closed_on;
     if (effort.actual !== null && effort.baseline) earliest(d.repo, 'actual', day);
     const w = week(d.repo, day);
