@@ -19,7 +19,7 @@
   "id": "F-067-T17",
   "title": "Shorten two records",
   "goal": "F-012 and F-025 are under 1,500 tokens",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "F-012 and F-025 are under 1,500 tokens.",
     "Finding records-over-budget-or-closable of docs/audits/2026-12-28-coordinator-full.md."
@@ -36,6 +36,6 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 0.25
+    "agentHours": 0
   }
 }
