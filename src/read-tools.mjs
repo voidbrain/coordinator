@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, openSync, readSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { buildWorkGraph, groupBy, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
+import { buildWorkGraph, dateOf, groupBy, isImplementedStep, localDay, remainingOfStep } from './work-graph.mjs';
 import { ownerView } from './owner-view.mjs';
 import { loadHealth } from './health.mjs';
 import { itemsBase } from './reorder.mjs';
@@ -886,7 +886,23 @@ export function answer(db, name, args, now = new Date(), running = null) {
     }
     return { ...head, query, hits: hits.slice(0, limit), truncated: hits.length > limit, skipped };
   }
-  if (name === 'waiting_on_me') return { ...head, steps: ownerTurn().map(stepOut) };
+  if (name === 'waiting_on_me') {
+    // F-067-T19: a step whose notBefore date is ahead is not the owner's turn yet: counted apart, with the nearest date.
+    const today = localDay(now);
+    const ahead = (s) => {
+      const date = dateOf(s.not_before);
+      return date && date > today ? date : null;
+    };
+    const turn = ownerTurn();
+    const dates = turn.map(ahead).filter(Boolean).sort();
+    const ready = turn.filter((s) => !ahead(s));
+    return {
+      ...head,
+      steps: ready.map(stepOut),
+      ownerHours: ready.reduce((sum, s) => sum + (s.owner_hours ?? 0), 0),
+      waitingForDate: { count: dates.length, nearest: dates[0] ?? null },
+    };
+  }
   if (name === 'work_graph') {
     if (want.repo && !source.has(want.repo)) throw Error(`${want.repo} is not in the index`);
     if (want.repo) {

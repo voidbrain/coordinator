@@ -236,7 +236,7 @@ function computeCpm(openIds, nodesById, predsMap, succsMap, cycleBlockedSet) {
 
 // F-033-T15: a step's notBefore (harness 12.3.0), a YYYY-MM-DD date; any other value is no date.
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const dateOf = (v) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
+export const dateOf = (v) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
 /** F-033-T15: the local calendar day of `now`, as YYYY-MM-DD. */
 export const localDay = (now = new Date()) =>
   new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);

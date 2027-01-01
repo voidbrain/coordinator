@@ -94,11 +94,17 @@ test('waiting_on_me leaves out an owner step whose date is ahead, counts it apar
     problems: [],
   });
   const r = answer(db, 'waiting_on_me', {}, now);
-  assert.deepEqual(r.steps.map((s) => s.id), ['F-001-T01', 'F-001-T04']);
+  assert.deepEqual(
+    r.steps.map((s) => s.id),
+    ['F-001-T01', 'F-001-T04'],
+  );
   assert.equal(r.ownerHours, 1.5);
   assert.deepEqual(r.waitingForDate, { count: 2, nearest: '2026-12-15' });
   const later = answer(db, 'waiting_on_me', {}, new Date('2026-12-15T12:00:00Z'));
-  assert.deepEqual(later.steps.map((s) => s.id), ['F-001-T01', 'F-001-T02', 'F-001-T04']);
+  assert.deepEqual(
+    later.steps.map((s) => s.id),
+    ['F-001-T01', 'F-001-T02', 'F-001-T04'],
+  );
   assert.equal(later.ownerHours, 2);
   assert.deepEqual(later.waitingForDate, { count: 1, nearest: '2026-12-20' });
 });
