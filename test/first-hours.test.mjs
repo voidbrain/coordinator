@@ -10,6 +10,7 @@ import { write } from '../tools/backlog-index.mjs';
 import { bothParts } from './fixture-cache.mjs';
 import { addStepDates } from '../src/step-dates.mjs';
 import { addStepHours } from '../src/step-hours.mjs';
+import { answer } from '../src/read-tools.mjs';
 
 const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' };
 const git = (dir, ...args) =>
@@ -35,6 +36,8 @@ function world(t) {
   put('F-001-T03', 'planned', { agentHours: 4 });
   put('F-001-T04', 'planned', { agentHours: 1 });
   put('F-001-T05', 'planned', { ownerHours: 1 });
+  put('F-001-T06', 'planned', { agentHours: 3 });
+  put('F-001-T07', 'planned', { agentHours: 0 });
   commit();
   put('F-001-T01', 'planned', { agentHours: 1 });
   commit();
@@ -47,6 +50,8 @@ function world(t) {
       'Invented. New hours from closed steps 2026-12-30: 24 feature steps of this project, medium; 4 h before, checked by X. New hours from closed steps 2027-01-06: 30 feature steps of this project, medium; 0.1 h before, checked by X.',
   });
   put('F-001-T03', 'closed', { agentHours: 0, actualAgentHours: 0.5 });
+  put('F-001-T06', 'closed', { agentHours: 0, baselineAgentHours: 0 });
+  put('F-001-T07', 'closed', { agentHours: 0, baselineAgentHours: 0 });
   commit();
   rmSync(join(tasks, 'F-001-T03.json')); // archived
   commit();
@@ -80,6 +85,8 @@ function world(t) {
         step('F-001-T02', 'closed', 0),
         step('F-001-T04', 'planned', 0.25),
         step('F-001-T05', 'planned', null),
+        step('F-001-T06', 'closed', 0),
+        step('F-001-T07', 'closed', 0),
       ],
       depends_on: [],
       prs: [],
@@ -106,6 +113,19 @@ test('B-053-T02: a step carries its first estimate and its real hours, also once
   assert.deepEqual(of.recount('F-001-T04'), { on: '2026-12-30', before: 4 }, 'the first change of the way of counting');
   assert.equal(of.recount('F-001-T01'), null);
   assert.deepEqual(of('F-001-T05'), [null, null, null], 'the owner’s own step has none');
+});
+
+test('B-053-T04: a recorded first estimate of 0 never hides the real one in the history', async (t) => {
+  const { work, db, node } = world(t);
+  await addStepDates(db, 'alpha', work);
+  await addStepHours(db, 'alpha', work);
+  const of = node();
+  assert.equal(of('F-001-T06')[0], 3, 'the first hours above 0 in its history');
+  assert.equal(of('F-001-T07')[0], null, 'no estimate above 0 ever: null, never 0');
+  // trend_stats counts the same way: T06 with its real 3 hours, T07 as unestimated
+  const [week] = Object.values(answer(db, 'trend_stats', { repo: 'alpha' }).repos.alpha.weekly);
+  assert.equal(week.unestimated, 3, 'T07, and T01 and T03 that never recorded a baseline');
+  assert.equal(week.hours, 3 + 5, 'T06 at its real 3 h and T02 at 5 h');
 });
 
 test('B-053-T02: a cache built before this says null, never a guess', (t) => {
