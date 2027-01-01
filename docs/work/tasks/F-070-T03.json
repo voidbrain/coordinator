@@ -4,11 +4,11 @@
   "parent": "F-070",
   "title": "NERV can give the project coding work",
   "goal": "A step of J. F. Sebastian Army can run as a coding job",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "codingRepos of the base has the entry id jf-sebastian-army, localPath the project's checkout, defaultBranch main; NERV has read its settings again",
     "The link nerv codes jf-sebastian-army in docs/design/ecosystem/links.json works, and its note is gone",
-    "2026-12-30, read on this Mac with `nerv tools --names`: jf-sebastian-army is one of NERV's coding repositories. Left: the link in docs/design/ecosystem/links.json still says it does not work, and its note"
+    "2026-12-30, read on this Mac with `nerv tools --names`: jf-sebastian-army is one of NERV's coding repositories. 2027-01-01: the link in docs/design/ecosystem/links.json says it works, and its note is gone. Nothing is left to check."
   ],
   "dependsOn": [
     "F-070-T01"
@@ -31,7 +31,7 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -42,6 +42,10 @@
     {
       "pr": 563,
       "note": "read against newer work"
+    },
+    {
+      "pr": 590,
+      "note": "opened by NERV from coding/f-070-t03-a0461e6b"
     }
   ],
   "areas": [
