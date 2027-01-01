@@ -9,7 +9,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 9 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 3 | 10 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 4 | 7 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 19 | 5 |
 | [2026-12-07 – 2026-12-13](#archive-week-2026-12-07) | 12 | 15 |
@@ -3774,6 +3774,44 @@ Correction 2026-11-27: the second Components row above listed the step nerv:F-12
 | Opened | 2026-12-28 |
 | Verification | Pending |
 | Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+## Closed 2026-12-31
+
+### B-055
+
+**A project the live index cannot read stays with its last good rows**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P1 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: Test: test/service-age.test.mjs (4 tests pass, committed failing first: c98434e, 7b334de). Review: independent review of PR #546 on 2026-12-30 (see record notes). Main: src/service-age.mjs, src/cli.mjs:132-139 (running commit), src/read-tools.mjs:1033 (project_health service).
+
+| | |
+|---|---|
+| **Issue** | On 2026-12-29 harness 17 gave eight projects a setting that the running service, some hours older, refused. It dropped all their rows: NERV showed 0 open steps for them, the areas table had 10 lines instead of 58, and the gap review listed everything. The states of their pull requests were lost with the rows, so the next start asked GitHub for each one by itself, about 6,800 requests, and stops a project after 15 minutes: the largest could not come back. |
+| **Reproduce** | `node --test test/first-read.test.mjs` on the commit before the repair. |
+| **Check** | A project whose settings cannot be read keeps its last good rows and `updated` names the reason; many unknown pull requests are read as pages of the list; a service older than what is merged is named. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: Test: test/service-age.test.mjs (4 tests pass, committed failing first: c98434e, 7b334de). Review: independent review of PR #546 on 2026-12-30 (see record notes). Main: src/service-age.mjs, src/cli.mjs:132-139 (running commit), src/read-tools.mjs:1033 (project_health service). 2026-12-29: opened and repaired (B-055-T01). Left: B-055-T02, a running service older than main is named before anyone sees wrong numbers. 2026-12-29: B-055-T02 built on branch coding/b-055-t02-177d5ff8: the service records the commit it started from, and project_health gives `service` (running commit, main's, since when) when main has newer code under src/ or tools/; test/service-age.test.mjs, committed failing first. It takes effect after the next restart of the service. 2026-12-30, after an independent review of #546: `since` is the first merge into main that brought newer code, no longer the date of a branch's own oldest commit; what cannot be known is `state: unknown` with its reason, and null only means that the service has main's code. Tests run failing first.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-29 |
+| Verification | Pending |
+| Reviewed | 2026-12-29 |
 
 </details>
 
