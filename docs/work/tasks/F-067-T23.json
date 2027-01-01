@@ -41,6 +41,10 @@
     {
       "pr": 581,
       "note": "planned"
+    },
+    {
+      "pr": 584,
+      "note": "31 steps that make the queues smarter go into the pinned order"
     }
   ]
 }
