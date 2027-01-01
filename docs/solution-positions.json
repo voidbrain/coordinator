@@ -358,7 +358,13 @@
     "nerv:F-136-T02",
     "nerv:F-136-T04",
     "grover:F-026-T04",
-    "blueprints:B-003-T01"
+    "blueprints:B-003-T01",
+    "openbando:B-065-T03",
+    "gauntlet-protocol:B-025-T01",
+    "gauntlet-protocol:B-022-T03",
+    "coordinator:B-053-T04",
+    "coordinator:F-067-T19",
+    "openbando:B-061-T02"
   ],
   "areas": {}
 }
