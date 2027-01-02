@@ -1,6 +1,7 @@
 # A robot that gets a stuck drone out of a tree
 
-**Added:** 2027-01-02, owner in chat. **State:** evaluated the same day; the owner chooses what, if anything, is built.
+**Added:** 2027-01-02, owner in chat. **State:** evaluated the same day; the owner chose
+**the spider** the same day. It is drawn in Blueprints.
 
 The owner wants: a compact, light robot, for trees first and poles or other structures maybe later, that climbs a bare
 trunk, gets past branches and frees an entangled drone. It may use hooks, ropes, arms, a small cutter, and a camera on
@@ -22,6 +23,7 @@ or snake; alternatives; would twin robots help. The least it must do: bring a ro
 | [AMBER](https://arxiv.org/html/2512.07680v3), branch crawler with spine tracks, 2025 | about 700 g, 3 motors, 3S 850 mAh; 8.3 cm/s on a level branch, 4.2 cm/s at 67.5°; carries up to 10 N | One of three climbs at 67.5° worked; side branches are not addressed; being set down by a drone is future work |
 | [Treebot](https://cpr.cuhk.edu.hk/resources/press/pdf/4dedf3be088fb.pdf), inchworm with claws (from a summary of its slides) | 600 g, carries 1.75 kg, goes from trunk to branch | The best proof that a light climber can change to a branch; how well it holds depends on the bark |
 | [Pruning robot of Marutomi Seiko and Gifu](https://spectrum.ieee.org/no-tree-is-safe-from-this-chainsaw-wielding-robot), 2014 | 13 kg, 0.25 m/s, trunks of 6 to 25 cm; its own weight holds it without power | Strong on straight trunks and poles; it cuts branches off and does not pass them |
+| [Winch pod under a drone](https://arxiv.org/html/2403.01890v2), 2024 | pod 508 g, with its drone 1008 g; 1 mm polyester line; two small fans turn and move the pod | The nearest thing to the spider: it wrapped its line round a 73 mm branch and freed it again in 23 of 25 tries, on a test branch, not yet in a real tree |
 | [Second drone with a line](https://hackaday.com/2022/12/24/drone-rescue-uses-vhs-tape-and-careful-planning) | a drone laid a tape over a beam, which then pulled up a hook | Bringing a light line by air works |
 | [Second drone with a hook](https://dronedj.com/2020/03/30/drone-rescue-operation-two-dji-phantom-4s-stuck-oak-trees/) | the hook also caught branches | A hook that hangs from a drone needs a release |
 
@@ -69,6 +71,28 @@ Never near power lines or on poles that carry them. Nobody under the tree; helme
 disarmed first, and its battery is treated as damaged. No wind, no dead branch as an anchor. In a public park the
 owner of the tree is asked before anything is cut.
 
-## Open for the owner
+## The owner's answers, 2027-01-02
 
-How high and in which trees do drones usually get stuck, and how heavy are they? Which drone may carry the line?
+- **The spider.** Drones get stuck at 3 to 15 m, in various trees, mainly in Veneto.
+- **Released from a drone** too, as one way and not the only one.
+- It may carry a **launcher with a line** ("harpoon").
+
+## What follows from them
+
+- **Weight: about 600 g, 800 g at most.** Then a drone can carry it, and a thin line can hold it. The 1 to 1.5 kg above is out.
+- **Three ways up, one spider:** the line thrown by hand or slingshot (best up to about 8 m), the line laid by a drone, or
+  the spider carried by a drone that lays the line over the branch and lets go.
+- **About 35 m of line** for 15 m: up and down again, with a rest. At 0.15 m/s the climb takes under two minutes.
+- **Two small fans** to turn and swing it, as the pod above has. They may make the second line unnecessary.
+- **The launcher sits on the spider and shoots a short way:** a spring, a blunt weight of about 30 g, a thin line, 3 to
+  5 m sideways to a second branch. That is about 1.5 J, and the kick moves a 600 g spider at about half a metre a second.
+  No barbs: a harpoon that holds well does not come back. A small folding grapple lets go when pulled hard.
+- **From the ground to 15 m** a launcher needs more than ten times that energy. First by hand, slingshot or drone; the
+  rules in Italy for launchers are checked before one is built.
+- **Trees of the plain:** poplars and willows break easily, so the line goes near the trunk; black locust has thorns, so
+  the line must stand rubbing and the gripper must not be soft foam.
+
+## Open
+
+Which of the owner's drones carries it (it must lift 600 to 800 g and still hover calmly), and the weight of the
+heaviest drone to bring down.
