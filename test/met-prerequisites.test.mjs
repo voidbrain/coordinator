@@ -164,6 +164,23 @@ test('a prerequisite already recorded as met, or a file that changed on main, op
   );
 });
 
+test('an implemented step also has its met prerequisite recorded (audit:count named four such on 2026-12-31)', async (t) => {
+  const db = cache(t);
+  write(db, 'alpha', source('alpha'), {
+    records: [],
+    steps: [step('alpha', 'F-003-T01', 'implemented')],
+    depends_on: [dep('F-003-T01', 'beta:B-002-T03')],
+    prs: [],
+    problems: [],
+  });
+  const gh = fakeGitHub();
+  gh.files.set(`example/alpha:${FILE}`, taskFile({ status: 'implemented', dependsOn: ['beta:B-002-T03'] }));
+  await dailyBotPrs({ db, list: LIST, github: gh, day: '2026-12-31', log: () => {} });
+  const data = left(gh).get(`example/alpha:${FILE}`);
+  assert.deepEqual(data.externalMet, ['beta:B-002-T03']);
+  assert.equal(data.status, 'implemented');
+});
+
 test('gap_review names each met prerequisite not recorded, also when the step waits on something else', () => {
   const c = {
     records: [],
