@@ -16,7 +16,8 @@
   "dependsOn": [],
   "resources": [
     "docs/ideas/halo-goggles-video.md",
-    "docs/evaluations/**"
+    "docs/evaluations/**",
+    "contract:agents-md"
   ],
   "capabilities": [
     "bounded-edit"
