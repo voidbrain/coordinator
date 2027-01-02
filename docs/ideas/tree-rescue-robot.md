@@ -76,11 +76,16 @@ owner of the tree is asked before anything is cut.
 - **The spider.** Drones get stuck at 3 to 15 m, in various trees, mainly in Veneto.
 - **Released from a drone** too, as one way and not the only one.
 - It may carry a **launcher with a line** ("harpoon"). It need not reach 15 m: only the branch above, to jump up.
-- **A model of our own that can untangle.** It rescues an AOS 5 v5.1 and a Pavo.
+- **A model of our own that can untangle.** It rescues an AOS 5 v5.1 (about 730 g ready to
+  fly) and a Pavo20 Pro, and later the flying wing Gremlin 640. So: a bit bigger.
 
 ## What follows from them
 
-- **Weight: about 600 g, 800 g at most.** Then a drone can carry it, and a thin line can hold it. The 1 to 1.5 kg above is out.
+- **Weight: about 800 g, 1 kg at most; it lifts 1 kg.** Lighter would be easier to carry by a drone, but the load sets
+  the winch and the line. A 5 inch drone is probably too small to carry it, so that way up is optional.
+- **The flying wing is light (350 to 420 g) but wide and soft:** a sling round its middle, no hook on the foam.
+- **A rescue loop on each aircraft,** a small cord at the centre of mass, makes the hook's work much easier. The wing is
+  not printed yet, so its loop can be designed in.
 - **Three ways up, one spider:** the line thrown by hand or slingshot (best up to about 8 m), the line laid by a drone, or
   the spider carried by a drone that lays the line over the branch and lets go.
 - **About 35 m of line** for 15 m: up and down again, with a rest. At 0.15 m/s the climb takes under two minutes.
@@ -97,5 +102,4 @@ owner of the tree is asked before anything is cut.
 
 ## Open
 
-Which drone carries the spider, if any: an AOS 5 would have to lift about its own weight again, which is to be worked
-out. Which Pavo it is, and what the AOS 5 weighs ready to fly.
+Which drone carries the spider, if any.
