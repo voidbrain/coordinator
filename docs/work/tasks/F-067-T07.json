@@ -19,7 +19,7 @@
   "id": "F-067-T07",
   "title": "A met prerequisite is recorded without anyone",
   "goal": "A met prerequisite is recorded without anyone",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: a failing test first; the daily closing also writes `externalMet` for each prerequisite of another project that is closed there, in the same pull request; `gap_review` names each one that is left, also when the step waits on something else; after one run the count of 65 is 0.",
     "Why: repaired by hand on 21 December and larger a week later. Goes after proposal 1 of the cross-project audit: today that pull request would be stuck too.",
@@ -37,8 +37,8 @@
     "size": "small",
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement. Read 2026-12-31: 0.25 h for what is missing.",
-    "reviewed": "2026-12-31",
-    "agentHours": 0.25
+    "reviewed": "2027-01-02",
+    "agentHours": 0
   },
   "prs": [
     {
@@ -56,6 +56,10 @@
     {
       "pr": 579,
       "note": "read on main"
+    },
+    {
+      "pr": 592,
+      "note": "opened by NERV from coding/f-067-t07-08b1f066"
     }
   ]
 }
