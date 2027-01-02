@@ -75,7 +75,8 @@ owner of the tree is asked before anything is cut.
 
 - **The spider.** Drones get stuck at 3 to 15 m, in various trees, mainly in Veneto.
 - **Released from a drone** too, as one way and not the only one.
-- It may carry a **launcher with a line** ("harpoon").
+- It may carry a **launcher with a line** ("harpoon"). It need not reach 15 m: only the branch above, to jump up.
+- **A model of our own that can untangle.** It rescues an AOS 5 v5.1 and a Pavo.
 
 ## What follows from them
 
@@ -84,15 +85,17 @@ owner of the tree is asked before anything is cut.
   the spider carried by a drone that lays the line over the branch and lets go.
 - **About 35 m of line** for 15 m: up and down again, with a rest. At 0.15 m/s the climb takes under two minutes.
 - **Two small fans** to turn and swing it, as the pod above has. They may make the second line unnecessary.
-- **The launcher sits on the spider and shoots a short way:** a spring, a blunt weight of about 30 g, a thin line, 3 to
-  5 m sideways to a second branch. That is about 1.5 J, and the kick moves a 600 g spider at about half a metre a second.
-  No barbs: a harpoon that holds well does not come back. A small folding grapple lets go when pulled hard.
-- **From the ground to 15 m** a launcher needs more than ten times that energy. First by hand, slingshot or drone; the
-  rules in Italy for launchers are checked before one is built.
+- **The launcher is its way to climb:** it shoots a line over the next branch, 2 to 5 m above, climbs it and shoots
+  again. A spring and a blunt weight of about 30 g: about 1.5 J to 5 m, about 3 J with losses. Two lines, so that one
+  always holds before the other lets go. No barbs: a harpoon that holds well does not come back. **How the grapple lets
+  go of a branch on command is the riskiest part**, and is tried on a table first.
+- **Untangling has an order:** hook the stuck drone to a line of its own, so that it cannot fall; cut the twigs; pull it
+  out the way it came in; lower it on that line. The hook holds the frame, never a propeller or a duct.
+- **Still useful:** the first line by hand, slingshot or drone saves the spider several jumps.
 - **Trees of the plain:** poplars and willows break easily, so the line goes near the trunk; black locust has thorns, so
   the line must stand rubbing and the gripper must not be soft foam.
 
 ## Open
 
-Which of the owner's drones carries it (it must lift 600 to 800 g and still hover calmly), and the weight of the
-heaviest drone to bring down.
+Which drone carries the spider, if any: an AOS 5 would have to lift about its own weight again, which is to be worked
+out. Which Pavo it is, and what the AOS 5 weighs ready to fly.
