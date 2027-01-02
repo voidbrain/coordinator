@@ -157,7 +157,7 @@ test('a prerequisite already recorded as met, or a file that changed on main, op
     'after one run the count is 0',
   );
   const moved = fakeGitHub();
-  moved.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile({ status: 'implemented' }));
+  moved.files.set('example/alpha:docs/work/tasks/F-003-T01.json', taskFile({ status: 'closed' }));
   assert.deepEqual(
     await dailyBotPrs({ db: cache(t), list: LIST, github: moved, day: '2026-12-29', log: () => {} }),
     [],

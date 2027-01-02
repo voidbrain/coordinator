@@ -72,7 +72,7 @@ export function closable(db, { unread = false } = {}) {
 }
 
 /**
- * F-067-T07: the planned or ready steps that wait on a step of another repository the cache reads as closed or
+ * F-067-T07: the planned, ready or implemented steps that wait on a step of another repository the cache reads as closed or
  * verified there: [{ repo, id, file, met: ['repo:ID', …] }]. Whether a step already records it is read from main.
  */
 export function metExternal(db) {
@@ -80,7 +80,9 @@ export function metExternal(db) {
   try {
     const status = d.prepare('SELECT status FROM steps WHERE repo = ? AND id = ?');
     const found = new Map();
-    for (const s of d.prepare("SELECT repo, id, file FROM steps WHERE status IN ('planned', 'ready')").all()) {
+    for (const s of d
+      .prepare("SELECT repo, id, file FROM steps WHERE status IN ('planned', 'ready', 'implemented')")
+      .all()) {
       const rows = d.prepare('SELECT target FROM depends_on WHERE repo = ? AND item = ?').all(s.repo, s.id);
       const met = rows
         .map((r) => r.target)
@@ -106,7 +108,8 @@ export function recordMet(text, { id, met }) {
   } catch {
     return { skip: 'no readable task file on main' };
   }
-  if (data?.id !== id || !['planned', 'ready'].includes(data.status)) return { skip: 'it changed on main' };
+  if (data?.id !== id || !['planned', 'ready', 'implemented'].includes(data.status))
+    return { skip: 'it changed on main' };
   const have = Array.isArray(data.externalMet) ? data.externalMet : [];
   const add = met.filter((m) => Array.isArray(data.dependsOn) && data.dependsOn.includes(m) && !have.includes(m));
   if (!add.length) return { skip: 'already recorded' };
