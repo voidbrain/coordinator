@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-071",
+  "kind": "feature",
+  "title": "Trial REA on the DJI Goggles 2 software, beside Ghidra alone",
+  "priority": "P3",
+  "opened": "2027-01-02",
+  "reviewed": "2027-01-02"
+}
