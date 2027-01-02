@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-071-T01",
+  "parent": "F-071",
+  "title": "Try REA on local copies, beside Ghidra alone",
+  "goal": "A dated evaluation says whether REA is worth adopting for reading the goggles' software, compared with Ghidra alone",
+  "status": "planned",
+  "acceptance": [
+    "REA runs from a pinned release (version and checksum recorded; 7.2.0 of 2026-12-17 or a later one named), set up only for this trial: not added to the owner's agent configuration without a word from the owner",
+    "What REA sends out (telemetry, downloads, uploads of the material it reads) is checked and recorded before it reads anything",
+    "It reads local copies only and writes nothing to the goggles; it does not try to open encrypted firmware or go round a lock",
+    "It answers one question with a known answer (the layout of the font files used for the on-screen display) and one open question, both written down before the run",
+    "The same two questions are answered with Ghidra alone, for comparison",
+    "The result is a dated evaluation in docs/evaluations/ (npm run new -- evaluation) that says adopt or not, with the reason; no local path, address or device number of the owner's is named"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/ideas/halo-goggles-video.md",
+    "docs/evaluations/**",
+    "contract:agents-md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Public product facts only; no personal data, local path, address or device number in Git.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2027-01-02 at agent speed. Not a measurement.",
+    "reviewed": "2027-01-02",
+    "agentHours": 2
+  },
+  "category": "evaluation",
+  "prs": [
+    {
+      "pr": 593,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "solution-planning"
+  ]
+}

@@ -120,6 +120,14 @@ the protocol capture; **Ghidra and binwalk run fine on the Mac.** If Halo's payl
 binaries pulled via adb after rooting (window c)**. Minimum kit: **Ghidra, Wireshark, adb, binwalk, plus a Linux box
 or a Pi.**
 
+## A trial of REA (owner, 2027-01-02)
+
+The owner said yes in chat to a trial of [REA](https://github.com/morluto/rea) (MIT, npm `rea-agents`, release 7.2.0 of
+2026-12-17): an MCP server and CLI that lets a coding agent inspect apps, web pages and firmware and shows its evidence;
+it works with an installed Ghidra. It is one planned step, F-071-T01, behind the open work: local copies only, nothing
+written to the goggles, no attempt on encrypted firmware or a lock, the same questions with Ghidra alone for comparison,
+and a dated evaluation with adopt or not. It does not adopt the rest of the spike above.
+
 ## Where it would help
 
 - **👺 J. F. Sebastian Army, the ground-station side:** a live view from a DJI quad on the Mac or a Pi spectator
