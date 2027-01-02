@@ -36,7 +36,12 @@
     "agentHours": 2
   },
   "category": "evaluation",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 593,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "solution-planning"
   ]
